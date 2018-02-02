@@ -40,3 +40,37 @@ Because it's simple, clean and user-friendly. Perfect words to describe the [Cha
 
 The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript library for creating animated, interactive and customizable charts and graphs. With [Chart.JS](http://www.chartjs.org/), you can easily get to visualize your mixed chart types without hassle, creating responsive web pages by default.
 
+# Features
+
+**Charba** has implemented almost all [Chart.JS](http://www.chartjs.org/) features, as following:
+
+ * Default global options, scale
+ * All [charts types](http://www.chartjs.org/docs/latest/charts/)
+   * Line
+   * Bar
+   * Horizontal Bar
+   * Radar
+   * Polar area
+   * Doughnut
+   * Pie
+   * Bubble
+   * Scatter
+   * Area
+ * Added to out-of-the-box charts, other 2 **Charba** chart types (based on Doughnut chart)
+   * Meter
+   * Gauge
+ * All [options](http://www.chartjs.org/docs/latest/configuration/) items
+   * Animation
+   * Layout
+   * Legend
+   * Title
+   * Tooltip
+   * Element
+   * Events  
+ * All [axes](http://www.chartjs.org/docs/latest/axes/) elements (with all configuration items for labelling and styling)
+   * Cartesian (linear, logarithmic, category, time)
+   * Radial (linear)
+ * All charts [API](http://www.chartjs.org/docs/latest/developers/api.html)
+ * All [plugins](http://www.chartjs.org/docs/latest/developers/plugins.html) capabilities
+   * Available into **Charba** the plugin to set background color of a chart
+   
