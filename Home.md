@@ -4,7 +4,7 @@
 
   * [Overview](Overview)
     * [Why Charba](Overview#why-charba)
-    * [features](Overview#features)
+    * [Features](Overview#features)
   * [Get started](Installation)
     * [Requirements](Installation#requirements)
     * [Installation](Installation#installation)
