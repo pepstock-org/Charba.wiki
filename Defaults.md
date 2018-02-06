@@ -27,12 +27,12 @@ The following are the attributes that you can set:
 | ---- | ---- | ------- | -----------
 | `responsiveAnimationDuration` | `int` | `0` | Duration in milliseconds it takes to animate to new size after a resize event.
 | `maintainAspectRatio` | `boolean` | `true` | Maintain the original canvas aspect ratio `(width / height)` when resizing. 
-| `defaultFontColor` | `java.lang.String` | `'#666'` | Default font color for all text.
+| `defaultFontColor` | `String` | `'#666'` | Default font color for all text.
 | `defaultFontSize` | `int` | `12` | Default font size (in px) for text. Does not apply to radialLinear scale point labels.
-| `defaultFontStyle` | `org.pepstock.charba.client.enums.FontStyle` | `FontStyle.normal` | Default font style. Does not apply to tooltip title or footer. Does not apply to chart title.
-| `defaultFontFamily` | `java.lang.String` | `"'Helvetica Neue', 'Helvetica', 'Arial', sans-serif"` | Default font family for all text.
+| `defaultFontStyle` | `FontStyle` | `FontStyle.normal` | Default font style. Does not apply to tooltip title or footer. Does not apply to chart title.
+| `defaultFontFamily` | `String` | `"'Helvetica Neue', 'Helvetica', 'Arial', sans-serif"` | Default font family for all text.
 | `cutoutPercentage` | `double` | `default` | 
-| `events` | `org.pepstock.charba.client.enums.Event[]` | `[Event.mousemove, Event.mouseout, Event.click, Event.touchstart, Event.touchmove, Event.touchend]` | The `events` option defines the browser events that the chart should listen to for tooltips and hovering
+| `events` | `Event[]` | `[Event.mousemove, Event.mouseout, Event.click, Event.touchstart, Event.touchmove, Event.touchend]` | The `events` option defines the browser events that the chart should listen to for tooltips and hovering
 | `responsive` | `boolean` |  `true` | Resizes the chart canvas when its container does.
 | `defaultColor` | `java.lang.String` | `default` | a
 | `showLines` | `boolean` | `default` | a
