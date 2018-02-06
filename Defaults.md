@@ -34,7 +34,7 @@ The following are the attributes that you can set:
 | `cutoutPercentage` | `double` | `default` | 
 | `events` | `Event[]` | `[Event.mousemove, Event.mouseout, Event.click, Event.touchstart, Event.touchmove, Event.touchend]` | The `events` option defines the browser events that the chart should listen to for tooltips and hovering
 | `responsive` | `boolean` |  `true` | Resizes the chart canvas when its container does.
-| `defaultColor` | `java.lang.String` | `default` | a
+| `defaultColor` | `String` | `default` | a
 | `showLines` | `boolean` | `default` | a
 | `spanGaps` | `boolean` | `default` | a
 | `rotation` | `double` | `default` | a
