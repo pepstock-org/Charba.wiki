@@ -23,6 +23,8 @@ With this method you can get all global configuration of [Chart.JS](http://www.c
 
 The following are the attributes that you can set:
 
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
 | `responsiveAnimationDuration` | `int` | `0` | Duration in milliseconds it takes to animate to new size after a resize event.
 | `maintainAspectRatio` | `boolean` | `true` | Maintain the original canvas aspect ratio `(width / height)` when resizing. 
 | `defaultFontColor` | `java.lang.String` | `'#666'` | Default font color for all text.
