@@ -1,4 +1,53 @@
+
+These sections describe general configuration options that can apply elsewhere in the documentation.
+
+* **Responsive** defines responsive chart options that apply to all charts.
+* **Interactions** defines options that reflect how hovering chart elements works.
+* **Events** defines options that reflect how chart events works.
+* **Modes** defines options that reflect how to interact with chart via hover or tooltips.
+* **Options** scriptable and indexable options syntax.
+* **Colors** defines acceptable color values.
+* **Font** defines various font options.
+
 # Responsive
+
+When it comes to change the chart size based on the window size, a major limitation is that the chart canvas *render* size can **not** be expressed with relative values, contrary to the *display* size. 
+Furthermore, these sizes are independent from each other and thus the canvas *render* size does not adjust automatically based on the *display* size, making the rendering inaccurate.
+
+The following examples **do not work**:
+
+```java
+
+	// invalid values, the canvas of chart doesn't resize
+	chart.setWidth("80vh");
+	chart.setHeight("80vh");
+
+```
+
+Leveraging on [Chart.JS](http://www.chartjs.org/) capabilities, **Charba** provides a [few options](#configuration-options) to enable responsiveness and control the resize behavior of charts by detecting when the canvas *display* size changes and update the *render* size accordingly.
+
+## Configuration Options
+
+To set the options, you can the **set** methods of options, both at chart and global level, s following:
+
+```java
+
+	// chart
+	chart.getOptions().setResponsive(true);
+	// global
+	Defaults.getGlobal().setResponsive(false);
+
+``` 
+
+Table with options:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| `responsive` | `Boolean` | `true` | Resizes the chart canvas when its container does.
+| `responsiveAnimationDuration` | `Number` | `0` | Duration in milliseconds it takes to animate to new size after a resize event.
+| `maintainAspectRatio` | `Boolean` | `true` | Maintain the original canvas aspect ratio `(width / height)` when resizing.
+| `onResize` | `Function` | `null` | Called when a resize occurs. Gets passed two arguments: the chart instance and the new size.
+
 
 # Interactions
 
