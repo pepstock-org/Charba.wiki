@@ -55,6 +55,8 @@ The hover configuration is passed using the [Hover](https://github.com/pepstock-
 
 ```
 
+The following are the attributes that you can set:
+
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | animationDuration | int | 400 | Duration in milliseconds it takes to animate hover style changes.
@@ -74,10 +76,12 @@ The animation configuration is passed using the [Animation](https://github.com/p
 
 ```
 
+The following are the attributes that you can set:
+
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| animateRotate | boolean | default | 
-| animateScale | boolean | default | 
+| animateRotate | boolean | true | If true, the chart will animate in with a rotation animation.  
+| animateScale | boolean | false | If true, will animate scaling the chart from the center outwards.
 | duration | int | 1000 | The number of milliseconds an animation takes.
 | easing | Easing | Easing.easeOutQuart | Easing function to use.
 
@@ -92,6 +96,8 @@ The tooltips configuration is passed using the [Tooltips](https://github.com/pep
 	Defaults.getGlobal().getTooltips();
 
 ```
+
+The following are the attributes that you can set:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
@@ -142,6 +148,8 @@ The title configuration is passed using the [Title](https://github.com/pepstock-
 
 ```
 
+The following are the attributes that you can set:
+
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | display | boolean | false | is the title shown.
@@ -156,16 +164,72 @@ The title configuration is passed using the [Title](https://github.com/pepstock-
 
 ## Legend
 
+The chart legend displays data about the datasets that area appearing on the chart.
+
+The legend configuration is passed using the [Legend](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Legend.java) object into defaults one:
+
+```java
+
+	Defaults.getGlobal().getLegend();
+
+```
+
+The following are the attributes that you can set:
+
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| display | boolean | default | 
-| fullWidth | boolean | default | 
-| position | Position | default | 
-| reverse | boolean | default | 
+| display | boolean | true | is the legend shown.
+| fullWidth | boolean | true | Marks that this box should take the full width of the canvas (pushing down other boxes).
+| position | Position | Position.top | Position of the legend.
+| reverse | boolean | false | Legend will show datasets in reverse order.
+
+### Legend Labels
+
+The [Legend Labels](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/LegendLabels.java) configuration is nested below the legend configuration using 
+
+```java
+
+	Defaults.getGlobal().getLegend().getLegendLabels();
+
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| boxWidth | int | 40 | Width of coloured box.
+| fontColor | String | '#666' | Color of text.
+| fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family of legend text.
+| fontSize | int | 12 | Font size of text. 
+| fontStyle | FontStyle | FontStyle.normal | Font style of text.
+| padding | int | 10 | Padding between rows of colored boxes.
+| usePointStyle | boolean | false | Label style will match corresponding point style (size is based on fontSize, boxWidth is not used in this case). 
 
 ## Elements
 
+Options can be configured for four different types of elements: **[arc](#arc)**, **[lines](#line)**, **[points](#point)**, and **[rectangles](#rectangle)**.
+
+The [Element](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Elements.java) configuration is nested below the legend configuration using 
+
+```java
+
+	Defaults.getGlobal().getElements();
+
+```
+
 ### Point
+
+Point elements are used to represent the points in a line chart or a bubble chart.
+
+The [Point](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Point.java) configuration is nested below the legend configuration using 
+
+```java
+
+	Defaults.getGlobal().getElements().getPoint();
+
+```
+
+The following are the attributes that you can set:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
@@ -180,37 +244,72 @@ The title configuration is passed using the [Title](https://github.com/pepstock-
 
 ### Line
 
+Line elements are used to represent the line in a line chart.
+
+The [Line](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Line.java) configuration is nested below the legend configuration using 
+
+```java
+
+	Defaults.getGlobal().getElements().getLine();
+
+```
+
+The following are the attributes that you can set:
+
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| backgroundColor | String | default | 
-| borderCapStyle | CapStyle | default | 
-| borderColor | String | default | 
-| borderDash | int[] | default | 
-| borderDashOffset | int | default | 
-| borderJoinStyle | JoinStyle | default | 
-| borderWidth | int | default | 
-| capBezierPoints | boolean | default | 
-| fill | Fill | default | 
-| fill | boolean | default | 
-| stepped | boolean | default | 
-| tension | double | default | 
+| backgroundColor | String | rgba(0,0,0,0.1) | Line fill color.
+| borderCapStyle | CapStyle | CapStyle.butt | Line cap style (see [MDN](https://developer.mozilla.org/en/docs/Web/API/CanvasRenderingContext2D/lineCap)).
+| borderColor | String | rgba(0,0,0,0.1)` | Line stroke color. 
+| borderDash | int[] | [] | Line dash (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash)).
+| borderDashOffset | int | 0 | Line dash offset (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)).
+| borderJoinStyle | JoinStyle | JoinStyle.miter | Line join style (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin)).
+| borderWidth | int | 3 | Line stroke width.
+| capBezierPoints | boolean | true | `true` to keep Bezier control inside the chart, `false` for no restriction.
+| fill | Fill | Fill.nofill | Fill location.
+| stepped | boolean | false | `true` to show the line as a stepped line (`tension` will be ignored).
+| tension | double | 0.4 | Bezier curve tension (`0` for no Bezier curves).
 
 ### Arc
 
+Arcs are used in the polar area, doughnut and pie charts.
+
+The [Arc](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Arc.java) configuration is nested below the legend configuration using 
+
+```java
+
+	Defaults.getGlobal().getElements().getArc();
+
+```
+
+The following are the attributes that you can set:
+
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| backgroundColor | String | default | 
-| borderColor | String | default | 
-| borderWidth | int | default | 
+| backgroundColor | String | rgba(0,0,0,0.1) | Arc fill color.
+| borderColor | String | '#fff' | Arc stroke color.
+| borderWidth | int | 2 | Arc stroke width.
 
 ### Rectangle
 
+Rectangle elements are used to represent the bars in a bar chart.
+
+The [Rectangle](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Rectangle.java) configuration is nested below the legend configuration using 
+
+```java
+
+	Defaults.getGlobal().getElements().getRectangle();
+
+```
+
+The following are the attributes that you can set:
+
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| backgroundColor | String | default | 
-| borderColor | String | default | 
-| borderSkipped | Position | default | 
-| borderWidth | int | default | 
+| backgroundColor | String | rgba(0,0,0,0.1) | Bar fill color.
+| borderColor | String | rgba(0,0,0,0.1) | Bar stroke color.
+| borderSkipped | Position | Position.bottom | Skipped (excluded) border.
+| borderWidth | int | 0 | Bar stroke width.
 
 # Scales
 
