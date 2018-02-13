@@ -209,7 +209,7 @@ The following are the attributes that you can set:
 
 Options can be configured for four different types of elements: **[arc](#arc)**, **[lines](#line)**, **[points](#point)**, and **[rectangles](#rectangle)**.
 
-The [Element](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Elements.java) configuration is nested below the legend configuration using 
+The [Element](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Elements.java) configuration is nested below the global configuration using 
 
 ```java
 
@@ -221,7 +221,7 @@ The [Element](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstoc
 
 Point elements are used to represent the points in a line chart or a bubble chart.
 
-The [Point](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Point.java) configuration is nested below the legend configuration using 
+The [Point](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Point.java) configuration is nested below the elements configuration using 
 
 ```java
 
@@ -246,7 +246,7 @@ The following are the attributes that you can set:
 
 Line elements are used to represent the line in a line chart.
 
-The [Line](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Line.java) configuration is nested below the legend configuration using 
+The [Line](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Line.java) configuration is nested below the elements configuration using 
 
 ```java
 
@@ -274,7 +274,7 @@ The following are the attributes that you can set:
 
 Arcs are used in the polar area, doughnut and pie charts.
 
-The [Arc](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Arc.java) configuration is nested below the legend configuration using 
+The [Arc](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Arc.java) configuration is nested below the elements configuration using 
 
 ```java
 
@@ -294,7 +294,7 @@ The following are the attributes that you can set:
 
 Rectangle elements are used to represent the bars in a bar chart.
 
-The [Rectangle](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Rectangle.java) configuration is nested below the legend configuration using 
+The [Rectangle](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Rectangle.java) configuration is nested below the elements configuration using 
 
 ```java
 
@@ -311,6 +311,39 @@ The following are the attributes that you can set:
 | borderSkipped | Position | Position.bottom | Skipped (excluded) border.
 | borderWidth | int | 0 | Bar stroke width.
 
+## Layout
+
+Options can be configured for **[padding](#padding)** element.
+
+The [Layout](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Layout.java) configuration is nested below the global configuration using 
+
+```java
+
+	Defaults.getGlobal().getLayout();
+
+```
+
+### Padding
+
+The padding to add inside the chart.
+
+The [Padding](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/global/Padding.java) configuration is nested below the layout configuration using 
+
+```java
+
+	Defaults.getGlobal().getLayout().getPadding();
+
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| bottom | int | 0 | the padding bottom in pixel.
+| left | int | 0 | the padding left in pixel.
+| right | int | 0 | the padding right in pixel.
+| top | int | 0 | the padding top in pixel.
+
 # Scales
 
 To change the global scale, **Charba** is providing the method ```getScale``` in the [org.pepstock.charba.client.Defaults](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/Defaults.java).
@@ -323,6 +356,223 @@ With this method you can get all global configuration of [Chart.JS](http://www.c
 	Defaults.getScale().setStacked(true);
 
 ```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| barPercentage | double | 0.9 | The percent (0-1) of the available width each bar should be within the category width. 1.0 will take the whole category width and put the bars right next to each other.
+| barThickness | int | 0 | The width of each bar in pixels.
+| categoryPercentage | double | 0.8 | The percent (0-1) of the available width each category should be within the sample width.
+| display | boolean | true | If true, shows the axis.
+| id | String | null | The ID is used to link datasets and scale axes together. 
+| maxBarThickness | int | 0 | The maximum bar thickness, to ensure that bars are not sized thicker than this.
+| offset | boolean | false | If true, extra space is added to the both edges and the axis is scaled to fit into the chart area. 
+| position | Position | Position.top |  Position of the axis in the chart. 
+| stacked | boolean | false | if the axis are stacked.
+| type | AxisType | AxisType.linear | Type of scale being employed. 
+| weight | int | 0 | The weight used to sort the axis. Higher weights are further away from the chart area. 
+
+## GridLines
+
+The grid line configuration defines options for the grid lines that run perpendicular to the axis.
+
+The [GridLines](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/scale/GridLines.java) configuration is nested below the scale configuration using 
+
+```java
+
+	Defaults.getScale().getGridLines();
+
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| borderDash | int[] | [] | Length and spacing of dashes on grid lines. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash)
+| borderDashOffset | int | 0 | Offset for line dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)
+| color | String[] | rgba(0, 0, 0, 0.1) | The color of the grid lines. If specified as an array, the first color applies to the first grid line, the second to the second grid line and so on.
+| display | boolean | true | If false, do not display grid lines for this axis.
+| drawBorder | boolean | true | If true, draw border at the edge between the axis and the chart area.
+| drawOnChartArea | boolean | true | If true, draw lines on the chart area inside the axis lines. This is useful when there are multiple axes and you need to control which grid lines are drawn. 
+| drawTicks | boolean | true | If true, draw lines beside the ticks in the axis area beside the chart.
+| lineWidth | int[] | int[]{1} | Stroke width of grid lines.
+| offsetGridLines | boolean | false | If true, grid lines will be shifted to be between labels. This is set to `true` in the bar chart by default.
+| tickMarkLength | int | 10 | Length in pixels that the grid lines will draw into the axis area. 
+| zeroLineBorderDash | int[] | [] | Length and spacing of dashes of the grid line for the first index (index 0). See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash)
+| zeroLineBorderDashOffset | int | 0 | Offset for line dashes of the grid line for the first index (index 0). See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)
+| zeroLineColor | String | rgba(0, 0, 0, 0.25) | Stroke color of the grid line for the first index (index 0).
+| zeroLineWidth | int | 1 | Stroke width of the grid line for the first index (index 0). 
+
+## Ticks
+
+The tick configuration defines options for the tick marks that are generated by the axis.
+
+The [Ticks](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/scale/Ticks.java) configuration is nested below the scale configuration using 
+
+```java
+
+	Defaults.getScale().getTicks();
+
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| autoSkip | boolean | true | If true, automatically calculates how many labels that can be shown and hides labels accordingly.
+| autoSkipPadding | int | 0 | The padding between the ticks on the horizontal axis when autoSkip is enabled.
+| backdropColor | String | rgba(255, 255, 255, 0.75) | Color of label backdrops. 
+| backdropPaddingX | int | 2 | Horizontal padding of label backdrop.
+| backdropPaddingY | int | 2 | Vertical padding of label backdrop. 
+| beginAtZero | boolean | false | if true, scale will include 0 if it is not already included.
+| display | boolean | true | If true, show tick marks 
+| fontColor | String | '#666' | Font color for tick labels.
+| fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family for the tick labels, follows CSS font-family options.
+| fontSize | int | 12 | Font size for the tick labels.
+| fontStyle | FontStyle | FontStyle.normal | Font style for the tick labels, follows CSS font-style options.
+| labelOffset | int | 0 | The distance in pixels to offset the label from the centre point of the tick
+| max | double | Double.MAX_VALUE | User defined maximum number for the scale, overrides maximum value from data. 
+| maxRotation | int | 50 | The maximum rotation for tick labels when rotating to condense labels.
+| maxTicksLimit | int | 11 | Maximum number of ticks and gridlines to show.
+| min | double | Double.MIN_VALUE | User defined minimum number for the scale, overrides minimum value from data.
+| minRotation | int | 0 | The minimum rotation for tick labels.
+| mirror | boolean | false | The flips tick labels around axis, displaying the labels inside the chart instead of outside.
+| padding | int | 0 | The padding between the tick label and the axis.
+| reverse | boolean | false | Reverses order of tick labels.
+| showLabelBackdrop | boolean | true | If true, draw a background behind the tick labels
+| stepSize | double | Double.MIN_VALUE | User defined fixed step size for the scale.
+| suggestedMax | double | Double.MAX_VALUE | Adjustment used when calculating the maximum data value.
+| suggestedMin | double | Double.MIN_VALUE | Adjustment used when calculating the minimum data value.
+
+### Minor Tick Configuration
+
+The minorTick configuration defines options for the minor tick marks that are generated by the axis. Omitted options are inherited from `ticks` configuration.
+
+The minor ticks configuration is nested below the ticks configuration using 
+
+```java
+
+	Defaults.getScale().getTicks().getMinor();
+
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| -----| ---- | --------| -----------
+| fontColor | String | '#666' | Font color for tick labels.
+| fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family for the tick labels, follows CSS font-family options.
+| fontSize | int | 12 | Font size for the tick labels.
+| fontStyle | FontStyle | FontStyle.normal | Font style for the tick labels, follows CSS font-style options
+
+### Major Tick Configuration
+
+The majorTick configuration defines options for the major tick marks that are generated by the axis. Omitted options are inherited from `ticks` configuration.
+
+The major ticks configuration is nested below the ticks configuration using 
+
+```java
+
+	Defaults.getScale().getTicks().getMajor();
+
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| -----| ---- | --------| -----------
+| fontColor | String | '#666' | Font color for tick labels.
+| fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family for the tick labels, follows CSS font-family options.
+| fontSize | int | 12 | Font size for the tick labels.
+| fontStyle | FontStyle | FontStyle.normal | Font style for the tick labels, follows CSS font-style options
+
+## ScaleLabel
+
+The scale label configuration defines options for the scale title. Note that this only applies to cartesian axes.
+
+The [ScaleLabel](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/scale/ScaleLabel.java) configuration is nested below the scale configuration using 
+
+```java
+
+	Defaults.getScale().getScaleLabel();
+
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| -----| ---- | --------| -----------
+| display | boolean | false | If true, display the axis title.
+| fontColor | String | '#666' | Font color for scale title.
+| fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family for the scale title, follows CSS font-family options.
+| fontSize | int | 12 | Font size for scale title.
+| fontStyle | FontStyle | FontStyle.normal | Font style for the scale title, follows CSS font-style options 
+| labelString | String | '' | The text for the title.
+| lineHeight | double | 1.2 | Height of an individual line of text (see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height))
+
+### Padding
+
+Padding to apply around scale labels. Only `top` and `bottom` are implemented.
+
+The [Padding](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/scale/Padding.java) configuration is nested below the scale configuration using 
+
+```java
+
+	Defaults.getScale().getScaleLabel().getPadding();
+
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| bottom | int | 4 | the padding bottom in pixel.
+| left | int | 4 | the padding left in pixel.
+| right | int | 4 | the padding right in pixel.
+| top | int | 4 | the padding top in pixel.	
+	
+## AngleLines
+
+The angle lines options are used to configure angled lines that radiate from the center of the chart to the point labels.
+
+The [AngleLines](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/scale/AngleLines.java) configuration is nested below the scale configuration using 
+
+```java
+
+	Defaults.getScale().getAngleLines();
+
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| -----| ---- | --------| -----------
+| color | String | rgba(0, 0, 0, 0.1)` | Color of angled lines. 
+| display | boolean | true | if true, angle lines are shown.
+| lineWidth | int | 1 | Width of angled lines.
+
+## PointLabels
+
+The point labels options are used to configure the point labels that are shown on the perimeter of the scale.
+
+The [PointLabels](https://github.com/pepstock-org/Charba/blob/master/src/org/pepstock/charba/client/defaults/scale/PointLabels.java) configuration is nested below the scale configuration using 
+
+```java
+
+	Defaults.getScale().getPointLabels();
+
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| -----| ---- | --------| -----------
+| display | boolean | true | if true, point labels are shown.
+| fontColor | String | '#666' | Font color for point labels.
+| fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family to use when rendering labels.
+| fontSize | int | 10 | font size in pixels
+| fontStyle | FontStyle | FontStyle.normal | Font style to use when rendering point labels.
 
 # Charts
 
