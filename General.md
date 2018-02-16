@@ -24,9 +24,7 @@ The following examples **do not work**:
 
 ```
 
-Leveraging on [Chart.JS](http://www.chartjs.org/) capabilities, **Charba** provides a [few options](#configuration-options) to enable responsiveness and control the resize behavior of charts by detecting when the canvas *display* size changes and update the *render* size accordingly.
-
-## Configuration Options
+Leveraging on [Chart.JS](http://www.chartjs.org/) capabilities, **Charba** provides a options to enable responsiveness and control the resize behavior of charts by detecting when the canvas *display* size changes and update the *render* size accordingly.
 
 To set the options, you can the **set** methods of options, both at chart and global level, as following:
 
@@ -49,7 +47,7 @@ Table with options:
 
 ## OnResize event
 
-The resize event is throw when the chart has been resized. To catch the event and mange it, you can add a [ChartResizeEventHandler]() instance to the chart options, as following:
+The resize event is throw when the chart has been resized. To catch the event and manage it, you can add a [ChartResizeEventHandler](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/events/ChartClickEventHandler.java) instance to the chart options, as following:
 
 ```java
 
@@ -60,18 +58,98 @@ The resize event is throw when the chart has been resized. To catch the event an
 			 * 
 			 * @param event chart resize event
 			 */
-			@Overrise 
+			@Override 
 			public void onResize(ChartResizeEvent event){
 				// logic
 			}
 			
-		}, ChartResizeEvent.TYPE);
+	}, ChartResizeEvent.TYPE);
 
 ``` 
 
 # Interactions
 
+The hover configuration is passed to a chart by:
+
+```java
+
+	// example
+	chart.getOptions().getHover().setMode(InteractionMode.nearest);
+	chart.getOptions().getHover().setIntersect(true);
+	chart.getOptions().getHover().setAnimationDuration(1000);
+
+``` 
+
+Table with options:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| animationDuration | int | 400 | Duration in milliseconds it takes to animate hover style changes.
+| axis |InteractionAxis | InteractionAxis.x | Define which directions are used in calculating distances.
+| intersect | boolean | true | if true, the hover mode only applies when the mouse position intersects an item on the chart.
+| mode | InteractionMode | InteractionMode.nearest | Sets which elements appear in the tooltip.
+
+
 # Events
+
+You can set which events must be caught and how to manage them by event handlers. 
+
+```java
+
+	// example
+	chart.getOptions().setEvents(Event.click, Event.mousemove);
+
+``` 
+
+Table with options:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| events | Event[] | [Event.mousemove, Event.mouseout, Event.click, Event.touchstart, Event.touchmove, Event.touchend] | The events option defines the browser events that the chart should listen to for tooltips and hovering.
+
+## onClick event
+
+The click event is throw if the event is of type 'mouseup' or 'click'. To catch the event and manage it, you can add a [ChartClickEventHandler](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/events/ChartClickEventHandler.java) instance to the chart options, as following:
+
+```java
+
+	chart.addHandler(new ChartClickEventHandler() {
+
+			/**
+			 * Invoked when the user clicks on the chart.
+			 * 
+			 * @param event chart click event
+			 */
+			@Override 
+			public void onClick(ChartClickEvent event){
+				// logic
+			}
+			
+	}, ChartClickEvent.TYPE);
+
+``` 
+
+## onHover event
+
+The hover event is throw when any of the events fire. To catch the event and manage it, you can add a [ChartHoverEvent](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/events/ChartHoverEvent.java) instance to the chart options, as following:
+
+```java
+
+	chart.addHandler(new ChartHoverEventHandler() {
+
+			/**
+			 * Invoked when the user hovers on the chart.
+			 * 
+			 * @param event chart hover event
+			 */
+			@Override 
+			public void onHover(ChartHoverEvent event){
+				// logic
+			}
+			
+	}, ChartHoverEvent.TYPE);
+
+``` 
 
 # Modes
 
