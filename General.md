@@ -28,7 +28,7 @@ Leveraging on [Chart.JS](http://www.chartjs.org/) capabilities, **Charba** provi
 
 ## Configuration Options
 
-To set the options, you can the **set** methods of options, both at chart and global level, s following:
+To set the options, you can the **set** methods of options, both at chart and global level, as following:
 
 ```java
 
@@ -43,11 +43,31 @@ Table with options:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| `responsive` | `Boolean` | `true` | Resizes the chart canvas when its container does.
-| `responsiveAnimationDuration` | `Number` | `0` | Duration in milliseconds it takes to animate to new size after a resize event.
-| `maintainAspectRatio` | `Boolean` | `true` | Maintain the original canvas aspect ratio `(width / height)` when resizing.
-| `onResize` | `Function` | `null` | Called when a resize occurs. Gets passed two arguments: the chart instance and the new size.
+| maintainAspectRatio | boolean | true | Maintain the original canvas aspect ratio (width / height) when resizing.
+| responsive | boolean |  true | Resizes the chart canvas when its container does.
+| responsiveAnimationDuration | int | 0 | Duration in milliseconds it takes to animate to new size after a resize event.
 
+## OnResize event
+
+The resize event is throw when the chart has been resized. To catch the event and mange it, you can add a [ChartResizeEventHandler]() instance to the chart options, as following:
+
+```java
+
+	chart.addHandler(new ChartResizeEventHandler() {
+
+			/**
+			 * Invoked when the chart has been resized.
+			 * 
+			 * @param event chart resize event
+			 */
+			@Overrise 
+			public void onResize(ChartResizeEvent event){
+				// logic
+			}
+			
+		}, ChartResizeEvent.TYPE);
+
+``` 
 
 # Interactions
 
