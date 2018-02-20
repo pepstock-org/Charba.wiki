@@ -18,9 +18,9 @@ The following examples **do not work**:
 
 ```java
 
-	// invalid values, the canvas of chart doesn't resize
-	chart.setWidth("80vh");
-	chart.setHeight("80vh");
+// invalid values, the canvas of chart doesn't resize
+chart.setWidth("80vh");
+chart.setHeight("80vh");
 
 ```
 
@@ -30,10 +30,10 @@ To set the options, you can the **set** methods of options, both at chart and gl
 
 ```java
 
-	// chart
-	chart.getOptions().setResponsive(true);
-	// global
-	Defaults.getGlobal().setResponsive(false);
+// chart
+chart.getOptions().setResponsive(true);
+// global
+Defaults.getGlobal().setResponsive(false);
 
 ``` 
 
@@ -51,19 +51,19 @@ The resize event is throw when the chart has been resized. To catch the event an
 
 ```java
 
-	chart.addHandler(new ChartResizeEventHandler() {
+chart.addHandler(new ChartResizeEventHandler() {
 
-			/**
-			 * Invoked when the chart has been resized.
-			 * 
-			 * @param event chart resize event
-			 */
-			@Override 
-			public void onResize(ChartResizeEvent event){
-				// logic
-			}
-			
-	}, ChartResizeEvent.TYPE);
+	/**
+	 * Invoked when the chart has been resized.
+	 * 
+	 * @param event chart resize event
+	 */
+	@Override 
+	public void onResize(ChartResizeEvent event){
+		// logic
+	}
+	
+}, ChartResizeEvent.TYPE);
 
 ``` 
 
@@ -73,10 +73,10 @@ The hover configuration is passed to a chart by:
 
 ```java
 
-	// example
-	chart.getOptions().getHover().setMode(InteractionMode.nearest);
-	chart.getOptions().getHover().setIntersect(true);
-	chart.getOptions().getHover().setAnimationDuration(1000);
+// example
+chart.getOptions().getHover().setMode(InteractionMode.nearest);
+chart.getOptions().getHover().setIntersect(true);
+chart.getOptions().getHover().setAnimationDuration(1000);
 
 ``` 
 
@@ -96,8 +96,8 @@ You can set which events must be caught and how to manage them by event handlers
 
 ```java
 
-	// example
-	chart.getOptions().setEvents(Event.click, Event.mousemove);
+// example
+chart.getOptions().setEvents(Event.click, Event.mousemove);
 
 ``` 
 
@@ -113,19 +113,19 @@ The click event is throw if the event is of type 'mouseup' or 'click'. To catch 
 
 ```java
 
-	chart.addHandler(new ChartClickEventHandler() {
+chart.addHandler(new ChartClickEventHandler() {
 
-			/**
-			 * Invoked when the user clicks on the chart.
-			 * 
-			 * @param event chart click event
-			 */
-			@Override 
-			public void onClick(ChartClickEvent event){
-				// logic
-			}
+	/**
+	 * Invoked when the user clicks on the chart.
+	 * 
+	 * @param event chart click event
+	 */
+	@Override 
+	public void onClick(ChartClickEvent event){
+		// logic
+	}
 			
-	}, ChartClickEvent.TYPE);
+}, ChartClickEvent.TYPE);
 
 ``` 
 
@@ -135,19 +135,19 @@ The hover event is throw when any of the events fire. To catch the event and man
 
 ```java
 
-	chart.addHandler(new ChartHoverEventHandler() {
+chart.addHandler(new ChartHoverEventHandler() {
 
-			/**
-			 * Invoked when the user hovers on the chart.
-			 * 
-			 * @param event chart hover event
-			 */
-			@Override 
-			public void onHover(ChartHoverEvent event){
-				// logic
-			}
-			
-	}, ChartHoverEvent.TYPE);
+	/**
+	 * Invoked when the user hovers on the chart.
+	 * 
+	 * @param event chart hover event
+	 */
+	@Override 
+	public void onHover(ChartHoverEvent event){
+		// logic
+	}
+		
+}, ChartHoverEvent.TYPE);
 
 ``` 
 

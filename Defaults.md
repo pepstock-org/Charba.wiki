@@ -144,7 +144,7 @@ The title configuration is passed using the [Title](https://github.com/pepstock-
 
 ```java
 
-	Defaults.getGlobal().getTitle();
+Defaults.getGlobal().getTitle();
 
 ```
 
@@ -170,7 +170,7 @@ The legend configuration is passed using the [Legend](https://github.com/pepstoc
 
 ```java
 
-	Defaults.getGlobal().getLegend();
+Defaults.getGlobal().getLegend();
 
 ```
 
@@ -189,7 +189,7 @@ The [Legend Labels](https://github.com/pepstock-org/Charba/blob/1.2/src/org/peps
 
 ```java
 
-	Defaults.getGlobal().getLegend().getLegendLabels();
+Defaults.getGlobal().getLegend().getLegendLabels();
 
 ```
 
@@ -213,7 +213,7 @@ The [Element](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/c
 
 ```java
 
-	Defaults.getGlobal().getElements();
+Defaults.getGlobal().getElements();
 
 ```
 
@@ -225,7 +225,7 @@ The [Point](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/cha
 
 ```java
 
-	Defaults.getGlobal().getElements().getPoint();
+Defaults.getGlobal().getElements().getPoint();
 
 ```
 
@@ -250,7 +250,7 @@ The [Line](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/char
 
 ```java
 
-	Defaults.getGlobal().getElements().getLine();
+Defaults.getGlobal().getElements().getLine();
 
 ```
 
@@ -278,7 +278,7 @@ The [Arc](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charb
 
 ```java
 
-	Defaults.getGlobal().getElements().getArc();
+Defaults.getGlobal().getElements().getArc();
 
 ```
 
@@ -298,7 +298,7 @@ The [Rectangle](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock
 
 ```java
 
-	Defaults.getGlobal().getElements().getRectangle();
+Defaults.getGlobal().getElements().getRectangle();
 
 ```
 
@@ -319,7 +319,7 @@ The [Layout](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/ch
 
 ```java
 
-	Defaults.getGlobal().getLayout();
+Defaults.getGlobal().getLayout();
 
 ```
 
@@ -331,7 +331,7 @@ The [Padding](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/c
 
 ```java
 
-	Defaults.getGlobal().getLayout().getPadding();
+Defaults.getGlobal().getLayout().getPadding();
 
 ```
 
@@ -353,7 +353,7 @@ With this method you can get all global configuration of [Chart.JS](http://www.c
 
 ```java
 
-	Defaults.getScale().setStacked(true);
+Defaults.getScale().setStacked(true);
 
 ```
 
@@ -381,7 +381,7 @@ The [GridLines](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock
 
 ```java
 
-	Defaults.getScale().getGridLines();
+Defaults.getScale().getGridLines();
 
 ```
 
@@ -412,7 +412,7 @@ The [Ticks](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/cha
 
 ```java
 
-	Defaults.getScale().getTicks();
+Defaults.getScale().getTicks();
 
 ```
 
@@ -453,7 +453,7 @@ The minor ticks configuration is nested below the ticks configuration using
 
 ```java
 
-	Defaults.getScale().getTicks().getMinor();
+Defaults.getScale().getTicks().getMinor();
 
 ```
 
@@ -474,7 +474,7 @@ The major ticks configuration is nested below the ticks configuration using
 
 ```java
 
-	Defaults.getScale().getTicks().getMajor();
+Defaults.getScale().getTicks().getMajor();
 
 ```
 
@@ -495,7 +495,7 @@ The [ScaleLabel](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstoc
 
 ```java
 
-	Defaults.getScale().getScaleLabel();
+Defaults.getScale().getScaleLabel();
 
 ```
 
@@ -519,7 +519,7 @@ The [Padding](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/c
 
 ```java
 
-	Defaults.getScale().getScaleLabel().getPadding();
+Defaults.getScale().getScaleLabel().getPadding();
 
 ```
 
@@ -540,7 +540,7 @@ The [AngleLines](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstoc
 
 ```java
 
-	Defaults.getScale().getAngleLines();
+Defaults.getScale().getAngleLines();
 
 ```
 
@@ -560,7 +560,7 @@ The [PointLabels](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepsto
 
 ```java
 
-	Defaults.getScale().getPointLabels();
+Defaults.getScale().getPointLabels();
 
 ```
 
@@ -584,6 +584,6 @@ The chart type are defined into a enumeration, [org.pepstock.charba.client.Type]
 
 ```java
 
-	Defaults.getChartGlobal(Type.line).getElements().getPoint().setPointStyle(PointStyle.rect);
+Defaults.getChartGlobal(Type.line).getElements().getPoint().setPointStyle(PointStyle.rect);
 
 ``` 

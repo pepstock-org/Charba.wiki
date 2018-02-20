@@ -8,9 +8,9 @@ The animation configuration is passed to a chart by:
 
 ```java
 
-	// example
-	chart.getOptions().getAnimation().setDuration(1000);
-	chart.getOptions().getAnimation().setEasing(Easing.easeOutQuart);
+// example
+chart.getOptions().getAnimation().setDuration(1000);
+chart.getOptions().getAnimation().setEasing(Easing.easeOutQuart);
 
 ``` 
 
@@ -31,19 +31,19 @@ The progress event is throw on each step of an animation. To catch the event and
 
 ```java
 
-	chart.addHandler(new AnimationProgressEventHandler() {
+chart.addHandler(new AnimationProgressEventHandler() {
 
-			/**
-			 * Invoked when chart animation is progressing.
-			 * 
-			 * @param event animation event
-			 */
-			@Override 
-			public void onProgress(AnimationProgressEvent event){
-				// logic
-			}
+	/**
+	 * Invoked when chart animation is progressing.
+	 * 
+	 * @param event animation event
+	 */
+	@Override 
+	public void onProgress(AnimationProgressEvent event){
+		// logic
+	}
 			
-	}, AnimationProgressEvent.TYPE);
+}, AnimationProgressEvent.TYPE);
 
 ``` 
 
@@ -53,19 +53,19 @@ The complete event is throw at the end of an animation. To catch the event and m
 
 ```java
 
-	chart.addHandler(new AnimationCompleteEventHandler() {
+chart.addHandler(new AnimationCompleteEventHandler() {
 
-			/**
-			 * Invoked when chart animation is complete.
-			 * 
-			 * @param event animation event
-			 */
-			@Override 
-			public void onComplete(AnimationCompleteEvent event){
-				// logic
-			}
+	/**
+	 * Invoked when chart animation is complete.
+	 * 
+	 * @param event animation event
+	 */
+	@Override 
+	public void onComplete(AnimationCompleteEvent event){
+		// logic
+	}
 			
-	}, AnimationCompleteEvent.TYPE);
+}, AnimationCompleteEvent.TYPE);
 
 ``` 
 
@@ -77,9 +77,9 @@ The layout configuration is passed to a chart by:
 
 ```java
 
-	// example
-	chart.getOptions().getLayout().getPadding().setTop(10);
-	chart.getOptions().getLayout().getPadding().setBottom(10);
+// example
+chart.getOptions().getLayout().getPadding().setTop(10);
+chart.getOptions().getLayout().getPadding().setBottom(10);
 
 ``` 
 
@@ -101,9 +101,9 @@ The legend configuration is passed to a chart by:
 
 ```java
 
-	// example
-	chart.getOptions().getLegend().setDisplay(false);
-	chart.getOptions().getLegend().setPosition(Position.bottom);
+// example
+chart.getOptions().getLegend().setDisplay(false);
+chart.getOptions().getLegend().setPosition(Position.bottom);
 
 ``` 
 
@@ -123,19 +123,19 @@ The click event is throw when a click event is registered on a label item. To ca
 
 ```java
 
-	chart.addHandler(new LegendClickEventHandler() {
+chart.addHandler(new LegendClickEventHandler() {
 
-			/**
-			 * Invoked when the user clicks on the chart legend.
-			 * 
-			 * @param event legend click event
-			 */
-			@Override 
-			public void onClick(LegendClickEvent event){
-				// logic
-			}
-			
-	}, LegendClickEvent.TYPE);
+	/**
+	 * Invoked when the user clicks on the chart legend.
+	 * 
+	 * @param event legend click event
+	 */
+	@Override 
+	public void onClick(LegendClickEvent event){
+		// logic
+	}
+		
+}, LegendClickEvent.TYPE);
 
 ```
 
@@ -145,19 +145,19 @@ The hover event is throw when a 'mousemove' event is registered on top of a labe
 
 ```java
 
-	chart.addHandler(new LegendHoverEventHandler() {
+chart.addHandler(new LegendHoverEventHandler() {
 
-			/**
-			 * Invoked when the user hovers on the chart legend.
-			 * 
-			 * @param event legend hover event
-			 */
-			@Override 
-			public void onHover(LegendHoverEvent event){
-				// logic
-			}
+	/**
+	 * Invoked when the user hovers on the chart legend.
+	 * 
+	 * @param event legend hover event
+	 */
+	@Override 
+	public void onHover(LegendHoverEvent event){
+		// logic
+	}
 			
-	}, LegendHoverEvent.TYPE);
+}, LegendHoverEvent.TYPE);
 
 ``` 
 
@@ -169,9 +169,9 @@ The legend labels configuration is passed to a chart by:
 
 ```java
 
-	// example
-	chart.getOptions().getLegend().getLegendLabels().setPadding(5);
-	chart.getOptions().getLegend().getLegendLabels().setUsePointStyle(true);
+// example
+chart.getOptions().getLegend().getLegendLabels().setPadding(5);
+chart.getOptions().getLegend().getLegendLabels().setUsePointStyle(true);
 
 ``` 
 
@@ -195,21 +195,21 @@ To set a custom callback, you can set a [LegendLabelsCallback](https://github.co
 
 ```java
 
-	chart.getOptions().getLegend().getLegendLabels().setLabelsCallBack(new LegendLabelsCallback() {
+chart.getOptions().getLegend().getLegendLabels().setLabelsCallBack(new LegendLabelsCallback() {
 
-			/**
-			 * Generates legend items for each thing in the legend. Default implementation returns the text + styling for the color box.
-			 * 
-			 * @param chart chart instance
-			 * @return an array of legend items. if <code>null</code>, uses the default implementation
-			 */
-			@Override 
-			public LegendItem[] generateLegendLabels(AbstractChart<?, ?> chart){
-				// logic
-				return legeItemArrayInstance;
-			}
+	/**
+	 * Generates legend items for each thing in the legend. 
+	 * 
+	 * @param chart chart instance
+	 * @return an array of legend items. if <code>null</code>, uses the default implementation
+	 */
+	@Override 
+	public LegendItem[] generateLegendLabels(AbstractChart<?, ?> chart){
+		// logic
+		return legeItemArrayInstance;
+	}
 			
-	});
+});
 
 ``` 
 
@@ -223,10 +223,10 @@ The title configuration is passed to a chart by:
 
 ```java
 
-	// example
-	chart.getOptions().getTitle().setDisplay(true);
-	chart.getOptions().getTitle().getFontColor(red);
-	chart.getOptions().getTitle().setText("My title of chart");
+// example
+chart.getOptions().getTitle().setDisplay(true);
+chart.getOptions().getTitle().getFontColor(red);
+chart.getOptions().getTitle().setText("My title of chart");
 
 ``` 
 
