@@ -153,8 +153,6 @@ The hover event is throw when any of the events fire. To catch the event and man
 
 # Modes
 
-# Options
+When configuring interaction with the chart via hover or tooltips, a number of different modes are available.
 
-# Colors
-
-# Fonts
+The modes are detailed [here](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/enums/InteractionMode.java) and how they behave in conjunction with the intersect setting.
