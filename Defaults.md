@@ -18,10 +18,10 @@ With this method you can get all global configuration of [Chart.JS](http://www.c
 
 ```java
 
-	Defaults.getGlobal().setResponsive(false);
-	Defaults.getGlobal().setMaintainAspectRatio(true);
+Defaults.getGlobal().setResponsive(false);
+Defaults.getGlobal().setMaintainAspectRatio(true);
 
-	double circumference = Defaults.getGlobal().getCircumference();
+double circumference = Defaults.getGlobal().getCircumference();
 
 ```
 
@@ -51,7 +51,7 @@ The hover configuration is passed using the [Hover](https://github.com/pepstock-
 
 ```java
 
-	Defaults.getGlobal().getHover();
+Defaults.getGlobal().getHover();
 
 ```
 
@@ -72,7 +72,7 @@ The animation configuration is passed using the [Animation](https://github.com/p
 
 ```java
 
-	Defaults.getGlobal().getAnimation();
+Defaults.getGlobal().getAnimation();
 
 ```
 
@@ -93,7 +93,7 @@ The tooltips configuration is passed using the [Tooltips](https://github.com/pep
 
 ```java
 
-	Defaults.getGlobal().getTooltips();
+Defaults.getGlobal().getTooltips();
 
 ```
 
