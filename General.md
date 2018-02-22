@@ -5,9 +5,6 @@ These sections describe general configuration options that can apply elsewhere i
 * **Interactions** defines options that reflect how hovering chart elements works.
 * **Events** defines options that reflect how chart events works.
 * **Modes** defines options that reflect how to interact with chart via hover or tooltips.
-* **Options** scriptable and indexable options syntax.
-* **Colors** defines acceptable color values.
-* **Font** defines various font options.
 
 # Responsive
 

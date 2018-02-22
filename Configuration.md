@@ -12,8 +12,7 @@ The animation configuration is passed to a chart by:
 chart.getOptions().getAnimation().setDuration(1000);
 chart.getOptions().getAnimation().setEasing(Easing.easeOutQuart);
 
-``` 
-
+```
 
 The following animation options are available. 
 
@@ -45,7 +44,7 @@ chart.addHandler(new AnimationProgressEventHandler() {
 			
 }, AnimationProgressEvent.TYPE);
 
-``` 
+```
 
 ## onComplete event
 
@@ -67,7 +66,7 @@ chart.addHandler(new AnimationCompleteEventHandler() {
 			
 }, AnimationCompleteEvent.TYPE);
 
-``` 
+```
 
 # Layout
 
@@ -81,7 +80,7 @@ The layout configuration is passed to a chart by:
 chart.getOptions().getLayout().getPadding().setTop(10);
 chart.getOptions().getLayout().getPadding().setBottom(10);
 
-``` 
+```
 
 The following padding options are available. 
 
@@ -105,7 +104,7 @@ The legend configuration is passed to a chart by:
 chart.getOptions().getLegend().setDisplay(false);
 chart.getOptions().getLegend().setPosition(Position.bottom);
 
-``` 
+```
 
 The following legend options are available. 
 
@@ -159,7 +158,7 @@ chart.addHandler(new LegendHoverEventHandler() {
 			
 }, LegendHoverEvent.TYPE);
 
-``` 
+```
 
 ## Legend Labels
 
@@ -173,7 +172,7 @@ The legend labels configuration is passed to a chart by:
 chart.getOptions().getLegend().getLegendLabels().setPadding(5);
 chart.getOptions().getLegend().getLegendLabels().setUsePointStyle(true);
 
-``` 
+```
 
 The following are the attributes that you can set:
 
@@ -201,7 +200,7 @@ chart.getOptions().getLegend().getLegendLabels().setLabelsCallBack(new LegendLab
 	 * Generates legend items for each thing in the legend. 
 	 * 
 	 * @param chart chart instance
-	 * @return an array of legend items. if <code>null</code>, uses the default implementation
+	 * @return an array of legend items. if null, uses the default implementation
 	 */
 	@Override 
 	public LegendItem[] generateLegendLabels(AbstractChart<?, ?> chart){
@@ -211,7 +210,7 @@ chart.getOptions().getLegend().getLegendLabels().setLabelsCallBack(new LegendLab
 			
 });
 
-``` 
+```
 
 The callback returns an array of [LegendItem](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/items/LegendItem.java).
 
@@ -228,7 +227,7 @@ chart.getOptions().getTitle().setDisplay(true);
 chart.getOptions().getTitle().getFontColor(red);
 chart.getOptions().getTitle().setText("My title of chart");
 
-``` 
+```
 
 The following are the attributes that you can set:
 
@@ -258,7 +257,7 @@ chart.getOptions().getTooltips().setEnable(true);
 chart.getOptions().getTooltips().getMode(InteractionMode.average);
 chart.getOptions().getTooltips().setTitleFontSize(20);
 
-``` 
+```
 
 The following are the attributes that you can set:
 
@@ -315,8 +314,9 @@ chart.getOptions().getTooltips().setItemSortHandler(new TooltipItemSortHandler()
 	 * @param chart chart instance
 	 * @param item1 the first object to be compared.
 	 * @param item2 the second object to be compared.
-	 * @return a negative integer, zero, or a positive integer as the first argument is less than, equal to, or greater than the
-	 *         second.
+	 * @return a negative integer, zero, or a positive integer 
+	 *         as the first argument is less than, equal to, or 
+	 *         greater than the second.
 	 */
 	@Override 
 	public int onItemSort(AbstractChart<?, ?> chart, TooltipItem item1, TooltipItem item2){
@@ -326,7 +326,7 @@ chart.getOptions().getTooltips().setItemSortHandler(new TooltipItemSortHandler()
 			
 });
 
-``` 
+```
 
 The callback uses couple of [TooltipItem](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/items/TooltipItem.java).
 
@@ -345,7 +345,8 @@ chart.getOptions().getTooltips().setFilterHandler(new TooltipFilterHandler() {
 	 * 
 	 * @param chart chart instance
 	 * @param item item to be filtered
-	 * @return <code>false</code> to remove the item from the container, otherwise <code>true</code>.
+	 * @return false to remove the item
+	 *         from the container, otherwise true.
 	 */
 	@Override 
 	public boolean onFilter(AbstractChart<?, ?> chart, TooltipItem item){
@@ -355,7 +356,7 @@ chart.getOptions().getTooltips().setFilterHandler(new TooltipFilterHandler() {
 			
 });
 
-``` 
+```
 
 The callback uses [TooltipItem](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/items/TooltipItem.java).
 
@@ -371,7 +372,8 @@ Allows filtering of tooltip items.
 chart.getOptions().getTooltips().setCustomCallback(new TooltipCustomCallback() {
 
 	/**
-	 * Custom tooltips allow you to hook into the tooltip rendering process so that you can render the tooltip in your own
+	 * Custom tooltips allow you to hook into the tooltip 
+	 * rendering process so that you can render the tooltip in your own
 	 * custom way.
 	 * 
 	 * @param chart chart instance
@@ -384,7 +386,7 @@ chart.getOptions().getTooltips().setCustomCallback(new TooltipCustomCallback() {
 			
 });
 
-``` 
+```
 
 The callback uses [TooltipModel](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/items/TooltipModel.java), with the complete model about the tooltip.
 
@@ -392,7 +394,7 @@ The callback uses [TooltipModel](https://github.com/pepstock-org/Charba/blob/1.2
 
 The tooltip label configuration is nested the tooltip configuration using the tooltip callbacks. 
 
-to simplify teh implementation of all callbacks available in [Chart.JS](http://www.chartjs.org/), **Charba** splits the callbacks in 4 main ones, to manage every single element of a tooltip separately:
+To simplify the implementation of all callbacks available in [Chart.JS](http://www.chartjs.org/), **Charba** splits the callbacks in 4 main ones, to manage every single element of a tooltip separately:
 
   * Title
   * Body
@@ -418,7 +420,8 @@ public interface TooltipTitleCallback {
 	 * 
 	 * @param chart chart instance
 	 * @param items list of all tooltip items
-	 * @return an array of labels to apply to the title. If returns <code>null</code>, it will be ignored.
+	 * @return an array of labels to apply to the title. 
+	 *         If returns null, it will be ignored.
 	 */
 	String[] onBeforeTitle(AbstractChart<?, ?> chart, List<TooltipItem> items);
 
@@ -427,7 +430,8 @@ public interface TooltipTitleCallback {
 	 * 
 	 * @param chart chart instance
 	 * @param items list of all tooltip items
-	 * @return an array of labels to apply to the title. If returns <code>null</code>, it will be ignored.
+	 * @return an array of labels to apply to the title. 
+	 *         If returns null, it will be ignored.
 	 */
 	String[] onTitle(AbstractChart<?, ?> chart, List<TooltipItem> items);
 
@@ -436,12 +440,13 @@ public interface TooltipTitleCallback {
 	 * 
 	 * @param chart chart instance
 	 * @param items list of all tooltip items
-	 * @return an array of labels to apply to the title. If returns <code>null</code>, it will be ignored.
+	 * @return an array of labels to apply to the title. 
+	 *         If returns null, it will be ignored.
 	 */
 	String[] onAfterTitle(AbstractChart<?, ?> chart, List<TooltipItem> items);
 
 }
-``` 
+```
 
 To set a title tooltip callback, you can set a [TooltipTitleCallback](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/callbacks/TooltipTitleCallback.java) instance to the chart options, as following:
 
@@ -452,6 +457,284 @@ chart.getOptions().getTooltips().getCallbacks().setTitleCallback(new TooltipTitl
 // implementation
 			
 });
+```
 
+### Body tooltip callback
+
+This callback must implement the following interface:
+
+```java
+/**
+ * The tooltip label configuration is nested below the tooltip configuration using the callbacks key.<br>
+ * The tooltip has the following callbacks for providing text.<br>
+ * All functions must return either a string or an array of strings. Arrays of strings are treated as multiple lines of
+ * text.<br>
+ * This interface takes care about labels to apply to the body.
+ */
+public interface TooltipBodyCallback {
+
+	/**
+	 * Returns text to render before the body section.
+	 * 
+	 * @param chart chart instance
+	 * @param items list of all tooltip items
+	 * @return an array of labels to apply to the body. 
+	 *         If returns null, it will be ignored.
+	 */
+	String[] onBeforeBody(AbstractChart<?, ?> chart, List<TooltipItem> items);
+
+	/**
+	 * Returns text to render after the body section.
+	 * 
+	 * @param chart chart instance
+	 * @param items list of all tooltips items
+	 * @return an array of labels to apply to the body. If returns null, it will be ignored.
+	 */
+	String[] onAfterBody(AbstractChart<?, ?> chart, List<TooltipItem> items);
+
+}
+```
+
+To set a body tooltip callback, you can set a [TooltipBodyCallback](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/callbacks/TooltipBodyCallback.java) instance to the chart options, as following:
+
+```java
+
+chart.getOptions().getTooltips().getCallbacks().setBodyCallback(new TooltipBodyCallback) {
+
+// implementation
+			
+});
+```
+
+### Footer tooltip callback
+
+This callback must implement the following interface:
+
+```java
+/**
+ * The tooltip label configuration is nested below the tooltip configuration using the callbacks key.<br>
+ * The tooltip has the following callbacks for providing text.<br>
+ * All functions must return either a string or an array of strings. Arrays of strings are treated as multiple lines of
+ * text.<br>
+ * This interface takes care about labels to apply to the footer.
+ */
+public interface TooltipFooterCallback {
+
+	/**
+	 * Returns text to render before the footer section.
+	 * 
+	 * @param chart chart instance
+	 * @param items list of all tooltip items
+	 * @return an array of labels to apply to the footer. 
+	 *         If returns null, it will be ignored.
+	 */
+	String[] onBeforeFooter(AbstractChart<?, ?> chart, List<TooltipItem> items);
+
+	/**
+	 * Returns text to render as the footer of the tooltip.
+	 * 
+	 * @param chart chart instance
+	 * @param items list of all tooltip items
+	 * @return an array of labels to apply to the footer. 
+	 *         If returns null, it will be ignored.
+	 */
+	String[] onFooter(AbstractChart<?, ?> chart, List<TooltipItem> items);
+
+	/**
+	 * Text to render after the footer section.
+	 * 
+	 * @param chart chart instance
+	 * @param items list of all tooltip items
+	 * @return an array of labels to apply to the footer. 
+	 *         If returns null, it will be ignored.
+	 */
+	String[] onAfterFooter(AbstractChart<?, ?> chart, List<TooltipItem> items);
+
+}
+```
+
+To set a footer tooltip callback, you can set a [TooltipFooterCallback](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/callbacks/TooltipFooterCallback.java) instance to the chart options, as following:
+
+```java
+
+chart.getOptions().getTooltips().getCallbacks().setFooterCallback(new TooltipFooterCallback) {
+
+// implementation
+			
+});
+```
+
+### Label tooltip callback
+
+The label callback can change the text that displays for a given data point. 
+
+This callback must implement the following interface:
+
+```java
+public interface TooltipLabelCallback {
+
+	/**
+	 * Returns text to render before an individual label. This will be called for each item in the tooltip.
+	 * 
+	 * @param chart chart instance
+	 * @param item tooltip item
+	 * @return label to be applied. If returns null, it will be ignored.
+	 */
+	String onBeforeLabel(AbstractChart<?, ?> chart, TooltipItem item);
+
+	/**
+	 * Returns text to render for an individual item in the tooltip.
+	 * 
+	 * @param chart chart instance
+	 * @param item tooltip item
+	 * @return label to be applied. If returns null, it will be ignored.
+	 */
+	String onLabel(AbstractChart<?, ?> chart, TooltipItem item);
+
+	/**
+	 * Returns the colors to render for the tooltip item.
+	 * 
+	 * @param chart chart instance
+	 * @param item tooltip item
+	 * @return label color to be applied. If returns null, it will be ignored.
+	 */
+	TooltipLabelColor onLabelColor(AbstractChart<?, ?> chart, TooltipItem item);
+
+	/**
+	 * Returns the colors for the text of the label for the tooltip item.
+	 * 
+	 * @param chart chart instance
+	 * @param item tooltip item
+	 * @return label text color to be applied. If returns null, it will be ignored.
+	 */
+	String onLabelTextColor(AbstractChart<?, ?> chart, TooltipItem item);
+
+	/**
+	 * Returns text to render after an individual label.
+	 * 
+	 * @param chart chart instance
+	 * @param item tooltip item
+	 * @return label to be applied. If returns null, it will be ignored.
+	 */
+	String onAfterLabel(AbstractChart<?, ?> chart, TooltipItem item);
+
+```
+
+To set a label tooltip callback, you can set a [TooltipLabelCallback](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/callbacks/TooltipLabelCallback.java) instance to the chart options, as following:
+
+```java
+
+chart.getOptions().getTooltips().getCallbacks().setLabelCallback(new TooltipLabelCallback) {
+
+// implementation
+			
+});
+```
+
+To set the label color, there is a specific class [TooltipLabelColor](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/callbacks/TooltipLabelColor.java) to use to return from callback, .
 
 # Elements
+
+Options can be configured for four different types of elements: **[arc](#arc)**, **[lines](#line)**, **[points](#point)**, and **[rectangles](#rectangle)**.
+
+## Point
+
+Point elements are used to represent the points in a line chart or a bubble chart.
+
+The element point  configuration is passed to a chart by:
+
+```java
+
+// example
+chart.getOptions().getElements().getPoint().setBorderWidth(2);
+chart.getOptions().getElements().getPoint().setBackgroundColor("red");
+
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| backgroundColor | String | rgba(0,0,0,0.1) | Point fill color.
+| borderColor | String | rgba(0,0,0,0.1) | Point stroke color.
+| borderWidth | int | 1 | Point stroke width. 
+| hitRadius | int | 1 | Extra radius added to point radius for hit detection. 
+| hoverBorderWidth | int | 1 | Stroke width when hovered. 
+| hoverRadius | int | 4 | Point radius when hovered. 
+| pointStyle | PointStyle | PointStyle.circle | Point style.
+| radius | int | 3 | Point radius.
+
+## Line
+
+Line elements are used to represent the line in a line chart.
+
+The element line configuration is passed to a chart by:
+
+```java
+
+// example
+chart.getOptions().getElements().getLine().setBorderWidth(5);
+chart.getOptions().getElements().getLine().setBackgroundColor("red");
+
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| backgroundColor | String | rgba(0,0,0,0.1) | Line fill color.
+| borderCapStyle | CapStyle | CapStyle.butt | Line cap style (see [MDN](https://developer.mozilla.org/en/docs/Web/API/CanvasRenderingContext2D/lineCap)).
+| borderColor | String | rgba(0,0,0,0.1)` | Line stroke color. 
+| borderDash | int[] | [] | Line dash (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash)).
+| borderDashOffset | int | 0 | Line dash offset (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)).
+| borderJoinStyle | JoinStyle | JoinStyle.miter | Line join style (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin)).
+| borderWidth | int | 3 | Line stroke width.
+| capBezierPoints | boolean | true | `true` to keep Bezier control inside the chart, `false` for no restriction.
+| fill | Fill | Fill.nofill | Fill location.
+| stepped | boolean | false | `true` to show the line as a stepped line (`tension` will be ignored).
+| tension | double | 0.4 | Bezier curve tension (`0` for no Bezier curves).
+
+## Arc
+
+Arcs are used in the polar area, doughnut and pie charts.
+
+The element arc configuration is passed to a chart by:
+
+```java
+
+// example
+chart.getOptions().getElements().getArc().setBorderWidth(5);
+chart.getOptions().getElements().getArc().setBackgroundColor("red");
+
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| backgroundColor | String | rgba(0,0,0,0.1) | Arc fill color.
+| borderColor | String | '#fff' | Arc stroke color.
+| borderWidth | int | 2 | Arc stroke width.
+
+## Rectangle
+
+Rectangle elements are used to represent the bars in a bar chart.
+
+The element rectangle configuration is passed to a chart by:
+
+```java
+
+// example
+chart.getOptions().getElements().getRectangle().setBorderWidth(5);
+chart.getOptions().getElements().getRectangle().setBackgroundColor("red");
+
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| backgroundColor | String | rgba(0,0,0,0.1) | Bar fill color.
+| borderColor | String | rgba(0,0,0,0.1) | Bar stroke color.
+| borderSkipped | Position | Position.bottom | Skipped (excluded) border.
+| borderWidth | int | 0 | Bar stroke width.
