@@ -214,6 +214,31 @@ chart.getOptions().getLegend().getLegendLabels().setLabelsCallBack(new LegendLab
 
 The callback returns an array of [LegendItem](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/items/LegendItem.java).
 
+### generateLegend callback
+
+Sometimes you need a very complex legend. In these cases, it makes sense to generate an HTML legend. **Charba** provide a generateLegend() method at [chart instance](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/AbstractChart.java) level that returns an HTML string for the legend.
+
+To configure how this legend is generated, you can implement the [LegendCallback](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/callbacks/LegendCallback.java) as following:
+
+```java
+
+chart.getOptions().setLegendCallBack(new LegendCallBack() {
+
+	/**
+	 * Creates HTML representation of legend.
+	 * 
+	 * @param chart chart instance
+	 * @param builder uses SafeHTML builder to create HTML
+	 */
+	@Override 
+	public void generateLegend(AbstractChart<?, ?> chart, SafeHtmlBuilder builder){
+		// logic
+	}
+			
+});
+
+```
+
 # Title
 
 The chart title defines text to draw at the top of the chart.

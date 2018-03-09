@@ -32,7 +32,7 @@ chart.getOptions().setResponsive(true);
 // global
 Defaults.getGlobal().setResponsive(false);
 
-``` 
+```
 
 Table with options:
 
@@ -62,7 +62,7 @@ chart.addHandler(new ChartResizeEventHandler() {
 	
 }, ChartResizeEvent.TYPE);
 
-``` 
+```
 
 # Interactions
 
@@ -75,7 +75,7 @@ chart.getOptions().getHover().setMode(InteractionMode.nearest);
 chart.getOptions().getHover().setIntersect(true);
 chart.getOptions().getHover().setAnimationDuration(1000);
 
-``` 
+```
 
 Table with options:
 
@@ -96,7 +96,7 @@ You can set which events must be caught and how to manage them by event handlers
 // example
 chart.getOptions().setEvents(Event.click, Event.mousemove);
 
-``` 
+```
 
 Table with options:
 
@@ -124,7 +124,7 @@ chart.addHandler(new ChartClickEventHandler() {
 			
 }, ChartClickEvent.TYPE);
 
-``` 
+```
 
 ## onHover event
 
@@ -146,10 +146,19 @@ chart.addHandler(new ChartHoverEventHandler() {
 		
 }, ChartHoverEvent.TYPE);
 
-``` 
+```
 
 # Modes
 
 When configuring interaction with the chart via hover or tooltips, a number of different modes are available.
 
 The modes are detailed [here](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/enums/InteractionMode.java) and how they behave in conjunction with the intersect setting.
+
+To set the options, see the following example:
+
+```java
+
+// chart
+chart.getOptions().getHover().setMode(InteractionMode.nearest);
+
+```
