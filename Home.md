@@ -37,7 +37,7 @@
      * [Tooltip](Configuration#tooltip)
      * [Elements](Configuration#elements)
   * [Charts](Charts)
-     * [Line](Charts#line)
+     * [Line](ChartLine)
      * [Bar](Charts#bar)
      * [HorizontalBar](Charts#horizontlbar)
      * [Radar](Charts#radar)

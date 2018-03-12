@@ -12,7 +12,41 @@ There 3 main sections:
 
 The charts can be implemented leveraging on [UIBinder](http://www.gwtproject.org/doc/latest/DevGuideUiBinder.html) feature of GWT or also programmativally.  
 
-See for each chart type how to include into a UIBinder file or into a java part.
+Using as example a Line chart, here is an example how to include it into a UIBinder file:
+
+```xml
+
+<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
+	xmlns:g="urn:import:com.google.gwt.user.client.ui"
+	xmlns:c="urn:import:org.pepstock.charba.client">
+
+	<g:HTMLPanel  width="100%">
+	   ....
+		<c:LineChart ui:field="chart"/>
+		...
+	</g:HTMLPanel>
+</ui:UiBinder> 
+```
+
+Into GWT component related to UIbinder definition, we could reference it as following:
+
+```java
+	...
+	@UiField
+	LineChart chart;
+	...
+```
+
+In the java constructor you can set all options and datasets defintions needed for your project.
+
+Programmatically, you could implement a line chart as following:
+
+```java
+	...
+	LineChart chart = new LineChart();
+	component.add(chart);
+	...
+```
 
 ## Common methods 
 
@@ -23,7 +57,7 @@ For each chart, there are a set of global methods which you may find useful. The
 Use this to draw the chart instance that is created. 
 
 ```java
-// Destroys a specific chart instance
+// Draws a specific chart instance
 chart.draw();
 ```
 

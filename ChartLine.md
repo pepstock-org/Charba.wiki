@@ -4,45 +4,37 @@ A line chart is a way of plotting data points on a line. Often, it is used to sh
 
 [[images/line.png|align=center]]
 
-## Usage
+## Dataset properties
 
-The Line chart can be implemented leveraging on [UIBinder](http://www.gwtproject.org/doc/latest/DevGuideUiBinder.html) feature of GWT or also programmativally. 
+The line chart allows a number of properties to be specified for each dataset. These are used to set display properties for a specific dataset. For example, the colour of a line is generally set this way.
 
-Here is an example how to include it into a UIBinder file:
+The following are the attributes that you can set:
 
-```xml
-
-<ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
-	xmlns:g="urn:import:com.google.gwt.user.client.ui"
-	xmlns:c="urn:import:org.pepstock.charba.client">
-
-	<g:HTMLPanel  width="100%">
-	   ....
-		<c:LineChart ui:field="chart"/>
-		...
-	</g:HTMLPanel>
-</ui:UiBinder> 
-```
-
-Into GWT component related to UIbinder definition, we could reference it as following:
-
-```java
-	...
-	@UiField
-	LineChart chart;
-	...
-```
-
-In the java constructor you can set all options and datasets defintions needed for your project.
-
-Programmatically, you could implement a line chart as following:
-
-```java
-	...
-	LineChart chart = new LineChart();
-	component.add(chart);
-	...
-```
-
-
-## Dataset
+| Name | Type | Description
+| ---- | ---- | -----------
+| backgroundColor | String | The fill color under the line.
+| borderCapStyle | CapStyle | Cap style of the line. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineCap)
+| borderColor | String | The color of the line.
+| borderDash | int[] | Length and spacing of dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash)
+| borderDashOffset | int | Offset for line dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)
+| borderJoinStyle | JoinStyle | Line joint style. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin) 
+| borderWidth | int | The width of the line in pixels.
+| cubicInterpolationMode | String | Algorithm used to interpolate a smooth curve from the discrete data points.
+| fill | Fill | How to fill the area under the line. 
+| label | String | The label for the dataset which appears in the legend and tooltips. 
+| lineTension | double | Bezier curve tension of the line. Set to 0 to draw straightlines. This option is ignored if monotone cubic interpolation is used.
+| pointBackgroundColor | String[] | The fill color for points.
+| pointBorderColor | String[] |  The border color for points.
+| pointBorderWidth | int[] | The width of the point border in pixels.
+| pointHitRadius | double[] | The pixel size of the non-displayed point that reacts to mouse events.
+| pointHoverBackgroundColor | String[] | Point background color when hovered.
+| pointHoverBorderColor | String[] | Point border color when hovered.
+| pointHoverBorderWidth | int[] | Border width of point when hovered. 
+| pointHoverRadius | double[] | The radius of the point when hovered.
+| pointRadius | double[] | The radius of the point shape. If set to 0, the point is not rendered.
+| pointStyle | PointStyle[] | Style of the point.  
+| showLines | boolean | If false, the line is not drawn for this dataset. 
+| spanGaps | boolean | If true, lines will be drawn between points with no or null data. If false, points with `NaN` data will create a break in the line
+| steppedLine | SteppedLine | If the line is shown as a stepped line.
+| xAxisID | String | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis
+| yAxisID | String | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis.
