@@ -1,23 +1,73 @@
-# Line
+# Bar chart
 
-# Bar
+A bar chart provides a way of showing data values represented as vertical bars. It is sometimes used to show trend data, and the comparison of multiple data sets side by side.
 
-# HorizontlBar
+[[images/bar.png|align=center]]
 
-# Radar
+## Dataset
 
-# Doughnut
+The bar chart allows a number of properties to be specified for each [bar dataset](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/data/BarDataset.java). These are used to set display properties for a specific dataset. For example, the colour of the bars is generally set this way.
 
-# Pie
+The following are the attributes that you can set:
 
-# Polar Area
+| Name | Type | Description
+| ---- | ---- | -----------
+| backgroundColor | String[] | The fill color of the bar
+| borderColor | String[] | The color of the bar border. 
+| borderSkipped | Position | Which edge to skip drawing the border for.
+| borderWidth | int[] | The stroke width of the bar in pixels.
+| hoverBackgroundColor | String[] | The fill colour of the bars when hovered.
+| hoverBorderColor | String[] | The stroke colour of the bars when hovered.
+| hoverBorderWidth | int[] | The stroke width of the bars when hovered.
+| label | String | The label for the dataset which appears in the legend and tooltips. 
+| xAxisID | String | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis
+| yAxisID | String | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis.
 
-# Bubble
 
-# Scatter
+Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
-# Area
+```java
+	BarChart chart = new BarChart();
+	BarDataset dataset = chart.newDataset();
+	...
+	...
+	BarDataset datasetNew = new BarDataset();
+	...
+	chart.getData().setDatasets(dataset, datasetNew);
+```
 
-# Meter
 
-# Gauge
+## Data structure
+
+The data of a dataset for a bar chart can be passed in two formats.
+
+```java
+	...
+	dataset.setData(1,2,3,4,6);
+	...
+	List<Double> list = new LinkedList<>();
+	list.add(1);
+	list.add(2);
+	list.add(3);
+	....
+	dataset.setData(list);
+```
+
+When the data is an array or list of doubles, the x axis is generally a category. The points are placed onto the axis using their position in the array. When a bar chart is created with a category axis, the labels property of the data object must be specified.
+
+```java
+	...
+	DataPoint dp1 = new DataPoint();
+	dp1.setX(10);
+	dp1.setY(20);
+	
+	DataPoint dp2 = new DataPoint();
+	dp2.setX(30);
+	dp2.setY(40);
+	
+	dataset.setDataPoint(dp1, dp2);
+	...
+```
+
+This alternate is used for sparse datasets, such as those in scatter or timeseries charts. Each data point is specified using an object containing x and y properties.
+

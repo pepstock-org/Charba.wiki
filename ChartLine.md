@@ -4,7 +4,7 @@ A line chart is a way of plotting data points on a line. Often, it is used to sh
 
 [[images/line.png|align=center]]
 
-## Dataset properties
+## Dataset
 
 The line chart allows a number of properties to be specified for each [line dataset](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/data/LineDataset.java). These are used to set display properties for a specific dataset. For example, the colour of a line is generally set this way.
 
@@ -85,4 +85,17 @@ When the data is an array or list of doubles, the x axis is generally a category
 ```
 
 This alternate is used for sparse datasets, such as those in scatter or timeseries charts. Each data point is specified using an object containing x and y properties.
+
+
+## Options
+
+The line chart defines the following configuration options. These options are merged with the global chart configuration options to form the options passed to the chart.
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| showLines | boolean | true | If false, the lines between points are not drawn. 
+| spanGaps | boolean | false | If false, NaN data causes a break in the line.
+
 
