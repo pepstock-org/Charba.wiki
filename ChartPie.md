@@ -1,23 +1,61 @@
-# Line
+# Pie chart
 
-# Bar
+A pie charts are divided into segments, the arc of each segment shows the proportional value of each piece of data.
 
-# HorizontlBar
+They are excellent at showing the relational proportions between data.
 
-# Radar
+[[images/pie.png|align=center]]
 
-# Doughnut
+## Dataset
 
-# Pie
+The pie chart allows a number of properties to be specified for each [pie dataset](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/data/PieDataset.java). These are used to set display properties for a specific dataset. For example, the colour of a the dataset's arc are generally set this way.
 
-# Polar Area
+The following are the attributes that you can set:
 
-# Bubble
+| Name | Type | Description
+| ---- | ---- | -----------
+| backgroundColor | String[] | The fill color of the arcs in the dataset.
+| borderColor | String[] | The border color of the arcs in the dataset. 
+| borderWidth | int[] | The border width of the arcs in the dataset.
+| hoverBackgroundColor | String[] | The fill colour of the arcs when hovered. 
+| hoverBorderColor | String[] | The stroke colour of the arcs when hovered.
+| hoverBorderWidth | int[] | The stroke width of the arcs when hovered.
+| label | String | The label for the dataset which appears in the legend and tooltips. 
 
-# Scatter
 
-# Area
+Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
-# Meter
+```java
+	PieChart chart = new PieChart();
+	PieDataset dataset = chart.newDataset();
+	...
+	...
+	PieDataset datasetNew = new PieDataset();
+	...
+	chart.getData().setDatasets(dataset, datasetNew);
+```
 
-# Gauge
+
+## Data structure
+
+The data of a dataset for a pie chart is specified as a an array of numbers. Each point in the data array corresponds to the label at the same index on the x axis.
+
+```java
+	...
+	dataset.setData(1,2,3,4,6);
+	...
+	List<Double> list = new LinkedList<>();
+	list.add(1);
+	list.add(2);
+	list.add(3);
+	....
+	dataset.setData(list);
+```
+
+For a pie chart, to provide context of what each point means, we include an array of strings that show around each point in the chart.
+
+```java
+	...
+	chart.getData().setLabels("label1", "label2");
+	...
+```

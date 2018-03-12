@@ -1,23 +1,60 @@
-# Line
+# PolarArea chart
 
-# Bar
+Polar area charts are similar to pie charts, but each segment has the same angle - the radius of the segment differs depending on the value.
 
-# HorizontlBar
+This type of chart is often useful when we want to show a comparison data similar to a pie chart, but also show a scale of values for context.
 
-# Radar
+[[images/polar.png|align=center]]
 
-# Doughnut
+## Dataset
 
-# Pie
+The polar area chart allows a number of properties to be specified for each [polar area dataset](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/data/PolarAreaDataset.java). These are used to set display properties for a specific dataset. 
 
-# Polar Area
+The following are the attributes that you can set:
 
-# Bubble
+| Name | Type | Description
+| ---- | ---- | -----------
+| backgroundColor | String[] | The fill color of the arcs in the dataset.
+| borderColor | String[] | The border color of the arcs in the dataset. 
+| borderWidth | int[] | The border width of the arcs in the dataset.
+| hoverBackgroundColor | String[] | The fill colour of the arcs when hovered. 
+| hoverBorderColor | String[] | The stroke colour of the arcs when hovered.
+| hoverBorderWidth | int[] | The stroke width of the arcs when hovered.
+| label | String | The label for the dataset which appears in the legend and tooltips. 
 
-# Scatter
+Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
-# Area
+```java
+	PolarAreaChart chart = new PolarAreaChart();
+	PolarAreaDataset dataset = chart.newDataset();
+	...
+	...
+	PolarAreaDataset datasetNew = new PolarAreaDataset();
+	...
+	chart.getData().setDatasets(dataset, datasetNew);
+```
 
-# Meter
 
-# Gauge
+## Data structure
+
+The data of a dataset for a polar area chart is specified as a an array of numbers. Each point in the data array corresponds to the label at the same index on the x axis.
+
+```java
+	...
+	dataset.setData(1,2,3,4,6);
+	...
+	List<Double> list = new LinkedList<>();
+	list.add(1);
+	list.add(2);
+	list.add(3);
+	....
+	dataset.setData(list);
+```
+
+For a polar area chart, to provide context of what each point means, we include an array of strings that show around each point in the chart.
+
+```java
+	...
+	chart.getData().setLabels("label1", "label2");
+	...
+```
