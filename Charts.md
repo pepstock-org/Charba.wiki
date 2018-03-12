@@ -8,4 +8,145 @@ There 3 main sections:
   2. **Data** which represents the data which must be showed by the chart. See [Data](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/dataset/).
   3. **Options** which represents a set of options to configure the chart. See [Options](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/options/).
   
-  
+## Usage
+
+The charts can be implemented leveraging on [UIBinder](http://www.gwtproject.org/doc/latest/DevGuideUiBinder.html) feature of GWT or also programmativally.  
+
+See for each chart type how to include into a UIBinder file or into a java part.
+
+## Common methods 
+
+For each chart, there are a set of global methods which you may find useful. These are available on all charts created with **Charba**.
+
+### draw()
+
+Use this to draw the chart instance that is created. 
+
+```java
+// Destroys a specific chart instance
+chart.draw();
+```
+
+This method works with another method, **setDrawOnAttach** can be used setting `true` to draw the chart when the chart has been attached to the parent element.
+
+### destroy()
+
+Use this to destroy any chart instances that are created. This will clean up any references stored to the chart object within **Charba**, along with any associated event listeners attached.
+This must be called before the canvas is reused for a new chart.
+
+```java
+// Destroys a specific chart instance
+chart.destroy();
+```
+
+This method works with another method, **setDestroyOnDetach** can be used setting `true` to destroy the chart when the chart has been detached from the parent element.
+
+### update(config)
+
+Triggers an update of the chart. This can be safely called after updating the data object. This will update all scales, legends, and then re-render the chart.
+
+```java
+// duration is the time for the animation of the redraw in milliseconds
+// lazy is a boolean. if true, the animation can be interrupted by other animations
+List<Dataset> datasets = chart.getData().getDatasets();
+for (Dataset ds : datasets){
+	ds.getData().add(getRandomDigit(negative));
+}
+chart.update();
+```
+
+A `config` [object](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/UpdateConfiguration.java) can be provided with additional configuration for the update process. This is useful when `update` is manually called inside an event handler and some different animation is desired.
+
+The following properties are supported:
+* **duration** (integer): Time for the animation of the redraw in milliseconds
+* **lazy** (boolean): If true, the animation can be interrupted by other animations
+* **easing** ([Easing](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/enums/Easing.java)): The animation easing function.
+
+Example:
+
+```java
+UpdateConfiguration config = new UpdateConfiguration();
+config.setEasing(Easing.easeInOutQuart);
+config.setDuration(4000);
+
+chart.update(config);
+```
+
+### reset()
+
+Reset the chart to it's state before the initial animation. A new animation can then be triggered using `update`.
+
+```java
+chart.reset();
+```
+
+### render(config)
+
+Triggers a redraw of all chart elements. Note, this does not update elements for new data. Use `.update()` in that case.
+
+See `.update(config)` for more details on the config object.
+
+```java
+UpdateConfiguration config = new UpdateConfiguration();
+config.setEasing(Easing.easeInOutQuart);
+config.setDuration(4000);
+
+chart.render(config);
+```
+
+### stop()
+
+Use this to stop any current animation loop. This will pause the chart during any current animation frame. Call `.render()` to re-animate.
+
+```java
+// Stops the charts animation loop at its current frame
+chart.stop();
+```
+
+### resize()
+
+Use this to manually resize the chart. This is run each time the chart container is resized, but you can call this method manually if you change the size.
+
+```java
+// Resizes & redraws to fill its container element
+chart.resize();
+```
+
+### clear()
+
+Will clear the chart canvas. Used extensively internally between animation frames, but you might find it useful.
+
+```java
+// Will clear the canvas that myLineChart is drawn on
+chart.clear();
+```
+
+### toBase64Image()
+
+This returns a base 64 encoded string of the chart in it's current state.
+
+```javascript
+String image = chart.toBase64Image();
+```
+
+### generateLegend()
+
+Returns an HTML string of a legend for that chart. The legend is generated from the `legendCallback` in the options.
+
+```javascript
+String legend = chart.generateLegend();
+```
+
+### getDatasetMeta(index)
+
+Looks for the dataset that matches the current index and returns that metadata. This returned data has all of the metadata that is used to construct the chart.
+
+The [metadata](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/items/DatasetMetaItem.java) will contain information about dataset depending on the chart type.
+
+```java
+DatasetMetaItem meta = chart.getDatasetMeta(0);
+if (meta.isHidden()){
+	...
+	...
+}
+```
