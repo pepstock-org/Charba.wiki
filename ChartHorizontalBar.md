@@ -26,13 +26,13 @@ The following are the attributes that you can set:
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
 ```java
-	HorizontalBarChart chart = new HorizontalBarChart();
-	BarDataset dataset = chart.newDataset();
-	...
-	...
-	BarDataset datasetNew = new BarDataset();
-	...
-	chart.getData().setDatasets(dataset, datasetNew);
+HorizontalBarChart chart = new HorizontalBarChart();
+BarDataset dataset = chart.newDataset();
+...
+...
+BarDataset datasetNew = new BarDataset();
+...
+chart.getData().setDatasets(dataset, datasetNew);
 ```
 
 
@@ -41,32 +41,42 @@ Every chart has got a method to create a typed dataset accordingly with the char
 The data of a dataset for a bar chart can be passed in two formats.
 
 ```java
-	...
-	dataset.setData(1,2,3,4,6);
-	...
-	List<Double> list = new LinkedList<>();
-	list.add(1);
-	list.add(2);
-	list.add(3);
-	....
-	dataset.setData(list);
+...
+dataset.setData(1,2,3,4,6);
+...
+List<Double> list = new LinkedList<>();
+list.add(1);
+list.add(2);
+list.add(3);
+....
+dataset.setData(list);
 ```
 
 When the data is an array or list of doubles, the x axis is generally a category. The points are placed onto the axis using their position in the array. When a bar chart is created with a category axis, the labels property of the data object must be specified.
 
 ```java
-	...
-	DataPoint dp1 = new DataPoint();
-	dp1.setY(10);
-	dp1.setT(new Date());
+...
+DataPoint dp1 = new DataPoint();
+dp1.setY(10);
+dp1.setT(new Date());
 	
-	DataPoint dp2 = new DataPoint();
-	dp2.setY(30);
-	dp2.setT(new Date());
+DataPoint dp2 = new DataPoint();
+dp2.setY(30);
+dp2.setT(new Date());
 	
-	dataset.setDataPoint(dp1, dp2);
-	...
+dataset.setDataPoint(dp1, dp2);
+...
 ```
 
 You can also specify the dataset as x/y coordinates when using the timeseries charts.
 
+## Options
+
+The horizontal bar chart defines the following configuration options. These options are merged with the global chart configuration options to form the options passed to the chart.
+
+To set the options at chart level, you can get a typed object accordingly with the chart type.
+
+```java
+HorizontalBarChart chart = new HorizontalBarChart();
+BarOptions options = chart.getOptions();
+```

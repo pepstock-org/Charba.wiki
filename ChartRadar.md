@@ -69,3 +69,14 @@ For a radar chart, to provide context of what each point means, we include an ar
 	chart.getData().setLabels("label1", "label2");
 	...
 ```
+
+## Options
+
+The radar chart defines the following configuration options. These options are merged with the global chart configuration options to form the options passed to the chart.
+
+To set the options at chart level, you can get a typed object accordingly with the chart type.
+
+```java
+RadarChart chart = new RadarChart();
+RadarOptions options = chart.getOptions();
+```

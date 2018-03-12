@@ -1,0 +1,80 @@
+# Stacked Bar chart
+
+Stacked bar charts can be configured like bar charts and changes the settings on the X and Y axes to enable stacking. Stacked bar charts can be used to show how one data series is made up of a number of smaller pieces.
+
+## Dataset
+
+The stacked bar chart allows a number of properties to be specified for each [stacked bar dataset](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/data/StackedBarDataset.java). These are used to set display properties for a specific dataset. For example, the colour of the bars is generally set this way.
+
+The following are the attributes that you can set:
+
+| Name | Type | Description
+| ---- | ---- | -----------
+| backgroundColor | String[] | The fill color of the bar
+| borderColor | String[] | The color of the bar border. 
+| borderSkipped | Position | Which edge to skip drawing the border for.
+| borderWidth | int[] | The stroke width of the bar in pixels.
+| hoverBackgroundColor | String[] | The fill colour of the bars when hovered.
+| hoverBorderColor | String[] | The stroke colour of the bars when hovered.
+| hoverBorderWidth | int[] | The stroke width of the bars when hovered.
+| label | String | The label for the dataset which appears in the legend and tooltips. 
+| xAxisID | String | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis
+| yAxisID | String | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis.
+
+Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
+
+```java
+StackedBarChart chart = new StackedBarChart();
+BarDataset dataset = chart.newDataset();
+...
+...
+StackedBarDataset datasetNew = new StackedBarDataset();
+...
+chart.getData().setDatasets(dataset, datasetNew);
+```
+
+
+## Data structure
+
+The data of a dataset for a bar chart can be passed in two formats.
+
+```java
+...
+dataset.setData(1,2,3,4,6);
+...
+List<Double> list = new LinkedList<>();
+list.add(1);
+list.add(2);
+list.add(3);
+....
+dataset.setData(list);
+```
+
+When the data is an array or list of doubles, the x axis is generally a category. The points are placed onto the axis using their position in the array. When a bar chart is created with a category axis, the labels property of the data object must be specified.
+
+```java
+...
+DataPoint dp1 = new DataPoint();
+dp1.setY(10);
+dp1.setT(new Date());
+
+DataPoint dp2 = new DataPoint();
+dp2.setY(30);
+dp2.setT(new Date());
+
+dataset.setDataPoint(dp1, dp2);
+...
+```
+
+You can also specify the dataset as x/y coordinates when using the timeseries charts.
+
+## Options
+
+The stacked bar chart defines the following configuration options. These options are merged with the global chart configuration options to form the options passed to the chart.
+
+To set the options at chart level, you can get a typed object accordingly with the chart type.
+
+```java
+StackedBarChart chart = new StackedBarChart();
+BarOptions options = chart.getOptions();
+```

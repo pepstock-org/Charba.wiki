@@ -27,30 +27,40 @@ The following are the attributes that you can set:
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
 ```java
-	BubbleChart chart = new BubbleChart();
-	BubbleDataset dataset = chart.newDataset();
-	...
-	...
-	BubbleDataset datasetNew = new BubbleDataset();
-	...
-	chart.getData().setDatasets(dataset, datasetNew);
+BubbleChart chart = new BubbleChart();
+BubbleDataset dataset = chart.newDataset();
+...
+...
+BubbleDataset datasetNew = new BubbleDataset();
+...
+chart.getData().setDatasets(dataset, datasetNew);
 ```
-
 
 ## Data structure
 
 Bubble chart datasets need to contain a data array of points, each points represented by an object containing the following properties:
 
 ```java
-	...
-	DataPoint dp1 = new DataPoint();
-	dp1.setX(10);
-	dp1.setY(20);
-	// Bubble radius in pixels (not scaled).
-	dp1.setR(1);
-	
-	dataset.setDataPoint(dp1);
-	...
+...
+DataPoint dp1 = new DataPoint();
+dp1.setX(10);
+dp1.setY(20);
+// Bubble radius in pixels (not scaled).
+dp1.setR(1);
+
+dataset.setDataPoint(dp1);
+...
 ```
 
 **Important**: the radius property is not scaled by the chart, it is the raw radius in pixels of the bubble that is drawn.
+
+## Options
+
+The bubble chart defines the following configuration options. These options are merged with the global chart configuration options to form the options passed to the chart.
+
+To set the options at chart level, you can get a typed object accordingly with the chart type.
+
+```java
+BubbleChart chart = new BubbleChart();
+BubbleOptions options = chart.getOptions();
+```

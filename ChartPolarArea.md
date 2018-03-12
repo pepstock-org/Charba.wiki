@@ -58,3 +58,14 @@ For a polar area chart, to provide context of what each point means, we include 
 	chart.getData().setLabels("label1", "label2");
 	...
 ```
+
+## Options
+
+The polar area chart defines the following configuration options. These options are merged with the global chart configuration options to form the options passed to the chart.
+
+To set the options at chart level, you can get a typed object accordingly with the chart type.
+
+```java
+PolarAreaChart chart = new PolarAreaChart();
+PolarAreaOptions options = chart.getOptions();
+```

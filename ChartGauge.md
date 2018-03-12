@@ -1,23 +1,63 @@
-# Line
+# Gauge chart (under-review)
 
-# Bar
+A gauge charts are divided into segments, the arc of each segment shows the proportional value of data.
 
-# HorizontlBar
+[[images/gauge.png|align=center]]
 
-# Radar
+This chart doesn't allow any legend, hover, layout and tooltips components.
 
-# Doughnut
+## Dataset
 
-# Pie
+The gauge chart allows a number of properties to be specified for the [gauge dataset](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/data/GaugeDataset.java). A gauge chart can have ONLY 1 dataset.
 
-# Polar Area
+The following are the attributes that you can set:
 
-# Bubble
+| Name | Type | Description
+| ---- | ---- | -----------
+| backgroundColor | String[] | The fill color of the arcs in the dataset. 
+| percentageThreshold | boolean | if true, use the percentage as threshold instead of the value. 
+| thresholds | Threshold[] | the thresholds to apply to the gauge 
 
-# Scatter
+Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor, passing the maximum value of chart.
 
-# Area
+The default value of maximum value is **100**.
 
-# Meter
+```java
+int maxValue = 200;
+GaugeChart chart = new GaugeChart();
+GaugeDataset dataset = chart.newDataset(maxValue);
+...
+chart.getData().setDatasets(dataset);
+```
 
-# Gauge
+## Data structure
+
+The data of a dataset for a meter chart is specified as single value. pay attention that to set the value into the dataset you must use `setValue` method. Calling `setData` method, an exception will be throw. 
+
+```java
+...
+dataset.setValue(100);
+...
+```
+
+## Options
+
+The meter chart defines the following configuration options. It extends the [doughnut chart](ChartDoughnut).
+
+To set the options at chart level, you can get a typed object accordingly with the chart type.
+
+```java
+GaugeChart chart = new GaugeChart();
+MeterOptions options = chart.getOptions();
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| cutoutPercentage | double | 90 | ALWAYS 90. 
+| display | MeterDisplay | MeterDisplay.value | Determines which information must be displayed into meter chart.
+| displayFontColor | String | rgba(128, 128, 128) | Color of font color 
+| fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | font family of label 
+| fontStyle | FontStyle | FontStyle.normal |  font style of label
+| format | String | ##0 |  format to apply to the value.

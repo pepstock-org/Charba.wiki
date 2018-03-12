@@ -26,13 +26,13 @@ The following are the attributes that you can set:
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
 ```java
-	PieChart chart = new PieChart();
-	PieDataset dataset = chart.newDataset();
-	...
-	...
-	PieDataset datasetNew = new PieDataset();
-	...
-	chart.getData().setDatasets(dataset, datasetNew);
+PieChart chart = new PieChart();
+PieDataset dataset = chart.newDataset();
+...
+...
+PieDataset datasetNew = new PieDataset();
+...
+chart.getData().setDatasets(dataset, datasetNew);
 ```
 
 
@@ -41,21 +41,41 @@ Every chart has got a method to create a typed dataset accordingly with the char
 The data of a dataset for a pie chart is specified as a an array of numbers. Each point in the data array corresponds to the label at the same index on the x axis.
 
 ```java
-	...
-	dataset.setData(1,2,3,4,6);
-	...
-	List<Double> list = new LinkedList<>();
-	list.add(1);
-	list.add(2);
-	list.add(3);
-	....
-	dataset.setData(list);
+...
+dataset.setData(1,2,3,4,6);
+...
+List<Double> list = new LinkedList<>();
+list.add(1);
+list.add(2);
+list.add(3);
+....
+dataset.setData(list);
 ```
 
 For a pie chart, to provide context of what each point means, we include an array of strings that show around each point in the chart.
 
 ```java
-	...
-	chart.getData().setLabels("label1", "label2");
-	...
+...
+chart.getData().setLabels("label1", "label2");
+...
 ```
+
+## Options
+
+The pie chart defines the following configuration options. These options are merged with the global chart configuration options to form the options passed to the chart.
+
+To set the options at chart level, you can get a typed object accordingly with the chart type.
+
+```java
+PieChart chart = new PieChart();
+PieOptions options = chart.getOptions();
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| circumference | double | 2 * Math.PI | Sweep to allow arcs to cover
+| cutoutPercentage | double | 0 | The percentage of the chart that is cut out of the middle. 
+| rotation | double | -0.5 * Math.PI | Starting angle to draw arcs from.
+

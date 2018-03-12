@@ -59,3 +59,23 @@ For a doughnut chart, to provide context of what each point means, we include an
 	chart.getData().setLabels("label1", "label2");
 	...
 ```
+
+## Options
+
+The doughnut chart defines the following configuration options. These options are merged with the global chart configuration options to form the options passed to the chart.
+
+To set the options at chart level, you can get a typed object accordingly with the chart type.
+
+```java
+DoughnutChart chart = new DoughnutChart();
+DoughnutOptions options = chart.getOptions();
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| circumference | double | 2 * Math.PI | Sweep to allow arcs to cover
+| cutoutPercentage | double | 50 | The percentage of the chart that is cut out of the middle. 
+| rotation | double | -0.5 * Math.PI | Starting angle to draw arcs from.
+
