@@ -1,23 +1,71 @@
-# Line
+# Radar chart
 
-# Bar
+A radar chart is a way of showing multiple data points and the variation between them. They are often useful for comparing the points of two or more different data sets.
 
-# HorizontlBar
+[[images/radar.png|align=center]]
 
-# Radar
+## Dataset
 
-# Doughnut
+The radar chart allows a number of properties to be specified for each [radar dataset](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/data/RadarDataset.java). These are used to set display properties for a specific dataset. For example, the colour of a line is generally set this way.
 
-# Pie
+The following are the attributes that you can set:
 
-# Polar Area
+| Name | Type | Description
+| ---- | ---- | -----------
+| backgroundColor | String | The fill color under the line.
+| borderCapStyle | CapStyle | Cap style of the line. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineCap)
+| borderColor | String | The color of the line.
+| borderDash | int[] | Length and spacing of dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash)
+| borderDashOffset | int | Offset for line dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)
+| borderJoinStyle | JoinStyle | Line joint style. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin) 
+| borderWidth | int | The width of the line in pixels.
+| fill | Fill | How to fill the area under the line. 
+| label | String | The label for the dataset which appears in the legend and tooltips. 
+| lineTension | double | Bezier curve tension of the line. Set to 0 to draw straightlines. This option is ignored if monotone cubic interpolation is used.
+| pointBackgroundColor | String[] | The fill color for points.
+| pointBorderColor | String[] |  The border color for points.
+| pointBorderWidth | int[] | The width of the point border in pixels.
+| pointHitRadius | double[] | The pixel size of the non-displayed point that reacts to mouse events.
+| pointHoverBackgroundColor | String[] | Point background color when hovered.
+| pointHoverBorderColor | String[] | Point border color when hovered.
+| pointHoverBorderWidth | int[] | Border width of point when hovered. 
+| pointHoverRadius | double[] | The radius of the point when hovered.
+| pointRadius | double[] | The radius of the point shape. If set to 0, the point is not rendered.
+| pointStyle | PointStyle[] | Style of the point.  
 
-# Bubble
+Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
-# Scatter
+```java
+	RadarChart chart = new RadarChart();
+	RadarDataset dataset = chart.newDataset();
+	...
+	...
+	RadarDataset datasetNew = new RadarDataset();
+	...
+	chart.getData().setDatasets(dataset, datasetNew);
+```
 
-# Area
 
-# Meter
+## Data structure
 
-# Gauge
+The data of a dataset for a radar chart is specified as a an array of numbers. Each point in the data array corresponds to the label at the same index on the x axis.
+
+```java
+	...
+	dataset.setData(1,2,3,4,6);
+	...
+	List<Double> list = new LinkedList<>();
+	list.add(1);
+	list.add(2);
+	list.add(3);
+	....
+	dataset.setData(list);
+```
+
+For a radar chart, to provide context of what each point means, we include an array of strings that show around each point in the chart.
+
+```java
+	...
+	chart.getData().setLabels("label1", "label2");
+	...
+```

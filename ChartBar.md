@@ -23,7 +23,6 @@ The following are the attributes that you can set:
 | xAxisID | String | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis
 | yAxisID | String | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis.
 
-
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
 ```java
@@ -58,16 +57,16 @@ When the data is an array or list of doubles, the x axis is generally a category
 ```java
 	...
 	DataPoint dp1 = new DataPoint();
-	dp1.setX(10);
-	dp1.setY(20);
+	dp1.setY(10);
+	dp1.setT(new Date());
 	
 	DataPoint dp2 = new DataPoint();
-	dp2.setX(30);
-	dp2.setY(40);
+	dp2.setY(30);
+	dp2.setT(new Date());
 	
 	dataset.setDataPoint(dp1, dp2);
 	...
 ```
 
-This alternate is used for sparse datasets, such as those in scatter or timeseries charts. Each data point is specified using an object containing x and y properties.
+You can also specify the dataset as x/y coordinates when using the timeseries charts.
 
