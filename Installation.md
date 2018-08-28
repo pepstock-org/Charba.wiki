@@ -2,7 +2,7 @@
 
 **Charba** is built on JDK 7 and [Google Web toolkit](http://www.gwtproject.org/) version 2.8.2 (tested also with GWT 2.7.0) to be able that all developers could use it, without the limitation to use last versions of java and [Google Web toolkit](http://www.gwtproject.org/).
 
-**Charba** has got embedded [Chart.JS](http://www.chartjs.org/), currently the bundle distribution (with moment.js for time series) and the [version 2.7.1](https://github.com/chartjs/Chart.js/releases/tag/v2.7.1).
+**Charba** has got embedded [Chart.JS](http://www.chartjs.org/), currently the bundle distribution (with moment.js for time series) and the [version 2.7.2](https://github.com/chartjs/Chart.js/releases/tag/v2.7.2).
 
 Building
 --------
@@ -24,20 +24,20 @@ If you are using [Apache Maven](https://maven.apache.org/):
 <dependency>
     <groupId>org.pepstock</groupId>
     <artifactId>charba</artifactId>
-    <version>1.2</version>
+    <version>1.5</version>
 </dependency>
 ```
 
 If you are using [Apache Ivy](http://ant.apache.org/ivy/):
 
 ```xml
-<dependency org="org.pepstock" name="charba" rev="1.2"/>
+<dependency org="org.pepstock" name="charba" rev="1.5"/>
 ```
 
 If you are using [Gradle](https://gradle.org/):
 
 ```json
-compile group: 'org.pepstock', name: 'charba', version: '1.2'
+compile group: 'org.pepstock', name: 'charba', version: '1.5'
 ```
 
 To install in your GWT project, you must the following configuration into your GWT project module configuration:
