@@ -27,6 +27,7 @@
   * [Common options](General)
      * [Responsive](General#responsive)
      * [Interactions](General#interactions)
+     * [Device pixel ratio](General#device-pixel-ratio)
      * [Events](General#events)
      * [Modes](General#modes)
   * [Common components](Configuration)

@@ -454,8 +454,10 @@ These are the steps:
 
  1. take the java script plugin and store in your GWT project into resource folder 
  1. create a GWT [ClientBundle](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html) to get the java script plugin as GWT [TextResource](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html#TextResource)
- 1. use **Charba Injector** to inject the plugin. Here the example
+ 1. use **Charba Injector** to inject the plugin. It's **IMPORTANT** to inject [Chart.JS](http://www.chartjs.org/) before the plugin becuas eusually the plugin registers iteself and therefore [Chart.JS](http://www.chartjs.org/) must be available. Here the example
 ```java
+// MUST BE perform before the plugin
+Injector.ensureInjected();
 Injector.ensureInjected(Resources.INSTANCE.pieceLabelJsSource());
 ```
  1. Create a GWT Javascript object, with some properties to configure the plugin (see [above](#options))

@@ -43,6 +43,28 @@ Table with options:
 | responsive | boolean |  true | Resizes the chart canvas when its container does.
 | responsiveAnimationDuration | int | 0 | Duration in milliseconds it takes to animate to new size after a resize event.
 
+## OnResize event
+
+The resize event is throw when the chart has been resized. To catch the event and manage it, you can add a [ChartResizeEventHandler](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/events/ChartClickEventHandler.java) instance to the chart options, as following:
+
+```java
+
+chart.addHandler(new ChartResizeEventHandler() {
+
+	/**
+	 * Invoked when the chart has been resized.
+	 * 
+	 * @param event chart resize event
+	 */
+	@Override 
+	public void onResize(ChartResizeEvent event){
+		// logic
+	}
+	
+}, ChartResizeEvent.TYPE);
+
+```
+
 # Device pixel ratio
 
 By default the chart's canvas will use a 1:1 pixel ratio, unless the physical display has a higher pixel ratio (e.g. Retina displays).
@@ -67,28 +89,6 @@ Table with options:
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | devicePixelRatio | double | window.devicePixelRatio | Override the window's default devicePixelRatio.
-
-## OnResize event
-
-The resize event is throw when the chart has been resized. To catch the event and manage it, you can add a [ChartResizeEventHandler](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/events/ChartClickEventHandler.java) instance to the chart options, as following:
-
-```java
-
-chart.addHandler(new ChartResizeEventHandler() {
-
-	/**
-	 * Invoked when the chart has been resized.
-	 * 
-	 * @param event chart resize event
-	 */
-	@Override 
-	public void onResize(ChartResizeEvent event){
-		// logic
-	}
-	
-}, ChartResizeEvent.TYPE);
-
-```
 
 # Interactions
 
