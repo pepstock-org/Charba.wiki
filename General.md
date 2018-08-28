@@ -2,6 +2,7 @@
 These sections describe general configuration options that can apply elsewhere in the documentation.
 
 * **Responsive** defines responsive chart options that apply to all charts.
+* **Pixel ratio** defines the physical display pixel ratio.
 * **Interactions** defines options that reflect how hovering chart elements works.
 * **Events** defines options that reflect how chart events works.
 * **Modes** defines options that reflect how to interact with chart via hover or tooltips.
@@ -41,6 +42,31 @@ Table with options:
 | maintainAspectRatio | boolean | true | Maintain the original canvas aspect ratio (width / height) when resizing.
 | responsive | boolean |  true | Resizes the chart canvas when its container does.
 | responsiveAnimationDuration | int | 0 | Duration in milliseconds it takes to animate to new size after a resize event.
+
+# Device pixel ratio
+
+By default the chart's canvas will use a 1:1 pixel ratio, unless the physical display has a higher pixel ratio (e.g. Retina displays).
+
+For applications where a chart will be converted to a bitmap, or printed to a higher DPI medium it can be desirable to render the chart at a higher resolution than the default.
+
+Setting `devicePixelRatio` to a value other than 1 will force the canvas size to be scaled by that amount, relative to the container size. There should be no visible difference on screen; the difference will only be visible when the image is zoomed or printed.
+
+To set the options, you can the **set** methods of options, both at chart and global level, as following:
+
+```java
+
+// chart
+chart.getOptions().setDevicePixelRatio(2D);
+// global
+Defaults.getGlobal().setDevicePixelRatio(2D);
+
+```
+
+Table with options:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| devicePixelRatio | double | window.devicePixelRatio | Override the window's default devicePixelRatio.
 
 ## OnResize event
 
