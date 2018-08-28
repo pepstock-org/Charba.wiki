@@ -261,7 +261,7 @@ Table with options:
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | display | Boolean | true | If false, do not display grid lines for this axis.
-| color | String[] | 'rgba(0, 0, 0, 0.1)' | The color of the grid lines. If specified as an array, the first color applies to the first grid line, the second to the second grid line and so on.
+| color | String[] | rgba(0,0,0,0.1) | The color of the grid lines. If specified as an array, the first color applies to the first grid line, the second to the second grid line and so on.
 | borderDash | int[] | [] | Length and spacing of dashes on grid lines.
 | borderDashOffset | int | 0 | Offset for line dashes.
 | lineWidth | int[] | 1 | Stroke width of grid lines.
@@ -270,9 +270,9 @@ Table with options:
 | drawTicks | boolean | true | If true, draw lines beside the ticks in the axis area beside the chart.
 | tickMarkLength | int | 10 | Length in pixels that the grid lines will draw into the axis area.
 | zeroLineWidth | int | 1 | Stroke width of the grid line for the first index (index 0).
-| zeroLineColor | String | 'rgba(0, 0, 0, 0.25)' | Stroke color of the grid line for the first index (index 0).
+| zeroLineColor | String | rgba(0,0,0,0.25) | Stroke color of the grid line for the first index (index 0).
 | zeroLineBorderDash | int[] | [] | Length and spacing of dashes of the grid line for the first index (index 0).
-| zeroLineBorderDashOffset |int | 0 | Offset for line dashes of the grid line for the first index (index 0).
+| zeroLineBorderDashOffset | int | 0 | Offset for line dashes of the grid line for the first index (index 0).
 | offsetGridLines | boolean | false | If true, grid lines will be shifted to be between labels. This is set to true in the bar chart by default.
 
 
@@ -298,7 +298,7 @@ Table with options:
 | -----| ---- | --------| -----------
 | display | boolean | true | If true, show tick marks
 | fontColor | String | #666 | Font color for tick labels.
-| fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif"` | Font family for the tick labels, follows CSS font-family options.
+| fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
 | fontStyle | FontStyle | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 | reverse | boolean | false | Reverses order of tick labels.
@@ -366,7 +366,7 @@ Table with options:
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | fontColor | IsColor | #666 | Font color for tick labels.
-| fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif"` | Font family for the tick labels, follows CSS font-family options.
+| fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
 | fontStyle | FontStyle | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 
@@ -389,7 +389,7 @@ Table with options:
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | fontColor | IsColor | #666 | Font color for tick labels.
-| fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif"` | Font family for the tick labels, follows CSS font-family options.
+| fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
 | fontStyle | FontStyle | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 

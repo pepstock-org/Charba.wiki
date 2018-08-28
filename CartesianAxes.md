@@ -24,6 +24,22 @@ All of the included cartesian axes support a number of common options.
 ## Axis ID
 The properties `dataset.xAxisID` or `dataset.yAxisID` have to match the scale properties `scales.xAxes.id` or `scales.yAxes.id`. This is especially needed if multi-axes charts are used.
 
+All cartesian axes could be created specifying the type (horizontal or vertical) at constructor level. See [CartesianAxisType](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/enums/CartesianAxisType.java) object which enumerates all possible values. 
+
+CartesianAxisType contains:
+
+ * **x** to set the axes as horizontal
+ * **y** to set the axes as vertical
+
+Every cartesian axis has got own default type, as following:
+
+| Type | Default Orientation
+| -----| -------------------
+| linear| CartesianAxisType.y
+| logarithmic| CartesianAxisType.y
+| category| CartesianAxisType.x
+| time| CartesianAxisType.x  
+
 ## Tick Configuration
 
 The following options are common to all cartesian axes but do not apply to other axes.
@@ -35,8 +51,8 @@ The following options are common to all cartesian axes but do not apply to other
 | labelOffset | int | 0 | Distance in pixels to offset the label from the centre point of the tick (in the y direction for the x axis, and the x direction for the y axis). 
 | maxRotation | int | 90 | Maximum rotation for tick labels when rotating to condense labels. Note: Rotation doesn't occur until necessary. *Note: Only applicable to horizontal scales.*
 | minRotation | int | 0 | Minimum rotation for tick labels. *Note: Only applicable to horizontal scales.*
-| mirror | `Boolean` | `false` | Flips tick labels around axis, displaying the labels inside the chart instead of outside. *Note: Only applicable to vertical scales.*
-| padding | `Number` | `10` | Padding between the tick label and the axis. When set on a vertical axis, this applies in the horizontal (X) direction. When set on a horizontal axis, this applies in the vertical (Y) direction.
+| mirror | boolean | false | Flips tick labels around axis, displaying the labels inside the chart instead of outside. *Note: Only applicable to vertical scales.*
+| padding | int | 10 | Padding between the tick label and the axis. When set on a vertical axis, this applies in the horizontal (X) direction. When set on a horizontal axis, this applies in the vertical (Y) direction.
 
 
 ## GridLines Configuration
