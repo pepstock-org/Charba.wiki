@@ -72,5 +72,4 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
    * Radial (linear)
  * All charts [API](http://www.chartjs.org/docs/latest/developers/api.html)
  * All [plugins](http://www.chartjs.org/docs/latest/developers/plugins.html) capabilities
-   * Available into **Charba** the [plugin](https://github.com/pepstock-org/Charba/tree/master/src/org/pepstock/charba/client/plugins/impl) to set background color of a chart
    
