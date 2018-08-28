@@ -1,6 +1,6 @@
 # Requirements
 
-**Charba** is built on JDK 8 and [Google Web toolkit](http://www.gwtproject.org/) version 2.8.2 (tested also with GWT 2.7.0) to be able that all developers could use it, without the limitation to use last versions of java and [Google Web toolkit](http://www.gwtproject.org/).
+**Charba** is built on JDK 8 and [Google Web toolkit](http://www.gwtproject.org/) version 2.8.2.
 
 **Charba** has got embedded [Chart.JS](http://www.chartjs.org/), currently the bundle distribution (with moment.js for time series) and the [version 2.7.2](https://github.com/chartjs/Chart.js/releases/tag/v2.7.2).
 
