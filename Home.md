@@ -52,4 +52,8 @@
      * [Gauge](ChartGauge)
   * [Axes](Axes)
       * [Cartesian axes](CartesianAxes)
+        * [Category axes](CartesianCategoryAxes)
+        * [Linear axes](CartesianLinearAxes)
+        * [Logaritmic axes](CartesianLogarithmicAxes)
+        * [Time axes](CartesianTimeAxes)
   * [Plugins](Plugins)

@@ -5,12 +5,12 @@ In a cartesian chart, there is 1 or more X axis and 1 or more Y axis to map poin
 
 Axes that follow a cartesian grid are known as 'Cartesian Axes'. Cartesian axes are used for line, bar, and bubble charts. 
 
- * **linear**
- * **logarithmic**
- * **category**
- * **time**
+ * **[linear](CartesianLinearAxes)**
+ * **[logarithmic](CartesianLogarithmicAxes)**
+ * **[category](CartesianCategoryAxes)**
+ * **[time](CartesianTimeAxes)**
  
-## Cartesian Linear axes
+## Options
 
 All of the included cartesian axes support a number of common options.
 
@@ -27,6 +27,7 @@ Table with options:
 The properties `dataset.xAxisID` or `dataset.yAxisID` have to match the scale properties `scales.xAxes.id` or `scales.yAxes.id`. This is especially needed if multi-axes charts are used:
 
 ```java
+
 CartesianLinearAxis axis1 = new CartesianLinearAxis(chart);
 axis1.setId("y-axis-1");
 axis1.setPosition(Position.left);
@@ -49,6 +50,7 @@ dataset2.setLabel("dataset 2");
 dataset2.setYAxisID("y-axis-2");
 
 chart.getData().setDatasets(dataset1, dataset2);
+
 ```
 
 All cartesian axes could be created specifying the type (horizontal or vertical) at constructor level. See [CartesianAxisType](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/enums/CartesianAxisType.java) object which enumerates all possible values. 
@@ -57,6 +59,12 @@ CartesianAxisType contains:
 
  * **x** to set the axes as horizontal
  * **y** to set the axes as vertical
+ 
+```java
+
+CartesianLinearAxis axis1 = new CartesianLinearAxis(chart, CartesianAxisType.y);
+
+```
 
 Every cartesian axis has got own default type, as following:
 
