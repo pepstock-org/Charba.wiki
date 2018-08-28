@@ -51,4 +51,5 @@
      * [Meter](ChartMeter)
      * [Gauge](ChartGauge)
   * [Axes](Axes)
+      * [Cartesian axes](CartesianAxes)
   * [Plugins](Plugins)

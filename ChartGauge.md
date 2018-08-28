@@ -8,7 +8,7 @@ This chart doesn't allow any legend, hover, layout and tooltips components.
 
 ## Dataset
 
-The gauge chart allows a number of properties to be specified for the [gauge dataset](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/data/GaugeDataset.java). A gauge chart can have ONLY 1 dataset.
+The gauge chart allows a number of properties to be specified for the [gauge dataset](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/data/GaugeDataset.java). A gauge chart can have ONLY 1 dataset.
 
 The following are the attributes that you can set:
 

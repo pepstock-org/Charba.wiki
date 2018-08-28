@@ -6,7 +6,7 @@ A line chart is a way of plotting data points on a line. Often, it is used to sh
 
 ## Dataset
 
-The line chart allows a number of properties to be specified for each [line dataset](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/data/LineDataset.java). These are used to set display properties for a specific dataset. For example, the colour of a line is generally set this way.
+The line chart allows a number of properties to be specified for each [line dataset](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/data/LineDataset.java). These are used to set display properties for a specific dataset. For example, the colour of a line is generally set this way.
 
 The following are the attributes that you can set:
 

@@ -6,13 +6,13 @@ This concept is allowing for changing options globally across chart types, using
 
 This way you can be as specific as you would like in your individual chart configuration, while still changing the defaults for all chart types where applicable. The defaults for each chart type are discussed in the documentation for that chart type.
 
-**Charba** is providing a singleton [org.pepstock.charba.client.Defaults](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/Defaults.java) which allows the developer to set the global options for all charts.
+**Charba** is providing a singleton [org.pepstock.charba.client.Defaults](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/Defaults.java) which allows the developer to set the global options for all charts.
 
 It's not currently possible to set any callbacks or any events handler at defaults level, but only at chart instance level.
 
 # Options
 
-To change the global options, **Charba** is providing the method ```getGlobal``` in the [org.pepstock.charba.client.Defaults](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/Defaults.java).
+To change the global options, **Charba** is providing the method ```getGlobal``` in the [org.pepstock.charba.client.Defaults](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/Defaults.java).
 
 With this method you can get all global configuration of [Chart.JS](http://www.chartjs.org/) and you have got all ```set``` and ```get``` methods to change or retrieve the global configuration items.
 
@@ -36,7 +36,7 @@ The following are the attributes that you can set:
 | defaultFontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Default font family for all text.
 | defaultFontSize | int | 12 | Default font size (in px) for text. Does not apply to radialLinear scale point labels.
 | defaultFontStyle | FontStyle | FontStyle.normal | Default font style. Does not apply to tooltip title or footer. Does not apply to chart title.
-| devicePixelRatio | double | window.devicePixelRatio | Default device pixel ratio. By default the chart's canvas will use a 1:1 pixel ratio, unless the physical display has a higher pixel ratio (e.g. Retina displays). For applications where a chart will be converted to a bitmap, or printed to a higher DPI medium it can be desirable to render the chart at a higher resolution than the default. Setting devicePixelRatio to a value other than 1 will force the canvas size to be scaled by that amount, relative to the container size. There should be no visible difference on screen; the difference will only be visible when the image is zoomed or printed.
+| devicePixelRatio | double | window.devicePixelRatio | Default device pixel ratio. By default the chart's canvas will use a 1:1 pixel ratio, unless the physical display has a higher pixel ratio.
 | events | Event[] | [Event.mousemove, Event.mouseout, Event.click, Event.touchstart, Event.touchmove, Event.touchend] | The events option defines the browser events that the chart should listen to for tooltips and hovering.
 | maintainAspectRatio | boolean | true | Maintain the original canvas aspect ratio (width / height) when resizing.
 | responsive | boolean |  true | Resizes the chart canvas when its container does.
@@ -48,7 +48,7 @@ The following are the attributes that you can set:
 
 ## Hover
 
-The hover configuration is passed using the [Hover](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/global/Hover.java) object into defaults one:
+The hover configuration is passed using the [Hover](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/global/Hover.java) object into defaults one:
 
 ```java
 
@@ -69,7 +69,7 @@ The following are the attributes that you can set:
 
 **Charba** (leveraging on [Chart.JS](http://www.chartjs.org/)) animates charts out of the box. A number of options are provided to configure how the animation looks and how long it takes
 
-The animation configuration is passed using the [Animation](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/global/Animation.java) object into defaults one:
+The animation configuration is passed using the [Animation](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/global/Animation.java) object into defaults one:
 
 ```java
 
@@ -90,7 +90,7 @@ See [Robert Penner's easing equations](http://robertpenner.com/easing/).
 
 ## Tooltips
 
-The tooltips configuration is passed using the [Tooltips](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/global/Tooltips.java) object into defaults one:
+The tooltips configuration is passed using the [Tooltips](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/global/Tooltips.java) object into defaults one:
 
 ```java
 
@@ -141,7 +141,7 @@ The following are the attributes that you can set:
 
 The chart title defines text to draw at the top of the chart.
 
-The title configuration is passed using the [Title](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/global/Title.java) object into defaults one:
+The title configuration is passed using the [Title](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/global/Title.java) object into defaults one:
 
 ```java
 
@@ -167,7 +167,7 @@ The following are the attributes that you can set:
 
 The chart legend displays data about the datasets that area appearing on the chart.
 
-The legend configuration is passed using the [Legend](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/global/Legend.java) object into defaults one:
+The legend configuration is passed using the [Legend](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/global/Legend.java) object into defaults one:
 
 ```java
 
@@ -186,7 +186,7 @@ The following are the attributes that you can set:
 
 ### Legend Labels
 
-The [Legend Labels](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/global/LegendLabels.java) configuration is nested below the legend configuration using 
+The [Legend Labels](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/global/LegendLabels.java) configuration is nested below the legend configuration using 
 
 ```java
 
@@ -210,7 +210,7 @@ The following are the attributes that you can set:
 
 Options can be configured for four different types of elements: **[arc](#arc)**, **[lines](#line)**, **[points](#point)**, and **[rectangles](#rectangle)**.
 
-The [Element](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/global/Elements.java) configuration is nested below the global configuration using 
+The [Element](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/global/Elements.java) configuration is nested below the global configuration using 
 
 ```java
 
@@ -222,7 +222,7 @@ Defaults.getGlobal().getElements();
 
 Point elements are used to represent the points in a line chart or a bubble chart.
 
-The [Point](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/global/Point.java) configuration is nested below the elements configuration using 
+The [Point](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/global/Point.java) configuration is nested below the elements configuration using 
 
 ```java
 
@@ -247,7 +247,7 @@ The following are the attributes that you can set:
 
 Line elements are used to represent the line in a line chart.
 
-The [Line](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/global/Line.java) configuration is nested below the elements configuration using 
+The [Line](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/global/Line.java) configuration is nested below the elements configuration using 
 
 ```java
 
@@ -275,7 +275,7 @@ The following are the attributes that you can set:
 
 Arcs are used in the polar area, doughnut and pie charts.
 
-The [Arc](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/global/Arc.java) configuration is nested below the elements configuration using 
+The [Arc](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/global/Arc.java) configuration is nested below the elements configuration using 
 
 ```java
 
@@ -295,7 +295,7 @@ The following are the attributes that you can set:
 
 Rectangle elements are used to represent the bars in a bar chart.
 
-The [Rectangle](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/global/Rectangle.java) configuration is nested below the elements configuration using 
+The [Rectangle](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/global/Rectangle.java) configuration is nested below the elements configuration using 
 
 ```java
 
@@ -316,7 +316,7 @@ The following are the attributes that you can set:
 
 Options can be configured for **[padding](#padding)** element.
 
-The [Layout](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/global/Layout.java) configuration is nested below the global configuration using 
+The [Layout](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/global/Layout.java) configuration is nested below the global configuration using 
 
 ```java
 
@@ -328,7 +328,7 @@ Defaults.getGlobal().getLayout();
 
 The padding to add inside the chart.
 
-The [Padding](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/global/Padding.java) configuration is nested below the layout configuration using 
+The [Padding](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/global/Padding.java) configuration is nested below the layout configuration using 
 
 ```java
 
@@ -347,7 +347,7 @@ The following are the attributes that you can set:
 
 # Scales
 
-To change the global scale, **Charba** is providing the method ```getScale``` in the [org.pepstock.charba.client.Defaults](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/Defaults.java).
+To change the global scale, **Charba** is providing the method ```getScale``` in the [org.pepstock.charba.client.Defaults](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/Defaults.java).
 
 With this method you can get all global configuration of [Chart.JS](http://www.chartjs.org/) for scale (common one, not related to chart type) and you have got all ```set``` and ```get``` methods to change or retrieve the global configuration items.
 
@@ -378,7 +378,7 @@ The following are the attributes that you can set:
 
 The grid line configuration defines options for the grid lines that run perpendicular to the axis.
 
-The [GridLines](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/scale/GridLines.java) configuration is nested below the scale configuration using 
+The [GridLines](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/scale/GridLines.java) configuration is nested below the scale configuration using 
 
 ```java
 
@@ -409,7 +409,7 @@ The following are the attributes that you can set:
 
 The tick configuration defines options for the tick marks that are generated by the axis.
 
-The [Ticks](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/scale/Ticks.java) configuration is nested below the scale configuration using 
+The [Ticks](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/scale/Ticks.java) configuration is nested below the scale configuration using 
 
 ```java
 
@@ -492,7 +492,7 @@ The following are the attributes that you can set:
 
 The scale label configuration defines options for the scale title. Note that this only applies to cartesian axes.
 
-The [ScaleLabel](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/scale/ScaleLabel.java) configuration is nested below the scale configuration using 
+The [ScaleLabel](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/scale/ScaleLabel.java) configuration is nested below the scale configuration using 
 
 ```java
 
@@ -516,7 +516,7 @@ The following are the attributes that you can set:
 
 Padding to apply around scale labels. Only `top` and `bottom` are implemented.
 
-The [Padding](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/scale/Padding.java) configuration is nested below the scale configuration using 
+The [Padding](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/scale/Padding.java) configuration is nested below the scale configuration using 
 
 ```java
 
@@ -537,7 +537,7 @@ The following are the attributes that you can set:
 
 The angle lines options are used to configure angled lines that radiate from the center of the chart to the point labels.
 
-The [AngleLines](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/scale/AngleLines.java) configuration is nested below the scale configuration using 
+The [AngleLines](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/scale/AngleLines.java) configuration is nested below the scale configuration using 
 
 ```java
 
@@ -557,7 +557,7 @@ The following are the attributes that you can set:
 
 The point labels options are used to configure the point labels that are shown on the perimeter of the scale.
 
-The [PointLabels](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/defaults/scale/PointLabels.java) configuration is nested below the scale configuration using 
+The [PointLabels](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/defaults/scale/PointLabels.java) configuration is nested below the scale configuration using 
 
 ```java
 
@@ -577,11 +577,11 @@ The following are the attributes that you can set:
 
 # Charts
 
-To change the global scale for a specific chart type, **Charba** is providing the method ```getChartGlobal``` in the [org.pepstock.charba.client.Defaults](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/Defaults.java).
+To change the global scale for a specific chart type, **Charba** is providing the method ```getChartGlobal``` in the [org.pepstock.charba.client.Defaults](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/Defaults.java).
 
 With this method you can get all global configuration for a specific chart of [Chart.JS](http://www.chartjs.org/) and you have got all ```set``` and ```get``` methods to change or retrieve the global configuration items.
 
-The chart type are defined into a enumeration, [org.pepstock.charba.client.Type](https://github.com/pepstock-org/Charba/blob/1.2/src/org/pepstock/charba/client/Type.java).
+The chart type are defined into a enumeration, [org.pepstock.charba.client.Type](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/Type.java).
 
 ```java
 

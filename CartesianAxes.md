@@ -1,6 +1,9 @@
 # Cartesian Axes
 
-Axes that follow a cartesian grid are known as 'Cartesian Axes'. Cartesian axes are used for line, bar, and bubble charts.
+Axes are an integral part of a chart. They are used to determine how data maps to a pixel value on the chart.
+In a cartesian chart, there is 1 or more X axis and 1 or more Y axis to map points onto the 2 dimensional canvas. These axes are know as 'cartesian axes'.
+
+Axes that follow a cartesian grid are known as 'Cartesian Axes'. Cartesian axes are used for line, bar, and bubble charts. 
 
  * **linear**
  * **logarithmic**
@@ -34,14 +37,6 @@ The following options are common to all cartesian axes but do not apply to other
 | minRotation | int | 0 | Minimum rotation for tick labels. *Note: Only applicable to horizontal scales.*
 | mirror | `Boolean` | `false` | Flips tick labels around axis, displaying the labels inside the chart instead of outside. *Note: Only applicable to vertical scales.*
 | padding | `Number` | `10` | Padding between the tick label and the axis. When set on a vertical axis, this applies in the horizontal (X) direction. When set on a horizontal axis, this applies in the vertical (Y) direction.
-
-		autoSkip,
-		autoSkipPadding,
-		labelOffset,
-		maxRotation,
-		minRotation,
-		mirror,
-		padding
 
 
 ## GridLines Configuration
