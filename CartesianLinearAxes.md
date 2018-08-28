@@ -10,7 +10,7 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| beginAtZero | boolean | | if true, scale will include 0 if it is not already included.
+| beginAtZero | boolean | false | if true, scale will include 0 if it is not already included.
 | min | double | Double.MIN_VALUE | User defined minimum number for the scale, overrides minimum value from data. 
 | max | double | Double.MAX_VALUE | User defined maximum number for the scale, overrides maximum value from data. 
 | maxTicksLimit | int | 11 | Maximum number of ticks and gridlines to show.

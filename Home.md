@@ -54,6 +54,6 @@
       * [Cartesian axes](CartesianAxes)
         * [Category axes](CartesianCategoryAxes)
         * [Linear axes](CartesianLinearAxes)
-        * [Logaritmic axes](CartesianLogarithmicAxes)
+        * [Logarithmic axes](CartesianLogarithmicAxes)
         * [Time axes](CartesianTimeAxes)
   * [Plugins](Plugins)
