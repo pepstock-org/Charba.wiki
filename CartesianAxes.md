@@ -14,6 +14,8 @@ Axes that follow a cartesian grid are known as 'Cartesian Axes'. Cartesian axes 
 
 All of the included cartesian axes support a number of common options.
 
+Table with options:
+
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | id | String | null | The ID is used to link datasets and scale axes together.
@@ -22,7 +24,32 @@ All of the included cartesian axes support a number of common options.
 | stacked | boolean | false | if the axis are stacked or not.
 
 ## Axis ID
-The properties `dataset.xAxisID` or `dataset.yAxisID` have to match the scale properties `scales.xAxes.id` or `scales.yAxes.id`. This is especially needed if multi-axes charts are used.
+The properties `dataset.xAxisID` or `dataset.yAxisID` have to match the scale properties `scales.xAxes.id` or `scales.yAxes.id`. This is especially needed if multi-axes charts are used:
+
+```java
+CartesianLinearAxis axis1 = new CartesianLinearAxis(chart);
+axis1.setId("y-axis-1");
+axis1.setPosition(Position.left);
+axis1.setDisplay(true);
+
+CartesianLinearAxis axis2 = new CartesianLinearAxis(chart);
+axis2.setId("y-axis-2");
+axis2.setPosition(Position.right);
+axis2.setDisplay(true);
+axis2.getGrideLines().setDrawOnChartArea(false);
+
+chart.getOptions().getScales().setYAxes(axis1, axis2);
+
+LineDataset dataset1 = chart.newDataset();
+dataset1.setLabel("dataset 1");
+dataset1.setYAxisID("y-axis-1");
+
+LineDataset dataset2 = chart.newDataset();
+dataset2.setLabel("dataset 2");
+dataset2.setYAxisID("y-axis-2");
+
+chart.getData().setDatasets(dataset1, dataset2);
+```
 
 All cartesian axes could be created specifying the type (horizontal or vertical) at constructor level. See [CartesianAxisType](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/enums/CartesianAxisType.java) object which enumerates all possible values. 
 
@@ -44,6 +71,10 @@ Every cartesian axis has got own default type, as following:
 
 The following options are common to all cartesian axes but do not apply to other axes.
 
+See [here](Axes#ticks) how manage ticks configuration.
+
+Table with options:
+
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | autoSkip | boolean | true | If true, automatically calculates how many labels that can be shown and hides labels accordingly. Turn it off to show all labels no matter what
@@ -54,8 +85,36 @@ The following options are common to all cartesian axes but do not apply to other
 | mirror | boolean | false | Flips tick labels around axis, displaying the labels inside the chart instead of outside. *Note: Only applicable to vertical scales.*
 | padding | int | 10 | Padding between the tick label and the axis. When set on a vertical axis, this applies in the horizontal (X) direction. When set on a horizontal axis, this applies in the vertical (Y) direction.
 
+## ScaleLabel
 
-## GridLines Configuration
+When creating a chart, you want to tell the viewer what data they are viewing. To do this, you need to label the axis.
 
-## ScaleLabel Configuration
- 
+Cartesian axis defines options for the scale title. Note that this only applies to cartesian axes. 
+
+All cartesian axes are providing the capability to set and get the options, by the **set** and **get** methods of options, both at chart and global level, as following:
+
+```java
+
+// chart
+CartesianLinearAxis axis = new CartesianLinearAxis(chart);
+axis.getScaleLabel().setFontSize(16);
+axis.getScaleLabel().getFontSize();
+// global
+Defaults.getScale().getScaleLabel().setFontSize(16);
+Defaults.getScale().getScaleLabel().getFontSize();
+
+```
+
+Table with options:
+
+| Name | Type | Default | Description
+| -----| ---- | --------| -----------
+| display | boolean | false | If true, display the axis title.
+| labelString | String | '' | The text for the title. 
+| lineHeight | double | 1.2 | Height of an individual line of text.
+| fontColor | String | #666 | Font color for scale title.
+| fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the scale title, follows CSS font-family options.
+| fontSize | int | 12 | Font size for scale title.
+| fontStyle | FontStyle | FontStyle.normal | Font style for the scale title, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
+| padding | Padding | 4 | Padding to apply around scale labels. Only top and bottom are implemented.
+
