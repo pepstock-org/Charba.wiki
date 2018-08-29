@@ -435,7 +435,7 @@ Then, here is how to create the instance and pass to chart options:
 ```java
 
 ChartBackgroundColorOptions option = new ChartBackgroundColorOptions();
-option.setBackgroundColor(Colors.ALL[3].alpha(0.1));
+option.setBackgroundColor("green");
 try {
 	chart.getOptions().getPlugins().setOptions(ChartBackgroundColor.ID, option.getObject());
 } catch (InvalidPluginIdException e) {
