@@ -129,41 +129,42 @@ First of all, creates and registers a controller:
 try {
 	Defaults.getControllers().extend(new AbstractController() {
 
-			/* (non-Javadoc)
-			 * @see org.pepstock.charba.client.Controller#getType()
-			 */
-			@Override
-			public Type getType() {
-				return LineMyChart.TYPE;
-			}
-			/* (non-Javadoc)
-			 * @see org.pepstock.charba.client.Controller#getChartType()
-			 */
-			@Override
-			public ChartType getChartType() {
-				return ChartType.line;
-			}
+	/* (non-Javadoc)
+	 * @see org.pepstock.charba.client.Controller#getType()
+	 */
+	@Override
+	public Type getType() {
+		return LineMyChart.TYPE;
+	}
 
-			/* (non-Javadoc)
-			 * @see org.pepstock.charba.client.controllers.AbstractController#draw(org.pepstock.charba.client.controllers.Context, org.pepstock.charba.client.AbstractChart, double)
-			 */
-			@Override
-			public void draw(Context jsThis, AbstractChart<?, ?> chart, double ease) {
-				super.draw(jsThis, chart, ease);
-		        // Now we can do some custom drawing for this dataset. Here we'll draw a red box around the first point in each dataset
-				
-				DatasetMetaItem metaItem = chart.getDatasetMeta(jsThis.getIndex());
-				List<DatasetItem> items = metaItem.getDatasets();
-				for (DatasetItem item : items) {
-					DatasetViewItem view = item.getView();
-					Context2d ctx = chart.getCanvas().getContext2d();
-					ctx.save();
-					ctx.setStrokeStyle(view.getBorderColorAsString());
-					ctx.setLineWidth(1D);
-					ctx.strokeRect(view.getX() - 10, view.getY() - 10,  20, 20);
-					ctx.restore();
-				}
-			}
+	/* (non-Javadoc)
+	 * @see org.pepstock.charba.client.Controller#getChartType()
+	 */
+	@Override
+	public ChartType getChartType() {
+		return ChartType.line;
+	}
+
+	/* (non-Javadoc)
+	 * @see org.pepstock.charba.client.controllers.AbstractController#draw(org.pepstock.charba.client.controllers.Context, org.pepstock.charba.client.AbstractChart, double)
+	 */
+	@Override
+	public void draw(Context jsThis, AbstractChart<?, ?> chart, double ease) {
+		super.draw(jsThis, chart, ease);
+        // Now we can do some custom drawing for this dataset. Here we'll draw a red box around the first point in each dataset
+		
+		DatasetMetaItem metaItem = chart.getDatasetMeta(jsThis.getIndex());
+		List<DatasetItem> items = metaItem.getDatasets();
+		for (DatasetItem item : items) {
+			DatasetViewItem view = item.getView();
+			Context2d ctx = chart.getCanvas().getContext2d();
+			ctx.save();
+			ctx.setStrokeStyle(view.getBorderColorAsString());
+			ctx.setLineWidth(1D);
+			ctx.strokeRect(view.getX() - 10, view.getY() - 10,  20, 20);
+			ctx.restore();
+		}
+	}
 	});
 } catch (InvalidControllerTypeException e) {
 	// error!
