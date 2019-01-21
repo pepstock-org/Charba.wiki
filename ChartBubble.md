@@ -6,7 +6,7 @@ A bubble chart is used to display three dimensions of data at the same time. The
 
 ## Dataset
 
-The bubble chart allows a number of properties to be specified for each [bubble dataset](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/data/BubbleDataset.java). These are used to set display properties for a specific dataset. For example, the colour of the bubbles is generally set this way.
+The bubble chart allows a number of properties to be specified for each [bubble dataset](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/data/BubbleDataset.java). These are used to set display properties for a specific dataset. For example, the colour of the bubbles is generally set this way.
 
 The following are the attributes that you can set:
 
@@ -23,6 +23,7 @@ The following are the attributes that you can set:
 | label | String | The label for the dataset which appears in the legend and tooltips.  
 | pointStyle | PointStyle[] | bubble shape style
 | radius | double[] | bubble radius (in pixels) 
+| rotation | double[] |the rotation of the point in degrees.
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 

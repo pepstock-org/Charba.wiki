@@ -42,10 +42,11 @@ Table with options:
 | maintainAspectRatio | boolean | true | Maintain the original canvas aspect ratio (width / height) when resizing.
 | responsive | boolean |  true | Resizes the chart canvas when its container does.
 | responsiveAnimationDuration | int | 0 | Duration in milliseconds it takes to animate to new size after a resize event.
+| aspectRatio | double | 2 | Canvas aspect ratio (i.e. width / height, a value of 1 representing a square canvas).
 
 ## OnResize event
 
-The resize event is throw when the chart has been resized. To catch the event and manage it, you can add a [ChartResizeEventHandler](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/events/ChartClickEventHandler.java) instance to the chart options, as following:
+The resize event is throw when the chart has been resized. To catch the event and manage it, you can add a [ChartResizeEventHandler](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/events/ChartClickEventHandler.java) instance to the chart options, as following:
 
 ```java
 
@@ -132,7 +133,7 @@ Table with options:
 
 ## onClick event
 
-The click event is throw if the event is of type 'mouseup' or 'click'. To catch the event and manage it, you can add a [ChartClickEventHandler](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/events/ChartClickEventHandler.java) instance to the chart options, as following:
+The click event is throw if the event is of type 'mouseup' or 'click'. To catch the event and manage it, you can add a [ChartClickEventHandler](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/events/ChartClickEventHandler.java) instance to the chart options, as following:
 
 ```java
 
@@ -154,7 +155,7 @@ chart.addHandler(new ChartClickEventHandler() {
 
 ## onHover event
 
-The hover event is throw when any of the events fire. To catch the event and manage it, you can add a [ChartHoverEvent](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/events/ChartHoverEvent.java) instance to the chart options, as following:
+The hover event is throw when any of the events fire. To catch the event and manage it, you can add a [ChartHoverEvent](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/events/ChartHoverEvent.java) instance to the chart options, as following:
 
 ```java
 
@@ -178,7 +179,7 @@ chart.addHandler(new ChartHoverEventHandler() {
 
 When configuring interaction with the chart via hover or tooltips, a number of different modes are available.
 
-The modes are detailed [here](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/enums/InteractionMode.java) and how they behave in conjunction with the intersect setting.
+The modes are detailed [here](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/enums/InteractionMode.java) and how they behave in conjunction with the intersect setting.
 
 To set the options, see the following example:
 

@@ -6,7 +6,7 @@ A radar chart is a way of showing multiple data points and the variation between
 
 ## Dataset
 
-The radar chart allows a number of properties to be specified for each [radar dataset](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/data/RadarDataset.java). These are used to set display properties for a specific dataset. For example, the colour of a line is generally set this way.
+The radar chart allows a number of properties to be specified for each [radar dataset](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/data/RadarDataset.java). These are used to set display properties for a specific dataset. For example, the colour of a line is generally set this way.
 
 The following are the attributes that you can set:
 
@@ -32,6 +32,7 @@ The following are the attributes that you can set:
 | pointHoverRadius | double[] | The radius of the point when hovered.
 | pointRadius | double[] | The radius of the point shape. If set to 0, the point is not rendered.
 | pointStyle | PointStyle[] | Style of the point.  
+| pointRotation | double[] | the rotation of the point in degrees.
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 

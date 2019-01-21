@@ -60,3 +60,4 @@
       * Radial axes
         * [Linear axes](RadialAxes)
   * [Plugins](Plugins)
+  * [Controllers](Controllers)

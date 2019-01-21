@@ -26,7 +26,7 @@ The following animation options are available.
 
 ## onProgress event
 
-The progress event is throw on each step of an animation. To catch the event and manage it, you can add a [AnimationProgressEventHandler](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/events/AnimationProgressEventHandler.java) instance to the chart options, as following:
+The progress event is throw on each step of an animation. To catch the event and manage it, you can add a [AnimationProgressEventHandler](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/events/AnimationProgressEventHandler.java) instance to the chart options, as following:
 
 ```java
 
@@ -48,7 +48,7 @@ chart.addHandler(new AnimationProgressEventHandler() {
 
 ## onComplete event
 
-The complete event is throw at the end of an animation. To catch the event and manage it, you can add a [AnimationCompleteEventHandler](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/events/AnimationCompleteEventHandler.java) instance to the chart options, as following:
+The complete event is throw at the end of an animation. To catch the event and manage it, you can add a [AnimationCompleteEventHandler](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/events/AnimationCompleteEventHandler.java) instance to the chart options, as following:
 
 ```java
 
@@ -118,7 +118,7 @@ The following legend options are available.
 
 ## onClick event
 
-The click event is throw when a click event is registered on a label item. To catch the event and manage it, you can add a [LegendClickEventHandler](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/events/LegendClickEventHandler.java) instance to the chart options, as following:
+The click event is throw when a click event is registered on a label item. To catch the event and manage it, you can add a [LegendClickEventHandler](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/events/LegendClickEventHandler.java) instance to the chart options, as following:
 
 ```java
 
@@ -140,7 +140,7 @@ chart.addHandler(new LegendClickEventHandler() {
 
 ## onHover event
 
-The hover event is throw when a 'mousemove' event is registered on top of a label item. To catch the event and manage it, you can add a [LegendHoverEventHandler](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/events/LegendHoverEventHandler.java) instance to the chart options, as following:
+The hover event is throw when a 'mousemove' event is registered on top of a label item. To catch the event and manage it, you can add a [LegendHoverEventHandler](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/events/LegendHoverEventHandler.java) instance to the chart options, as following:
 
 ```java
 
@@ -190,7 +190,7 @@ The following are the attributes that you can set:
 
 Generates legend label items for each thing in the legend. Default implementation returns the text + styling for the color box. 
 
-To set a custom callback, you can set a [LegendLabelsCallback](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/LegendLabelsCallback.java) instance to the chart options, as following:
+To set a custom callback, you can set a [LegendLabelsCallback](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/LegendLabelsCallback.java) instance to the chart options, as following:
 
 ```java
 
@@ -212,13 +212,13 @@ chart.getOptions().getLegend().getLegendLabels().setLabelsCallBack(new LegendLab
 
 ```
 
-The callback returns an array of [LegendLabelItem](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/items/LegendLabelItem.java).
+The callback returns an array of [LegendLabelItem](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/items/LegendLabelItem.java).
 
 ### generateLegend callback
 
-Sometimes you need a very complex legend. In these cases, it makes sense to generate an HTML legend. **Charba** provide a generateLegend() method at [chart instance](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/AbstractChart.java) level that returns an HTML string for the legend.
+Sometimes you need a very complex legend. In these cases, it makes sense to generate an HTML legend. **Charba** provide a generateLegend() method at [chart instance](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/AbstractChart.java) level that returns an HTML string for the legend.
 
-To configure how this legend is generated, you can implement the [LegendCallback](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/LegendCallback.java) as following:
+To configure how this legend is generated, you can implement the [LegendCallback](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/LegendCallback.java) as following:
 
 ```java
 
@@ -327,7 +327,7 @@ The following are the attributes that you can set:
 
 Allows sorting of tooltip items. 
 
-To set a itemSort callback, you can set a [TooltipItemSortHandler](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/TooltipItemSortHandler.java) instance to the chart options, as following:
+To set a itemSort callback, you can set a [TooltipItemSortHandler](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/TooltipItemSortHandler.java) instance to the chart options, as following:
 
 ```java
 
@@ -353,13 +353,13 @@ chart.getOptions().getTooltips().setItemSortHandler(new TooltipItemSortHandler()
 
 ```
 
-The callback uses couple of [TooltipItem](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/items/TooltipItem.java).
+The callback uses couple of [TooltipItem](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/items/TooltipItem.java).
 
 ## filter Callback
 
 Allows filtering of tooltip items.
 
-To set a filter callback, you can set a [TooltipFilterHandler](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/TooltipFilterHandler.java) instance to the chart options, as following:
+To set a filter callback, you can set a [TooltipFilterHandler](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/TooltipFilterHandler.java) instance to the chart options, as following:
 
 ```java
 
@@ -383,7 +383,7 @@ chart.getOptions().getTooltips().setFilterHandler(new TooltipFilterHandler() {
 
 ```
 
-The callback uses [TooltipItem](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/items/TooltipItem.java).
+The callback uses [TooltipItem](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/items/TooltipItem.java).
 
 ## custom Callback
 
@@ -413,7 +413,7 @@ chart.getOptions().getTooltips().setCustomCallback(new TooltipCustomCallback() {
 
 ```
 
-The callback uses [TooltipModel](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/items/TooltipModel.java), with the complete model about the tooltip.
+The callback uses [TooltipModel](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/items/TooltipModel.java), with the complete model about the tooltip.
 
 ## Tooltip Callbacks
 
@@ -473,7 +473,7 @@ public interface TooltipTitleCallback {
 }
 ```
 
-To set a title tooltip callback, you can set a [TooltipTitleCallback](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/TooltipTitleCallback.java) instance to the chart options, as following:
+To set a title tooltip callback, you can set a [TooltipTitleCallback](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/TooltipTitleCallback.java) instance to the chart options, as following:
 
 ```java
 
@@ -520,7 +520,7 @@ public interface TooltipBodyCallback {
 }
 ```
 
-To set a body tooltip callback, you can set a [TooltipBodyCallback](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/TooltipBodyCallback.java) instance to the chart options, as following:
+To set a body tooltip callback, you can set a [TooltipBodyCallback](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/TooltipBodyCallback.java) instance to the chart options, as following:
 
 ```java
 
@@ -578,7 +578,7 @@ public interface TooltipFooterCallback {
 }
 ```
 
-To set a footer tooltip callback, you can set a [TooltipFooterCallback](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/TooltipFooterCallback.java) instance to the chart options, as following:
+To set a footer tooltip callback, you can set a [TooltipFooterCallback](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/TooltipFooterCallback.java) instance to the chart options, as following:
 
 ```java
 
@@ -645,7 +645,7 @@ public interface TooltipLabelCallback {
 
 ```
 
-To set a label tooltip callback, you can set a [TooltipLabelCallback](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/TooltipLabelCallback.java) instance to the chart options, as following:
+To set a label tooltip callback, you can set a [TooltipLabelCallback](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/TooltipLabelCallback.java) instance to the chart options, as following:
 
 ```java
 
@@ -656,7 +656,7 @@ chart.getOptions().getTooltips().getCallbacks().setLabelCallback(new TooltipLabe
 });
 ```
 
-To set the label color, there is a specific class [TooltipLabelColor](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/TooltipLabelColor.java) to use to return from callback, .
+To set the label color, there is a specific class [TooltipLabelColor](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/TooltipLabelColor.java) to use to return from callback, .
 
 # Elements
 

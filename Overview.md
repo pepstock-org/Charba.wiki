@@ -56,7 +56,7 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
    * Bubble
    * Scatter
    * Area
- * Added to out-of-the-box charts, other 2 **Charba** chart types (based on Doughnut chart)
+ * Added to out-of-the-box charts, other 2 **Charba** chart types (based on Doughnut chart with a custom plugin)
    * Meter
    * Gauge
  * All [options](http://www.chartjs.org/docs/latest/configuration/) items
@@ -72,4 +72,5 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
    * Radial (linear)
  * All charts [API](http://www.chartjs.org/docs/latest/developers/api.html)
  * All [plugins](http://www.chartjs.org/docs/latest/developers/plugins.html) capabilities
+ * [Controller](https://www.chartjs.org/docs/latest/developers/charts.html) capabilities to create own chart types
    

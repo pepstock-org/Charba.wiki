@@ -6,7 +6,7 @@ A bar chart provides a way of showing data values represented as vertical bars. 
 
 ## Dataset
 
-The bar chart allows a number of properties to be specified for each [bar dataset](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/data/BarDataset.java). These are used to set display properties for a specific dataset. For example, the colour of the bars is generally set this way.
+The bar chart allows a number of properties to be specified for each [bar dataset](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/data/BarDataset.java). These are used to set display properties for a specific dataset. For example, the colour of the bars is generally set this way.
 
 The following are the attributes that you can set:
 

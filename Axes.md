@@ -14,7 +14,7 @@ The following properties are common to all axes provided by Chart.js
 | ---- | ---- | ------- | -----------
 | display | boolean | true | If set to `false` the axis is hidden from view. Overrides *gridLines.display*, *scaleLabel.display*, and *ticks.display*.
 | weight | int | 0 | The weight used to sort the axis. Higher weights are further away from the chart area.
-| type | AxisType | AxisType.linear | Type of scale being employed. See available [axis types](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/enums/AxisType.java).
+| type | AxisType | AxisType.linear | Type of scale being employed. See available [axis types](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/enums/AxisType.java).
 
 ## Callbacks
 
@@ -32,7 +32,7 @@ axis.setUpdateCallback(new AxisUpdateCallback() {
 
 ### BuildTicks callback
 
-This callback can be used to change parameters in the scale during ticks building. To implement this callback, you must implement [this interface](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/AxisBuildTicksCallback.java). 
+This callback can be used to change parameters in the scale during ticks building. To implement this callback, you must implement [this interface](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/AxisBuildTicksCallback.java). 
 
 ```java
 public interface AxisBuildTicksCallback {
@@ -62,7 +62,7 @@ public interface AxisBuildTicksCallback {
 
 ### Calculate tick rotation callback
 
-This callback can be used to change parameters in the scale during tick rotation. To implement this callback, you must implement [this interface](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/AxisCalculateTickRotationCallback.java). 
+This callback can be used to change parameters in the scale during tick rotation. To implement this callback, you must implement [this interface](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/AxisCalculateTickRotationCallback.java). 
 
 ```java
 public interface AxisCalculateTickRotationCallback {
@@ -92,7 +92,7 @@ public interface AxisCalculateTickRotationCallback {
 
 ### Data limit callback
 
-This callback can be used to change parameters in the scale during data limits determination. To implement this callback, you must implement [this interface](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/AxisDataLimitsCallback.java). 
+This callback can be used to change parameters in the scale during data limits determination. To implement this callback, you must implement [this interface](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/AxisDataLimitsCallback.java). 
 
 ```java
 public interface AxisDataLimitsCallback {
@@ -122,7 +122,7 @@ public interface AxisDataLimitsCallback {
 
 ### Dimensions callback
 
-This callback can be used to change parameters in the scale during setting dimensions. To implement this callback, you must implement [this interface](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/AxisDimensionsCallback.java). 
+This callback can be used to change parameters in the scale during setting dimensions. To implement this callback, you must implement [this interface](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/AxisDimensionsCallback.java). 
 
 ```java
 public interface AxisDimensionsCallback {
@@ -152,7 +152,7 @@ public interface AxisDimensionsCallback {
 
 ### Fit callback
 
-This callback can be used to change parameters in the scale during fitting phase. To implement this callback, you must implement [this interface](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/AxisFitCallback.java). 
+This callback can be used to change parameters in the scale during fitting phase. To implement this callback, you must implement [this interface](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/AxisFitCallback.java). 
 
 ```java
 public interface AxisFitCallback {
@@ -182,7 +182,7 @@ public interface AxisFitCallback {
 
 ### Tick to label conversion callback
 
-This callback can be used to change parameters in the scale during ticks label conversion. To implement this callback, you must implement [this interface](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/AxisTickToLabelConversionCallback.java). 
+This callback can be used to change parameters in the scale during ticks label conversion. To implement this callback, you must implement [this interface](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/AxisTickToLabelConversionCallback.java). 
 
 ```java
 public interface AxisTickToLabelConversionCallback {
@@ -212,7 +212,7 @@ public interface AxisTickToLabelConversionCallback {
 
 ### Update callback
 
-This callback can be used to change parameters in the scale during updating. To implement this callback, you must implement [this interface](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/AxisUpdateCallback.java). 
+This callback can be used to change parameters in the scale during updating. To implement this callback, you must implement [this interface](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/AxisUpdateCallback.java). 
 
 ```java
 public interface AxisUpdateCallback {
@@ -274,6 +274,7 @@ Table with options:
 | zeroLineBorderDash | int[] | [] | Length and spacing of dashes of the grid line for the first index (index 0).
 | zeroLineBorderDashOffset | int | 0 | Offset for line dashes of the grid line for the first index (index 0).
 | offsetGridLines | boolean | false | If true, grid lines will be shifted to be between labels. This is set to true in the bar chart by default.
+| circular | boolean | false |If true, grid lines are circular (on radar chart only)
 
 
 ## Ticks
@@ -309,7 +310,7 @@ The further customization of ticks, a callback and other 2 ticks objects are pro
 
 It is also common to want to change the tick marks to include information about the data type. For example, adding a dollar sign ('$'). To do this, you need to implement a ticks callback in the axis configuration.
 
-To set a custom callback, you can set a [TickCallback](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/TickCallback.java) instance to the axis options, as following:
+To set a custom callback, you can set a [TickCallback](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/TickCallback.java) instance to the axis options, as following:
 
 ```java
 
@@ -333,13 +334,13 @@ axis.getTicks().setCallback(new TickCallback() {
 
 ```
 
-The callback receives an instance of [TickItem](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/items/TickItem.java) with basic information about the tick to shown.
+The callback receives an instance of [TickItem](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/items/TickItem.java) with basic information about the tick to shown.
 
 #### NoSelectedDatasetTicksCallback implementation
 
 Charba is provising common implementation for tick callback to format the number of ticks in case of all datasets are hidden, to avoid the annoying standard format of double.
 
-The class is named [NoSelectedDatasetTicksCallback](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/callbacks/impl/NoSelectedDatasetTicksCallback.java) into package `org.pepstock.charba.client.callbacks.impl`.
+The class is named [NoSelectedDatasetTicksCallback](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/impl/NoSelectedDatasetTicksCallback.java) into package `org.pepstock.charba.client.callbacks.impl`.
 
 To set the callback, you can set an instance to the axis options, as following:
 

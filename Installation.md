@@ -2,12 +2,12 @@
 
 **Charba** is built on JDK 8 and [Google Web toolkit](http://www.gwtproject.org/) version 2.8.2.
 
-**Charba** has got embedded [Chart.JS](http://www.chartjs.org/), currently the bundle distribution (with moment.js for time series) and the [version 2.7.2](https://github.com/chartjs/Chart.js/releases/tag/v2.7.2).
+**Charba** has got embedded [Chart.JS](http://www.chartjs.org/), currently the bundle distribution (with moment.js for time series) and the [version 2.7.3](https://github.com/chartjs/Chart.js/releases/tag/v2.7.3).
 
 Building
 --------
 
-To build **Charba**, you can check out the project and to run [Ant build.xml](https://github.com/pepstock-org/Charba/blob/1.5/build.xml).
+To build **Charba**, you can check out the project and to run [Ant build.xml](https://github.com/pepstock-org/Charba/blob/1.7/build.xml).
 
 It creates a `charba.[version.release].jar` file into `dist` folder, ready to be included into your project.
 
@@ -24,20 +24,20 @@ If you are using [Apache Maven](https://maven.apache.org/):
 <dependency>
     <groupId>org.pepstock</groupId>
     <artifactId>charba</artifactId>
-    <version>1.5</version>
+    <version>1.7</version>
 </dependency>
 ```
 
 If you are using [Apache Ivy](http://ant.apache.org/ivy/):
 
 ```xml
-<dependency org="org.pepstock" name="charba" rev="1.5"/>
+<dependency org="org.pepstock" name="charba" rev="1.7"/>
 ```
 
 If you are using [Gradle](https://gradle.org/):
 
 ```json
-compile group: 'org.pepstock', name: 'charba', version: '1.5'
+compile group: 'org.pepstock', name: 'charba', version: '1.7'
 ```
 
 To install in your GWT project, you must the following configuration into your GWT project module configuration:

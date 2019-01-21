@@ -4,9 +4,9 @@ Every **Charba** chart has got a common structure to define the chart configurat
 
 There 3 main sections:
 
-  1. **Type** which represents the chart type. See [Type](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/Type.java) enumeration, with all available chart types.
-  2. **Data** which represents the data which must be showed by the chart. See [Data](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/data/).
-  3. **Options** which represents a set of options to configure the chart. See [Options](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/options/).
+  1. **Type** which represents the chart type. See [Type](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/Type.java) enumeration, with all available chart types.
+  2. **Data** which represents the data which must be showed by the chart. See [Data](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/data/).
+  3. **Options** which represents a set of options to configure the chart. See [Options](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/options/).
   
 ## Usage
 
@@ -89,12 +89,12 @@ for (Dataset ds : datasets){
 chart.update();
 ```
 
-A `config` [object](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/UpdateConfiguration.java) can be provided with additional configuration for the update process. This is useful when `update` is manually called inside an event handler and some different animation is desired.
+A `config` [object](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/UpdateConfiguration.java) can be provided with additional configuration for the update process. This is useful when `update` is manually called inside an event handler and some different animation is desired.
 
 The following properties are supported:
 * **duration** (integer): Time for the animation of the redraw in milliseconds
 * **lazy** (boolean): If true, the animation can be interrupted by other animations
-* **easing** ([Easing](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/enums/Easing.java)): The animation easing function.
+* **easing** ([Easing](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/enums/Easing.java)): The animation easing function.
 
 Example:
 
@@ -175,11 +175,48 @@ String legend = chart.generateLegend();
 
 Looks for the dataset that matches the current index and returns that metadata. This returned data has all of the metadata that is used to construct the chart.
 
-The [metadata](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/items/DatasetMetaItem.java) will contain information about dataset depending on the chart type.
+The [metadata](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/items/DatasetMetaItem.java) will contain information about dataset depending on the chart type.
 
 ```java
 DatasetMetaItem meta = chart.getDatasetMeta(0);
 if (meta.isHidden()){
+	...
+	...
+}
+```
+
+### getDatasetAtEvent(event)
+
+Looks for the dataset that matches the position of the event and returns that metadata. This returned data has all of the metadata that is used to construct the chart.
+
+The [metadata](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/items/DatasetMetaItem.java) will contain information about dataset depending on the chart type.
+
+```java
+DatasetMetaItem meta = chart.getDatasetAtEvent(event);
+if (meta != null && meta.isHidden()){
+	...
+	...
+}
+```
+
+### isDatasetVisible(index)
+
+Looks for the dataset if it's visible or not, selected by index. It returns false if index of out of range or if the dataset is hidden.
+
+```java
+if (chart.isDatasetVisible(0)){
+	...
+	...
+}
+```
+
+### getVisibleDatasetCount()
+
+This methods returns the amount t of visible datasets on the chart. If chart is not initiated, it returns a [undefined value](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/items/UndefinedValues.java)
+
+```java
+int amount = chart.getVisibleDatasetCount();
+if (amount > 0){
 	...
 	...
 }

@@ -53,7 +53,7 @@ chart.getData().setDatasets(dataset1, dataset2);
 
 ```
 
-All cartesian axes could be created specifying the type (horizontal or vertical) at constructor level. See [CartesianAxisType](https://github.com/pepstock-org/Charba/blob/1.5/src/org/pepstock/charba/client/enums/CartesianAxisType.java) object which enumerates all possible values. 
+All cartesian axes could be created specifying the type (horizontal or vertical) at constructor level. See [CartesianAxisType](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/enums/CartesianAxisType.java) object which enumerates all possible values. 
 
 CartesianAxisType contains:
 
@@ -92,6 +92,8 @@ Table with options:
 | minRotation | int | 0 | Minimum rotation for tick labels. *Note: Only applicable to horizontal scales.*
 | mirror | boolean | false | Flips tick labels around axis, displaying the labels inside the chart instead of outside. *Note: Only applicable to vertical scales.*
 | padding | int | 10 | Padding between the tick label and the axis. When set on a vertical axis, this applies in the horizontal (X) direction. When set on a horizontal axis, this applies in the vertical (Y) direction.
+| precision | int | 0 | If defined and stepSize is not specified, the step size will be rounded to this many decimal places.
+
 
 ## ScaleLabel
 
