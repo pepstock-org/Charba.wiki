@@ -173,7 +173,7 @@ try {
 
 The best practice, extending existing chart, is to call `super.draw(jsThis, chart, ease);` (or whatever other method) in order that the parent chart can do own work.
 
-Then you can extends teh cahrt with our chart type, as following:
+Then you can extends the chart with our chart type, as following:
 
 ```java
 public class LineMyChart extends LineChart {

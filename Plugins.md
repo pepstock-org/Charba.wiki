@@ -1,6 +1,6 @@
 # Plugins
 
-Plugins are the most efficient way to customize or change the default behavior of a chart. Leveraging on [Chart.JS](http://www.chartjs.org/) implementation, **Charba** provides teh features to set a plugin both at global and at chart level (inline plugin).
+Plugins are the most efficient way to customize or change the default behavior of a chart. Leveraging on [Chart.JS](http://www.chartjs.org/) implementation, **Charba** provides the features to set a plugin both at global and at chart level (inline plugin).
 
 A plugin must implement the [Plugin](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/Plugin.java) interface:
 
