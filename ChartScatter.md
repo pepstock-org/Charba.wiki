@@ -6,38 +6,40 @@ Scatter charts are based on basic line charts with the x axis changed to a linea
 
 ## Dataset
 
-The scatter chart allows a number of properties to be specified for each [scatter dataset](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/ScatterDataset.java). These are used to set display properties for a specific dataset. For example, the colour of a line is generally set this way.
+The scatter chart allows a number of properties to be specified for each [scatter dataset](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/ScatterDataset.java). These are used to set display properties for a specific dataset. For example, the color of a line is generally set this way.
 
 The following are the attributes that you can set:
 
 | Name | Type | Description
 | ---- | ---- | -----------
-| backgroundColor | String | The fill color under the line.
-| borderCapStyle | CapStyle | Cap style of the line. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineCap)
-| borderColor | String | The color of the line.
+| backgroundColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | The fill color under the line.
+| borderCapStyle | [org.pepstock.charba.client.enums.CapStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/CapStyle.java) | Cap style of the line. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineCap)
+| borderColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | The color of the line.
 | borderDash | int[] | Length and spacing of dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash)
 | borderDashOffset | int | Offset for line dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)
-| borderJoinStyle | JoinStyle | Line joint style. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin) 
+| borderJoinStyle | [org.pepstock.charba.client.enums.JoinStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/JoinStyle.java) | Line joint style. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin) 
 | borderWidth | int | The width of the line in pixels.
 | cubicInterpolationMode | String | Algorithm used to interpolate a smooth curve from the discrete data points.
-| fill | Fill | How to fill the area under the line. 
+| fill | [org.pepstock.charba.client.enums.Fill](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Fill.java) | How to fill the area under the line. 
+| hidden | boolean | if the dataset will appear or not.
 | label | String | The label for the dataset which appears in the legend and tooltips. 
 | lineTension | double | Bezier curve tension of the line. Set to 0 to draw straightlines. This option is ignored if monotone cubic interpolation is used.
-| pointBackgroundColor | String[] | The fill color for points.
-| pointBorderColor | String[] |  The border color for points.
+| pointBackgroundColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The fill color for points.
+| pointBorderColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] |  The border color for points.
 | pointBorderWidth | int[] | The width of the point border in pixels.
 | pointHitRadius | double[] | The pixel size of the non-displayed point that reacts to mouse events.
-| pointHoverBackgroundColor | String[] | Point background color when hovered.
-| pointHoverBorderColor | String[] | Point border color when hovered.
+| pointHoverBackgroundColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | Point background color when hovered.
+| pointHoverBorderColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | Point border color when hovered.
 | pointHoverBorderWidth | int[] | Border width of point when hovered. 
 | pointHoverRadius | double[] | The radius of the point when hovered.
 | pointRadius | double[] | The radius of the point shape. If set to 0, the point is not rendered.
-| pointStyle | PointStyle[] | Style of the point.  
+| pointStyle | [org.pepstock.charba.client.enums.PointStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/PointStyle.java)[] | Style of the point.  
+| pointRotation | double[] | the rotation of the point in degrees.
 | showLines | boolean | If false, the line is not drawn for this dataset. 
 | spanGaps | boolean | If true, lines will be drawn between points with no or null data. If false, points with `NaN` data will create a break in the line
-| steppedLine | SteppedLine | If the line is shown as a stepped line.
-| xAxisID | String | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis
-| yAxisID | String | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis.
+| steppedLine | [org.pepstock.charba.client.enums.SteppedLine](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/SteppedLine.java) | If the line is shown as a stepped line.
+| xAxisID | String | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis. See [Scales](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/options/Scales.java#L39) object.
+| yAxisID | String | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis. See [Scales](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/options/Scales.java#L44) object.
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
@@ -81,7 +83,7 @@ ScatterChart chart = new ScatterChart();
 ScatterOptions options = chart.getOptions();
 ```
 
-The following are the attributes that you can set:
+The following are the attributes that you can set, on top of [common options](General) and [common elements](Configuration) for all charts:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------

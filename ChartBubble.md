@@ -6,18 +6,19 @@ A bubble chart is used to display three dimensions of data at the same time. The
 
 ## Dataset
 
-The bubble chart allows a number of properties to be specified for each [bubble dataset](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/BubbleDataset.java). These are used to set display properties for a specific dataset. For example, the colour of the bubbles is generally set this way.
+The bubble chart allows a number of properties to be specified for each [bubble dataset](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/BubbleDataset.java). These are used to set display properties for a specific dataset. For example, the color of the bubbles is generally set this way.
 
 The following are the attributes that you can set:
 
 | Name | Type | Description
 | ---- | ---- | -----------
-| backgroundColor | String[] | bubble background color 
-| borderColor | String[] | bubble border color 
+| backgroundColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | bubble background color 
+| borderColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | bubble border color 
 | borderWidth | int[] | bubble border width (in pixels)
+| hidden | boolean | if the dataset will appear or not.
 | hitRadius | double[] | bubble additional radius for hit detection (in pixels)
-| hoverBackgroundColor | String[] | bubble background color when hovered
-| hoverBorderColor | String[] | bubble border color hovered
+| hoverBackgroundColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | bubble background color when hovered
+| hoverBorderColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | bubble border color hovered
 | hoverBorderWidth | int[] | bubble border width when hovered (in pixels) 
 | hoverRadius | double[] | bubble additional radius when hovered (in pixels)
 | label | String | The label for the dataset which appears in the legend and tooltips.  

@@ -14,16 +14,21 @@ The following properties are common to all axes provided by Chart.js
 | ---- | ---- | ------- | -----------
 | display | boolean | true | If set to `false` the axis is hidden from view. Overrides *gridLines.display*, *scaleLabel.display*, and *ticks.display*.
 | weight | int | 0 | The weight used to sort the axis. Higher weights are further away from the chart area.
-| type | AxisType | AxisType.linear | Type of scale being employed. See available [axis types](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/AxisType.java).
+| type | [org.pepstock.charba.client.enums.AxisType](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/AxisType.java) | AxisType.linear | Type of scale being employed. 
 
 ## Callbacks
 
-There are a number of config callbacks that can be used to change parameters in the scale at different points in the update process.
+There are a number of configuration callbacks that can be used to change parameters in the scale at different points in the update process.
+
+All callbacks interfaces are passing 2 parameters:
+
+  * [Axis](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/configuration/Axis.java) instance
+  * [Axis item](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/items/AxisItem.java) object with all details about axis.
 
 To add a callback, see the following example:
 
 ```java
-axis.setUpdateCallback(new AxisUpdateCallback() {
+axis.setAxisUpdateCallback(new AxisUpdateCallback() {
 
 	// methods implementation
 
@@ -40,22 +45,18 @@ public interface AxisBuildTicksCallback {
 	/**
 	 * Callback that runs before ticks are created.
 	 * 
-	 * @param chart chart instance
+	 * @param axis axis instance where this callback as been defined
 	 * @param item axis item instance
-	 * @see org.pepstock.charba.client.AbstractChart
-	 * @see org.pepstock.charba.client.items.AxisItem
 	 */
-	void onBeforeBuildTicks(AbstractChart<?, ?> chart, AxisItem item);
+	void onBeforeBuildTicks(Axis axis, AxisItem item);
 
 	/**
 	 * Callback that runs after ticks are created. Useful for filtering ticks.
 	 * 
-	 * @param chart chart instance
+	 * @param axis axis instance where this callback as been defined
 	 * @param item axis item instance
-	 * @see org.pepstock.charba.client.AbstractChart
-	 * @see org.pepstock.charba.client.items.AxisItem
 	 */
-	void onAfterBuildTicks(AbstractChart<?, ?> chart, AxisItem item);
+	void onAfterBuildTicks(Axis axis, AxisItem item);
 
 }
 ```
@@ -70,22 +71,18 @@ public interface AxisCalculateTickRotationCallback {
 	/**
 	 * Callback that runs before tick rotation is determined.
 	 * 
-	 * @param chart chart instance
+	 * @param axis axis instance where this callback as been defined
 	 * @param item axis item instance
-	 * @see org.pepstock.charba.client.AbstractChart
-	 * @see org.pepstock.charba.client.items.AxisItem
 	 */
-	void onBeforeCalculateTickRotation(AbstractChart<?, ?> chart, AxisItem item);
+	void onBeforeCalculateTickRotation(Axis axis, AxisItem item);
 
 	/**
 	 * Callback that runs after tick rotation is determined.
 	 * 
-	 * @param chart chart instance
+	 * @param axis axis instance where this callback as been defined
 	 * @param item axis item instance
-	 * @see org.pepstock.charba.client.AbstractChart
-	 * @see org.pepstock.charba.client.items.AxisItem
 	 */
-	void onAfterCalculateTickRotation(AbstractChart<?, ?> chart, AxisItem item);
+	void onAfterCalculateTickRotation(Axis axis, AxisItem item);
 
 }
 ```
@@ -100,23 +97,18 @@ public interface AxisDataLimitsCallback {
 	/**
 	 * Callback that runs before data limits are determined.
 	 * 
-	 * @param chart chart instance
+	 * @param axis axis instance where this callback as been defined
 	 * @param item axis item instance
-	 * @see org.pepstock.charba.client.AbstractChart
-	 * @see org.pepstock.charba.client.items.AxisItem
 	 */
-	void onBeforeDataLimits(AbstractChart<?, ?> chart, AxisItem item);
+	void onBeforeDataLimits(Axis axis, AxisItem item);
 
 	/**
 	 * Callback that runs after data limits are determined.
 	 * 
-	 * @param chart chart instance
+	 * @param axis axis instance where this callback as been defined
 	 * @param item axis item instance
-	 * @see org.pepstock.charba.client.AbstractChart
-	 * @see org.pepstock.charba.client.items.AxisItem
 	 */
-	void onAfterDataLimits(AbstractChart<?, ?> chart, AxisItem item);
-
+	void onAfterDataLimits(Axis axis, AxisItem item);
 }
 ```
 
@@ -130,22 +122,18 @@ public interface AxisDimensionsCallback {
 	/**
 	 * Callback that runs before dimensions are set.
 	 * 
-	 * @param chart chart instance
-	 * @param item axis item instance instance
-	 * @see org.pepstock.charba.client.AbstractChart
-	 * @see org.pepstock.charba.client.items.AxisItem
+	 * @param axis axis instance where this callback as been defined
+	 * @param item axis item instance
 	 */
-	void onBeforeSetDimensions(AbstractChart<?, ?> chart, AxisItem item);
+	void onBeforeSetDimensions(Axis axis, AxisItem item);
 
 	/**
 	 * Callback that runs after dimensions are set.
 	 * 
-	 * @param chart chart instance
-	 * @param item axis item instance instance
-	 * @see org.pepstock.charba.client.AbstractChart
-	 * @see org.pepstock.charba.client.items.AxisItem
+	 * @param axis axis instance where this callback as been defined
+	 * @param item axis item instance
 	 */
-	void onAfterSetDimensions(AbstractChart<?, ?> chart, AxisItem item);
+	void onAfterSetDimensions(Axis axis, AxisItem item);
 
 }
 ```
@@ -160,22 +148,18 @@ public interface AxisFitCallback {
 	/**
 	 * Callback that runs before the scale fits to the canvas.
 	 * 
-	 * @param chart chart instance
-	 * @param item axis item instance instance
-	 * @see org.pepstock.charba.client.AbstractChart
-	 * @see org.pepstock.charba.client.items.AxisItem
+	 * @param axis axis instance where this callback as been defined
+	 * @param item axis item instance
 	 */
-	void onBeforeFit(AbstractChart<?, ?> chart, AxisItem item);
+	void onBeforeFit(Axis axis, AxisItem item);
 
 	/**
 	 * Callback that runs after the scale fits to the canvas.
 	 * 
-	 * @param chart chart instance
-	 * @param item axis item instance instance
-	 * @see org.pepstock.charba.client.AbstractChart
-	 * @see org.pepstock.charba.client.items.AxisItem
+	 * @param axis axis instance where this callback as been defined
+	 * @param item axis item instance
 	 */
-	void onAfterFit(AbstractChart<?, ?> chart, AxisItem item);
+	void onAfterFit(Axis axis, AxisItem item);
 
 }
 ```
@@ -190,22 +174,18 @@ public interface AxisTickToLabelConversionCallback {
 	/**
 	 * Callback that runs before ticks are converted into strings.
 	 * 
-	 * @param chart chart instance
+	 * @param axis axis instance where this callback as been defined
 	 * @param item axis item instance
-	 * @see org.pepstock.charba.client.AbstractChart
-	 * @see org.pepstock.charba.client.items.AxisItem
 	 */
-	void onBeforeTickToLabelConversion(AbstractChart<?, ?> chart, AxisItem item);
+	void onBeforeTickToLabelConversion(Axis axis, AxisItem item);
 
 	/**
 	 * Callback that runs after ticks are converted into strings.
 	 * 
-	 * @param chart chart instance
+	 * @param axis axis instance where this callback as been defined
 	 * @param item axis item instance
-	 * @see org.pepstock.charba.client.AbstractChart
-	 * @see org.pepstock.charba.client.items.AxisItem
 	 */
-	void onAfterTickToLabelConversion(AbstractChart<?, ?> chart, AxisItem item);
+	void onAfterTickToLabelConversion(Axis axis, AxisItem item);
 
 }
 ```
@@ -220,39 +200,31 @@ public interface AxisUpdateCallback {
 	/**
 	 * Callback called before the update process starts.
 	 * 
-	 * @param chart chart instance
+	 * @param axis axis instance where this callback as been defined
 	 * @param item axis item instance
-	 * @see org.pepstock.charba.client.AbstractChart
-	 * @see org.pepstock.charba.client.items.AxisItem
 	 */
-	void onBeforeUpdate(AbstractChart<?, ?> chart, AxisItem item);
+	void onBeforeUpdate(Axis axis, AxisItem item);
 
 	/**
 	 * Callback that runs at the end of the update process.
 	 * 
-	 * @param chart chart instance
+	 * @param axis axis instance where this callback as been defined
 	 * @param item axis item instance
-	 * @see org.pepstock.charba.client.AbstractChart
-	 * @see org.pepstock.charba.client.items.AxisItem
 	 */
-	void onAfterUpdate(AbstractChart<?, ?> chart, AxisItem item);
+	void onAfterUpdate(Axis axis, AxisItem item);
 
 }
 ```
 
 ## GridLines
 
-It defines options for the grid lines that run perpendicular to the axis. All axes are providing the capability to set and get the options, by the **set** and **get** methods of options, both at chart and global level, as following:
+It defines options for the grid lines that run perpendicular to the axis. All axes are providing the capability to set and get the options, by the **set** and **get** methods of options as following:
 
 ```java
 
-// chart
 CartesianLinearAxis axis = new CartesianLinearAxis(chart);
 axis.getGridLines().setLineWidth(5);
 axis.getGridLines().getLineWidth();
-// global
-Defaults.getScale().getGridLines().setLineWidth(5);
-Defaults.getScale().getGridLines().getLineWidth();
 
 ```
 
@@ -260,8 +232,8 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| display | Boolean | true | If false, do not display grid lines for this axis.
-| color | String[] | rgba(0,0,0,0.1) | The color of the grid lines. If specified as an array, the first color applies to the first grid line, the second to the second grid line and so on.
+| display | boolean | true | If false, do not display grid lines for this axis.
+| color | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | rgba(0,0,0,0.1) | The color of the grid lines. If specified as an array, the first color applies to the first grid line, the second to the second grid line and so on.
 | borderDash | int[] | [] | Length and spacing of dashes on grid lines.
 | borderDashOffset | int | 0 | Offset for line dashes.
 | lineWidth | int[] | 1 | Stroke width of grid lines.
@@ -270,26 +242,21 @@ Table with options:
 | drawTicks | boolean | true | If true, draw lines beside the ticks in the axis area beside the chart.
 | tickMarkLength | int | 10 | Length in pixels that the grid lines will draw into the axis area.
 | zeroLineWidth | int | 1 | Stroke width of the grid line for the first index (index 0).
-| zeroLineColor | String | rgba(0,0,0,0.25) | Stroke color of the grid line for the first index (index 0).
+| zeroLineColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.25) | Stroke color of the grid line for the first index (index 0).
 | zeroLineBorderDash | int[] | [] | Length and spacing of dashes of the grid line for the first index (index 0).
 | zeroLineBorderDashOffset | int | 0 | Offset for line dashes of the grid line for the first index (index 0).
 | offsetGridLines | boolean | false | If true, grid lines will be shifted to be between labels. This is set to true in the bar chart by default.
 | circular | boolean | false |If true, grid lines are circular (on radar chart only)
 
-
 ## Ticks
 
-All ticks generated by axes can be configured. All axes are providing the capability to set and get the options, by the **set** and **get** methods of options, both at chart and global level, as following:
+All ticks generated by axes can be configured. All axes are providing the capability to set and get the options, by the **set** and **get** methods of options as following:
 
 ```java
 
-// chart
 CartesianLinearAxis axis = new CartesianLinearAxis(chart);
 axis.getTicks().setReverse(true);
 axis.getTicks().isReverse();
-// global
-Defaults.getScale().getTicks().setReverse(true);
-Defaults.getScale().getTicks().isReverse();
 
 ```
 
@@ -298,10 +265,10 @@ Table with options:
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | display | boolean | true | If true, show tick marks
-| fontColor | String | #666 | Font color for tick labels.
+| fontColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | #666 | Font color for tick labels.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
-| fontStyle | FontStyle | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
+| fontStyle | [org.pepstock.charba.client.enums.FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 | reverse | boolean | false | Reverses order of tick labels.
 
 The further customization of ticks, a callback and other 2 ticks objects are provided.
@@ -319,34 +286,18 @@ axis.getTicks().setCallback(new TickCallback() {
 	/**
 	 * Changes the tick marks to include information about the data type.
 	 * 
-	 * @param chart chart instance
-	 * @param item tick item to be changed
+	 * @param axis axis instance where this callback as been defined
+	 * @param value value of tick
+	 * @param index index of tick
+	 * @param values list of all tick values
 	 * @return the tick to apply or if the callback returns <code>null</code> the associated grid line will be hidden.
-	 * @see org.pepstock.charba.client.AbstractChart
-	 * @see org.pepstock.charba.client.items.TickItem
 	 */
-	public String onCallback(AbstractChart<?, ?> chart, TickItem item){
+	public String onCallback(Axis axis, double value, int index, List<Double> values){
 		// add $
-		return "$" + item.getValue();
+		return "$" + value;
 	}
 			
 });
-
-```
-
-The callback receives an instance of [TickItem](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/items/TickItem.java) with basic information about the tick to shown.
-
-#### NoSelectedDatasetTicksCallback implementation
-
-Charba is provising common implementation for tick callback to format the number of ticks in case of all datasets are hidden, to avoid the annoying standard format of double.
-
-The class is named [NoSelectedDatasetTicksCallback](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/callbacks/impl/NoSelectedDatasetTicksCallback.java) into package `org.pepstock.charba.client.callbacks.impl`.
-
-To set the callback, you can set an instance to the axis options, as following:
-
-```java
-
-axis.getTicks().setCallback(new NoSelectedDatasetTicksCallback());
 
 ```
 
@@ -366,10 +317,10 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| fontColor | IsColor | #666 | Font color for tick labels.
+| fontColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | #666 | Font color for tick labels.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
-| fontStyle | FontStyle | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
+| fontStyle | [org.pepstock.charba.client.enums.FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 
 The minor tick can contain a specific callback for customization, see [here](#callback).
 
@@ -389,10 +340,10 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| fontColor | IsColor | #666 | Font color for tick labels.
+| fontColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | #666 | Font color for tick labels.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
-| fontStyle | FontStyle | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
+| fontStyle | [org.pepstock.charba.client.enums.FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 
 The major tick can contain a specific callback for customization, see [here](#callback).
 

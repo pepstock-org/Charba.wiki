@@ -8,20 +8,20 @@ They are excellent at showing the relational proportions between data.
 
 ## Dataset
 
-The doughnut chart allows a number of properties to be specified for each [doughnut dataset](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/DoughnutDataset.java). These are used to set display properties for a specific dataset. For example, the colour of a the dataset's arc are generally set this way.
+The doughnut chart allows a number of properties to be specified for each [doughnut dataset](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/DoughnutDataset.java). These are used to set display properties for a specific dataset. For example, the color of a the dataset's arc are generally set this way.
 
 The following are the attributes that you can set:
 
 | Name | Type | Description
 | ---- | ---- | -----------
-| backgroundColor | String[] | The fill color of the arcs in the dataset.
-| borderColor | String[] | The border color of the arcs in the dataset. 
+| backgroundColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The fill color of the arcs in the dataset.
+| borderColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The border color of the arcs in the dataset. 
 | borderWidth | int[] | The border width of the arcs in the dataset.
-| hoverBackgroundColor | String[] | The fill colour of the arcs when hovered. 
-| hoverBorderColor | String[] | The stroke colour of the arcs when hovered.
+| hidden | boolean | if the dataset will appear or not.
+| hoverBackgroundColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The fill color of the arcs when hovered. 
+| hoverBorderColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The stroke color of the arcs when hovered.
 | hoverBorderWidth | int[] | The stroke width of the arcs when hovered.
 | label | String | The label for the dataset which appears in the legend and tooltips. 
-
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
@@ -71,7 +71,7 @@ DoughnutChart chart = new DoughnutChart();
 DoughnutOptions options = chart.getOptions();
 ```
 
-The following are the attributes that you can set:
+The following are the attributes that you can set, on top of [common options](General) and [common elements](Configuration) for all charts:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------

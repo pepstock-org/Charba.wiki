@@ -3,7 +3,7 @@ Every **Charba** chart has got a common structure to define the chart configurat
 There 3 main sections:
 
   1. **Type** which represents the chart type. See [Type](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/Type.java) and [ChartType](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/ChartType.java) enumeration, with all available chart types out of the box. By controllers, you can create own charts and different types.
-  2. **Data** which represents the data which must be showed by the chart. See [Data](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/).
+  2. **Data** which represents the data which must be showed by the chart. This part contains the [datasets](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/Dataset.java) with data and configuration how data should be showed. See [Data](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/).
   3. **Options** which represents a set of options to configure the chart. See [Options](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/configuration/).
   
 ## Usage

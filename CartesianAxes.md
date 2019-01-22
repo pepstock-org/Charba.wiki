@@ -20,7 +20,7 @@ Table with options:
 | -----| ---- | --------| -----------
 | id | String | null | The ID is used to link datasets and scale axes together.
 | offset | boolean | false | If true, extra space is added to the both edges and the axis is scaled to fit into the chart area. This is set to `true` in the bar chart by default.
-| position | Position | default | Position of the axis in the chart.
+| position | [org.pepstock.charba.client.enums.Position](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Position.java) | Position.top | Position of the axis in the chart.
 | stacked | boolean | false | if the axis are stacked or not.
 
 ## Axis ID
@@ -70,10 +70,10 @@ Every cartesian axis has got own default type, as following:
 
 | Type | Default Orientation
 | -----| -------------------
-| linear| CartesianAxisType.y
-| logarithmic| CartesianAxisType.y
-| category| CartesianAxisType.x
-| time| CartesianAxisType.x  
+| linear | CartesianAxisType.y
+| logarithmic | CartesianAxisType.y
+| category | CartesianAxisType.x
+| time | CartesianAxisType.x  
 
 ## Tick Configuration
 
@@ -101,17 +101,13 @@ When creating a chart, you want to tell the viewer what data they are viewing. T
 
 Cartesian axis defines options for the scale title. Note that this only applies to cartesian axes. 
 
-All cartesian axes are providing the capability to set and get the options, by the **set** and **get** methods of options, both at chart and global level, as following:
+All cartesian axes are providing the capability to set and get the options, by the **set** and **get** methods of options as following:
 
 ```java
 
-// chart
 CartesianLinearAxis axis = new CartesianLinearAxis(chart);
 axis.getScaleLabel().setFontSize(16);
 axis.getScaleLabel().getFontSize();
-// global
-Defaults.getScale().getScaleLabel().setFontSize(16);
-Defaults.getScale().getScaleLabel().getFontSize();
 
 ```
 
@@ -122,9 +118,29 @@ Table with options:
 | display | boolean | false | If true, display the axis title.
 | labelString | String | "" | The text for the title. 
 | lineHeight | double | 1.2 | Height of an individual line of text.
-| fontColor | String | #666 | Font color for scale title.
+| fontColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | #666 | Font color for scale title.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the scale title, follows CSS font-family options.
 | fontSize | int | 12 | Font size for scale title.
-| fontStyle | FontStyle | FontStyle.normal | Font style for the scale title, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
-| padding | Padding | 4 | Padding to apply around scale labels. Only top and bottom are implemented.
+| fontStyle | [org.pepstock.charba.client.enums.FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style for the scale title, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 
+### Padding
+
+Padding to apply around scale labels. Only `top` and `bottom` are implemented.
+
+The [Padding](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/configuration/CartesianPadding.java) configuration is nested below the scale configuration using 
+
+```java
+
+CartesianLinearAxis axis = new CartesianLinearAxis(chart);
+axis.getScaleLabel().getPadding().setTop(10);
+
+```
+
+The following are the attributes that you can set:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| bottom | int | 4 | the padding bottom in pixel.
+| left | int | 4 | the padding left in pixel.
+| right | int | 4 | the padding right in pixel.
+| top | int | 4 | the padding top in pixel.	

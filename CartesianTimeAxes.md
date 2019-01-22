@@ -37,7 +37,7 @@ chart.getData().setDatasets(dataset);
 
 The following options are provided by the time axis. You may also set options provided by the [common cartesian axis](CartesianAxes).
 
-The time axes are providing the capability to set and get the options, by the **set** and **get** methods of options, only at chart level, as following:
+The time axes are providing the capability to set and get the options, by the **set** and **get** methods of options as following:
 
 ```java
 
@@ -50,8 +50,8 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| distribution | ScaleDistribution | ScaleDistribution.linear | How data is plotted. 
-| bounds | ScaleBounds | ScaleBounds.data | Determines the scale bounds. 
+| distribution | [org.pepstock.charba.client.enums.ScaleDistribution](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/ScaleDistribution.java) | ScaleDistribution.linear | How data is plotted. 
+| bounds | [org.pepstock.charba.client.enums.ScaleBounds](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/ScaleBounds.java) | ScaleBounds.data | Determines the scale bounds. 
 
 The `distribution` [object](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/ScaleDistribution.java) controls the data distribution along the scale:
 
@@ -66,7 +66,7 @@ The `bounds` [object](https://github.com/pepstock-org/Charba/tree/jsinterop/src/
 
 ## Time 
 
-The time axis provides a [Time](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/options/scales/Time.java) object to configure how times must be managed on axis. It provides the **set** and **get** methods ad following:
+The time axis provides a [Time](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/configuration/Time.java) object to configure how times must be managed on axis. It provides the **set** and **get** methods ad following:
 
 ```java
 
@@ -82,14 +82,15 @@ Table with options:
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | isoWeekday | boolean | false | If true and the unit is set to 'week', then the first day of the week will be Monday. Otherwise, it will be Sunday.
-| max | Date | null | If defined, this will override the data maximum
-| min | Date | null | If defined, this will override the data minimum
+| max | java.util.Date | null | If defined, this will override the data maximum
+| min | java.util.Date | null | If defined, this will override the data minimum
 | parser | String | null | interpreted as a custom format to be used to parse the date.
-| round | TimeUnit | null | If defined, dates will be rounded to the start of this unit.
+| round | [org.pepstock.charba.client.enums.TimeUnit](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TimeUnit.java) | null | If defined, dates will be rounded to the start of this unit.
 | tooltipFormat | String | null | Format string to use for the tooltip.
-| unit | TimeUnit | null | If defined, will force the unit to be a certain type.
+| unit | [org.pepstock.charba.client.enums.TimeUnit](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TimeUnit.java) | null | If defined, will force the unit to be a certain type.
 | stepSize | int | 1 | The number of units between grid lines.
-| minUnit | TimeUnit | TimeUnit.millisecond | The minimum display format to be used for a time unit.
+| minUnit | [org.pepstock.charba.client.enums.TimeUnit](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TimeUnit.java) | TimeUnit.millisecond | The minimum display format to be used for a time unit.
+
 
 
 The following time measurements are supported and are mapped into [TimeUnit](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TimeUnit.java) enumeration, to force a certain unit:
@@ -105,9 +106,9 @@ The following time measurements are supported and are mapped into [TimeUnit](htt
  * year
 
 
-The [Time](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/options/scales/Time.java) object is also providing another object to set the display formats, based on [TimeUnit](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TimeUnit.java). 
+The [Time](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/configuration/Time.java) object is also providing another object to set the display formats, based on [TimeUnit](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TimeUnit.java). 
 
-The [DisplayFormats]() can be used as following:
+The [DisplayFormats](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/configuration/DisplayFormats.java) can be used as following:
 
 ```java
 
@@ -162,7 +163,7 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| source | TickSource | TickSource.auto | How ticks are generated
+| source | [org.pepstock.charba.client.enums.TickSource](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TickSource.java) | TickSource.auto | How ticks are generated on axis time
 
 The `source` [object](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TickSource.java) controls the ticks generation
 
