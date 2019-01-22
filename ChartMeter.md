@@ -1,21 +1,26 @@
 # Meter chart
 
+A METER chart is **Charba** extension of [Chart.JS](http://www.chartjs.org/) doughnut chart, by a [controller](Controllers) implementation.
+
 A meter charts are divided into 2 segments, the arc of each segment shows the proportional value of data.
 
 [[images/meter.png|align=center]]
 
 This chart doesn't allow any legend, hover, layout and tooltips components.
 
+All elements for meter chart are in [org.pepstock.charba.client.impl.charts](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/impl/charts/) package.
+
 ## Dataset
 
-The meter chart allows a number of properties to be specified for the [meter dataset](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/MeterDataset.java). A meter chart can have ONLY 1 dataset.
+The meter chart allows a number of properties to be specified for the [meter dataset](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/impl/charts/MeterDataset.java). 
+
+A meter chart can have ONLY 1 dataset.
 
 The following are the attributes that you can set:
 
 | Name | Type | Description
 | ---- | ---- | -----------
-| backgroundColor | String[] | The fill color of the arcs in the dataset. It could accept maximum 2 values, the first one for value and the other for empty part.
-
+| backgroundColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The fill color of the arcs in the dataset. It could accept maximum 2 values, the first one for value and the other for empty part.
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor, passing the maximum value of chart.
 
@@ -54,9 +59,10 @@ The following are the attributes that you can set:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
+| animatedDisplay | boolean | false | if the display will be shown based on the animation of chart.
 | cutoutPercentage | double | 90 | ALWAYS 90. 
-| display | MeterDisplay | MeterDisplay.value | Determines which information must be displayed into meter chart.
-| displayFontColor | String | rgba(128, 128, 128) | Color of font color 
+| display | [org.pepstock.charba.client.impl.charts.MeterDisplay]((https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/impl/charts/MeterDisplay.java)) | MeterDisplay.value | Determines which information must be displayed into meter chart.
+| displayFontColor | [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(128, 128, 128) | Color of font color 
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | font family of label 
-| fontStyle | FontStyle | FontStyle.normal |  font style of label
+| fontStyle | [org.pepstock.charba.client.enums.FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java)  | FontStyle.normal |  font style of label
 | format | String | ##0 |  format to apply to the value.

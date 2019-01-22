@@ -49,8 +49,6 @@
      * [Scatter](ChartScatter)
      * [Stacked Area](ChartStackedArea)
      * [Stacked Bar](ChartStackedBar)
-     * [Meter](ChartMeter)
-     * [Gauge](ChartGauge)
   * [Axes](Axes)
       * [Cartesian axes](CartesianAxes)
         * [Category axes](CartesianCategoryAxes)
@@ -61,3 +59,9 @@
         * [Linear axes](RadialAxes)
   * [Plugins](Plugins)
   * [Controllers](Controllers)
+  * Implementation
+     * Charts
+       * [Meter](ChartMeter)
+       * [Gauge](ChartGauge)
+     * Plugins
+     * Callbacks  
