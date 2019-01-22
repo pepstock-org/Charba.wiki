@@ -290,7 +290,7 @@ axis.getTicks().setCallback(new TickCallback() {
 	 * @param value value of tick
 	 * @param index index of tick
 	 * @param values list of all tick values
-	 * @return the tick to apply or if the callback returns <code>null</code> the associated grid line will be hidden.
+	 * @return the tick to apply or if the callback returns null the associated grid line will be hidden.
 	 */
 	public String onCallback(Axis axis, double value, int index, List<Double> values){
 		// add $

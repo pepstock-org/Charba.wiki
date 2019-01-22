@@ -8,7 +8,7 @@ A controller must implement the [Controller](https://github.com/pepstock-org/Cha
 public interface Controller {
 
 	/**
-	 * Controller must define a unique id in order to be configurable.<br>
+	 * Controller must define a unique id in order to be configurable.
 	 * Returns the controller id.
 	 * 
 	 * @return the controller id.
@@ -16,10 +16,10 @@ public interface Controller {
 	Type getType();
 	
 	/**
-	 * Controller must define the extended chart to use.<br>
-	 * If the controller does not extend any existing chart, returns <code>null</code>
+	 * Controller must define the extended chart to use.
+	 * If the controller does not extend any existing chart, returns null
 	 * 
-	 * @return chart type extended by controller. <code>null</code> if the controller does not extend any chart.
+	 * @return chart type extended by controller. null if the controller does not extend any chart.
 	 */
 	ChartType getChartType();
 

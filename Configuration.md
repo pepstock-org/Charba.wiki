@@ -441,10 +441,10 @@ This callback must implement the following interface:
 
 ```java
 /**
- * The tooltip label configuration is nested below the tooltip configuration using the callbacks key.<br>
- * The tooltip has the following callbacks for providing text.<br>
+ * The tooltip label configuration is nested below the tooltip configuration using the callbacks key.
+ * The tooltip has the following callbacks for providing text.
  * All functions must return either a string or an array of strings. Arrays of strings are treated as multiple lines of
- * text.<br>
+ * text.
  * This interface takes care about labels to apply to the title.
  */
 public interface TooltipTitleCallback {
@@ -499,10 +499,10 @@ This callback must implement the following interface:
 
 ```java
 /**
- * The tooltip label configuration is nested below the tooltip configuration using the callbacks key.<br>
- * The tooltip has the following callbacks for providing text.<br>
+ * The tooltip label configuration is nested below the tooltip configuration using the callbacks key.
+ * The tooltip has the following callbacks for providing text.
  * All functions must return either a string or an array of strings. Arrays of strings are treated as multiple lines of
- * text.<br>
+ * text.
  * This interface takes care about labels to apply to the body.
  */
 public interface TooltipBodyCallback {
@@ -546,10 +546,10 @@ This callback must implement the following interface:
 
 ```java
 /**
- * The tooltip label configuration is nested below the tooltip configuration using the callbacks key.<br>
- * The tooltip has the following callbacks for providing text.<br>
+ * The tooltip label configuration is nested below the tooltip configuration using the callbacks key.
+ * The tooltip has the following callbacks for providing text.
  * All functions must return either a string or an array of strings. Arrays of strings are treated as multiple lines of
- * text.<br>
+ * text.
  * This interface takes care about labels to apply to the footer.
  */
 public interface TooltipFooterCallback {
