@@ -64,4 +64,7 @@
        * [Meter](ChartMeter)
        * [Gauge](ChartGauge)
      * Plugins
+       * [Chart background color](PluginBackgroundColor)
+       * [Chart cursor](PluginPointer)
+       * [Datasets items selector](PluginDatasetsItemsSelector)
      * Callbacks  
