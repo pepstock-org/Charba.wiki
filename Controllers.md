@@ -2,7 +2,7 @@
 
 Controllers are able to extend existing chart types or creating new onex implementing a specific interface. Leveraging on [Chart.JS](http://www.chartjs.org/) implementation, **Charba** provides the features to set a controller.
 
-A controller must implement the [Controller](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/Controller.java) interface:
+A controller must implement the [Controller](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/Controller.java) interface:
 
 ```java
 public interface Controller {
@@ -88,7 +88,7 @@ public interface Controller {
 }
 ```
 
-The easy way to implement a controller is to extends the [AbstractController](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/controllers/AbstractController.java) class and implement `getType` and `getChartType` methods and then extends only the methods you want to implement.
+The easy way to implement a controller is to extends the [AbstractController](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/controllers/AbstractController.java) class and implement `getType` and `getChartType` methods and then extends only the methods you want to implement.
 
 `getType` returns the chart type that you want to create, `getChartType` is the chart type of existing one that you wnat to extend. In case you are creating a chart from scratch, `getChartType` should return null. 
 

@@ -4,7 +4,7 @@ Stacked bar charts can be configured like bar charts and changes the settings on
 
 ## Dataset
 
-The stacked bar chart allows a number of properties to be specified for each [stacked bar dataset](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/data/StackedBarDataset.java). These are used to set display properties for a specific dataset. For example, the colour of the bars is generally set this way.
+The stacked bar chart allows a number of properties to be specified for each [stacked bar dataset](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/StackedBarDataset.java). These are used to set display properties for a specific dataset. For example, the colour of the bars is generally set this way.
 
 The following are the attributes that you can set:
 

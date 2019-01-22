@@ -2,7 +2,7 @@
 
 Plugins are the most efficient way to customize or change the default behavior of a chart. Leveraging on [Chart.JS](http://www.chartjs.org/) implementation, **Charba** provides the features to set a plugin both at global and at chart level (inline plugin).
 
-A plugin must implement the [Plugin](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/Plugin.java) interface:
+A plugin must implement the [Plugin](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/Plugin.java) interface:
 
 ```java
 public interface Plugin {
@@ -261,7 +261,7 @@ public interface Plugin {
 }
 ```
 
-The easy way to implement a plugin is to extends the [AbstractPlugin](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/plugins/AbstractPlugin.java) class and implement `getId` method and then extends only the methods you want to implement.
+The easy way to implement a plugin is to extends the [AbstractPlugin](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/plugins/AbstractPlugin.java) class and implement `getId` method and then extends only the methods you want to implement.
 
 A plugin can be registered/unregistered at global level as following:
 
@@ -347,7 +347,7 @@ Set<String> ids = Defaults.getPlugins().getIds();
 
 ## Options
 
-A plugin could need to be configured. Apart the public methods that every plugin can expose to set specific values and to be aligned with [Chart.JS](http://www.chartjs.org/) way to pass configuration to plugins, the chart options can host the configuration of the plugin which will pass at runtime to all methods of [Plugin](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/Plugin.java) interface.
+A plugin could need to be configured. Apart the public methods that every plugin can expose to set specific values and to be aligned with [Chart.JS](http://www.chartjs.org/) way to pass configuration to plugins, the chart options can host the configuration of the plugin which will pass at runtime to all methods of [Plugin](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/Plugin.java) interface.
 
 Here is an example. First of all, you must crate a class which extends JavaScriptObject or to wrap it, as following:
 
@@ -472,13 +472,13 @@ option.setFontSize(16);
 Merger.merge(chart.getOptions(), option, PieceLabelOptions.ID);
 ```
 
-The [Merger](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/commons/Merger.java) utility class has been created to add a java script object in another one. In this case this enables to add the plugin configuration in any other configuration object of **Charba**. 
+The [Merger](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/commons/Merger.java) utility class has been created to add a java script object in another one. In this case this enables to add the plugin configuration in any other configuration object of **Charba**. 
 
 ## Out-Of-The-Box Plugins
 
 **Charba** provides an plugin implementation to set the background color of the chart. This plugin can be set both at global and at chart level.
 
-The implementation is [ChartBackgroundColor](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/plugins/impl/ChartBackgroundColor.java) and can be set as following:
+The implementation is [ChartBackgroundColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/plugins/impl/ChartBackgroundColor.java) and can be set as following:
 
 ```java
 // GLOBAL
@@ -512,7 +512,7 @@ new ChartBackgroundColor(HtmlColor.Green);
 
 It could be that you set this plugin as global one for all your charts but you want to change it for only one instance.
 
-In this case you should instantiate a [ChartBackgroundColorOptions](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/plugins/impl/ChartBackgroundColorOptions.java) and set it to your chart options as following, setting the color you want:
+In this case you should instantiate a [ChartBackgroundColorOptions](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/plugins/impl/ChartBackgroundColorOptions.java) and set it to your chart options as following, setting the color you want:
 
 ```java
 // Set "green" overriding the GLOBAL one

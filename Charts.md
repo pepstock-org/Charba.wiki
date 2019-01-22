@@ -1,16 +1,16 @@
-# Charts
-
 Every **Charba** chart has got a common structure to define the chart configuration.
 
 There 3 main sections:
 
-  1. **Type** which represents the chart type. See [Type](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/Type.java) enumeration, with all available chart types.
-  2. **Data** which represents the data which must be showed by the chart. See [Data](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/data/).
-  3. **Options** which represents a set of options to configure the chart. See [Options](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/options/).
+  1. **Type** which represents the chart type. See [Type](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/Type.java) and [ChartType](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/ChartType.java) enumeration, with all available chart types out of the box. By controllers, you can create own charts and different types.
+  2. **Data** which represents the data which must be showed by the chart. See [Data](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/).
+  3. **Options** which represents a set of options to configure the chart. See [Options](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/configuration/).
   
 ## Usage
 
-The charts can be implemented leveraging on [UIBinder](http://www.gwtproject.org/doc/latest/DevGuideUiBinder.html) feature of GWT or also programmativally.  
+A **Charba** chart extends always [AbstractChart](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/AbstractChart.java) which is a [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html).
+
+The charts can be implemented leveraging on [UIBinder](http://www.gwtproject.org/doc/latest/DevGuideUiBinder.html) feature of GWT or also programmatically.  
 
 Using as example a Line chart, here is an example how to include it into a UIBinder file:
 
@@ -48,9 +48,9 @@ Programmatically, you could implement a line chart as following:
 	...
 ```
 
-## Common methods 
+## CHART.JS methods 
 
-For each chart, there are a set of global methods which you may find useful. These are available on all charts created with **Charba**.
+For each chart, there are a set of methods which are wrapping the [Chart.JS API](http://www.chartjs.org/docs/latest/developers/api.html). These are available on all charts created with **Charba**.
 
 ### draw()
 
@@ -89,12 +89,12 @@ for (Dataset ds : datasets){
 chart.update();
 ```
 
-A `config` [object](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/UpdateConfiguration.java) can be provided with additional configuration for the update process. This is useful when `update` is manually called inside an event handler and some different animation is desired.
+A [configuration object](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/UpdateConfiguration.java) can be provided with additional configuration for the update process. This is useful when `update` is manually called inside an event handler and some different animation is desired.
 
 The following properties are supported:
 * **duration** (integer): Time for the animation of the redraw in milliseconds
 * **lazy** (boolean): If true, the animation can be interrupted by other animations
-* **easing** ([Easing](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/enums/Easing.java)): The animation easing function.
+* **easing** ([Easing](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Easing.java)): The animation easing function.
 
 Example:
 
@@ -102,7 +102,7 @@ Example:
 UpdateConfiguration config = new UpdateConfiguration();
 config.setEasing(Easing.easeInOutQuart);
 config.setDuration(4000);
-
+...
 chart.update(config);
 ```
 
@@ -159,7 +159,7 @@ chart.clear();
 
 This returns a base 64 encoded string of the chart in it's current state.
 
-```javascript
+```java
 String image = chart.toBase64Image();
 ```
 
@@ -167,7 +167,7 @@ String image = chart.toBase64Image();
 
 Returns an HTML string of a legend for that chart. The legend is generated from the `legendCallback` in the options.
 
-```javascript
+```java
 String legend = chart.generateLegend();
 ```
 
@@ -175,7 +175,7 @@ String legend = chart.generateLegend();
 
 Looks for the dataset that matches the current index and returns that metadata. This returned data has all of the metadata that is used to construct the chart.
 
-The [metadata](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/items/DatasetMetaItem.java) will contain information about dataset depending on the chart type.
+The [metadata](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/items/DatasetMetaItem.java) will contain information about dataset depending on the chart type.
 
 ```java
 DatasetMetaItem meta = chart.getDatasetMeta(0);
@@ -189,7 +189,7 @@ if (meta.isHidden()){
 
 Looks for the dataset that matches the position of the event and returns that metadata. This returned data has all of the metadata that is used to construct the chart.
 
-The [metadata](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/items/DatasetMetaItem.java) will contain information about dataset depending on the chart type.
+The [metadata](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/items/DatasetMetaItem.java) will contain information about dataset depending on the chart type.
 
 ```java
 DatasetMetaItem meta = chart.getDatasetAtEvent(event);
@@ -212,7 +212,7 @@ if (chart.isDatasetVisible(0)){
 
 ### getVisibleDatasetCount()
 
-This methods returns the amount t of visible datasets on the chart. If chart is not initiated, it returns a [undefined value](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/items/UndefinedValues.java)
+This methods returns the amount t of visible datasets on the chart. If chart is not initiated, it returns a [undefined value](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/items/UndefinedValues.java).
 
 ```java
 int amount = chart.getVisibleDatasetCount();
@@ -221,3 +221,24 @@ if (amount > 0){
 	...
 }
 ```
+
+## Chart methods 
+
+For each chart, there are a set of methods which are extending [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html). These are available on all charts created with **Charba**.
+
+### isInitialized()
+
+The method provides `true` if [Chart.JS](http://www.chartjs.org/) chart instance has been initialized, otherwise `false`.
+
+### getId()
+
+Unique ID assigned to the chart. This ID is leveraging on GWT capability to provide a unique string ID inside a document, by `Document.get().createUniqueId()`. This is NOT the same id property, used by [Chart.JS](http://www.chartjs.org/).
+
+### getCanvas()
+
+The method provides the [canvas](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/client/Canvas.html) instance used by [Chart.JS](http://www.chartjs.org/) to draw the chart. This is helpful when a plugin or controller is created to work directly on the canvas.
+
+### getNode()
+
+The method provides an object which maps all [Chart.JS](http://www.chartjs.org/) internal objects used at runtime to draw and manage the chart. This is helpful when a plugin or controller is created to work directly on the canvas. The root object is mapped by [ChartNode](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/ChartNode.java).
+

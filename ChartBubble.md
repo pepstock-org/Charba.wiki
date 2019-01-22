@@ -6,7 +6,7 @@ A bubble chart is used to display three dimensions of data at the same time. The
 
 ## Dataset
 
-The bubble chart allows a number of properties to be specified for each [bubble dataset](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/data/BubbleDataset.java). These are used to set display properties for a specific dataset. For example, the colour of the bubbles is generally set this way.
+The bubble chart allows a number of properties to be specified for each [bubble dataset](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/BubbleDataset.java). These are used to set display properties for a specific dataset. For example, the colour of the bubbles is generally set this way.
 
 The following are the attributes that you can set:
 

@@ -8,7 +8,7 @@ This type of chart is often useful when we want to show a comparison data simila
 
 ## Dataset
 
-The polar area chart allows a number of properties to be specified for each [polar area dataset](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/data/PolarAreaDataset.java). These are used to set display properties for a specific dataset. 
+The polar area chart allows a number of properties to be specified for each [polar area dataset](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/PolarAreaDataset.java). These are used to set display properties for a specific dataset. 
 
 The following are the attributes that you can set:
 

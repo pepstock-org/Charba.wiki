@@ -12,7 +12,7 @@ The axis has configuration properties for ticks, angle lines (line that appear i
 
 The following options are used to configure angled lines that radiate from the center of the chart to the point labels. They can be found in the angleLines sub options object. Note that these options only apply if `display` is true.
 
-The [RadialAngleLines](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/options/scales/RadialAngleLines.java) provides all **set** and **get** methods to manage the configuration, as following:
+The [RadialAngleLines](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/options/scales/RadialAngleLines.java) provides all **set** and **get** methods to manage the configuration, as following:
 
 ```java
 
@@ -34,7 +34,7 @@ Table with options:
 
 The following options are used to configure the point labels that are shown on the perimeter of the scale. They can be found in the pointLabels sub options object. Note that these options only apply if `display` is true.
 
-The [RadialPointLabels](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/options/scales/RadialPointLabels.java) provides all **set** and **get** methods to manage the configuration, as following:
+The [RadialPointLabels](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/options/scales/RadialPointLabels.java) provides all **set** and **get** methods to manage the configuration, as following:
 
 ```java
 
@@ -57,7 +57,7 @@ Table with options:
 
 Callback implementation can transform data labels to point labels. The default implementation simply returns the current string.
 
-To set a callback, you can set a [RadialPointLabelCallback](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/callbacks/RadialPointLabelCallback.java) instance to the axis options, as following:
+To set a callback, you can set a [RadialPointLabelCallback](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/callbacks/RadialPointLabelCallback.java) instance to the axis options, as following:
 
 ```java
 

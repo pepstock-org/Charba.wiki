@@ -53,7 +53,7 @@ chart.getData().setDatasets(dataset1, dataset2);
 
 ```
 
-All cartesian axes could be created specifying the type (horizontal or vertical) at constructor level. See [CartesianAxisType](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/enums/CartesianAxisType.java) object which enumerates all possible values. 
+All cartesian axes could be created specifying the type (horizontal or vertical) at constructor level. See [CartesianAxisType](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/CartesianAxisType.java) object which enumerates all possible values. 
 
 CartesianAxisType contains:
 

@@ -6,7 +6,7 @@ A stacked area chart is a way of plotting data points on a line. Often, it is us
 
 ## Dataset
 
-The stacked area chart allows a number of properties to be specified for each [stacked area dataset](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/data/StackedAreaDataset.java). These are used to set display properties for a specific dataset. For example, the colour of a line is generally set this way.
+The stacked area chart allows a number of properties to be specified for each [stacked area dataset](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/StackedAreaDataset.java). These are used to set display properties for a specific dataset. For example, the colour of a line is generally set this way.
 
 The following are the attributes that you can set:
 

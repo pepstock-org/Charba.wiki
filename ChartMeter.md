@@ -8,7 +8,7 @@ This chart doesn't allow any legend, hover, layout and tooltips components.
 
 ## Dataset
 
-The meter chart allows a number of properties to be specified for the [meter dataset](https://github.com/pepstock-org/Charba/blob/1.7/src/org/pepstock/charba/client/data/MeterDataset.java). A meter chart can have ONLY 1 dataset.
+The meter chart allows a number of properties to be specified for the [meter dataset](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/MeterDataset.java). A meter chart can have ONLY 1 dataset.
 
 The following are the attributes that you can set:
 
