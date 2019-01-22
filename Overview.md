@@ -46,31 +46,42 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
 
  * Default global options, scale
  * All [charts types](http://www.chartjs.org/docs/latest/charts/)
-   * Line
-   * Bar
-   * Horizontal Bar
-   * Radar
-   * Polar area
-   * Doughnut
-   * Pie
-   * Bubble
-   * Scatter
-   * Area
- * Added to out-of-the-box charts, other 2 **Charba** chart types (based on Doughnut chart with a custom plugin)
-   * Meter
-   * Gauge
+    * Line
+    * Bar
+    * Horizontal Bar
+    * Radar
+    * Polar area
+    * Doughnut
+    * Pie
+    * Bubble
+    * Scatter
+    * Area
  * All [options](http://www.chartjs.org/docs/latest/configuration/) items
-   * Animation
-   * Layout
-   * Legend
-   * Title
-   * Tooltip
-   * Element
-   * Events  
+    * Animation
+    * Layout
+    * Legend
+    * Title
+    * Tooltip
+    * Element
+    * Events  
  * All [axes](http://www.chartjs.org/docs/latest/axes/) elements (with all configuration items for labelling and styling)
-   * Cartesian (linear, logarithmic, category, time)
-   * Radial (linear)
+    * Cartesian (linear, logarithmic, category, time)
+    * Radial (linear)
  * All charts [API](http://www.chartjs.org/docs/latest/developers/api.html)
  * All [plugins](http://www.chartjs.org/docs/latest/developers/plugins.html) capabilities
- * [Controller](https://www.chartjs.org/docs/latest/developers/charts.html) capabilities to create own chart types
-   
+ * Almost all [controller](https://www.chartjs.org/docs/latest/developers/charts.html) capabilities to create own chart types.
+ 
+# Out-of-the-box 
+
+**Charba** has implemented some out-of-the-box features, leveraging on [Chart.JS](http://www.chartjs.org/) features, mentioned above:
+
+ * Charts (by controllers)
+    * Meter
+    * Gauge
+ * Plugins
+    * Chart background color
+    * Chart cursor pointer when a dataset selection event handler has been added
+    * Chart dataset items selector (for drill down and zooming)
+ * Callbacks
+    * Tick callback to format the axis number values when all datasets are hidden
+    * Legend callback to avoid to hide all datasets
