@@ -59,6 +59,7 @@
         * [Linear axes](RadialAxes)
   * [Plugins](Plugins)
   * [Controllers](Controllers)
+  * [Colors](Colors)
   * Implementation
      * Charts
        * [Meter](ChartMeter)
@@ -67,4 +68,4 @@
        * [Chart background color](PluginBackgroundColor)
        * [Chart cursor](PluginPointer)
        * [Datasets items selector](PluginDatasetsItemsSelector)
-     * Callbacks  
+     * [Callbacks](Callbacks)  
