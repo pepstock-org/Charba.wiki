@@ -21,7 +21,7 @@ The following animation options are available.
 | animateRotate | boolean | true | If true, the chart will animate in with a rotation animation.  
 | animateScale | boolean | false | If true, will animate scaling the chart from the center outwards.
 | duration | int | 1000 | The number of milliseconds an animation takes.
-| easing | [org.pepstock.charba.client.enums.Easing](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Easing.java) | Easing.easeOutQuart | Easing function to use.
+| easing | [Easing](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Easing.java) | Easing.easeOutQuart | Easing function to use.
 
 
 ## onProgress event
@@ -32,17 +32,17 @@ The progress event is throw on each step of an animation. To catch the event and
 
 chart.addHandler(new AnimationProgressEventHandler() {
 
-	/**
-	 * Invoked when chart animation is progressing.
-	 * 
-	 * @param event animation event
-	 */
-	@Override 
-	public void onProgress(AnimationProgressEvent event){
-		AnitmationItem item = event.getItem();
-		// logic
-	}
-			
+   /**
+    * Invoked when chart animation is progressing.
+    * 
+    * @param event animation event
+    */
+   @Override 
+   public void onProgress(AnimationProgressEvent event){
+      AnitmationItem item = event.getItem();
+      // logic
+   }
+         
 }, AnimationProgressEvent.TYPE);
 
 ```
@@ -57,17 +57,17 @@ The complete event is throw at the end of an animation. To catch the event and m
 
 chart.addHandler(new AnimationCompleteEventHandler() {
 
-	/**
-	 * Invoked when chart animation is complete.
-	 * 
-	 * @param event animation event
-	 */
-	@Override 
-	public void onComplete(AnimationCompleteEvent event){
-		AnitmationItem item = event.getItem();
-		// logic
-	}
-			
+   /**
+    * Invoked when chart animation is complete.
+    * 
+    * @param event animation event
+    */
+   @Override 
+   public void onComplete(AnimationCompleteEvent event){
+      AnitmationItem item = event.getItem();
+      // logic
+   }
+         
 }, AnimationCompleteEvent.TYPE);
 
 ```
@@ -119,7 +119,7 @@ The following legend options are available.
 | ---- | ---- | ------- | -----------
 | display | boolean | true | is the legend shown.
 | fullWidth | boolean | true | Marks that this box should take the full width of the canvas (pushing down other boxes).
-| position | [org.pepstock.charba.client.enums.Position](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Position.java) | Position.top | Position of the legend.
+| position | [Position](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Position.java) | Position.top | Position of the legend.
 | reverse | boolean | false | Legend will show datasets in reverse order.
 
 ## onClick event
@@ -130,16 +130,16 @@ The click event is throw when a click event is registered on a label item. To ca
 
 chart.addHandler(new LegendClickEventHandler() {
 
-	/**
-	 * Invoked when the user clicks on the chart legend.
-	 * 
-	 * @param event legend click event
-	 */
-	@Override 
-	public void onClick(LegendClickEvent event){
-		// logic
-	}
-		
+   /**
+    * Invoked when the user clicks on the chart legend.
+    * 
+    * @param event legend click event
+    */
+   @Override 
+   public void onClick(LegendClickEvent event){
+      // logic
+   }
+      
 }, LegendClickEvent.TYPE);
 
 ```
@@ -154,16 +154,16 @@ The hover event is throw when a 'mousemove' event is registered on top of a labe
 
 chart.addHandler(new LegendHoverEventHandler() {
 
-	/**
-	 * Invoked when the user hovers on the chart legend.
-	 * 
-	 * @param event legend hover event
-	 */
-	@Override 
-	public void onHover(LegendHoverEvent event){
-		// logic
-	}
-			
+   /**
+    * Invoked when the user hovers on the chart legend.
+    * 
+    * @param event legend hover event
+    */
+   @Override 
+   public void onHover(LegendHoverEvent event){
+      // logic
+   }
+         
 }, LegendHoverEvent.TYPE);
 
 ```
@@ -189,10 +189,10 @@ The following are the attributes that you can set:
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | boxWidth | int | 40 | Width of colored box.
-| fontColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | '#666' | Color of text.
+| fontColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | '#666' | Color of text.
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family of legend text.
 | fontSize | int | 12 | Font size of text. 
-| fontStyle | [org.pepstock.charba.client.enums.FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style of text.
+| fontStyle | [FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style of text.
 | padding | int | 10 | Padding between rows of colored boxes.
 | usePointStyle | boolean | false | Label style will match corresponding point style (size is based on fontSize, boxWidth is not used in this case). 
 
@@ -206,18 +206,18 @@ To set a custom callback, you can set a [LegendLabelsCallback](https://github.co
 
 chart.getOptions().getLegend().getLegendLabels().setLabelsCallback(new LegendLabelsCallback() {
 
-	/**
-	 * Generates legend items for each thing in the legend. 
-	 * 
-	 * @param chart chart instance
-	 * @return an array of legend items. if null, uses the default implementation
-	 */
-	@Override 
-	public LegendLabelItem[] generateLegendLabels(AbstractChart<?, ?> chart){
-		// logic
-		return legeItemArrayInstance;
-	}
-			
+   /**
+    * Generates legend items for each thing in the legend. 
+    * 
+    * @param chart chart instance
+    * @return an array of legend items. if null, uses the default implementation
+    */
+   @Override 
+   public LegendLabelItem[] generateLegendLabels(AbstractChart<?, ?> chart){
+      // logic
+      return legeItemArrayInstance;
+   }
+         
 });
 
 ```
@@ -234,17 +234,17 @@ To configure how this legend is generated, you can implement the [LegendCallback
 
 chart.getOptions().setLegendCallback(new LegendCallBack() {
 
-	/**
-	 * Creates HTML representation of legend.
-	 * 
-	 * @param chart chart instance
-	 * @param builder uses SafeHTML builder to create HTML
-	 */
-	@Override 
-	public void generateLegend(AbstractChart<?, ?> chart, SafeHtmlBuilder builder){
-		// logic
-	}
-			
+   /**
+    * Creates HTML representation of legend.
+    * 
+    * @param chart chart instance
+    * @param builder uses SafeHTML builder to create HTML
+    */
+   @Override 
+   public void generateLegend(AbstractChart<?, ?> chart, SafeHtmlBuilder builder){
+      // logic
+   }
+         
 });
 
 ```
@@ -269,14 +269,14 @@ The following are the attributes that you can set:
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | display | boolean | false | is the title shown.
-| fontColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | '#666' | Font color.
+| fontColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | '#666' | Font color.
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family for the title text.
 | fontSize | int | 12 | Font size. 
-| fontStyle | [org.pepstock.charba.client.enums.FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.bold | Font style.
+| fontStyle | [FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.bold | Font style.
 | fullWidth | boolean | true |  Marks that this box should take the full width of the canvas (pushing down other boxes). 
 | lineHeight | double | 1.2 | Height of an individual line of text. 
 | padding | int | 10 | Number of pixels to add above and below the title text.
-| position | [org.pepstock.charba.client.enums.Position](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Position.java) | Poistion.top | Position of title.
+| position | [Position](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Position.java) | Poistion.top | Position of title.
 | text | String/String[] | "" | Title text to display. If specified as an array, text is rendered on multiple lines.
 
 # Tooltip
@@ -298,36 +298,36 @@ The following are the attributes that you can set:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| backgroundColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.8) | Background color of the tooltips.
-| bodyAlign | [org.pepstock.charba.client.enums.TextAlign](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TextAlign.java) | TextAlign.left | Alignment of body element of the tooltips.
-| bodyFontColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | '#fff' | Body font color.
+| backgroundColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.8) | Background color of the tooltips.
+| bodyAlign | [TextAlign](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TextAlign.java) | TextAlign.left | Alignment of body element of the tooltips.
+| bodyFontColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | '#fff' | Body font color.
 | bodyFontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Body line font.
 | bodyFontSize | int | 12 | Body font size. 
-| bodyFontStyle | [org.pepstock.charba.client.enums.FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontSytle.normal | Body font style 
+| bodyFontStyle | [FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontSytle.normal | Body font style 
 | bodySpacing | int | 2 | Spacing to add to top and bottom of each tooltip item. 
-| borderColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0)' | Color of the border.
+| borderColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0)' | Color of the border.
 | borderWidth | int | 0 | Size of the border. 
 | caretPadding | int | 2 | Extra distance to move the end of the tooltip arrow away from the tooltip point. 
 | caretSize | int | 5 | Size, in px, of the tooltip arrow.
 | cornerRadius | int | 6 | Radius of tooltip corner curves. 
 | displayColors | boolean | true | if true, color boxes are shown in the tooltip.
 | enabled | boolean | true | Are on-canvas tooltips enabled.
-| footerAlign | [org.pepstock.charba.client.enums.TextAlign](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TextAlign.java) | TextAlign.left | Alignment of footer element of the tooltips. 
-| footerFontColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | '#fff' | Footer font color.
+| footerAlign | [TextAlign](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TextAlign.java) | TextAlign.left | Alignment of footer element of the tooltips. 
+| footerFontColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | '#fff' | Footer font color.
 | footerFontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Footer font.
 | footerFontSize | int | 12 | Footer font size.
-| footerFontStyle | [org.pepstock.charba.client.enums.FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.bold | Footer font style.
+| footerFontStyle | [FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.bold | Footer font style.
 | footerMarginTop | int | 6 | Margin to add before drawing the footer.
 | footerSpacing | int | 2 | Spacing to add to top and bottom of each footer line.
 | intersect | boolean | true | if true, the tooltip mode applies only when the mouse position intersects with an element. If false, the mode will be applied at all times.
-| mode | [org.pepstock.charba.client.enums.InteractionMode](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/InteractionMode.java) | InteractionMode.nearest | Sets which elements appear in the tooltip.  
-| multiKeyBackground | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | '#fff' | Color to draw behind the colored boxes when multiple items are in the tooltip.
-| position | [org.pepstock.charba.client.enums.TooltipPosition](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TooltipPosition.java) | TooltipPosition.average | The mode for positioning the tooltip.
-| titleAlign | [org.pepstock.charba.client.enums.TextAlign](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TextAlign.java) | TextAlign.left | Alignment of title element of the tooltips.
-| titleFontColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | '#fff' | Title font color 
+| mode | [InteractionMode](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/InteractionMode.java) | InteractionMode.nearest | Sets which elements appear in the tooltip.  
+| multiKeyBackground | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | '#fff' | Color to draw behind the colored boxes when multiple items are in the tooltip.
+| position | [TooltipPosition](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TooltipPosition.java) | TooltipPosition.average | The mode for positioning the tooltip.
+| titleAlign | [TextAlign](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TextAlign.java) | TextAlign.left | Alignment of title element of the tooltips.
+| titleFontColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | '#fff' | Title font color 
 | titleFontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Title font 
 | titleFontSize | int | 12 | Title font size 
-| titleFontStyle | [org.pepstock.charba.client.enums.FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.bold | Title font style
+| titleFontStyle | [FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.bold | Title font style
 | titleMarginBottom | int | 6 | Margin to add on bottom of title section.
 | titleSpacing | int | 2 | Spacing to add to top and bottom of each title line. 
 | xPadding | int | 6 | Padding to add on left and right of tooltip.
@@ -343,21 +343,21 @@ To set a itemSort callback, you can set a [TooltipItemSortCallbackr](https://git
 
 chart.getOptions().getTooltips().setItemSortCallback(new TooltipItemSortCallback() {
 
-	/**
-	 * Allows sorting of tooltip items.
-	 * 
-	 * @param chart chart instance
-	 * @param item1 the first object to be compared.
-	 * @param item2 the second object to be compared.
-	 * @return a negative integer, zero, or a positive integer as the first argument is less than, equal to, or greater than the
-	 *         second.
-	 */
-	@Override 
-	public int onItemSort(AbstractChart<?, ?> chart, TooltipItem item1, TooltipItem item2){
-		// logic
-		return 0;
-	}
-			
+   /**
+    * Allows sorting of tooltip items.
+    * 
+    * @param chart chart instance
+    * @param item1 the first object to be compared.
+    * @param item2 the second object to be compared.
+    * @return a negative integer, zero, or a positive integer as the first argument is less than, equal to, or greater than the
+    *         second.
+    */
+   @Override 
+   public int onItemSort(AbstractChart<?, ?> chart, TooltipItem item1, TooltipItem item2){
+      // logic
+      return 0;
+   }
+         
 });
 
 ```
@@ -374,20 +374,20 @@ To set a filter callback, you can set a [TooltipFilterCallback](https://github.c
 
 chart.getOptions().getTooltips().setFilterCallback(new TooltipFilterCallback() {
 
-	/**
-	 * Allows filtering of tooltip items.
-	 * 
-	 * @param chart chart instance
-	 * @param item item to be filtered
-	 * @return false to remove the item
-	 *         from the container, otherwise true.
-	 */
-	@Override 
-	public boolean onFilter(AbstractChart<?, ?> chart, TooltipItem item){
-		// logic
-		return true;
-	}
-			
+   /**
+    * Allows filtering of tooltip items.
+    * 
+    * @param chart chart instance
+    * @param item item to be filtered
+    * @return false to remove the item
+    *         from the container, otherwise true.
+    */
+   @Override 
+   public boolean onFilter(AbstractChart<?, ?> chart, TooltipItem item){
+      // logic
+      return true;
+   }
+         
 });
 
 ```
@@ -405,19 +405,19 @@ Allows filtering of tooltip items.
 
 chart.getOptions().getTooltips().setCustomCallback(new TooltipCustomCallback() {
 
-	/**
-	 * Custom tooltips allow you to hook into the tooltip 
-	 * rendering process so that you can render the tooltip in your own
-	 * custom way.
-	 * 
-	 * @param chart chart instance
-	 * @param model all info about tooltip to create own HTML tooltip.
-	 */
-	@Override 
-	public onCustom(AbstractChart<?, ?> chart, TooltipModel model){
-		// logic
-	}
-			
+   /**
+    * Custom tooltips allow you to hook into the tooltip 
+    * rendering process so that you can render the tooltip in your own
+    * custom way.
+    * 
+    * @param chart chart instance
+    * @param model all info about tooltip to create own HTML tooltip.
+    */
+   @Override 
+   public onCustom(AbstractChart<?, ?> chart, TooltipModel model){
+      // logic
+   }
+         
 });
 
 ```
@@ -449,35 +449,35 @@ This callback must implement the following interface:
  */
 public interface TooltipTitleCallback {
 
-	/**
-	 * Returns the text to render before the title.
-	 * 
-	 * @param chart chart instance
-	 * @param items list of all tooltip items
-	 * @return an array of labels to apply to the title. 
-	 *         If returns null, it will be ignored.
-	 */
-	String[] onBeforeTitle(AbstractChart<?, ?> chart, List<TooltipItem> items);
+   /**
+    * Returns the text to render before the title.
+    * 
+    * @param chart chart instance
+    * @param items list of all tooltip items
+    * @return an array of labels to apply to the title. 
+    *         If returns null, it will be ignored.
+    */
+   String[] onBeforeTitle(AbstractChart<?, ?> chart, List<TooltipItem> items);
 
-	/**
-	 * Returns text to render as the title of the tooltip.
-	 * 
-	 * @param chart chart instance
-	 * @param items list of all tooltip items
-	 * @return an array of labels to apply to the title. 
-	 *         If returns null, it will be ignored.
-	 */
-	String[] onTitle(AbstractChart<?, ?> chart, List<TooltipItem> items);
+   /**
+    * Returns text to render as the title of the tooltip.
+    * 
+    * @param chart chart instance
+    * @param items list of all tooltip items
+    * @return an array of labels to apply to the title. 
+    *         If returns null, it will be ignored.
+    */
+   String[] onTitle(AbstractChart<?, ?> chart, List<TooltipItem> items);
 
-	/**
-	 * Returns text to render after the title.
-	 * 
-	 * @param chart chart instance
-	 * @param items list of all tooltip items
-	 * @return an array of labels to apply to the title. 
-	 *         If returns null, it will be ignored.
-	 */
-	String[] onAfterTitle(AbstractChart<?, ?> chart, List<TooltipItem> items);
+   /**
+    * Returns text to render after the title.
+    * 
+    * @param chart chart instance
+    * @param items list of all tooltip items
+    * @return an array of labels to apply to the title. 
+    *         If returns null, it will be ignored.
+    */
+   String[] onAfterTitle(AbstractChart<?, ?> chart, List<TooltipItem> items);
 
 }
 ```
@@ -489,7 +489,7 @@ To set a title tooltip callback, you can set a [TooltipTitleCallback](https://gi
 chart.getOptions().getTooltips().getCallbacks().setTitleCallback(new TooltipTitleCallback) {
 
 // implementation
-			
+         
 });
 ```
 
@@ -507,24 +507,24 @@ This callback must implement the following interface:
  */
 public interface TooltipBodyCallback {
 
-	/**
-	 * Returns text to render before the body section.
-	 * 
-	 * @param chart chart instance
-	 * @param items list of all tooltip items
-	 * @return an array of labels to apply to the body. 
-	 *         If returns null, it will be ignored.
-	 */
-	String[] onBeforeBody(AbstractChart<?, ?> chart, List<TooltipItem> items);
+   /**
+    * Returns text to render before the body section.
+    * 
+    * @param chart chart instance
+    * @param items list of all tooltip items
+    * @return an array of labels to apply to the body. 
+    *         If returns null, it will be ignored.
+    */
+   String[] onBeforeBody(AbstractChart<?, ?> chart, List<TooltipItem> items);
 
-	/**
-	 * Returns text to render after the body section.
-	 * 
-	 * @param chart chart instance
-	 * @param items list of all tooltips items
-	 * @return an array of labels to apply to the body. If returns null, it will be ignored.
-	 */
-	String[] onAfterBody(AbstractChart<?, ?> chart, List<TooltipItem> items);
+   /**
+    * Returns text to render after the body section.
+    * 
+    * @param chart chart instance
+    * @param items list of all tooltips items
+    * @return an array of labels to apply to the body. If returns null, it will be ignored.
+    */
+   String[] onAfterBody(AbstractChart<?, ?> chart, List<TooltipItem> items);
 
 }
 ```
@@ -536,7 +536,7 @@ To set a body tooltip callback, you can set a [TooltipBodyCallback](https://gith
 chart.getOptions().getTooltips().getCallbacks().setBodyCallback(new TooltipBodyCallback) {
 
 // implementation
-			
+         
 });
 ```
 
@@ -554,35 +554,35 @@ This callback must implement the following interface:
  */
 public interface TooltipFooterCallback {
 
-	/**
-	 * Returns text to render before the footer section.
-	 * 
-	 * @param chart chart instance
-	 * @param items list of all tooltip items
-	 * @return an array of labels to apply to the footer. 
-	 *         If returns null, it will be ignored.
-	 */
-	String[] onBeforeFooter(AbstractChart<?, ?> chart, List<TooltipItem> items);
+   /**
+    * Returns text to render before the footer section.
+    * 
+    * @param chart chart instance
+    * @param items list of all tooltip items
+    * @return an array of labels to apply to the footer. 
+    *         If returns null, it will be ignored.
+    */
+   String[] onBeforeFooter(AbstractChart<?, ?> chart, List<TooltipItem> items);
 
-	/**
-	 * Returns text to render as the footer of the tooltip.
-	 * 
-	 * @param chart chart instance
-	 * @param items list of all tooltip items
-	 * @return an array of labels to apply to the footer. 
-	 *         If returns null, it will be ignored.
-	 */
-	String[] onFooter(AbstractChart<?, ?> chart, List<TooltipItem> items);
+   /**
+    * Returns text to render as the footer of the tooltip.
+    * 
+    * @param chart chart instance
+    * @param items list of all tooltip items
+    * @return an array of labels to apply to the footer. 
+    *         If returns null, it will be ignored.
+    */
+   String[] onFooter(AbstractChart<?, ?> chart, List<TooltipItem> items);
 
-	/**
-	 * Text to render after the footer section.
-	 * 
-	 * @param chart chart instance
-	 * @param items list of all tooltip items
-	 * @return an array of labels to apply to the footer. 
-	 *         If returns null, it will be ignored.
-	 */
-	String[] onAfterFooter(AbstractChart<?, ?> chart, List<TooltipItem> items);
+   /**
+    * Text to render after the footer section.
+    * 
+    * @param chart chart instance
+    * @param items list of all tooltip items
+    * @return an array of labels to apply to the footer. 
+    *         If returns null, it will be ignored.
+    */
+   String[] onAfterFooter(AbstractChart<?, ?> chart, List<TooltipItem> items);
 
 }
 ```
@@ -594,7 +594,7 @@ To set a footer tooltip callback, you can set a [TooltipFooterCallback](https://
 chart.getOptions().getTooltips().getCallbacks().setFooterCallback(new TooltipFooterCallback) {
 
 // implementation
-			
+         
 });
 ```
 
@@ -607,50 +607,50 @@ This callback must implement the following interface:
 ```java
 public interface TooltipLabelCallback {
 
-	/**
-	 * Returns text to render before an individual label. This will be called for each item in the tooltip.
-	 * 
-	 * @param chart chart instance
-	 * @param item tooltip item
-	 * @return label to be applied. If returns null, it will be ignored.
-	 */
-	String onBeforeLabel(AbstractChart<?, ?> chart, TooltipItem item);
+   /**
+    * Returns text to render before an individual label. This will be called for each item in the tooltip.
+    * 
+    * @param chart chart instance
+    * @param item tooltip item
+    * @return label to be applied. If returns null, it will be ignored.
+    */
+   String onBeforeLabel(AbstractChart<?, ?> chart, TooltipItem item);
 
-	/**
-	 * Returns text to render for an individual item in the tooltip.
-	 * 
-	 * @param chart chart instance
-	 * @param item tooltip item
-	 * @return label to be applied. If returns null, it will be ignored.
-	 */
-	String onLabel(AbstractChart<?, ?> chart, TooltipItem item);
+   /**
+    * Returns text to render for an individual item in the tooltip.
+    * 
+    * @param chart chart instance
+    * @param item tooltip item
+    * @return label to be applied. If returns null, it will be ignored.
+    */
+   String onLabel(AbstractChart<?, ?> chart, TooltipItem item);
 
-	/**
-	 * Returns the colors to render for the tooltip item.
-	 * 
-	 * @param chart chart instance
-	 * @param item tooltip item
-	 * @return label color to be applied. If returns null, it will be ignored.
-	 */
-	TooltipLabelColor onLabelColor(AbstractChart<?, ?> chart, TooltipItem item);
+   /**
+    * Returns the colors to render for the tooltip item.
+    * 
+    * @param chart chart instance
+    * @param item tooltip item
+    * @return label color to be applied. If returns null, it will be ignored.
+    */
+   TooltipLabelColor onLabelColor(AbstractChart<?, ?> chart, TooltipItem item);
 
-	/**
-	 * Returns the colors for the text of the label for the tooltip item.
-	 * 
-	 * @param chart chart instance
-	 * @param item tooltip item
-	 * @return label text color to be applied. If returns null, it will be ignored.
-	 */
-	IsColor onLabelTextColor(AbstractChart<?, ?> chart, TooltipItem item);
+   /**
+    * Returns the colors for the text of the label for the tooltip item.
+    * 
+    * @param chart chart instance
+    * @param item tooltip item
+    * @return label text color to be applied. If returns null, it will be ignored.
+    */
+   IsColor onLabelTextColor(AbstractChart<?, ?> chart, TooltipItem item);
 
-	/**
-	 * Returns text to render after an individual label.
-	 * 
-	 * @param chart chart instance
-	 * @param item tooltip item
-	 * @return label to be applied. If returns null, it will be ignored.
-	 */
-	String onAfterLabel(AbstractChart<?, ?> chart, TooltipItem item);
+   /**
+    * Returns text to render after an individual label.
+    * 
+    * @param chart chart instance
+    * @param item tooltip item
+    * @return label to be applied. If returns null, it will be ignored.
+    */
+   String onAfterLabel(AbstractChart<?, ?> chart, TooltipItem item);
 
 ```
 
@@ -661,7 +661,7 @@ To set a label tooltip callback, you can set a [TooltipLabelCallback](https://gi
 chart.getOptions().getTooltips().getCallbacks().setLabelCallback(new TooltipLabelCallback) {
 
 // implementation
-			
+         
 });
 ```
 
@@ -689,13 +689,13 @@ The following are the attributes that you can set:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| backgroundColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.1) | Point fill color.
-| borderColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.1) | Point stroke color.
+| backgroundColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.1) | Point fill color.
+| borderColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.1) | Point stroke color.
 | borderWidth | int | 1 | Point stroke width. 
 | hitRadius | int | 1 | Extra radius added to point radius for hit detection. 
 | hoverBorderWidth | int | 1 | Stroke width when hovered. 
 | hoverRadius | int | 4 | Point radius when hovered. 
-| pointStyle | [org.pepstock.charba.client.enums.PointStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/PointStyle.java) | PointStyle.circle | Point style.
+| pointStyle | [PointStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/PointStyle.java) | PointStyle.circle | Point style.
 | radius | int | 3 | Point radius.
 | rotation | double | 0 | the point rotation (in degrees).
 
@@ -717,15 +717,15 @@ The following are the attributes that you can set:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| backgroundColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.1) | Line fill color.
-| borderCapStyle | [org.pepstock.charba.client.enums.CapStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/CapStyle.java) | CapStyle.butt | Line cap style (see [MDN](https://developer.mozilla.org/en/docs/Web/API/CanvasRenderingContext2D/lineCap)).
-| borderColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.1) | Line stroke color. 
+| backgroundColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.1) | Line fill color.
+| borderCapStyle | [CapStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/CapStyle.java) | CapStyle.butt | Line cap style (see [MDN](https://developer.mozilla.org/en/docs/Web/API/CanvasRenderingContext2D/lineCap)).
+| borderColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.1) | Line stroke color. 
 | borderDash | int[] | [] | Line dash (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash)).
 | borderDashOffset | int | 0 | Line dash offset (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)).
-| borderJoinStyle | [org.pepstock.charba.client.enums.JoinStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/JoinStyle.java) | JoinStyle.miter | Line join style (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin)).
+| borderJoinStyle | [JoinStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/JoinStyle.java) | JoinStyle.miter | Line join style (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin)).
 | borderWidth | int | 3 | Line stroke width.
 | capBezierPoints | boolean | true | `true` to keep Bezier control inside the chart, `false` for no restriction.
-| fill | [org.pepstock.charba.client.enums.Fill](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Fill.java) | Fill.nofill | Fill location.
+| fill | [Fill](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Fill.java) | Fill.nofill | Fill location.
 | stepped | boolean | false | `true` to show the line as a stepped line (`tension` will be ignored).
 | tension | double | 0.4 | Bezier curve tension (`0` for no Bezier curves).
 
@@ -747,8 +747,8 @@ The following are the attributes that you can set:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| backgroundColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.1) | Arc fill color.
-| borderColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | '#fff' | Arc stroke color.
+| backgroundColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.1) | Arc fill color.
+| borderColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | '#fff' | Arc stroke color.
 | borderWidth | int | 2 | Arc stroke width.
 
 ## Rectangle
@@ -769,7 +769,7 @@ The following are the attributes that you can set:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| backgroundColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.1) | Bar fill color.
-| borderColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.1) | Bar stroke color.
-| borderSkipped | [org.pepstock.charba.client.enums.Position](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Position.java) | Position.bottom | Skipped (excluded) border.
+| backgroundColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.1) | Bar fill color.
+| borderColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.1) | Bar stroke color.
+| borderSkipped | [Position](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Position.java) | Position.bottom | Skipped (excluded) border.
 | borderWidth | int | 0 | Bar stroke width.

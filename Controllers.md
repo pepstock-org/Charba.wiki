@@ -7,75 +7,75 @@ A controller must implement the [Controller](https://github.com/pepstock-org/Cha
 ```java
 public interface Controller {
 
-	/**
-	 * Controller must define a unique id in order to be configurable
-	 * Returns the controller id.
-	 * 
-	 * @return the controller id.
-	 */
-	ControllerType getType();
+   /**
+    * Controller must define a unique id in order to be configurable
+    * Returns the controller id.
+    * 
+    * @return the controller id.
+    */
+   ControllerType getType();
 
-	/**
-	 * Initializes the controller.
-	 * 
-	 * @param context context of controller
-	 * @param chart chart instance
-	 * @param datasetIndex dataset index
-	 */
-	void initialize(Context context, AbstractChart<?, ?> chart, int datasetIndex);
+   /**
+    * Initializes the controller.
+    * 
+    * @param context context of controller
+    * @param chart chart instance
+    * @param datasetIndex dataset index
+    */
+   void initialize(Context context, AbstractChart<?, ?> chart, int datasetIndex);
 
-	/**
-	 * Create elements for each piece of data in the dataset. Store elements in an array on the dataset.
-	 * 
-	 * @param context context of controller
-	 * @param chart chart instance
-	 */
-	void addElements(Context context, AbstractChart<?, ?> chart);
+   /**
+    * Create elements for each piece of data in the dataset. Store elements in an array on the dataset.
+    * 
+    * @param context context of controller
+    * @param chart chart instance
+    */
+   void addElements(Context context, AbstractChart<?, ?> chart);
 
-	/**
-	 * Create a single element for the data at the given index and reset its state.
-	 * 
-	 * @param context context of controller
-	 * @param chart chart instance
-	 * @param index dataset index
-	 */
-	void addElementAndReset(Context context, AbstractChart<?, ?> chart, int index);
+   /**
+    * Create a single element for the data at the given index and reset its state.
+    * 
+    * @param context context of controller
+    * @param chart chart instance
+    * @param index dataset index
+    */
+   void addElementAndReset(Context context, AbstractChart<?, ?> chart, int index);
 
-	/**
-	 * Draw the representation of the dataset.
-	 * 
-	 * @param context context of controller
-	 * @param chart chart instance
-	 * @param ease if specified, this number represents how far to transition elements.
-	 */
-	void draw(Context context, AbstractChart<?, ?> chart, double ease);
+   /**
+    * Draw the representation of the dataset.
+    * 
+    * @param context context of controller
+    * @param chart chart instance
+    * @param ease if specified, this number represents how far to transition elements.
+    */
+   void draw(Context context, AbstractChart<?, ?> chart, double ease);
 
-	/**
-	 * Remove hover styling from the given element.
-	 * 
-	 * @param context context of controller
-	 * @param chart chart instance
-	 * @param element element to be removed.
-	 */
-	void removeHoverStyle(Context context, AbstractChart<?, ?> chart, StyleElement element);
+   /**
+    * Remove hover styling from the given element.
+    * 
+    * @param context context of controller
+    * @param chart chart instance
+    * @param element element to be removed.
+    */
+   void removeHoverStyle(Context context, AbstractChart<?, ?> chart, StyleElement element);
 
-	/**
-	 * Add hover styling to the given element.
-	 * 
-	 * @param context context of controller
-	 * @param chart chart instance
-	 * @param element element to be set.
-	 */
-	void setHoverStyle(Context context, AbstractChart<?, ?> chart, StyleElement element);
+   /**
+    * Add hover styling to the given element.
+    * 
+    * @param context context of controller
+    * @param chart chart instance
+    * @param element element to be set.
+    */
+   void setHoverStyle(Context context, AbstractChart<?, ?> chart, StyleElement element);
 
-	/**
-	 * Update the elements in response to new data.
-	 * 
-	 * @param context context of controller
-	 * @param chart chart instance
-	 * @param reset if true, put the elements into a reset state so they can animate to their final values
-	 */
-	void update(Context context, AbstractChart<?, ?> chart, boolean reset);
+   /**
+    * Update the elements in response to new data.
+    * 
+    * @param context context of controller
+    * @param chart chart instance
+    * @param reset if true, put the elements into a reset state so they can animate to their final values
+    */
+   void update(Context context, AbstractChart<?, ?> chart, boolean reset);
 }
 ```
 
@@ -89,9 +89,9 @@ A controller must be registered at global level as following:
 
 // REGISTER
 try {
-	Defaults.get().getControllers().extend(new MyController());
+   Defaults.get().getControllers().extend(new MyController());
 } catch (InvalidControllerTypeExceptio e) {
-	// exception
+   // exception
 }
 
 ```
@@ -134,39 +134,39 @@ First of all, creates and registers a controller:
 
 ```java
 try {
-	Defaults.get().getControllers().extend(new AbstractController() {
+   Defaults.get().getControllers().extend(new AbstractController() {
 
-		/* (non-Javadoc)
-		 * @see org.pepstock.charba.client.Controller#getType()
-		 */
-		@Override
-		public ControllerType getType() {
-			return LineMyChart.TYPE;
-		}
+      /* (non-Javadoc)
+       * @see org.pepstock.charba.client.Controller#getType()
+       */
+      @Override
+      public ControllerType getType() {
+         return LineMyChart.TYPE;
+      }
 
-		/* (non-Javadoc)
-		 * @see org.pepstock.charba.client.controllers.AbstractController#draw(org.pepstock.charba.client.controllers.Context, org.pepstock.charba.client.AbstractChart, double)
-		 */
-		@Override
-		public void draw(Context jsThis, AbstractChart<?, ?> chart, double ease) {
-			super.draw(jsThis, chart, ease);
-	        // Now we can do some custom drawing for this dataset. Here we'll draw a red box around the first point in each dataset
-			
-			DatasetMetaItem metaItem = chart.getDatasetMeta(jsThis.getIndex());
-			List<DatasetItem> items = metaItem.getDatasets();
-			for (DatasetItem item : items) {
-				DatasetViewItem view = item.getView();
-				Context2d ctx = chart.getCanvas().getContext2d();
-				ctx.save();
-				ctx.setStrokeStyle(view.getBorderColorAsString());
-				ctx.setLineWidth(1D);
-				ctx.strokeRect(view.getX() - 10, view.getY() - 10,  20, 20);
-				ctx.restore();
-			}
-		}
-	});
+      /* (non-Javadoc)
+       * @see org.pepstock.charba.client.controllers.AbstractController#draw(org.pepstock.charba.client.controllers.Context, org.pepstock.charba.client.AbstractChart, double)
+       */
+      @Override
+      public void draw(Context jsThis, AbstractChart<?, ?> chart, double ease) {
+         super.draw(jsThis, chart, ease);
+           // Now we can do some custom drawing for this dataset. Here we'll draw a red box around the first point in each dataset
+         
+         DatasetMetaItem metaItem = chart.getDatasetMeta(jsThis.getIndex());
+         List<DatasetItem> items = metaItem.getDatasets();
+         for (DatasetItem item : items) {
+            DatasetViewItem view = item.getView();
+            Context2d ctx = chart.getCanvas().getContext2d();
+            ctx.save();
+            ctx.setStrokeStyle(view.getBorderColorAsString());
+            ctx.setLineWidth(1D);
+            ctx.strokeRect(view.getX() - 10, view.getY() - 10,  20, 20);
+            ctx.restore();
+         }
+      }
+   });
 } catch (InvalidControllerTypeException e) {
-	// error!
+   // error!
 }
 ```
 
@@ -176,16 +176,16 @@ Then you can extends the chart with our chart type, as following:
 
 ```java
 public class LineMyChart extends LineChart {
-	
-	public static final ControllerType TYPE = new ControllerType("myline", ChartType.line);
+   
+   public static final ControllerType TYPE = new ControllerType("myline", ChartType.line);
 
-	/* (non-Javadoc)
-	 * @see org.pepstock.charba.client.LineChart#getType()
-	 */
-	@Override
-	public Type getType() {
-		return TYPE;
-	}
+   /* (non-Javadoc)
+    * @see org.pepstock.charba.client.LineChart#getType()
+    */
+   @Override
+   public Type getType() {
+      return TYPE;
+   }
 
 }
 ```

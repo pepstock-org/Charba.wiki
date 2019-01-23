@@ -15,15 +15,15 @@ The implementation is [DatasetsItemsSelector](https://github.com/pepstock-org/Ch
 ```java
 // GLOBAL
 try {
-	Defaults.get().getPlugins().register(new DatasetsItemsSelector());
+   Defaults.get().getPlugins().register(new DatasetsItemsSelector());
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 // INLINE
 try {
-	chart.getPlugins().add(new DatasetsItemsSelector());
+   chart.getPlugins().add(new DatasetsItemsSelector());
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 ```
 
@@ -39,9 +39,9 @@ In this case you should instantiate a [DatasetsItemsSelectorOptions](https://git
 DatasetsItemsSelectorOptions option = new DatasetsItemsSelectorOptions();
 option.setColor(HtmlColor.Green);
 try {
-	chart.getOptions().getPlugins().setOptions(DatasetsItemsSelector.ID, option);
+   chart.getOptions().getPlugins().setOptions(DatasetsItemsSelector.ID, option);
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 
 // GLOBAL
@@ -49,9 +49,9 @@ try {
 DatasetsItemsSelectorOptions option = new DatasetsItemsSelectorOptions();
 option.setColor(HtmlColor.Green);
 try {
-	Defaults.get().getOptions().getPlugins().setOptions(DatasetsItemsSelector.ID, option);
+   Defaults.get().getOptions().getPlugins().setOptions(DatasetsItemsSelector.ID, option);
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 
 ```
@@ -67,22 +67,22 @@ DatasetsItemsSelectorOptionsFactory factory = new DatasetsItemsSelectorOptionsFa
 // reads the options from chart
 DatasetsItemsSelectorOptions option = null;
 try {
-	if (chart.getOptions().getPlugins().hasOptions(DatasetsItemsSelector.ID)){
-		options = chart.getOptions().getPlugins().getOptions(DatasetsItemsSelector.ID, factory);
-	}
+   if (chart.getOptions().getPlugins().hasOptions(DatasetsItemsSelector.ID)){
+      options = chart.getOptions().getPlugins().getOptions(DatasetsItemsSelector.ID, factory);
+   }
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 
 // GLOBAL
 // reads the options from global options
 DatasetsItemsSelectorOptions option = null;
 try {
-	if (Defaults.get().getOptions().getPlugins().hasOptions(DatasetsItemsSelector.ID)){
-		options = Defaults.get().getOptions().getPlugins().getOptions(DatasetsItemsSelector.ID, factory);
-	}
+   if (Defaults.get().getOptions().getPlugins().hasOptions(DatasetsItemsSelector.ID)){
+      options = Defaults.get().getOptions().getPlugins().getOptions(DatasetsItemsSelector.ID, factory);
+   }
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 
 ```
@@ -91,9 +91,9 @@ The following are the attributes that you can set to plugin options:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| color | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | GwtMaterialColor.ORANGE_LIGHTEN_3.alpha(0.3D) | The color of selected area on chart. 
-| xAxisID | String | [org.pepstock.charba.client.options.Scales.DEFAULT_X_AXIS_ID](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/options/Scales.java#L39) | the ID of the x axis to plot this dataset on.
-| borderColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | GwtMaterialColor.GREY_DARKEN_2 | the border color of the selected area.
+| color | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | GwtMaterialColor.ORANGE_LIGHTEN_3.alpha(0.3D) | The color of selected area on chart. 
+| xAxisID | String | [Scales.DEFAULT_X_AXIS_ID](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/options/Scales.java#L39) | the ID of the x axis to plot this dataset on.
+| borderColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | GwtMaterialColor.GREY_DARKEN_2 | the border color of the selected area.
 | borderDash | int[] | [] | the line dash pattern used when stroking lines, using an array of values which specify alternating lengths of lines and gaps which describe the pattern.
 | borderWidth | int | 0 | the border width of the selected area.
 
@@ -107,16 +107,16 @@ To catch the event and manage it, you can add a [DatasetRangeSelectionEventHandl
 
 chart.addHandler(new DatasetRangeSelectionEventHandler() {
 
-	/**
-	 * Invoked when the user selects an area on the chart.
-	 * 
-	 * @param event chart dataset selection event
-	 */
-	@Override 
-	public void onSelect(DatasetRangeSelectionEvent event){
-		// logic
-	}
-			
+   /**
+    * Invoked when the user selects an area on the chart.
+    * 
+    * @param event chart dataset selection event
+    */
+   @Override 
+   public void onSelect(DatasetRangeSelectionEvent event){
+      // logic
+   }
+         
 }, DatasetRangeSelectionEvent.TYPE);
 
 ```
@@ -139,20 +139,20 @@ In case of the event will be fired, the [event](https://github.com/pepstock-org/
 
 chart.addHandler(new DatasetRangeSelectionEventHandler() {
 
-	/**
-	 * Invoked when the user selects an area on the chart.
-	 * 
-	 * @param event chart dataset selection event
-	 */
-	@Override 
-	public void onSelect(DatasetRangeSelectionEvent event){
-		if (event.getTo() == DatasetRangeSelectionEvent.RESET_SELECTION) {
-			// reset!
-		} else {
-			// selection!
-		}
-	}
-			
+   /**
+    * Invoked when the user selects an area on the chart.
+    * 
+    * @param event chart dataset selection event
+    */
+   @Override 
+   public void onSelect(DatasetRangeSelectionEvent event){
+      if (event.getTo() == DatasetRangeSelectionEvent.RESET_SELECTION) {
+         // reset!
+      } else {
+         // selection!
+      }
+   }
+         
 }, DatasetRangeSelectionEvent.TYPE);
 
 ```

@@ -12,46 +12,46 @@ The following are the attributes that you can set:
 
 | Name | Type | Description
 | ---- | ---- | -----------
-| backgroundColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | The fill color under the line.
-| borderCapStyle | [org.pepstock.charba.client.enums.CapStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/CapStyle.java) | Cap style of the line. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineCap)
-| borderColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | The color of the line.
+| backgroundColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | The fill color under the line.
+| borderCapStyle | [CapStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/CapStyle.java) | Cap style of the line. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineCap)
+| borderColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | The color of the line.
 | borderDash | int[] | Length and spacing of dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash)
 | borderDashOffset | int | Offset for line dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)
-| borderJoinStyle | [org.pepstock.charba.client.enums.JoinStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/JoinStyle.java) | Line joint style. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin) 
+| borderJoinStyle | [JoinStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/JoinStyle.java) | Line joint style. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin) 
 | borderWidth | int | The width of the line in pixels.
 | cubicInterpolationMode | String | Algorithm used to interpolate a smooth curve from the discrete data points.
-| fill | [org.pepstock.charba.client.enums.Fill](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Fill.java) | How to fill the area under the line. 
+| fill | [Fill](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Fill.java) | How to fill the area under the line. 
 | hidden | boolean | if the dataset will appear or not.
 | label | String | The label for the dataset which appears in the legend and tooltips. 
 | lineTension | double | Bezier curve tension of the line. Set to 0 to draw straightlines. This option is ignored if monotone cubic interpolation is used.
-| pointBackgroundColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The fill color for points.
-| pointBorderColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] |  The border color for points.
+| pointBackgroundColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The fill color for points.
+| pointBorderColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] |  The border color for points.
 | pointBorderWidth | int[] | The width of the point border in pixels.
 | pointHitRadius | double[] | The pixel size of the non-displayed point that reacts to mouse events.
-| pointHoverBackgroundColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | Point background color when hovered.
-| pointHoverBorderColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | Point border color when hovered.
+| pointHoverBackgroundColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | Point background color when hovered.
+| pointHoverBorderColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | Point border color when hovered.
 | pointHoverBorderWidth | int[] | Border width of point when hovered. 
 | pointHoverRadius | double[] | The radius of the point when hovered.
 | pointRadius | double[] | The radius of the point shape. If set to 0, the point is not rendered.
-| pointStyle | [org.pepstock.charba.client.enums.PointStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/PointStyle.java)[] | Style of the point.  
+| pointStyle | [PointStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/PointStyle.java)[] | Style of the point.  
 | pointRotation | double[] | the rotation of the point in degrees.
 | showLines | boolean | If false, the line is not drawn for this dataset. 
 | spanGaps | boolean | If true, lines will be drawn between points with no or null data. If false, points with `NaN` data will create a break in the line
-| steppedLine | [org.pepstock.charba.client.enums.SteppedLine](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/SteppedLine.java) | If the line is shown as a stepped line.
-| type | [org.pepstock.charba.client.enums.Type](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Type.java) | The type of dataset based on type of chart.
+| steppedLine | [SteppedLine](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/SteppedLine.java) | If the line is shown as a stepped line.
+| type | [Type](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Type.java) | The type of dataset based on type of chart.
 | xAxisID | String | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis. See [Scales](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/options/Scales.java#L39) object.
 | yAxisID | String | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis. See [Scales](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/options/Scales.java#L44) object.
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
 ```java
-	StackedAreaChart chart = new StackedAreaChart();
-	StackedAreaDataset dataset = chart.newDataset();
-	...
-	...
-	StackedAreaDataset datasetNew = new StackedAreaDataset();
-	...
-	chart.getData().setDatasets(dataset, datasetNew);
+   StackedAreaChart chart = new StackedAreaChart();
+   StackedAreaDataset dataset = chart.newDataset();
+   ...
+   ...
+   StackedAreaDataset datasetNew = new StackedAreaDataset();
+   ...
+   chart.getData().setDatasets(dataset, datasetNew);
 ```
 
 
@@ -60,31 +60,31 @@ Every chart has got a method to create a typed dataset accordingly with the char
 The data of a dataset for a stacked area chart can be passed in two formats.
 
 ```java
-	...
-	dataset.setData(1,2,3,4,6);
-	...
-	List<Double> list = new LinkedList<>();
-	list.add(1);
-	list.add(2);
-	list.add(3);
-	....
-	dataset.setData(list);
+   ...
+   dataset.setData(1,2,3,4,6);
+   ...
+   List<Double> list = new LinkedList<>();
+   list.add(1);
+   list.add(2);
+   list.add(3);
+   ....
+   dataset.setData(list);
 ```
 
 When the data is an array or list of doubles, the x axis is generally a category. The points are placed onto the axis using their position in the array. When a stacked area chart is created with a category axis, the labels property of the data object must be specified.
 
 ```java
-	...
-	DataPoint dp1 = new DataPoint();
-	dp1.setX(10);
-	dp1.setY(20);
-	
-	DataPoint dp2 = new DataPoint();
-	dp2.setX(30);
-	dp2.setY(40);
-	
-	dataset.setDataPoint(dp1, dp2);
-	...
+   ...
+   DataPoint dp1 = new DataPoint();
+   dp1.setX(10);
+   dp1.setY(20);
+   
+   DataPoint dp2 = new DataPoint();
+   dp2.setX(30);
+   dp2.setY(40);
+   
+   dataset.setDataPoint(dp1, dp2);
+   ...
 ```
 
 ## Options

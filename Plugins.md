@@ -7,235 +7,235 @@ A plugin must implement the [Plugin](https://github.com/pepstock-org/Charba/tree
 ```java
 public interface Plugin {
 
-	/**
-	 * Plugins must define a unique id in order to be configurable.
-	 * Returns the plugin id. A plugin id 
-	 *
-	 * can not start with a dot or an underscore
-	 * can not contain any non-URL-safe characters
-	 * cannot contain upper-case letters
-	 * should be something short, but also reasonably descriptive
-	 * 
-	 * @return the plugin id.
-	 */
-	String getId();
+   /**
+    * Plugins must define a unique id in order to be configurable.
+    * Returns the plugin id. A plugin id 
+    *
+    * can not start with a dot or an underscore
+    * can not contain any non-URL-safe characters
+    * cannot contain upper-case letters
+    * should be something short, but also reasonably descriptive
+    * 
+    * @return the plugin id.
+    */
+   String getId();
 
-	/**
-	 * Called before initializing configuration of 'chart'.
-	 * 
-	 * @param chart The chart instance.
-	 */
-	void onConfigure(AbstractChart<?, ?> chart);
+   /**
+    * Called before initializing configuration of 'chart'.
+    * 
+    * @param chart The chart instance.
+    */
+   void onConfigure(AbstractChart<?, ?> chart);
 
-	/**
-	 * Called before initializing 'chart'.
-	 * 
-	 * @param chart The chart instance.
-	 */
-	void onBeforeInit(AbstractChart<?, ?> chart);
+   /**
+    * Called before initializing 'chart'.
+    * 
+    * @param chart The chart instance.
+    */
+   void onBeforeInit(AbstractChart<?, ?> chart);
 
-	/**
-	 * Called after 'chart' has been initialized and before the first update.
-	 * 
-	 * @param chart The chart instance.
-	 */
-	void onAfterInit(AbstractChart<?, ?> chart);
+   /**
+    * Called after 'chart' has been initialized and before the first update.
+    * 
+    * @param chart The chart instance.
+    */
+   void onAfterInit(AbstractChart<?, ?> chart);
 
-	/**
-	 * Called before updating 'chart'. If any plugin returns false, the update is cancelled (and thus subsequent
-	 * render(s)) until another 'update' is triggered.
-	 * 
-	 * @param chart The chart instance.
-	 * @return false to cancel the chart update.
-	 */
-	boolean onBeforeUpdate(AbstractChart<?, ?> chart);
+   /**
+    * Called before updating 'chart'. If any plugin returns false, the update is cancelled (and thus subsequent
+    * render(s)) until another 'update' is triggered.
+    * 
+    * @param chart The chart instance.
+    * @return false to cancel the chart update.
+    */
+   boolean onBeforeUpdate(AbstractChart<?, ?> chart);
 
-	/**
-	 * Called after 'chart' has been updated and before rendering. Note that this hook will not be called if the chart update
-	 * has been previously cancelled.
-	 * 
-	 * @param chart The chart instance.
-	 */
-	void onAfterUpdate(AbstractChart<?, ?> chart);
+   /**
+    * Called after 'chart' has been updated and before rendering. Note that this hook will not be called if the chart update
+    * has been previously cancelled.
+    * 
+    * @param chart The chart instance.
+    */
+   void onAfterUpdate(AbstractChart<?, ?> chart);
 
-	/**
-	 * Called before laying out 'chart'. If any plugin returns false, the layout update is cancelled until another
-	 * 'update' is triggered.
-	 * 
-	 * @param chart The chart instance.
-	 * @return false to cancel the chart layout.
-	 */
-	boolean onBeforeLayout(AbstractChart<?, ?> chart);
+   /**
+    * Called before laying out 'chart'. If any plugin returns false, the layout update is cancelled until another
+    * 'update' is triggered.
+    * 
+    * @param chart The chart instance.
+    * @return false to cancel the chart layout.
+    */
+   boolean onBeforeLayout(AbstractChart<?, ?> chart);
 
-	/**
-	 * Called after the 'chart' has been layed out. Note that this hook will not be called if the layout update has been
-	 * previously cancelled.
-	 * 
-	 * @param chart The chart instance.
-	 */
-	void onAfterLayout(AbstractChart<?, ?> chart);
+   /**
+    * Called after the 'chart' has been layed out. Note that this hook will not be called if the layout update has been
+    * previously cancelled.
+    * 
+    * @param chart The chart instance.
+    */
+   void onAfterLayout(AbstractChart<?, ?> chart);
 
-	/**
-	 * Called before updating the 'chart' datasets. If any plugin returns false, the datasets update is cancelled
-	 * until another 'update' is triggered.
-	 * 
-	 * @param chart The chart instance.
-	 * @return false to cancel the datasets update.
-	 */
-	boolean onBeforeDatasetsUpdate(AbstractChart<?, ?> chart);
+   /**
+    * Called before updating the 'chart' datasets. If any plugin returns false, the datasets update is cancelled
+    * until another 'update' is triggered.
+    * 
+    * @param chart The chart instance.
+    * @return false to cancel the datasets update.
+    */
+   boolean onBeforeDatasetsUpdate(AbstractChart<?, ?> chart);
 
-	/**
-	 * Called after the 'chart' datasets have been updated. Note that this hook will not be called if the datasets update has
-	 * been previously cancelled.
-	 * 
-	 * @param chart The chart instance.
-	 */
-	void onAfterDatasetsUpdate(AbstractChart<?, ?> chart);
+   /**
+    * Called after the 'chart' datasets have been updated. Note that this hook will not be called if the datasets update has
+    * been previously cancelled.
+    * 
+    * @param chart The chart instance.
+    */
+   void onAfterDatasetsUpdate(AbstractChart<?, ?> chart);
 
-	/**
-	 * Called before updating the 'chart' dataset at the given 'args.index'. If any plugin returns false, the
-	 * datasets update is cancelled until another 'update' is triggered.
-	 * 
-	 * @param chart The chart instance.
-	 * @param item the dataset item.
-	 * @return false to cancel the chart datasets drawing.
-	 */
-	boolean onBeforeDatasetUpdate(AbstractChart<?, ?> chart, DatasetPluginItem item);
+   /**
+    * Called before updating the 'chart' dataset at the given 'args.index'. If any plugin returns false, the
+    * datasets update is cancelled until another 'update' is triggered.
+    * 
+    * @param chart The chart instance.
+    * @param item the dataset item.
+    * @return false to cancel the chart datasets drawing.
+    */
+   boolean onBeforeDatasetUpdate(AbstractChart<?, ?> chart, DatasetPluginItem item);
 
-	/**
-	 * Called after the 'chart' datasets at the given 'args.index' has been updated. Note that this hook will not be called if
-	 * the datasets update has been previously cancelled.
-	 * 
-	 * @param chart The chart instance.
-	 * @param item the dataset item.
-	 */
-	void onAfterDatasetUpdate(AbstractChart<?, ?> chart, DatasetPluginItem item);
+   /**
+    * Called after the 'chart' datasets at the given 'args.index' has been updated. Note that this hook will not be called if
+    * the datasets update has been previously cancelled.
+    * 
+    * @param chart The chart instance.
+    * @param item the dataset item.
+    */
+   void onAfterDatasetUpdate(AbstractChart<?, ?> chart, DatasetPluginItem item);
 
-	/**
-	 * Called before rendering 'chart'. If any plugin returns false, the rendering is cancelled until another
-	 * 'render' is triggered.
-	 * 
-	 * @param chart The chart instance.
-	 * @return false to cancel the chart rendering.
-	 */
-	boolean onBeforeRender(AbstractChart<?, ?> chart);
+   /**
+    * Called before rendering 'chart'. If any plugin returns false, the rendering is cancelled until another
+    * 'render' is triggered.
+    * 
+    * @param chart The chart instance.
+    * @return false to cancel the chart rendering.
+    */
+   boolean onBeforeRender(AbstractChart<?, ?> chart);
 
-	/**
-	 * Called after the 'chart' has been fully rendered (and animation completed). Note that this hook will not be called if the
-	 * rendering has been previously cancelled.
-	 * 
-	 * @param chart The chart instance.
-	 */
-	void onAfterRender(AbstractChart<?, ?> chart);
+   /**
+    * Called after the 'chart' has been fully rendered (and animation completed). Note that this hook will not be called if the
+    * rendering has been previously cancelled.
+    * 
+    * @param chart The chart instance.
+    */
+   void onAfterRender(AbstractChart<?, ?> chart);
 
-	/**
-	 * Called before drawing 'chart' at every animation frame specified by the given easing value. If any plugin returns
-	 * false, the frame drawing is cancelled until another 'render' is triggered.
-	 * 
-	 * @param chart The chart instance.
-	 * @param easing The current animation value, between 0.0 and 1.0.
-	 * @return false to cancel the chart drawing.
-	 */
-	boolean onBeforeDraw(AbstractChart<?, ?> chart, double easing);
+   /**
+    * Called before drawing 'chart' at every animation frame specified by the given easing value. If any plugin returns
+    * false, the frame drawing is cancelled until another 'render' is triggered.
+    * 
+    * @param chart The chart instance.
+    * @param easing The current animation value, between 0.0 and 1.0.
+    * @return false to cancel the chart drawing.
+    */
+   boolean onBeforeDraw(AbstractChart<?, ?> chart, double easing);
 
-	/**
-	 * Called after the 'chart' has been drawn for the specific easing value. Note that this hook will not be called if the
-	 * drawing has been previously cancelled.
-	 * 
-	 * @param chart The chart instance.
-	 * @param easing The current animation value, between 0.0 and 1.0.
-	 */
-	void onAfterDraw(AbstractChart<?, ?> chart, double easing);
+   /**
+    * Called after the 'chart' has been drawn for the specific easing value. Note that this hook will not be called if the
+    * drawing has been previously cancelled.
+    * 
+    * @param chart The chart instance.
+    * @param easing The current animation value, between 0.0 and 1.0.
+    */
+   void onAfterDraw(AbstractChart<?, ?> chart, double easing);
 
-	/**
-	 * Called before drawing the 'chart' datasets. If any plugin returns false, the datasets drawing is cancelled
-	 * until another 'render' is triggered.
-	 * 
-	 * @param chart The chart instance.
-	 * @param easing The current animation value, between 0.0 and 1.0.
-	 * @return false to cancel the chart datasets drawing.
-	 */
-	boolean onBeforeDatasetsDraw(AbstractChart<?, ?> chart, double easing);
+   /**
+    * Called before drawing the 'chart' datasets. If any plugin returns false, the datasets drawing is cancelled
+    * until another 'render' is triggered.
+    * 
+    * @param chart The chart instance.
+    * @param easing The current animation value, between 0.0 and 1.0.
+    * @return false to cancel the chart datasets drawing.
+    */
+   boolean onBeforeDatasetsDraw(AbstractChart<?, ?> chart, double easing);
 
-	/**
-	 * Called after the 'chart' datasets have been drawn. Note that this hook will not be called if the datasets drawing has
-	 * been previously cancelled.
-	 * 
-	 * @param chart The chart instance.
-	 * @param easing The current animation value, between 0.0 and 1.0.
-	 */
-	void onAfterDatasetsDraw(AbstractChart<?, ?> chart, double easing);
+   /**
+    * Called after the 'chart' datasets have been drawn. Note that this hook will not be called if the datasets drawing has
+    * been previously cancelled.
+    * 
+    * @param chart The chart instance.
+    * @param easing The current animation value, between 0.0 and 1.0.
+    */
+   void onAfterDatasetsDraw(AbstractChart<?, ?> chart, double easing);
 
-	/**
-	 * Called before drawing the 'chart' dataset at the given 'args.index' (datasets are drawn in the reverse order). If any
-	 * plugin returns false, the datasets drawing is cancelled until another 'render' is triggered.
-	 * 
-	 * @param chart The chart instance.
-	 * @param item the dataset item.
-	 * @return false to cancel the chart datasets drawing.
-	 */
-	boolean onBeforeDatasetDraw(AbstractChart<?, ?> chart, DatasetPluginItem item);
+   /**
+    * Called before drawing the 'chart' dataset at the given 'args.index' (datasets are drawn in the reverse order). If any
+    * plugin returns false, the datasets drawing is cancelled until another 'render' is triggered.
+    * 
+    * @param chart The chart instance.
+    * @param item the dataset item.
+    * @return false to cancel the chart datasets drawing.
+    */
+   boolean onBeforeDatasetDraw(AbstractChart<?, ?> chart, DatasetPluginItem item);
 
-	/**
-	 * Called after the 'chart' datasets at the given 'args.index' have been drawn (datasets are drawn in the reverse order).
-	 * Note that this hook will not be called if the datasets drawing has been previously cancelled.
-	 * 
-	 * @param chart The chart instance.
-	 * @param item the dataset item.
-	 */
-	void onAfterDatasetDraw(AbstractChart<?, ?> chart, DatasetPluginItem item);
+   /**
+    * Called after the 'chart' datasets at the given 'args.index' have been drawn (datasets are drawn in the reverse order).
+    * Note that this hook will not be called if the datasets drawing has been previously cancelled.
+    * 
+    * @param chart The chart instance.
+    * @param item the dataset item.
+    */
+   void onAfterDatasetDraw(AbstractChart<?, ?> chart, DatasetPluginItem item);
 
-	/**
-	 * Called before drawing the 'tooltip'. If any plugin returns false, the tooltip drawing is cancelled until
-	 * another 'render' is triggered.
-	 * 
-	 * @param chart The chart instance.
-	 * @param item The tooltip instance.
-	 * @return false to cancel the chart tooltip drawing.
-	 */
-	boolean onBeforeTooltipDraw(AbstractChart<?, ?> chart, TooltipPluginItem item);
+   /**
+    * Called before drawing the 'tooltip'. If any plugin returns false, the tooltip drawing is cancelled until
+    * another 'render' is triggered.
+    * 
+    * @param chart The chart instance.
+    * @param item The tooltip instance.
+    * @return false to cancel the chart tooltip drawing.
+    */
+   boolean onBeforeTooltipDraw(AbstractChart<?, ?> chart, TooltipPluginItem item);
 
-	/**
-	 * Called after drawing the 'tooltip'. Note that this hook will not be called if the tooltip drawing has been previously
-	 * cancelled.
-	 * 
-	 * @param chart The chart instance.
-	 * @param item The tooltip instance.
-	 */
-	void onAfterTooltipDraw(AbstractChart<?, ?> chart, TooltipPluginItem item);
+   /**
+    * Called after drawing the 'tooltip'. Note that this hook will not be called if the tooltip drawing has been previously
+    * cancelled.
+    * 
+    * @param chart The chart instance.
+    * @param item The tooltip instance.
+    */
+   void onAfterTooltipDraw(AbstractChart<?, ?> chart, TooltipPluginItem item);
 
-	/**
-	 * Called before processing the specified 'event'. If any plugin returns false, the event will be discarded.
-	 * 
-	 * @param chart The chart instance.
-	 * @param event The event object.
-	 * @return false to discard the event.
-	 */
-	boolean onBeforeEvent(AbstractChart<?, ?> chart, ChartNativeEvent event);
+   /**
+    * Called before processing the specified 'event'. If any plugin returns false, the event will be discarded.
+    * 
+    * @param chart The chart instance.
+    * @param event The event object.
+    * @return false to discard the event.
+    */
+   boolean onBeforeEvent(AbstractChart<?, ?> chart, ChartNativeEvent event);
 
-	/**
-	 * Called after the 'event' has been consumed. Note that this hook will not be called if the 'event' has been previously
-	 * discarded.
-	 * 
-	 * @param chart The chart instance.
-	 * @param event The event object.
-	 */
-	void onAfterEvent(AbstractChart<?, ?> chart, ChartNativeEvent event);
+   /**
+    * Called after the 'event' has been consumed. Note that this hook will not be called if the 'event' has been previously
+    * discarded.
+    * 
+    * @param chart The chart instance.
+    * @param event The event object.
+    */
+   void onAfterEvent(AbstractChart<?, ?> chart, ChartNativeEvent event);
 
-	/**
-	 * Called after the chart as been resized.
-	 * 
-	 * @param chart The chart instance.
-	 * @param size The new canvas display size (eq. canvas.style width and height).
-	 */
-	void onResize(AbstractChart<?, ?> chart, SizeItem size);
+   /**
+    * Called after the chart as been resized.
+    * 
+    * @param chart The chart instance.
+    * @param size The new canvas display size (eq. canvas.style width and height).
+    */
+   void onResize(AbstractChart<?, ?> chart, SizeItem size);
 
-	/**
-	 * Called after the chart as been destroyed.
-	 * 
-	 * @param chart The chart instance.
-	 */
-	void onDestroy(AbstractChart<?, ?> chart);
+   /**
+    * Called after the chart as been destroyed.
+    * 
+    * @param chart The chart instance.
+    */
+   void onDestroy(AbstractChart<?, ?> chart);
 }
 ```
 
@@ -247,16 +247,16 @@ A plugin can be registered/unregistered at global level as following:
 
 // REGISTER
 try {
-	Defaults.get().getPlugins().register(new ChartBackgroundColor());
+   Defaults.get().getPlugins().register(new ChartBackgroundColor());
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 
 // UNREGISTER
 try {
-	Defaults.get().getPlugins().unregister("pluginid");
+   Defaults.get().getPlugins().unregister("pluginid");
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 
 ```
@@ -266,24 +266,24 @@ At chart level, this is an example how to register it:
 ```java
 
 AbstractPlugin p = new AbstractPlugin() {
-			
-	@Override
-	public String getId() {
-		return "test";
-	}
-	
-	/* (non-Javadoc)
-	 * @see org.pepstock.charba.client.plugins.AbstractPlugin#onAfterDatasetsDraw(org.pepstock.charba.client.AbstractChart, double)
-	 */
-	@Override
-	public void onAfterDatasetsDraw(AbstractChart<?, ?> chart, double easing) {
-		// logic
-	}
+         
+   @Override
+   public String getId() {
+      return "test";
+   }
+   
+   /* (non-Javadoc)
+    * @see org.pepstock.charba.client.plugins.AbstractPlugin#onAfterDatasetsDraw(org.pepstock.charba.client.AbstractChart, double)
+    */
+   @Override
+   public void onAfterDatasetsDraw(AbstractChart<?, ?> chart, double easing) {
+      // logic
+   }
 };
 try {
-	chart.getPlugins().add(p);
+   chart.getPlugins().add(p);
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 
 ```
@@ -293,11 +293,11 @@ Only for inline plugins, you can also enable/disable them , as following:
 ```java
 
 try {
-	if (!chart.getPlugins().isEnabled("pluginid")){
-		chart.getPlugins().setEnabled("pluginid", true);
-	}
+   if (!chart.getPlugins().isEnabled("pluginid")){
+      chart.getPlugins().setEnabled("pluginid", true);
+   }
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 ```
 
@@ -317,7 +317,7 @@ To do that, see the following samples:
 
 
 ```java
- 	
+    
 // ONLY GLOBAL
 Set<String> ids = Defaults.get().getPlugins().getIds();
 
@@ -356,16 +356,16 @@ To read the stored configuration, here are some example:
 
 // GLOBAL options
 if (Defaults.get().getOptions().getPlugin().hasOptions("pluginID")){
-	Defaults.get().getOptions().getPlugin().getOptions("pluginID", factory);
+   Defaults.get().getOptions().getPlugin().getOptions("pluginID", factory);
 }
 // CHART 
 if (chart.getOptions().getPlugin().hasOptions("pluginID")){
-	chart.getOptions().getPlugin().getOptions("pluginID", factory);
+   chart.getOptions().getPlugin().getOptions("pluginID", factory);
 }
 
 // Dataset 
 if (dataset.hasOptions("pluginID")){
-	dataset.getOptions("pluginID", factory);
+   dataset.getOptions("pluginID", factory);
 }
 
 ```
@@ -381,9 +381,9 @@ Here is how to create the instance and pass to chart options:
 ChartBackgroundColorOptions option = new ChartBackgroundColorOptions();
 option.setBackgroundColor("green");
 try {
-	chart.getOptions().getPlugins().setOptions(ChartBackgroundColor.ID, option);
+   chart.getOptions().getPlugins().setOptions(ChartBackgroundColor.ID, option);
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 
 ```

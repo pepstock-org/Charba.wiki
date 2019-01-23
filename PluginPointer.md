@@ -11,15 +11,15 @@ The implementation is [ChartPointer](https://github.com/pepstock-org/Charba/tree
 ```java
 // GLOBAL
 try {
-	Defaults.get().getPlugins().register(new ChartPointer());
+   Defaults.get().getPlugins().register(new ChartPointer());
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 // INLINE
 try {
-	chart.getPlugins().add(new ChartPointer());
+   chart.getPlugins().add(new ChartPointer());
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 ```
 
@@ -35,9 +35,9 @@ In this case you should instantiate a [ChartPointerOptions](https://github.com/p
 ChartPointerOptions option = new ChartPointerOptions();
 option.setCursorPointer(Cursor.CROSSHAIR);
 try {
-	chart.getOptions().getPlugins().setOptions(ChartPointer.ID, option);
+   chart.getOptions().getPlugins().setOptions(ChartPointer.ID, option);
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 
 // GLOBAL
@@ -45,9 +45,9 @@ try {
 ChartPointerOptions option = new ChartPointerOptions();
 option.setCursorPointer(Cursor.CROSSHAIR);
 try {
-	Defaults.get().getOptions().getPlugins().setOptions(ChartPointer.ID, option);
+   Defaults.get().getOptions().getPlugins().setOptions(ChartPointer.ID, option);
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 
 ```
@@ -63,22 +63,22 @@ ChartPointerOptionsFactory factory = new ChartPointerOptionsFactory();
 // reads the options from chart
 ChartPointerOptions option = null;
 try {
-	if (chart.getOptions().getPlugins().hasOptions(ChartPointer.ID)){
-		options = chart.getOptions().getPlugins().getOptions(ChartPointer.ID, factory);
-	}
+   if (chart.getOptions().getPlugins().hasOptions(ChartPointer.ID)){
+      options = chart.getOptions().getPlugins().getOptions(ChartPointer.ID, factory);
+   }
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 
 // GLOBAL
 // reads the options from global options
 ChartPointerOptions option = null;
 try {
-	if (Defaults.get().getOptions().getPlugins().hasOptions(ChartPointer.ID)){
-		options = Defaults.get().getOptions().getPlugins().getOptions(ChartPointer.ID, factory);
-	}
+   if (Defaults.get().getOptions().getPlugins().hasOptions(ChartPointer.ID)){
+      options = Defaults.get().getOptions().getPlugins().getOptions(ChartPointer.ID, factory);
+   }
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 
 ```

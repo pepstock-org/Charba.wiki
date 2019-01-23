@@ -27,7 +27,7 @@ Table with options:
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | display | boolean | true | if true, angle lines are shown
-| color | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.1) | Color of angled lines
+| color | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.1) | Color of angled lines
 | lineWidth | int | 1 | Width of angled lines
 
 ## Point Labels Options
@@ -48,10 +48,10 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| fontColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | #666 | Font color for point labels.
+| fontColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | #666 | Font color for point labels.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family to use when rendering labels.
 | fontSize | int | 10 | font size in pixels
-| fontStyle | [org.pepstock.charba.client.enums.FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style to use when rendering point labels.
+| fontStyle | [FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style to use when rendering point labels.
 
 ### Point Labels Callback
 
@@ -64,19 +64,19 @@ To set a callback, you can set a [RadialPointLabelCallback](https://github.com/p
 RadialAxis axis = new RadialAxis(chart);
 axis.getPointLabels().setCallBack(new RadialPointLabelCallback() {
 
-	/**
-	 * Callback function to transform data labels to point labels. The default implementation simply returns the current string.
-	 * 
-	 * @param axis axis instance where this callback as been defined
-	 * @param item label of current label
-	 * @return new label to apply to point label
-	 */
+   /**
+    * Callback function to transform data labels to point labels. The default implementation simply returns the current string.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param item label of current label
+    * @return new label to apply to point label
+    */
     @Override
- 	public String onCallback(Axis axis, String item)
-		// logic
-		return item;
-	}
-			
+    public String onCallback(Axis axis, String item)
+      // logic
+      return item;
+   }
+         
 });
 
 ```
@@ -89,7 +89,7 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| backdropColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(255,255,255,0.75) | Color of label backdrops
+| backdropColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(255,255,255,0.75) | Color of label backdrops
 | backdropPaddingX | int | 2 | Horizontal padding of label backdrop.
 | backdropPaddingY | int | 2 | Vertical padding of label backdrop.
 | beginAtZero | boolean | false | if true, scale will include 0 if it is not already included.

@@ -14,25 +14,25 @@ The following are the attributes that you can set:
 
 | Name | Type | Description
 | ---- | ---- | -----------
-| backgroundColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The fill color of the arcs in the dataset.
-| borderColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The border color of the arcs in the dataset. 
+| backgroundColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The fill color of the arcs in the dataset.
+| borderColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The border color of the arcs in the dataset. 
 | borderWidth | int[] | The border width of the arcs in the dataset.
 | hidden | boolean | if the dataset will appear or not.
-| hoverBackgroundColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The fill color of the arcs when hovered. 
-| hoverBorderColor | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The stroke color of the arcs when hovered.
+| hoverBackgroundColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The fill color of the arcs when hovered. 
+| hoverBorderColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The stroke color of the arcs when hovered.
 | hoverBorderWidth | int[] | The stroke width of the arcs when hovered.
 | label | String | The label for the dataset which appears in the legend and tooltips. 
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
 ```java
-	PolarAreaChart chart = new PolarAreaChart();
-	PolarAreaDataset dataset = chart.newDataset();
-	...
-	...
-	PolarAreaDataset datasetNew = new PolarAreaDataset();
-	...
-	chart.getData().setDatasets(dataset, datasetNew);
+   PolarAreaChart chart = new PolarAreaChart();
+   PolarAreaDataset dataset = chart.newDataset();
+   ...
+   ...
+   PolarAreaDataset datasetNew = new PolarAreaDataset();
+   ...
+   chart.getData().setDatasets(dataset, datasetNew);
 ```
 
 
@@ -41,23 +41,23 @@ Every chart has got a method to create a typed dataset accordingly with the char
 The data of a dataset for a polar area chart is specified as a an array of numbers. Each point in the data array corresponds to the label at the same index on the x axis.
 
 ```java
-	...
-	dataset.setData(1,2,3,4,6);
-	...
-	List<Double> list = new LinkedList<>();
-	list.add(1);
-	list.add(2);
-	list.add(3);
-	....
-	dataset.setData(list);
+   ...
+   dataset.setData(1,2,3,4,6);
+   ...
+   List<Double> list = new LinkedList<>();
+   list.add(1);
+   list.add(2);
+   list.add(3);
+   ....
+   dataset.setData(list);
 ```
 
 For a polar area chart, to provide context of what each point means, we include an array of strings that show around each point in the chart.
 
 ```java
-	...
-	chart.getData().setLabels("label1", "label2");
-	...
+   ...
+   chart.getData().setLabels("label1", "label2");
+   ...
 ```
 
 ## Options

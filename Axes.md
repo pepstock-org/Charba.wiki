@@ -14,7 +14,7 @@ The following properties are common to all axes provided by Chart.js
 | ---- | ---- | ------- | -----------
 | display | boolean | true | If set to `false` the axis is hidden from view. Overrides *gridLines.display*, *scaleLabel.display*, and *ticks.display*.
 | weight | int | 0 | The weight used to sort the axis. Higher weights are further away from the chart area.
-| type | [org.pepstock.charba.client.enums.AxisType](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/AxisType.java) | AxisType.linear | Type of scale being employed. 
+| type | [AxisType](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/AxisType.java) | AxisType.linear | Type of scale being employed. 
 
 ## Callbacks
 
@@ -30,7 +30,7 @@ To add a callback, see the following example:
 ```java
 axis.setAxisUpdateCallback(new AxisUpdateCallback() {
 
-	// methods implementation
+   // methods implementation
 
 });
 ```
@@ -42,21 +42,21 @@ This callback can be used to change parameters in the scale during ticks buildin
 ```java
 public interface AxisBuildTicksCallback {
 
-	/**
-	 * Callback that runs before ticks are created.
-	 * 
-	 * @param axis axis instance where this callback as been defined
-	 * @param item axis item instance
-	 */
-	void onBeforeBuildTicks(Axis axis, AxisItem item);
+   /**
+    * Callback that runs before ticks are created.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param item axis item instance
+    */
+   void onBeforeBuildTicks(Axis axis, AxisItem item);
 
-	/**
-	 * Callback that runs after ticks are created. Useful for filtering ticks.
-	 * 
-	 * @param axis axis instance where this callback as been defined
-	 * @param item axis item instance
-	 */
-	void onAfterBuildTicks(Axis axis, AxisItem item);
+   /**
+    * Callback that runs after ticks are created. Useful for filtering ticks.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param item axis item instance
+    */
+   void onAfterBuildTicks(Axis axis, AxisItem item);
 
 }
 ```
@@ -68,21 +68,21 @@ This callback can be used to change parameters in the scale during tick rotation
 ```java
 public interface AxisCalculateTickRotationCallback {
 
-	/**
-	 * Callback that runs before tick rotation is determined.
-	 * 
-	 * @param axis axis instance where this callback as been defined
-	 * @param item axis item instance
-	 */
-	void onBeforeCalculateTickRotation(Axis axis, AxisItem item);
+   /**
+    * Callback that runs before tick rotation is determined.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param item axis item instance
+    */
+   void onBeforeCalculateTickRotation(Axis axis, AxisItem item);
 
-	/**
-	 * Callback that runs after tick rotation is determined.
-	 * 
-	 * @param axis axis instance where this callback as been defined
-	 * @param item axis item instance
-	 */
-	void onAfterCalculateTickRotation(Axis axis, AxisItem item);
+   /**
+    * Callback that runs after tick rotation is determined.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param item axis item instance
+    */
+   void onAfterCalculateTickRotation(Axis axis, AxisItem item);
 
 }
 ```
@@ -94,21 +94,21 @@ This callback can be used to change parameters in the scale during data limits d
 ```java
 public interface AxisDataLimitsCallback {
 
-	/**
-	 * Callback that runs before data limits are determined.
-	 * 
-	 * @param axis axis instance where this callback as been defined
-	 * @param item axis item instance
-	 */
-	void onBeforeDataLimits(Axis axis, AxisItem item);
+   /**
+    * Callback that runs before data limits are determined.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param item axis item instance
+    */
+   void onBeforeDataLimits(Axis axis, AxisItem item);
 
-	/**
-	 * Callback that runs after data limits are determined.
-	 * 
-	 * @param axis axis instance where this callback as been defined
-	 * @param item axis item instance
-	 */
-	void onAfterDataLimits(Axis axis, AxisItem item);
+   /**
+    * Callback that runs after data limits are determined.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param item axis item instance
+    */
+   void onAfterDataLimits(Axis axis, AxisItem item);
 }
 ```
 
@@ -119,21 +119,21 @@ This callback can be used to change parameters in the scale during setting dimen
 ```java
 public interface AxisDimensionsCallback {
 
-	/**
-	 * Callback that runs before dimensions are set.
-	 * 
-	 * @param axis axis instance where this callback as been defined
-	 * @param item axis item instance
-	 */
-	void onBeforeSetDimensions(Axis axis, AxisItem item);
+   /**
+    * Callback that runs before dimensions are set.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param item axis item instance
+    */
+   void onBeforeSetDimensions(Axis axis, AxisItem item);
 
-	/**
-	 * Callback that runs after dimensions are set.
-	 * 
-	 * @param axis axis instance where this callback as been defined
-	 * @param item axis item instance
-	 */
-	void onAfterSetDimensions(Axis axis, AxisItem item);
+   /**
+    * Callback that runs after dimensions are set.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param item axis item instance
+    */
+   void onAfterSetDimensions(Axis axis, AxisItem item);
 
 }
 ```
@@ -145,21 +145,21 @@ This callback can be used to change parameters in the scale during fitting phase
 ```java
 public interface AxisFitCallback {
 
-	/**
-	 * Callback that runs before the scale fits to the canvas.
-	 * 
-	 * @param axis axis instance where this callback as been defined
-	 * @param item axis item instance
-	 */
-	void onBeforeFit(Axis axis, AxisItem item);
+   /**
+    * Callback that runs before the scale fits to the canvas.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param item axis item instance
+    */
+   void onBeforeFit(Axis axis, AxisItem item);
 
-	/**
-	 * Callback that runs after the scale fits to the canvas.
-	 * 
-	 * @param axis axis instance where this callback as been defined
-	 * @param item axis item instance
-	 */
-	void onAfterFit(Axis axis, AxisItem item);
+   /**
+    * Callback that runs after the scale fits to the canvas.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param item axis item instance
+    */
+   void onAfterFit(Axis axis, AxisItem item);
 
 }
 ```
@@ -171,21 +171,21 @@ This callback can be used to change parameters in the scale during ticks label c
 ```java
 public interface AxisTickToLabelConversionCallback {
 
-	/**
-	 * Callback that runs before ticks are converted into strings.
-	 * 
-	 * @param axis axis instance where this callback as been defined
-	 * @param item axis item instance
-	 */
-	void onBeforeTickToLabelConversion(Axis axis, AxisItem item);
+   /**
+    * Callback that runs before ticks are converted into strings.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param item axis item instance
+    */
+   void onBeforeTickToLabelConversion(Axis axis, AxisItem item);
 
-	/**
-	 * Callback that runs after ticks are converted into strings.
-	 * 
-	 * @param axis axis instance where this callback as been defined
-	 * @param item axis item instance
-	 */
-	void onAfterTickToLabelConversion(Axis axis, AxisItem item);
+   /**
+    * Callback that runs after ticks are converted into strings.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param item axis item instance
+    */
+   void onAfterTickToLabelConversion(Axis axis, AxisItem item);
 
 }
 ```
@@ -197,21 +197,21 @@ This callback can be used to change parameters in the scale during updating. To 
 ```java
 public interface AxisUpdateCallback {
 
-	/**
-	 * Callback called before the update process starts.
-	 * 
-	 * @param axis axis instance where this callback as been defined
-	 * @param item axis item instance
-	 */
-	void onBeforeUpdate(Axis axis, AxisItem item);
+   /**
+    * Callback called before the update process starts.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param item axis item instance
+    */
+   void onBeforeUpdate(Axis axis, AxisItem item);
 
-	/**
-	 * Callback that runs at the end of the update process.
-	 * 
-	 * @param axis axis instance where this callback as been defined
-	 * @param item axis item instance
-	 */
-	void onAfterUpdate(Axis axis, AxisItem item);
+   /**
+    * Callback that runs at the end of the update process.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param item axis item instance
+    */
+   void onAfterUpdate(Axis axis, AxisItem item);
 
 }
 ```
@@ -233,7 +233,7 @@ Table with options:
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | display | boolean | true | If false, do not display grid lines for this axis.
-| color | String[] - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | rgba(0,0,0,0.1) | The color of the grid lines. If specified as an array, the first color applies to the first grid line, the second to the second grid line and so on.
+| color | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | rgba(0,0,0,0.1) | The color of the grid lines. If specified as an array, the first color applies to the first grid line, the second to the second grid line and so on.
 | borderDash | int[] | [] | Length and spacing of dashes on grid lines.
 | borderDashOffset | int | 0 | Offset for line dashes.
 | lineWidth | int[] | 1 | Stroke width of grid lines.
@@ -242,7 +242,7 @@ Table with options:
 | drawTicks | boolean | true | If true, draw lines beside the ticks in the axis area beside the chart.
 | tickMarkLength | int | 10 | Length in pixels that the grid lines will draw into the axis area.
 | zeroLineWidth | int | 1 | Stroke width of the grid line for the first index (index 0).
-| zeroLineColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.25) | Stroke color of the grid line for the first index (index 0).
+| zeroLineColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.25) | Stroke color of the grid line for the first index (index 0).
 | zeroLineBorderDash | int[] | [] | Length and spacing of dashes of the grid line for the first index (index 0).
 | zeroLineBorderDashOffset | int | 0 | Offset for line dashes of the grid line for the first index (index 0).
 | offsetGridLines | boolean | false | If true, grid lines will be shifted to be between labels. This is set to true in the bar chart by default.
@@ -265,10 +265,10 @@ Table with options:
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | display | boolean | true | If true, show tick marks
-| fontColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | #666 | Font color for tick labels.
+| fontColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | #666 | Font color for tick labels.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
-| fontStyle | [org.pepstock.charba.client.enums.FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
+| fontStyle | [FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 | reverse | boolean | false | Reverses order of tick labels.
 
 The further customization of ticks, a callback and other 2 ticks objects are provided.
@@ -283,20 +283,20 @@ To set a custom callback, you can set a [TickCallback](https://github.com/pepsto
 
 axis.getTicks().setCallback(new TickCallback() {
 
-	/**
-	 * Changes the tick marks to include information about the data type.
-	 * 
-	 * @param axis axis instance where this callback as been defined
-	 * @param value value of tick
-	 * @param index index of tick
-	 * @param values list of all tick values
-	 * @return the tick to apply or if the callback returns null the associated grid line will be hidden.
-	 */
-	public String onCallback(Axis axis, double value, int index, List<Double> values){
-		// add $
-		return "$" + value;
-	}
-			
+   /**
+    * Changes the tick marks to include information about the data type.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param value value of tick
+    * @param index index of tick
+    * @param values list of all tick values
+    * @return the tick to apply or if the callback returns null the associated grid line will be hidden.
+    */
+   public String onCallback(Axis axis, double value, int index, List<Double> values){
+      // add $
+      return "$" + value;
+   }
+         
 });
 
 ```
@@ -317,10 +317,10 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| fontColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | #666 | Font color for tick labels.
+| fontColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | #666 | Font color for tick labels.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
-| fontStyle | [org.pepstock.charba.client.enums.FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
+| fontStyle | [FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 
 The minor tick can contain a specific callback for customization, see [here](#callback).
 
@@ -340,10 +340,10 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| fontColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | #666 | Font color for tick labels.
+| fontColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | #666 | Font color for tick labels.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
-| fontStyle | [org.pepstock.charba.client.enums.FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
+| fontStyle | [FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 
 The major tick can contain a specific callback for customization, see [here](#callback).
 

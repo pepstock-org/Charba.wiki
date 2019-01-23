@@ -28,15 +28,15 @@ The implementation is [ChartBackgroundColor](https://github.com/pepstock-org/Cha
 ```java
 // GLOBAL
 try {
-	Defaults.getPlugins().register(new ChartBackgroundColor());
+   Defaults.getPlugins().register(new ChartBackgroundColor());
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 // INLINE
 try {
-	chart.getPlugins().add(new ChartBackgroundColor());
+   chart.getPlugins().add(new ChartBackgroundColor());
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 ```
 
@@ -64,9 +64,9 @@ In this case you should instantiate a [ChartBackgroundColorOptions](https://gith
 ChartBackgroundColorOptions option = new ChartBackgroundColorOptions();
 option.setBackgroundColor(HtmlColor.Green);
 try {
-	chart.getOptions().getPlugins().setOptions(ChartBackgroundColor.ID, option.getObject());
+   chart.getOptions().getPlugins().setOptions(ChartBackgroundColor.ID, option.getObject());
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 
 ```

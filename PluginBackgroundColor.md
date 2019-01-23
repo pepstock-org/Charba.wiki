@@ -7,15 +7,15 @@ The implementation is [ChartBackgroundColor](https://github.com/pepstock-org/Cha
 ```java
 // GLOBAL
 try {
-	Defaults.get().getPlugins().register(new ChartBackgroundColor());
+   Defaults.get().getPlugins().register(new ChartBackgroundColor());
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 // INLINE
 try {
-	chart.getPlugins().add(new ChartBackgroundColor());
+   chart.getPlugins().add(new ChartBackgroundColor());
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 ```
 
@@ -43,9 +43,9 @@ In this case you should instantiate a [ChartBackgroundColorOptions](https://gith
 ChartBackgroundColorOptions option = new ChartBackgroundColorOptions();
 option.setBackgroundColor(HtmlColor.Green);
 try {
-	chart.getOptions().getPlugins().setOptions(ChartBackgroundColor.ID, option);
+   chart.getOptions().getPlugins().setOptions(ChartBackgroundColor.ID, option);
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 
 ```
@@ -60,11 +60,11 @@ ChartBackgroundColorOptionsFactory factory = new ChartBackgroundColorOptionsFact
 // reads the options form chart
 ChartBackgroundColorOptions option = null;
 try {
-	if (chart.getOptions().getPlugins().hasOptions(ChartBackgroundColor.ID)){
-		options = chart.getOptions().getPlugins().getOptions(ChartBackgroundColor.ID, factory);
-	}
+   if (chart.getOptions().getPlugins().hasOptions(ChartBackgroundColor.ID)){
+      options = chart.getOptions().getPlugins().getOptions(ChartBackgroundColor.ID, factory);
+   }
 } catch (InvalidPluginIdException e) {
-	// exception
+   // exception
 }
 
 ```
@@ -73,4 +73,4 @@ The following are the attributes that you can set to plugin options:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| backgroundColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | white | The fill color of the chart background. 
+| backgroundColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | white | The fill color of the chart background. 

@@ -20,7 +20,7 @@ Table with options:
 | -----| ---- | --------| -----------
 | id | String | null | The ID is used to link datasets and scale axes together.
 | offset | boolean | false | If true, extra space is added to the both edges and the axis is scaled to fit into the chart area. This is set to `true` in the bar chart by default.
-| position | [org.pepstock.charba.client.enums.Position](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Position.java) | Position.top | Position of the axis in the chart.
+| position | [Position](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Position.java) | Position.top | Position of the axis in the chart.
 | stacked | boolean | false | if the axis are stacked or not.
 
 ## Axis ID
@@ -118,10 +118,10 @@ Table with options:
 | display | boolean | false | If true, display the axis title.
 | labelString | String | "" | The text for the title. 
 | lineHeight | double | 1.2 | Height of an individual line of text.
-| fontColor | String - [org.pepstock.charba.client.colors.IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | #666 | Font color for scale title.
+| fontColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | #666 | Font color for scale title.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the scale title, follows CSS font-family options.
 | fontSize | int | 12 | Font size for scale title.
-| fontStyle | [org.pepstock.charba.client.enums.FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style for the scale title, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
+| fontStyle | [FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style for the scale title, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 
 ### Padding
 
@@ -143,4 +143,4 @@ The following are the attributes that you can set:
 | bottom | int | 4 | the padding bottom in pixel.
 | left | int | 4 | the padding left in pixel.
 | right | int | 4 | the padding right in pixel.
-| top | int | 4 | the padding top in pixel.	
+| top | int | 4 | the padding top in pixel.   

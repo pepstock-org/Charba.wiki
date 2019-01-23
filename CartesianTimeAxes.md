@@ -16,7 +16,7 @@ BarDataset dataset = chart.newDataset();
 dataset.setLabel("dataset 1");
 
 ...
-		
+      
 DataPoint dp1 = new DataPoint();
 dp1.setY(number_value1);
 dp1.setT(new Date(time1));
@@ -50,8 +50,8 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| distribution | [org.pepstock.charba.client.enums.ScaleDistribution](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/ScaleDistribution.java) | ScaleDistribution.linear | How data is plotted. 
-| bounds | [org.pepstock.charba.client.enums.ScaleBounds](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/ScaleBounds.java) | ScaleBounds.data | Determines the scale bounds. 
+| distribution | [ScaleDistribution](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/ScaleDistribution.java) | ScaleDistribution.linear | How data is plotted. 
+| bounds | [ScaleBounds](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/ScaleBounds.java) | ScaleBounds.data | Determines the scale bounds. 
 
 The `distribution` [object](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/ScaleDistribution.java) controls the data distribution along the scale:
 
@@ -85,11 +85,11 @@ Table with options:
 | max | java.util.Date | null | If defined, this will override the data maximum
 | min | java.util.Date | null | If defined, this will override the data minimum
 | parser | String | null | interpreted as a custom format to be used to parse the date.
-| round | [org.pepstock.charba.client.enums.TimeUnit](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TimeUnit.java) | null | If defined, dates will be rounded to the start of this unit.
+| round | [TimeUnit](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TimeUnit.java) | null | If defined, dates will be rounded to the start of this unit.
 | tooltipFormat | String | null | Format string to use for the tooltip.
-| unit | [org.pepstock.charba.client.enums.TimeUnit](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TimeUnit.java) | null | If defined, will force the unit to be a certain type.
+| unit | [TimeUnit](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TimeUnit.java) | null | If defined, will force the unit to be a certain type.
 | stepSize | int | 1 | The number of units between grid lines.
-| minUnit | [org.pepstock.charba.client.enums.TimeUnit](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TimeUnit.java) | TimeUnit.millisecond | The minimum display format to be used for a time unit.
+| minUnit | [TimeUnit](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TimeUnit.java) | TimeUnit.millisecond | The minimum display format to be used for a time unit.
 
 
 
@@ -163,7 +163,7 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| source | [org.pepstock.charba.client.enums.TickSource](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TickSource.java) | TickSource.auto | How ticks are generated on axis time
+| source | [TickSource](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TickSource.java) | TickSource.auto | How ticks are generated on axis time
 
 The `source` [object](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TickSource.java) controls the ticks generation
 

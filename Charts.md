@@ -17,24 +17,24 @@ Using as example a Line chart, here is an example how to include it into a UIBin
 ```xml
 
 <ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
-	xmlns:g="urn:import:com.google.gwt.user.client.ui"
-	xmlns:c="urn:import:org.pepstock.charba.client">
+   xmlns:g="urn:import:com.google.gwt.user.client.ui"
+   xmlns:c="urn:import:org.pepstock.charba.client">
 
-	<g:HTMLPanel  width="100%">
-	   ....
-		<c:LineChart ui:field="chart"/>
-		...
-	</g:HTMLPanel>
+   <g:HTMLPanel  width="100%">
+      ....
+      <c:LineChart ui:field="chart"/>
+      ...
+   </g:HTMLPanel>
 </ui:UiBinder> 
 ```
 
 Into GWT component related to UIbinder definition, we could reference it as following:
 
 ```java
-	...
-	@UiField
-	LineChart chart;
-	...
+   ...
+   @UiField
+   LineChart chart;
+   ...
 ```
 
 In the java constructor you can set all options and datasets defintions needed for your project.
@@ -42,10 +42,10 @@ In the java constructor you can set all options and datasets defintions needed f
 Programmatically, you could implement a line chart as following:
 
 ```java
-	...
-	LineChart chart = new LineChart();
-	component.add(chart);
-	...
+   ...
+   LineChart chart = new LineChart();
+   component.add(chart);
+   ...
 ```
 
 ## CHART.JS methods 
@@ -84,7 +84,7 @@ Triggers an update of the chart. This can be safely called after updating the da
 // lazy is a boolean. if true, the animation can be interrupted by other animations
 List<Dataset> datasets = chart.getData().getDatasets();
 for (Dataset ds : datasets){
-	ds.getData().add(getRandomDigit(negative));
+   ds.getData().add(getRandomDigit(negative));
 }
 chart.update();
 ```
@@ -180,8 +180,8 @@ The [metadata](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pep
 ```java
 DatasetMetaItem meta = chart.getDatasetMeta(0);
 if (meta.isHidden()){
-	...
-	...
+   ...
+   ...
 }
 ```
 
@@ -194,8 +194,8 @@ The [metadata](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pep
 ```java
 DatasetMetaItem meta = chart.getDatasetAtEvent(event);
 if (meta != null && meta.isHidden()){
-	...
-	...
+   ...
+   ...
 }
 ```
 
@@ -205,8 +205,8 @@ Looks for the dataset if it's visible or not, selected by index. It returns fals
 
 ```java
 if (chart.isDatasetVisible(0)){
-	...
-	...
+   ...
+   ...
 }
 ```
 
@@ -217,8 +217,8 @@ This methods returns the amount t of visible datasets on the chart. If chart is 
 ```java
 int amount = chart.getVisibleDatasetCount();
 if (amount > 0){
-	...
-	...
+   ...
+   ...
 }
 ```
 
