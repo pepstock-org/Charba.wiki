@@ -91,9 +91,9 @@ The following are the attributes that you can set to plugin options:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| color | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | GwtMaterialColor.ORANGE_LIGHTEN_3.alpha(0.3D) | The color of selected area on chart. 
+| color | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | GwtMaterialColor ORANGE_LIGHTEN_3.alpha(0.3D) | The color of selected area on chart. 
 | xAxisID | String | [Scales.DEFAULT_X_AXIS_ID](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/options/Scales.java#L39) | the ID of the x axis to plot this dataset on.
-| borderColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | GwtMaterialColor.GREY_DARKEN_2 | the border color of the selected area.
+| borderColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | GwtMaterialColor GREY_DARKEN_2 | the border color of the selected area.
 | borderDash | int[] | [] | the line dash pattern used when stroking lines, using an array of values which specify alternating lengths of lines and gaps which describe the pattern.
 | borderWidth | int | 0 | the border width of the selected area.
 
