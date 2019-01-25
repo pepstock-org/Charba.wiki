@@ -20,7 +20,7 @@ Table with options:
 | -----| ---- | --------| -----------
 | id | String | null | The ID is used to link datasets and scale axes together.
 | offset | boolean | false | If true, extra space is added to the both edges and the axis is scaled to fit into the chart area. This is set to `true` in the bar chart by default.
-| position | [Position](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/Position.java) | Position.top | Position of the axis in the chart.
+| position | [Position](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/Position.java) | Position.top | Position of the axis in the chart.
 | stacked | boolean | false | if the axis are stacked or not.
 
 ## Axis ID
@@ -53,7 +53,7 @@ chart.getData().setDatasets(dataset1, dataset2);
 
 ```
 
-All cartesian axes could be created specifying the type (horizontal or vertical) at constructor level. See [CartesianAxisType](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/CartesianAxisType.java) object which enumerates all possible values. 
+All cartesian axes could be created specifying the type (horizontal or vertical) at constructor level. See [CartesianAxisType](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/CartesianAxisType.java) object which enumerates all possible values. 
 
 CartesianAxisType contains:
 
@@ -118,16 +118,16 @@ Table with options:
 | display | boolean | false | If true, display the axis title.
 | labelString | String | "" | The text for the title. 
 | lineHeight | double | 1.2 | Height of an individual line of text.
-| fontColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | #666 | Font color for scale title.
+| fontColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | #666 | Font color for scale title.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the scale title, follows CSS font-family options.
 | fontSize | int | 12 | Font size for scale title.
-| fontStyle | [FontStyle](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style for the scale title, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
+| fontStyle | [FontStyle](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style for the scale title, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 
 ### Padding
 
 Padding to apply around scale labels. Only `top` and `bottom` are implemented.
 
-The [Padding](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/configuration/CartesianPadding.java) configuration is nested below the scale configuration using 
+The [Padding](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/configuration/CartesianPadding.java) configuration is nested below the scale configuration using 
 
 ```java
 

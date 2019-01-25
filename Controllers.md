@@ -2,7 +2,7 @@
 
 Controllers are able to extend existing chart types or creating new onex implementing a specific interface. Leveraging on [Chart.JS](http://www.chartjs.org/) implementation, **Charba** provides the features to set a controller.
 
-A controller must implement the [Controller](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/Controller.java) interface:
+A controller must implement the [Controller](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/Controller.java) interface:
 
 ```java
 public interface Controller {
@@ -81,7 +81,7 @@ public interface Controller {
 
 **Pay attention** that not all methods of [Chart.JS controller](https://www.chartjs.org/docs/latest/developers/charts.html) are implemented and furthermore the few documentation about what every method should do enabling new chart, is suggesting to implement controllers ONLY extending existing chart types. 
 
-The easy way to implement a controller is to extends the [AbstractController](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/controllers/AbstractController.java) class and implement `getType` which returne the new chart type to register.
+The easy way to implement a controller is to extends the [AbstractController](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/controllers/AbstractController.java) class and implement `getType` which returne the new chart type to register.
 
 A controller must be registered at global level as following:
 
@@ -105,7 +105,7 @@ This id should follow the name convention:
  * can not start with a dot or an underscore
  * can not contain any non-URL-safe characters
  
-The [ControllerType](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/controllers/ControllerType.java) is an entity which must be implemented for every controller you want to implement. A controller type implements [Type](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/Type.java) intergace like all other chart types available out-of-the-box. 
+The [ControllerType](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/controllers/ControllerType.java) is an entity which must be implemented for every controller you want to implement. A controller type implements [Type](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/Type.java) intergace like all other chart types available out-of-the-box. 
 
 Here are the way how to create a controller type:
 

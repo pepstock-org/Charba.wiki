@@ -4,7 +4,7 @@ The time scale is used to display times and dates. When building its ticks, it w
 
 ## Datasets
 
-To use time series, you must use [Datapoint](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/DataPoint.java) in order to set the date object into axis. 
+To use time series, you must use [Datapoint](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/data/DataPoint.java) in order to set the date object into axis. 
 
 The x-axis data points may additionally be specified via the **setT** method when using the time axis.
 
@@ -50,15 +50,15 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| distribution | [ScaleDistribution](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/ScaleDistribution.java) | ScaleDistribution.linear | How data is plotted. 
-| bounds | [ScaleBounds](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/ScaleBounds.java) | ScaleBounds.data | Determines the scale bounds. 
+| distribution | [ScaleDistribution](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/ScaleDistribution.java) | ScaleDistribution.linear | How data is plotted. 
+| bounds | [ScaleBounds](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/ScaleBounds.java) | ScaleBounds.data | Determines the scale bounds. 
 
-The `distribution` [object](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/ScaleDistribution.java) controls the data distribution along the scale:
+The `distribution` [object](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/ScaleDistribution.java) controls the data distribution along the scale:
 
   * `linear`: data are spread according to their time (distances can vary)
   * `series`: data are spread at the same distance from each other
 
-The `bounds` [object](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/ScaleBounds.java) controls the scale boundary strategy (bypassed by min/max time options)
+The `bounds` [object](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/ScaleBounds.java) controls the scale boundary strategy (bypassed by min/max time options)
 
 * `data`: make sure data are fully visible, labels outside are removed
 * `ticks`: make sure ticks are fully visible, data outside are truncated  
@@ -66,7 +66,7 @@ The `bounds` [object](https://github.com/pepstock-org/Charba/tree/jsinterop/src/
 
 ## Time 
 
-The time axis provides a [Time](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/configuration/Time.java) object to configure how times must be managed on axis. It provides the **set** and **get** methods ad following:
+The time axis provides a [Time](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/configuration/Time.java) object to configure how times must be managed on axis. It provides the **set** and **get** methods ad following:
 
 ```java
 
@@ -85,15 +85,15 @@ Table with options:
 | max | java.util.Date | null | If defined, this will override the data maximum
 | min | java.util.Date | null | If defined, this will override the data minimum
 | parser | String | null | interpreted as a custom format to be used to parse the date.
-| round | [TimeUnit](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TimeUnit.java) | null | If defined, dates will be rounded to the start of this unit.
+| round | [TimeUnit](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/TimeUnit.java) | null | If defined, dates will be rounded to the start of this unit.
 | tooltipFormat | String | null | Format string to use for the tooltip.
-| unit | [TimeUnit](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TimeUnit.java) | null | If defined, will force the unit to be a certain type.
+| unit | [TimeUnit](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/TimeUnit.java) | null | If defined, will force the unit to be a certain type.
 | stepSize | int | 1 | The number of units between grid lines.
-| minUnit | [TimeUnit](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TimeUnit.java) | TimeUnit.millisecond | The minimum display format to be used for a time unit.
+| minUnit | [TimeUnit](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/TimeUnit.java) | TimeUnit.millisecond | The minimum display format to be used for a time unit.
 
 
 
-The following time measurements are supported and are mapped into [TimeUnit](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TimeUnit.java) enumeration, to force a certain unit:
+The following time measurements are supported and are mapped into [TimeUnit](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/TimeUnit.java) enumeration, to force a certain unit:
 
  * millisecond
  * second
@@ -106,9 +106,9 @@ The following time measurements are supported and are mapped into [TimeUnit](htt
  * year
 
 
-The [Time](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/configuration/Time.java) object is also providing another object to set the display formats, based on [TimeUnit](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TimeUnit.java). 
+The [Time](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/configuration/Time.java) object is also providing another object to set the display formats, based on [TimeUnit](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/TimeUnit.java). 
 
-The [DisplayFormats](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/configuration/DisplayFormats.java) can be used as following:
+The [DisplayFormats](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/configuration/DisplayFormats.java) can be used as following:
 
 ```java
 
@@ -163,9 +163,9 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| source | [TickSource](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TickSource.java) | TickSource.auto | How ticks are generated on axis time
+| source | [TickSource](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/TickSource.java) | TickSource.auto | How ticks are generated on axis time
 
-The `source` [object](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/enums/TickSource.java) controls the ticks generation
+The `source` [object](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/TickSource.java) controls the ticks generation
 
 * `auto`: generates "optimal" ticks based on scale size and time options.
 * `data`: generates ticks from data (including labels from data `{t|x|y}` objects)

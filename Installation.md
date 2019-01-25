@@ -9,7 +9,7 @@
 Building
 --------
 
-To build **Charba**, you can check out the project and to run [Ant build.xml](https://github.com/pepstock-org/Charba/tree/jsinterop/build.xml).
+To build **Charba**, you can check out the project and to run [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.0/build.xml).
 
 It creates a `charba.[version.release].jar` file into `dist` folder, ready to be included into your project.
 

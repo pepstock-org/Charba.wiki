@@ -2,7 +2,7 @@
 
 **Charba** provides an plugin implementation to set the background color of the chart. This plugin can be set both at global and at chart level.
 
-The implementation is [ChartBackgroundColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/impl/plugins/ChartBackgroundColor.java) and can be set as following:
+The implementation is [ChartBackgroundColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/ChartBackgroundColor.java) and can be set as following:
 
 ```java
 // GLOBAL
@@ -36,7 +36,7 @@ new ChartBackgroundColor(HtmlColor.Green);
 
 It could be that you set this plugin as global one for all your charts but you want to change it for only one instance.
 
-In this case you should instantiate a [ChartBackgroundColorOptions](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/impl/plugins/ChartBackgroundColorOptions.java) and set it to your chart options as following, setting the color you want:
+In this case you should instantiate a [ChartBackgroundColorOptions](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/ChartBackgroundColorOptions.java) and set it to your chart options as following, setting the color you want:
 
 ```java
 // Set "green" overriding the GLOBAL one
@@ -50,7 +50,7 @@ try {
 
 ```
 
-If you need to read the plugin options, there is the specific factory, [org.pepstock.charba.client.impl.plugins.ChartBackgroundColorOptionsFactory](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/impl/plugins/ChartBackgroundColorOptionsFactory.java) whcih can be used to retrieve the options form chart, as following:
+If you need to read the plugin options, there is the specific factory, [org.pepstock.charba.client.impl.plugins.ChartBackgroundColorOptionsFactory](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/ChartBackgroundColorOptionsFactory.java) whcih can be used to retrieve the options form chart, as following:
 
 ```java
 
@@ -73,4 +73,4 @@ The following are the attributes that you can set to plugin options:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| backgroundColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | white | The fill color of the chart background. 
+| backgroundColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | white | The fill color of the chart background. 

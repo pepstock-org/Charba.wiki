@@ -6,7 +6,7 @@ The goal is to change the style of [cursor](http://www.gwtproject.org/javadoc/la
 
 This plugin can be set both at global and at chart level.
 
-The implementation is [ChartPointer](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/impl/plugins/ChartPointer.java) and can be set as following:
+The implementation is [ChartPointer](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/ChartPointer.java) and can be set as following:
 
 ```java
 // GLOBAL
@@ -27,7 +27,7 @@ The ID of plugin is `cursorpointer`.
 
 It could be that you set this plugin as global one for all your charts but you want to change it for only one instance.
 
-In this case you should instantiate a [ChartPointerOptions](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/impl/plugins/ChartPointerOptions.java) and set it to your chart options as following, setting the color you want:
+In this case you should instantiate a [ChartPointerOptions](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/ChartPointerOptions.java) and set it to your chart options as following, setting the color you want:
 
 ```java
 // INLINE
@@ -52,7 +52,7 @@ try {
 
 ```
 
-If you need to read the plugin options, there is the specific factory, [org.pepstock.charba.client.impl.plugins.ChartPointerOptionsFactory](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/impl/plugins/ChartPointerOptionsFactory.java) which can be used to retrieve the options form chart, as following:
+If you need to read the plugin options, there is the specific factory, [org.pepstock.charba.client.impl.plugins.ChartPointerOptionsFactory](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/ChartPointerOptionsFactory.java) which can be used to retrieve the options form chart, as following:
 
 ```java
 

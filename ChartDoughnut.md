@@ -8,18 +8,18 @@ They are excellent at showing the relational proportions between data.
 
 ## Dataset
 
-The doughnut chart allows a number of properties to be specified for each [doughnut dataset](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/DoughnutDataset.java). These are used to set display properties for a specific dataset. For example, the color of a the dataset's arc are generally set this way.
+The doughnut chart allows a number of properties to be specified for each [doughnut dataset](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/data/DoughnutDataset.java). These are used to set display properties for a specific dataset. For example, the color of a the dataset's arc are generally set this way.
 
 The following are the attributes that you can set:
 
 | Name | Type | Description
 | ---- | ---- | -----------
-| backgroundColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] - [Pattern](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/Pattern.java)[] | The fill color/pattern of the arcs in the dataset.
-| borderColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The border color of the arcs in the dataset. 
+| backgroundColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java)[] - [Pattern](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/data/Pattern.java)[] | The fill color/pattern of the arcs in the dataset.
+| borderColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java)[] | The border color of the arcs in the dataset. 
 | borderWidth | int[] | The border width of the arcs in the dataset.
 | hidden | boolean | if the dataset will appear or not.
-| hoverBackgroundColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] - [Pattern](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/Pattern.java)[] | The fill color/pattern of the arcs when hovered. 
-| hoverBorderColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | The stroke color of the arcs when hovered.
+| hoverBackgroundColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java)[] - [Pattern](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/data/Pattern.java)[] | The fill color/pattern of the arcs when hovered. 
+| hoverBorderColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java)[] | The stroke color of the arcs when hovered.
 | hoverBorderWidth | int[] | The stroke width of the arcs when hovered.
 | label | String | The label for the dataset which appears in the legend and tooltips. 
 
