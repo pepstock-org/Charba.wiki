@@ -12,12 +12,12 @@ The following are the attributes that you can set:
 
 | Name | Type | Description
 | ---- | ---- | -----------
-| backgroundColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | bubble background color 
+| backgroundColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] - [Pattern](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/Pattern.java)[] | bubble background color 
 | borderColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | bubble border color 
 | borderWidth | int[] | bubble border width (in pixels)
 | hidden | boolean | if the dataset will appear or not.
 | hitRadius | double[] | bubble additional radius for hit detection (in pixels)
-| hoverBackgroundColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | bubble background color when hovered
+| hoverBackgroundColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] - [Pattern](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/data/Pattern.java)[] | bubble background color when hovered
 | hoverBorderColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java)[] | bubble border color hovered
 | hoverBorderWidth | int[] | bubble border width when hovered (in pixels) 
 | hoverRadius | double[] | bubble additional radius when hovered (in pixels)

@@ -1,6 +1,6 @@
 ## Datasets Items Selector plugin
 
-**Charba** provides an plugin implementation to select an area on the chart which represents a set of dataset items of the chart and inform you by event about hte range of dataset items selected.
+**Charba** provides an plugin implementation to select an area on the chart which represents a set of dataset items of the chart and inform you by event about the range of dataset items selected.
 
 The goal is to enable zooming or drill down/up of the data on chart instance.
 
@@ -92,7 +92,7 @@ The following are the attributes that you can set to plugin options:
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | color | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | GwtMaterialColor ORANGE_LIGHTEN_3.alpha(0.3D) | The color of selected area on chart. 
-| xAxisID | String | [Scales.DEFAULT_X_AXIS_ID](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/options/Scales.java#L39) | the ID of the x axis to plot this dataset on.
+| xAxisID | String | [Scales.DEFAULT_X_AXIS_ID](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/options/Scales.java#L39) | the ID of the x axis (cartesian category or time axis) to use to calculate the amount of selectable items
 | borderColor | String - [IsColor](https://github.com/pepstock-org/Charba/tree/jsinterop/src/org/pepstock/charba/client/colors/IsColor.java) | GwtMaterialColor GREY_DARKEN_2 | the border color of the selected area.
 | borderDash | int[] | [] | the line dash pattern used when stroking lines, using an array of values which specify alternating lengths of lines and gaps which describe the pattern.
 | borderWidth | int | 0 | the border width of the selected area.
@@ -157,4 +157,4 @@ chart.addHandler(new DatasetRangeSelectionEventHandler() {
 
 ```
 
-To update a current selection is NOT mandatory to reset it but it's enough to reselect on the chart new area.
+To update a current selection is NOT mandatory to reset it but it's enough to reselect new area on the chart.
