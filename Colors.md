@@ -24,9 +24,9 @@ For example, if you wanted to fill a dataset with a pattern from an image you co
 ```java
 
 LineDataset dataset = new LineDataset();
-		
+      
 Pattern pattern = new Pattern(chart, Images.INSTANCE.pattern());
-		
+      
 dataset.setBackgroundColor(pattern);
 dataset.setBorderColor(HtmlColor.Black);
 ...
@@ -41,15 +41,15 @@ where Images.INSTANCE.pattern() is a method of a ClientBundle, where the image i
 
 public interface Images extends ClientBundle {
 
-	/**
-	 * Static reference to be used everywhere.
-	 */
-	Images INSTANCE = GWT.create(Images.class);
+   /**
+    * Static reference to be used everywhere.
+    */
+   Images INSTANCE = GWT.create(Images.class);
 
-	/**
-	 */
-	@Source("/images/crossline-lines.png")
-	ImageResource pattern();
+   /**
+    */
+   @Source("/images/crossline-lines.png")
+   ImageResource pattern();
 
 ```
 
