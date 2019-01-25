@@ -13,21 +13,28 @@ There are some open source charting libraries for GWT available to be used but w
 ```
 Can I use charts offline?
 
-Your users' computers must have access to https://www.gstatic.com/charts/loader.js in order to use the interactive features of Google Charts. 
-This is because the visualization libraries that your page requires are loaded dynamically before you use them. 
-The code for loading the appropriate library is part of the included script, and is called when you invoke the google.charts.load() method. 
-Our terms of service do not allow you to download the google.charts.load or google.visualization code to use offline.
+Your users' computers must have access to https://www.gstatic.com/charts/loader.js 
+in order to use the interactive features of Google Charts. This is because the 
+visualization libraries that your page requires are loaded dynamically before you 
+use them. 
+The code for loading the appropriate library is part of the included script, and 
+is called when you invoke the google.charts.load() method. Our terms of service do 
+not allow you to download the google.charts.load or google.visualization code to 
+use offline.
 
 Can I download and host the chart code locally, or on an intranet?
 
-Sorry; our terms of service do not allow you to download and save or host the google.charts.load or google.visualization code. 
-However, if you don't need the interactivity of Google Charts, you can screenshot the charts and use them as you wish.
+Sorry; our terms of service do not allow you to download and save or host the 
+google.charts.load or google.visualization code. 
+However, if you don't need the interactivity of Google Charts, you can screenshot 
+the charts and use them as you wish.
 ```
 
 Other open-source libraries which provide charts for [Google Web toolkit](http://www.gwtproject.org/) have got sentences like the following one (even if they are available under open-source license):
 
 ```
- If you like this software and intend to use it we'd appreciate you letting us know, and possibly adding a link or reference back to our site. 
+ If you like this software and intend to use it we'd appreciate you letting us 
+ know, and possibly adding a link or reference back to our site. 
 ```
 
 For all these reasons, **Charba** has been developed.
