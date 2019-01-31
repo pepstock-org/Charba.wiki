@@ -54,6 +54,6 @@ To install in your GWT project, you must the following configuration into your G
 
 As the name suggests, JsInterop is a way of interoperating Java with JavaScript. It offers a better way of communication between the two using annotations instead of having to write java script in your classes (using JSNI).
 
-**Pay attention** that GWT compiler (you are using for your project) requires `-generateJsInteropExport` to be passed.
+**Pay attention** that GWT compiler (you are using for your project) requires `-generateJsInteropExports` to be passed.
 
 
