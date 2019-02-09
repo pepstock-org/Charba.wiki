@@ -10,35 +10,73 @@ Usually the colors are managed as string, following the syntax defined for CSS, 
      * all [color names](https://www.w3schools.com/colors/colors_names.asp) defined for HTML, by enum [HtmlColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/HtmlColor.java)
      * all [color names](http://gwtmaterialdesign.github.io/gwt-material-demo/#colors) defined for GWT Material, by enum [GwtMaterialColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/GwtMaterialColor.java)
 
-**Charba**is using [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) and colors as string in our methods where you must define a color.
+**Charba**is using [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) and colors as string in the methods where you must define a color.
 
+## Building colors
+
+Even if the usual method is to use strings with are representing colors. Leveraging on colors structure of Charba, you can use color as objects, defined your base colors and play with transparency without creating for a specific string every time.
+
+The [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) interface (and then all colors defined out of the box) has got a method which returns a another color instance, based from source one, as following:
+
+```java
+// it can be a static reference
+Color myColor = new Color(255,0,0);
+// new color based on previous one, which is immutable.
+IsColor myColorWithAlpha = myColor.alpha(0.2D);
+```
+ 
+Another interesting utility the [ColorBuilder](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/ColorBuilder.java) which can create IsColor instances by a string.
+
+```java
+// parses color and creates new color.
+// by HEX representation
+IsColor myColorHex = ColorBuilder.parse("#FF0000");
+// by RGB representation
+IsColor myColorRGB = ColorBuilder.parse("rgb(255, 0, 0)");
+// by RGBA representation
+IsColor myColorRGBA = ColorBuilder.parse("rgba(255, 0, 0, 0.5)");
+// by color names representation
+IsColor myColorName = ColorBuilder.parse("red");
+```
+
+The parser of [ColorBuilder](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/ColorBuilder.java) is able to parse color string representation by HEX, RGB, RGBA and color names.
 
 ## Patterns
 
-An alternative option is to pass a [Pattern](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/data/Pattern.java) object instead of a color.
+A pattern represents an opaque object, based on an image, that it can be used to fill or stroke proeprties of a dataset chart.
+
+Apart of the image, to create a pattern you could decide how to repeat the pattern's image. Possible values are:
+
+  * ["repeat"](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.Repetition.html#REPEAT) (both directions)
+  * ["repeat-x"](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.Repetition.html#REPEAT_X) (horizontal only)
+  * ["repeat-y"](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.Repetition.html#REPEAT_Y) (vertical only)
+  * ["no-repeat"](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.Repetition.html#NO_REPEAT) (neither direction)
+
+If repetition is not specified creating a pattern, a value of ["repeat"](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.Repetition.html#REPEAT) will be used.
+
+A pattern is an alternative option is to configure a dataset by [Pattern](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/data/Pattern.java) object, instead of using a color.
 
 [[images/pattern.png|align=center]]
+
+**Pay attention** that patterns are available ONLY at dataset level.
 
 For example, if you wanted to fill a dataset with a pattern from an image you could do the following:
 
 ```java
-
 LineDataset dataset = new LineDataset();
       
-Pattern pattern = new Pattern(chart, Images.INSTANCE.pattern());
+Pattern pattern = new Pattern(Images.INSTANCE.pattern());
       
 dataset.setBackgroundColor(pattern);
 dataset.setBorderColor(HtmlColor.Black);
 ...
 dataset.setFill(Fill.origin);
-
 ```
 
 where Images.INSTANCE.pattern() is a method of a ClientBundle, where the image is inside the project, as following:
 
 
 ```java
-
 public interface Images extends ClientBundle {
 
    /**
@@ -50,16 +88,68 @@ public interface Images extends ClientBundle {
     */
    @Source("/images/crossline-lines.png")
    ImageResource pattern();
-
 ```
 
-At the moment the patterns can be used ONLY on datasets.
-
-To avoid to have patterns without loaded images, it' suggested to prefetch the images at starting of application, as following:
+To avoid to have patterns without loaded images, it's suggested to pre-fetch the images at starting of application, as following, leveraging on GWT [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html#prefetch-com.google.gwt.safehtml.shared.SafeUri-):
 
 ```java
-
 // loads images
 Image.prefetch(Images.INSTANCE.pattern().getSafeUri());
-
 ```
+
+## Gradients
+
+A gradient is a special type of image that consists of a progressive transition between two or more colors.
+
+The gradient data type is defined with one of the types listed below.
+
+ * **Linear** where transitions colors progressively along an imaginary line. 
+ * **Radial** where transitions colors progressively from a center point (origin).
+ 
+As with any interpolation involving colors, gradients are calculated in the alpha-premultiplied color space. This prevents unexpected shades of gray from appearing when both the color and the opacity are changing.
+
+**Charba** enables the usage of gradient providing some helpful configuration in order to the user to do not use any dimensions or calculate them.
+
+The gradient is mapped into [Gradient](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/Gradient.java), which can configure both Linear and Radial gradients.
+
+**Pay attention** that gradients are available ONLY at dataset level.
+
+### Gradient types
+
+Every gradient must be created setting which type represents. The [gradient type](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/GradientType.java) must be passed to constructor of new gradient. If omitted, the default is [linear](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/GradientType.java#L37).
+
+### Gradient orientation
+
+The **Charba** gradient implementation doesn't provide you to define the imaginary line or the direction from center but provides you a predefined sets of value, which can be used to create the canvas gradient.
+
+The orientation values of the imaginary line or the direction from/to center are defined into an enumeration, [gradient orientation](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/GradientOrientation.java).
+
+| Name | Type | Description
+| ---- | ---- | -----------
+| topDown | Linear | From top to bottom (vertical)
+| bottomUp | Linear | From bottom to to (vertical)
+| leftRight | Linear | From left to right (horizontal)
+| rightLeft | Linear | From right to left (horizontal)
+| topRight | Linear | From top(left) to right(bottom) (diagonal)
+| bottomLeft | Linear | From bottom(right) to left(top) (diagonal)
+| topLeft | Linear | From top(right) to left(bottom) (diagonal)
+| bottomRight | Linear | From bottom(left) to right(top) (diagonal)
+| inOut | Radial | From center to the borders
+| outIn | Radial | From borders to the center
+
+### Gradient scope
+
+The **Charba** gradient implementation doesn't provide you to define the imaginary line or the direction from center but provides you a predefined sets of value, which can be used to create the canvas gradient.
+
+The dimension of the area to use to calculate the gradient are defined into an enumeration, [gradient scope](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/GradientScope.java).
+
+| Name | Description
+| ---- | -----------
+| canvas | Uses the whole dimension of canvas
+| chart | Uses the whole dimension of chart
+
+### Resizing and Gradients
+
+**Charba** recalculated the gradients every time the dimension of chart or canvas occurs. In this way it maintains always the gradients even if the chart has got a different size comparing with it at creation time.
+
+This is a difference comparing with CHART.js behavior where you define the gradient at configuration but is not responsive.
