@@ -170,12 +170,6 @@ The orientation values of the imaginary line or the direction from/to center are
 		<td><img src="https://raw.githubusercontent.com/wiki/pepstock-org/Charba/images/bottomLeft.png"/></td>
 	</tr>
 	<tr>
-		<td>bottomLeft</td>
-		<td>Linear</td>
-		<td>From bottom(right) to left(top) (diagonal)</td>
-		<td><img src="https://raw.githubusercontent.com/wiki/pepstock-org/Charba/images/bottomLeft.png"/></td>
-	</tr>
-	<tr>
 		<td>topLeft</td>
 		<td>Linear</td>
 		<td>From top(right) to left(bottom) (diagonal)</td>
