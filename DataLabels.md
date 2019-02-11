@@ -2,6 +2,8 @@
 
 **Charba** is injecting the `chartjs-plugin-datalabels.min.js`, the released version [0.5.0](https://github.com/chartjs/chartjs-plugin-datalabels/releases/tag/v0.5.0).
 
+[[images/dataLabels.png|align=center]]
+
 ## Activation
 
 The data labels plugin is injected directly into document.
@@ -72,22 +74,22 @@ The complete options are described by following table:
 | ---- | ---- | ----
 | [align](DataLabels#alignment-and-offset) | [Align](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Align.java) | Align.center
 | [anchor](DataLabels#anchoring) | [Anchor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Anchor.java) | Anchor.center
-| backgroundColor | String/IsColor | `null`
-| borderColor | String/IsColor | `null`
+| backgroundColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | `null`
+| borderColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | `null`
 | borderRadius | double | 0
 | borderWidth | int | 0
 | [clamp](DataLabels#clamping) | boolean | false
 | [clip](DataLabels#clipping) | boolean | false
-| color | String/IsColor | [defaultFontColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/options/Options.java)
+| color | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | [defaultFontColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/options/Options.java)
 | [display](DataLabels#visibility) | [Display](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Display.java) | Display.isTrue
 | [offset](DataLabels#alignment-and-offset) | doubel | 4
 | opacity | double | 1
 | [rotation](DataLabels#rotation) | double | 0
 | [textAlign](DataLabels#text-alignment) | [TextAlign](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/TextAlign.java) | TextAlign.start
-| textStrokeColor | String/IsColor | the `color` property
+| textStrokeColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | the `color` property
 | textStrokeWidth | int | 0
 | textShadowBlur | double | 0
-| textShadowColor | String/IsColor | the `color` property
+| textShadowColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | the `color` property
 
 ## Font element
 
@@ -106,7 +108,7 @@ The complete options are described by following table:
 | fontSize | int | [defaultFontSize](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/options/Options.java)
 | fontStyle | [FontStyle](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/FontStyle.java) | [defaultFontStyle](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/options/Options.java)
 | weight | [Weight](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Weight.java) | Weight.normal
-| [lineHeight](DataLabels#multiline-labels) | Number/String | - | - | 1.2
+| [lineHeight](DataLabels#multiline-labels) | double | 1.2
 
 ## Padding element
 
