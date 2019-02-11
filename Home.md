@@ -70,5 +70,5 @@
        * [Datasets items selector](PluginDatasetsItemsSelector)
      * [Callbacks](Callbacks)  
   * [Extensions](Extensions)
-      * DataLabels plugin
+      * [DataLabels plugin](DataLabels)
       * Labels pluign
