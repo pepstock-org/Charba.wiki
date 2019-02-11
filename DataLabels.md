@@ -1,3 +1,5 @@
+**Coming soon with version 2.1**
+
 **Charba** provides out of the box the feature to enable [DataLabels](https://github.com/chartjs/chartjs-plugin-datalabels) which is a highly customizable plugin that displays labels on data for any type of charts, with all its capabilities.
 
 **Charba** is injecting the `chartjs-plugin-datalabels.min.js`, the released version [0.5.0](https://github.com/chartjs/chartjs-plugin-datalabels/releases/tag/v0.5.0).
