@@ -58,11 +58,11 @@ DataLabelsOptions options = new DataLabelsOptions();
 options.setAlign(Align.center);
 options.setBackgroundColor(new BackgroundColorCallback() {
 
-	@Override
-	public Object backgroundColor(AbstractChart<?, ?> chart, Context context) {
-		LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
-		return ds.getBackgroundColor();
-	}
+   @Override
+   public Object backgroundColor(AbstractChart<?, ?> chart, Context context) {
+      LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
+      return ds.getBackgroundColor();
+   }
 });
 ```
 
@@ -137,11 +137,11 @@ Example:
 DataLabelsOptions options = new DataLabelsOptions();
 options.setBackgroundColor(new BackgroundColorCallback() {
 
-	@Override
-	public Object backgroundColor(AbstractChart<?, ?> chart, Context context) {
-		LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
-		return ds.getBackgroundColor();
-	}
+   @Override
+   public Object backgroundColor(AbstractChart<?, ?> chart, Context context) {
+      LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
+      return ds.getBackgroundColor();
+   }
 });
 ```
 
@@ -151,11 +151,11 @@ The colored properties (backgroundColor, borderColor, color, textStrokeColor and
 DataLabelsOptions options = new DataLabelsOptions();
 options.setBackgroundColor(new BackgroundColorCallback() {
 
-	@Override
-	public Object backgroundColor(AbstractChart<?, ?> chart, Context context) {
-		LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
-		return ds.getBackgroundColorAsGradient();
-	}
+   @Override
+   public Object backgroundColor(AbstractChart<?, ?> chart, Context context) {
+      LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
+      return ds.getBackgroundColorAsGradient();
+   }
 });
 ```
 
@@ -230,7 +230,7 @@ Labels with `isFalse` don't contribute to the overlap detection.
 
 ## Clipping
 
-When the `clip` option is `true`, the part of the label which is outside the chart area will be masked (see [CanvasRenderingContext2D.clip()](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/clip))
+When the `clip` option is `true`, the part of the label which is outside the chart area will be masked.
 
 ## Formatting
 
@@ -238,15 +238,12 @@ Every options has got a inner element to set formatter callback.
 
 ```java
 option.setFormatter(new FormatterCallback() {
-			
-	@Override
-	public String format(AbstractChart<?, ?> chart, double value, Context context) {
-		LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
-		double diff = context.getIndex() > 0 ? value - ds.getData().get(context.getIndex()-1) : 0;
-		StringBuffer sb = new StringBuffer();
-		sb.append(diff < 0 ? '\u25B2' : diff > 0 ? '\u25BC' : '\u25C6');
-		return sb.append(" ").append(Math.round(value)).toString();
-	}
+         
+   @Override
+   public String format(AbstractChart<?, ?> chart, double value, Context context) {
+      // your logic
+      return formettedValue;
+   }
 });
 ```
 
@@ -260,13 +257,13 @@ Example:
 
 ```java
 option.setFormatter(new FormatterCallback() {
-			
-	@Override
-	public String format(AbstractChart<?, ?> chart, double value, Context context) {
-		StringBuffer sb = new StringBuffer();
-		sb.append("line1").append('\n').append("line2").append('\n').append(value);
-		return sb.toString();
-	}
+         
+   @Override
+   public String format(AbstractChart<?, ?> chart, double value, Context context) {
+      StringBuffer sb = new StringBuffer();
+      sb.append("line1").append('\n').append("line2").append('\n').append(value);
+      return sb.toString();
+   }
 });
 ```
 
@@ -290,24 +287,20 @@ Every options has got a inner element to set listener handlers.
 
 ```java
 option.getListeners().setEnterEventHandler(new EnterEventHandler() {
-		
-	@Override
-	public boolean onEnter(AbstractChart<?, ?> chart, Context context) {
-		if (chart.isInitialized()) {
-			chart.getCanvas().getElement().getStyle().setCursor(Cursor.POINTER);
-		}
-		return true;
-	}
+      
+   @Override
+   public boolean onEnter(AbstractChart<?, ?> chart, Context context) {
+      chart.getCanvas().getElement().getStyle().setCursor(Cursor.POINTER);
+      return true;
+   }
 });
 option.getListeners().setLeaveEventHandler(new LeaveEventHandler() {
-			
-	@Override
-	public boolean onLeave(AbstractChart<?, ?> chart, Context context) {
-		if (chart.isInitialized()) {
-			chart.getCanvas().getElement().getStyle().setCursor(Cursor.DEFAULT);
-		}
-		return true;
-	}
+         
+   @Override
+   public boolean onLeave(AbstractChart<?, ?> chart, Context context) {
+      chart.getCanvas().getElement().getStyle().setCursor(Cursor.DEFAULT);
+      return true;
+   }
 });
 ```
 
