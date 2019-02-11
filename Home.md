@@ -69,3 +69,6 @@
        * [Chart cursor](PluginPointer)
        * [Datasets items selector](PluginDatasetsItemsSelector)
      * [Callbacks](Callbacks)  
+  * [Extensions](Extensions)
+      * DataLabels plugin
+      * Labels pluign
