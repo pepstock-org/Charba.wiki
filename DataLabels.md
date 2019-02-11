@@ -70,26 +70,26 @@ options.setBackgroundColor(new BackgroundColorCallback() {
 
 The complete options are described by following table:
 
-| Name | Type |  Default
-| ---- | ---- | ----
-| [align](DataLabels#alignment-and-offset) | [Align](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Align.java) | Align.center
-| [anchor](DataLabels#anchoring) | [Anchor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Anchor.java) | Anchor.center
-| backgroundColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | `null`
-| borderColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | `null`
-| borderRadius | double | 0
-| borderWidth | int | 0
-| [clamp](DataLabels#clamping) | boolean | false
-| [clip](DataLabels#clipping) | boolean | false
-| color | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | [defaultFontColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/options/Options.java)
-| [display](DataLabels#visibility) | [Display](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Display.java) | Display.isTrue
-| [offset](DataLabels#alignment-and-offset) | doubel | 4
-| opacity | double | 1
-| [rotation](DataLabels#rotation) | double | 0
-| [textAlign](DataLabels#text-alignment) | [TextAlign](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/TextAlign.java) | TextAlign.start
-| textStrokeColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | the `color` property
-| textStrokeWidth | int | 0
-| textShadowBlur | double | 0
-| textShadowColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | the `color` property
+| Name | Type | Callback | Default
+| ---- | ---- | -------- | ----
+| [align](DataLabels#alignment-and-offset) | [Align](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Align.java) | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/AlignCallback.java) | Align.center
+| [anchor](DataLabels#anchoring) | [Anchor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Anchor.java) | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/AnchorCallback.java) | Anchor.center
+| backgroundColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/BackgroundColorCallback.java) | | `null`
+| borderColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/BorderColorCallback.java) | | `null`
+| borderRadius | double | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/BorderRadiusCallback.java) | 0
+| borderWidth | int | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/BorderWidthCallback.java) | 0
+| [clamp](DataLabels#clamping) | boolean | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/ClampCallback.java) | false
+| [clip](DataLabels#clipping) | boolean | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/ClipCallback.java) | false
+| color | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/ColorCallback.java) |[defaultFontColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/options/Options.java)
+| [display](DataLabels#visibility) | [Display](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Display.java) | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/DisplayCallback.java) | Display.isTrue
+| [offset](DataLabels#alignment-and-offset) | doubel | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/offsetCallback.java) | 4
+| opacity | double | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/OpacityCallback.java) | 1
+| [rotation](DataLabels#rotation) | double | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/RotationCallback.java) | 0
+| [textAlign](DataLabels#text-alignment) | [TextAlign](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/TextAlign.java) | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/TextAlignCallback.java) | TextAlign.start
+| textStrokeColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/TextStrokeColorCallback.java) | the `color` property
+| textStrokeWidth | int | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/TextStrokeWidthCallback.java) | 0
+| textShadowBlur | double | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/TextShadowBlurCallback.java) | 0
+| textShadowColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/TextShadowColorCallback.java) | the `color` property
 
 ## Font element
 
@@ -110,6 +110,21 @@ The complete options are described by following table:
 | weight | [Weight](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Weight.java) | Weight.normal
 | [lineHeight](DataLabels#multiline-labels) | double | 1.2
 
+The font element can be set by [callback](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/FontCallback.java), as following:
+
+```java
+DataLabelsOptions options = new DataLabelsOptions();
+options.setFont(new FontCallback() {
+
+   @Override
+   public Font font(AbstractChart<?, ?> chart, Context context) {
+      Font font = new Font(); 
+      // your logic
+      return font;
+   }
+});
+```
+
 ## Padding element
 
 Every options has got a inner element to set padding options.
@@ -126,6 +141,21 @@ The complete options are described by following table:
 | right | int | 4
 | bottom | int | 4
 | left | int | 4
+
+The padding element can be set by [callback](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/PaddingCallback.java), as following:
+
+```java
+DataLabelsOptions options = new DataLabelsOptions();
+options.setPadding(new PaddingCallback() {
+
+   @Override
+   public Padding padding(AbstractChart<?, ?> chart, Context context) {
+      Padding padding = new Padding(); 
+      // your logic
+      return padding;
+   }
+});
+```
 
 ## Callbacks on options
 
