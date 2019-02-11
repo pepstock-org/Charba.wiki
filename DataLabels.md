@@ -70,20 +70,20 @@ The complete options are described by following table:
 
 | Name | Type |  Default
 | ---- | ---- | ----
-| [align](positioning.md#alignment-and-offset) | [Align](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Align.java) | Align.center
-| [anchor](positioning.md#anchoring) | [Anchor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Anchor.java) | Anchor.center
+| [align](DataLabels#alignment-and-offset) | [Align](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Align.java) | Align.center
+| [anchor](DataLabels#anchoring) | [Anchor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Anchor.java) | Anchor.center
 | backgroundColor | String/IsColor | `null`
 | borderColor | String/IsColor | `null`
 | borderRadius | double | 0
 | borderWidth | int | 0
-| [clamp](positioning.md#clamping) | boolean | false
-| [clip](positioning.md#clipping) | boolean | false
+| [clamp](DataLabels#clamping) | boolean | false
+| [clip](DataLabels#clipping) | boolean | false
 | color | String/IsColor | [defaultFontColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/options/Options.java)
-| [display](positioning.md#visibility) | [Display](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Display.java) | Display.isTrue
-| [offset](positioning.md#alignment-and-offset) | doubel | 4
+| [display](DataLabels#visibility) | [Display](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Display.java) | Display.isTrue
+| [offset](DataLabels#alignment-and-offset) | doubel | 4
 | opacity | double | 1
-| [rotation](positioning.md#rotation) | double | 0
-| [textAlign](formatting.md#text-alignment) | [TextAlign](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/TextAlign.java) | TextAlign.start
+| [rotation](DataLabels#rotation) | double | 0
+| [textAlign](DataLabels#text-alignment) | [TextAlign](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/TextAlign.java) | TextAlign.start
 | textStrokeColor | String/IsColor | the `color` property
 | textStrokeWidth | int | 0
 | textShadowBlur | double | 0
@@ -106,7 +106,7 @@ The complete options are described by following table:
 | fontSize | int | [defaultFontSize](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/options/Options.java)
 | fontStyle | [FontStyle](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/FontStyle.java) | [defaultFontStyle](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/options/Options.java)
 | weight | [Weight](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Weight.java) | Weight.normal
-| [lineHeight](formatting.md#multiline-labels) | Number/String | - | - | 1.2
+| [lineHeight](DataLabels#multiline-labels) | Number/String | - | - | 1.2
 
 ## Padding element
 
@@ -180,13 +180,13 @@ Supported values for [Anchor](https://github.com/pepstock-org/Charba/blob/2.0/sr
 - `start`: lowest element boundary
 - `end`: highest element boundary
 
-![chartjs-plugin-datalabels](https://github.com/chartjs/chartjs-plugin-datalabels/blob/v0.5.0/docs/assets/anchor.png)
+[[images/anchor.png|align=center]]
 
 ## Clamping
 
 The `clamp` option, when `true`, enforces the anchor position to be calculated based on the *visible geometry* of the associated element (i.e. part inside the chart area).
 
-![chartjs-plugin-datalabels](https://github.com/chartjs/chartjs-plugin-datalabels/blob/v0.5.0/docs/assets/clamp.png)
+[[images/clamp.png|align=center]]
 
 If the element is fully hidden (i.e. entirely outside the chart area), anchor points will **not** be adjusted and thus will also be outside the viewport.
 
@@ -204,7 +204,7 @@ The [Align](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/cha
 
 The `offset` represents the distance (in pixels) to pull the label *away* from the anchor point. This option is **not applicable** when [Align](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Align.java) is `'center'`. Also note that if [Align](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Align.java) is `'start'`, the label is moved in the opposite direction. The default value is `4`.
 
-![chartjs-plugin-datalabels](https://github.com/chartjs/chartjs-plugin-datalabels/blob/v0.5.0/docs/assets/align.png)
+[[images/align.png|align=center]]
 
 ## Rotation
 

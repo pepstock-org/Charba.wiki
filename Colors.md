@@ -7,8 +7,8 @@ Usually the colors are managed as string, following the syntax defined for CSS, 
   * [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) interface to manage colors
   * [Color](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/Color.java) entity to create and manage colors
   * 2 enumerations with
-     * all [color names](https://www.w3schools.com/colors/colors_names.asp) defined for HTML, by enum [HtmlColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/HtmlColor.java)
-     * all [color names](http://gwtmaterialdesign.github.io/gwt-material-demo/#colors) defined for GWT Material, by enum [GwtMaterialColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/GwtMaterialColor.java)
+     * all [color names](https://www.w3schools.com/colors/colors_names.asp) defined for HTML, by enumeration [HtmlColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/HtmlColor.java)
+     * all [color names](http://gwtmaterialdesign.github.io/gwt-material-demo/#colors) defined for GWT Material, by enumeration [GwtMaterialColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/GwtMaterialColor.java)
 
 **Charba**is using [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) and colors as string in the methods where you must define a color.
 
@@ -39,7 +39,9 @@ IsColor myColorRGBA = ColorBuilder.parse("rgba(255, 0, 0, 0.5)");
 IsColor myColorName = ColorBuilder.parse("red");
 ```
 
-The parser of [ColorBuilder](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/ColorBuilder.java) is able to parse color string representation by HEX, RGB, RGBA and color names.
+The parser of [ColorBuilder](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/ColorBuilder.java) is able to parse color string representation by HEX, RGB, RGBA.
+
+The parser can also use HTML color names, the only one defined inside of enumeration [HtmlColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/HtmlColor.java). 
 
 ## Patterns
 
@@ -124,18 +126,80 @@ The **Charba** gradient implementation doesn't provide you to define the imagina
 
 The orientation values of the imaginary line or the direction from/to center are defined into an enumeration, [gradient orientation](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/GradientOrientation.java).
 
-| Name | Type | Description
-| ---- | ---- | -----------
-| topDown | Linear | From top to bottom (vertical)
-| bottomUp | Linear | From bottom to to (vertical)
-| leftRight | Linear | From left to right (horizontal)
-| rightLeft | Linear | From right to left (horizontal)
-| topRight | Linear | From top(left) to right(bottom) (diagonal)
-| bottomLeft | Linear | From bottom(right) to left(top) (diagonal)
-| topLeft | Linear | From top(right) to left(bottom) (diagonal)
-| bottomRight | Linear | From bottom(left) to right(top) (diagonal)
-| inOut | Radial | From center to the borders
-| outIn | Radial | From borders to the center
+<table style="border-width: 1px;">
+	<tr style="background-color:">
+		<th>Name</th>
+		<th>Gradient Type</th>
+		<th>Description</th>
+		<th></th>
+	</tr>
+	<tr>
+		<td>topDown</td>
+		<td>Linear</td>
+		<td>From top to bottom (vertical)</td>
+		<td><img src="https://raw.githubusercontent.com/wiki/pepstock-org/Charba/images/topDown.png"/></td>
+	</tr>
+	<tr>
+		<td>bottomUp</td>
+		<td>Linear</td>
+		<td>From bottom to to (vertical)</td>
+		<td><img src="https://raw.githubusercontent.com/wiki/pepstock-org/Charba/images/bottomUp.png"/></td>
+	</tr>
+	<tr>
+		<td>leftRight</td>
+		<td>Linear</td>
+		<td>From left to right (horizontal)</td>
+		<td><img src="https://raw.githubusercontent.com/wiki/pepstock-org/Charba/images/leftRight.png"/></td>
+	</tr>
+	<tr>
+		<td>rightLeft</td>
+		<td>Linear</td>
+		<td>From right to left (horizontal)</td>
+		<td><img src="https://raw.githubusercontent.com/wiki/pepstock-org/Charba/images/rightLeft.png"/></td>
+	</tr>
+	<tr>
+		<td>topRight</td>
+		<td>Linear</td>
+		<td>From top(left) to right(bottom) (diagonal)</td>
+		<td><img src="https://raw.githubusercontent.com/wiki/pepstock-org/Charba/images/topRight.png"/></td>
+	</tr>
+	<tr>
+		<td>bottomLeft</td>
+		<td>Linear</td>
+		<td>From bottom(right) to left(top) (diagonal)</td>
+		<td><img src="https://raw.githubusercontent.com/wiki/pepstock-org/Charba/images/bottomLeft.png"/></td>
+	</tr>
+	<tr>
+		<td>bottomLeft</td>
+		<td>Linear</td>
+		<td>From bottom(right) to left(top) (diagonal)</td>
+		<td><img src="https://raw.githubusercontent.com/wiki/pepstock-org/Charba/images/bottomLeft.png"/></td>
+	</tr>
+	<tr>
+		<td>topLeft</td>
+		<td>Linear</td>
+		<td>From top(right) to left(bottom) (diagonal)</td>
+		<td><img src="https://raw.githubusercontent.com/wiki/pepstock-org/Charba/images/topLeft.png"/></td>
+	</tr>
+	<tr>
+		<td>bottomRight</td>
+		<td>Linear</td>
+		<td>From bottom(left) to right(top) (diagonal)</td>
+		<td><img src="https://raw.githubusercontent.com/wiki/pepstock-org/Charba/images/bottomRight.png"/></td>
+	</tr>
+	<tr>
+		<td>inOut</td>
+		<td>Radial</td>
+		<td>From center to the borders</td>
+		<td><img src="https://raw.githubusercontent.com/wiki/pepstock-org/Charba/images/inOut.png"/></td>
+	</tr>	
+	<tr>
+		<td>outIn</td>
+		<td>Radial</td>
+		<td>From borders to the center</td>
+		<td><img src="https://raw.githubusercontent.com/wiki/pepstock-org/Charba/images/outIn.png"/></td>
+	</tr>	
+</table>
 
 ### Gradient scope
 
@@ -143,10 +207,24 @@ The **Charba** gradient implementation doesn't provide you to define the imagina
 
 The dimension of the area to use to calculate the gradient are defined into an enumeration, [gradient scope](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/GradientScope.java).
 
-| Name | Description
-| ---- | -----------
-| canvas | Uses the whole dimension of canvas
-| chart | Uses the whole dimension of chart
+<table style="border-width: 1px;">
+	<tr style="background-color:">
+		<th>Name</th>
+		<th>Description</th>
+		<th></th>
+	</tr>
+	<tr>
+		<td>canvas</td>
+		<td>Uses the whole dimension of canvas</td>
+		<td><img src="https://raw.githubusercontent.com/wiki/pepstock-org/Charba/images/canvas.png"/></td>
+	</tr>
+	<tr>
+		<td>chart</td>
+		<td>Uses the whole dimension of chart</td>
+		<td><img src="https://raw.githubusercontent.com/wiki/pepstock-org/Charba/images/chart.png"/></td>
+	</tr>
+</table>
+
 
 ### Resizing and Gradients
 
