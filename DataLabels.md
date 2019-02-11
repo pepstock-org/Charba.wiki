@@ -6,6 +6,8 @@
 
 ## Activation
 
+(quoted from [documentation guide](https://github.com/chartjs/chartjs-plugin-datalabels/tree/master/docs/guide) of DataLabels project)
+
 The data labels plugin is injected directly into document.
 
 The plugin ID is a constant everywhere available, `DataLabelsPlugin.ID`, in [DataLabelsPlugin](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/DataLabelsPlugin.java) entry point.
@@ -74,8 +76,8 @@ The complete options are described by following table:
 | ---- | ---- | -------- | ----
 | [align](DataLabels#alignment-and-offset) | [Align](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Align.java) | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/AlignCallback.java) | Align.center
 | [anchor](DataLabels#anchoring) | [Anchor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/Anchor.java) | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/AnchorCallback.java) | Anchor.center
-| backgroundColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/BackgroundColorCallback.java) | | `null`
-| borderColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/BorderColorCallback.java) | | `null`
+| backgroundColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/BackgroundColorCallback.java) | `null`
+| borderColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/BorderColorCallback.java) | `null`
 | borderRadius | double | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/BorderRadiusCallback.java) | 0
 | borderWidth | int | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/BorderWidthCallback.java) | 0
 | [clamp](DataLabels#clamping) | boolean | [Yes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ext/datalabels/ClampCallback.java) | false
