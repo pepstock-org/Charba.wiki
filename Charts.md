@@ -81,7 +81,7 @@ Triggers an update of the chart. This can be safely called after updating the da
 
 ```java
 // duration is the time for the animation of the redraw in milliseconds
-// lazy is a boolean. if true, the animation can be interrupted by other animations
+// lazy is a boolean. if `true`, the animation can be interrupted by other animations
 List<Dataset> datasets = chart.getData().getDatasets();
 for (Dataset ds : datasets){
    ds.getData().add(getRandomDigit(negative));
@@ -93,7 +93,7 @@ A [configuration object](https://github.com/pepstock-org/Charba/blob/2.0/src/org
 
 The following properties are supported:
 * **duration** (integer): Time for the animation of the redraw in milliseconds
-* **lazy** (boolean): If true, the animation can be interrupted by other animations
+* **lazy** (boolean): If `true`, the animation can be interrupted by other animations
 * **easing** ([Easing](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/Easing.java)): The animation easing function.
 
 Example:

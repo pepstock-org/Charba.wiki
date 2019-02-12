@@ -35,8 +35,8 @@ The following are the attributes that you can set:
 | pointRadius | double[] | The radius of the point shape. If set to 0, the point is not rendered.
 | pointStyle | [PointStyle](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/PointStyle.java)[] | Style of the point.  
 | pointRotation | double[] | the rotation of the point in degrees.
-| showLines | boolean | If false, the line is not drawn for this dataset. 
-| spanGaps | boolean | If true, lines will be drawn between points with no or null data. If false, points with `NaN` data will create a break in the line
+| showLines | boolean | If `false`, the line is not drawn for this dataset. 
+| spanGaps | boolean | If `true`, lines will be drawn between points with no or null data. If `false`, points with `NaN` data will create a break in the line
 | steppedLine | [SteppedLine](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/SteppedLine.java) | If the line is shown as a stepped line.
 | xAxisID | String | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis. See [Scales](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/options/Scales.java#L39) object.
 | yAxisID | String | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis. See [Scales](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/options/Scales.java#L44) object.
@@ -87,6 +87,6 @@ The following are the attributes that you can set, on top of [common options](Ge
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| showLines | boolean | true | If false, the lines between points are not drawn. 
-| spanGaps | boolean | false | If false, NaN data causes a break in the line.
+| showLines | boolean | `true` | If `false`, the lines between points are not drawn. 
+| spanGaps | boolean | `false` | If `false`, NaN data causes a break in the line.
 

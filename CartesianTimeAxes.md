@@ -4,14 +4,13 @@ The time scale is used to display times and dates. When building its ticks, it w
 
 ## Datasets
 
-To use time series, you must use [Datapoint](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/data/DataPoint.java) in order to set the date object into axis. 
+To use time series, you must use [DataPoint](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/data/DataPoint.java) in order to set the date object into axis. 
 
 The x-axis data points may additionally be specified via the **setT** method when using the time axis.
 
 Here is the example:
 
 ```java
-
 BarDataset dataset = chart.newDataset();
 dataset.setLabel("dataset 1");
 
@@ -30,7 +29,6 @@ dataset.setDataPoints(dp1, dp2);
 ...
 
 chart.getData().setDatasets(dataset);
-
 ```
 
 ## Options
@@ -40,10 +38,8 @@ The following options are provided by the time axis. You may also set options pr
 The time axes are providing the capability to set and get the options, by the **set** and **get** methods of options as following:
 
 ```java
-
 CartesianTimeAxis axis = new CartesianTimeAxis(chart);
 axis.setDistribution(ScaleDistribution.series);
-
 ```
 
 Table with options:
@@ -69,29 +65,25 @@ The `bounds` [object](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pe
 The time axis provides a [Time](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/configuration/Time.java) object to configure how times must be managed on axis. It provides the **set** and **get** methods ad following:
 
 ```java
-
 CartesianTimeAxis axis = new CartesianTimeAxis(chart);
 
 axis.getTime().setUnit(TimeUnit.day);
 axis.getTime().setTooltipFormat(TimeUnit.day.getDefaultFormat());
-
 ```
 
 Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| isoWeekday | boolean | false | If true and the unit is set to 'week', then the first day of the week will be Monday. Otherwise, it will be Sunday.
-| max | java.util.Date | null | If defined, this will override the data maximum
-| min | java.util.Date | null | If defined, this will override the data minimum
-| parser | String | null | interpreted as a custom format to be used to parse the date.
+| isoWeekday | boolean | `false` | If `true` and the unit is set to 'week', then the first day of the week will be Monday. Otherwise, it will be Sunday.
+| max | java.util.Date | `null` | If defined, this will override the data maximum
+| min | java.util.Date | `null` | If defined, this will override the data minimum
+| parser | String | `null` | interpreted as a custom format to be used to parse the date.
 | round | [TimeUnit](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/TimeUnit.java) | null | If defined, dates will be rounded to the start of this unit.
-| tooltipFormat | String | null | Format string to use for the tooltip.
+| tooltipFormat | String | `null` | Format string to use for the tooltip.
 | unit | [TimeUnit](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/TimeUnit.java) | null | If defined, will force the unit to be a certain type.
 | stepSize | int | 1 | The number of units between grid lines.
 | minUnit | [TimeUnit](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/TimeUnit.java) | TimeUnit.millisecond | The minimum display format to be used for a time unit.
-
-
 
 The following time measurements are supported and are mapped into [TimeUnit](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/TimeUnit.java) enumeration, to force a certain unit:
 
@@ -111,12 +103,10 @@ The [Time](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/char
 The [DisplayFormats](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/configuration/DisplayFormats.java) can be used as following:
 
 ```java
-
 CartesianTimeAxis axis = new CartesianTimeAxis(chart);
 
 axis.getTime().setUnit(TimeUnit.day);
 axis.getTime.getDisplayFormats().setDisplayFormat(TimeUnit.day, "MMM D h:mm a");
-
 ```
 
 This method can override the defaults:
@@ -174,9 +164,7 @@ The `source` [object](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pe
 Here is an example:
 
 ```java
-
 CartesianTimeAxis axis = new CartesianTimeAxis(chart);
 
 axis.getTicks().setSource(TickSource.data);
-
 ```

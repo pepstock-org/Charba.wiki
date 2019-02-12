@@ -10,7 +10,7 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| min | double | Double.MIN_VALUE | User defined minimum number for the scale, overrides minimum value from data.
-| max | double | Double.MAX_VALUE | User defined maximum number for the scale, overrides maximum value from data.
+| min | double | `Double.MIN_VALUE` | User defined minimum number for the scale, overrides minimum value from data.
+| max | double | `Double.MAX_VALUE` | User defined maximum number for the scale, overrides maximum value from data.
 
 The `min` and `max` settings set explicit ends to the axes. When these are set, some data points may not be visible.

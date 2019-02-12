@@ -24,7 +24,7 @@ This plugin registers itself globally, meaning that once injected, all charts wi
 DataLabelsPlugin.enable();
 
 // --------------------------------------
-// enabling the plugin with true parameter
+// enabling the plugin with `true` parameter
 // the plugin is registered to all charts
 // --------------------------------------
 DataLabelsPlugin.enable(true)
@@ -62,10 +62,10 @@ The configuration class [DataLabelsOptions](https://github.com/pepstock-org/Char
 // --------------------------------------
 DataLabelsOptions options = new DataLabelsOptions();
 options.setAlign(Align.center);
-options.setBackgroundColor(new BackgroundColorCallback() {
+options.setBackgroundColor(new BackgroundColorCallback<IsColor>() {
 
    @Override
-   public Object backgroundColor(AbstractChart<?, ?> chart, Context context) {
+   public IsColor backgroundColor(AbstractChart<?, ?> chart, Context context) {
       LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
       return ds.getBackgroundColor();
    }
@@ -171,10 +171,10 @@ Example:
 
 ```java
 DataLabelsOptions options = new DataLabelsOptions();
-options.setBackgroundColor(new BackgroundColorCallback() {
+options.setBackgroundColor(new BackgroundColorCallback<IsColor>() {
 
    @Override
-   public Object backgroundColor(AbstractChart<?, ?> chart, Context context) {
+   public IsColor backgroundColor(AbstractChart<?, ?> chart, Context context) {
       LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
       return ds.getBackgroundColor();
    }
@@ -185,10 +185,10 @@ The colored properties (backgroundColor, borderColor, color, textStrokeColor and
 
 ```java
 DataLabelsOptions options = new DataLabelsOptions();
-options.setBackgroundColor(new BackgroundColorCallback() {
+options.setBackgroundColor(new BackgroundColorCallback<Gradient>() {
 
    @Override
-   public Object backgroundColor(AbstractChart<?, ?> chart, Context context) {
+   public Gradient backgroundColor(AbstractChart<?, ?> chart, Context context) {
       LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
       return ds.getBackgroundColorAsGradient();
    }

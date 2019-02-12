@@ -26,7 +26,7 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| display | boolean | true | if true, angle lines are shown
+| display | boolean | `true` | if `true`, angle lines are shown
 | color | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(0,0,0,0.1) | Color of angled lines
 | lineWidth | int | 1 | Width of angled lines
 
@@ -92,14 +92,14 @@ Table with options:
 | backdropColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(255,255,255,0.75) | Color of label backdrops
 | backdropPaddingX | int | 2 | Horizontal padding of label backdrop.
 | backdropPaddingY | int | 2 | Vertical padding of label backdrop.
-| beginAtZero | boolean | false | if true, scale will include 0 if it is not already included.
+| beginAtZero | boolean | `false` | if `true`, scale will include 0 if it is not already included.
 | min | double | Double.MIN_VALUE | User defined minimum number for the scale, overrides minimum value from data.
 | max | double | Double.MAX_VALUE | User defined maximum number for the scale, overrides maximum value from data.
 | maxTicksLimit | int | 11 | Maximum number of ticks and gridlines to show.
 | stepSize | double | Double.MIN_VALUE | User defined fixed step size for the scale.
 | suggestedMax | double | Double.MAX_VALUE | Adjustment used when calculating the maximum data value.
 | suggestedMin | double | Double.MIN_VALUE | Adjustment used when calculating the minimum data value.
-| showLabelBackdrop | boolean | true | If true, draw a background behind the tick labels
+| showLabelBackdrop | boolean | `true` | If `true`, draw a background behind the tick labels
 
 Given the number of axis range settings, it is important to understand how they all interact with each other.
 

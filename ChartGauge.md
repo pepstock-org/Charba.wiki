@@ -21,7 +21,7 @@ The following are the attributes that you can set:
 | Name | Type | Description
 | ---- | ---- | -----------
 | backgroundColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java)[] | The fill color of the arcs in the dataset. 
-| percentageThreshold | boolean | if true, use the percentage as threshold instead of the value. 
+| percentageThreshold | boolean | if `true`, use the percentage as threshold instead of the value. 
 | thresholds | [Threshold](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/charts/Threshold.java)[] | the thresholds to apply to the gauge 
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor, passing the maximum value of chart.
@@ -61,7 +61,7 @@ The following are the attributes that you can set:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| animatedDisplay | boolean | false | if the display will be shown based on the animation of chart.
+| animatedDisplay | boolean | `false` | if the display will be shown based on the animation of chart.
 | cutoutPercentage | double | 90 | ALWAYS 90. 
 | display | [MeterDisplay]((https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/charts/MeterDisplay.java)) | MeterDisplay.value | Determines which information must be displayed into meter chart.
 | displayFontColor | [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(128, 128, 128) | Color of font color 

@@ -39,8 +39,8 @@ Table with options:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| maintainAspectRatio | boolean | true | Maintain the original canvas aspect ratio (width / height) when resizing.
-| responsive | boolean |  true | Resizes the chart canvas when its container does.
+| maintainAspectRatio | boolean | `true` | Maintain the original canvas aspect ratio (width / height) when resizing.
+| responsive | boolean |  `true` | Resizes the chart canvas when its container does.
 | responsiveAnimationDuration | int | 0 | Duration in milliseconds it takes to animate to new size after a resize event.
 | aspectRatio | double | 2 | Canvas aspect ratio (i.e. width / height, a value of 1 representing a square canvas).
 
@@ -110,7 +110,7 @@ Table with options:
 | ---- | ---- | ------- | -----------
 | animationDuration | int | 400 | Duration in milliseconds it takes to animate hover style changes.
 | axis | [InteractionAxis](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/InteractionAxis.java) | InteractionAxis.x | Define which directions are used in calculating distances.
-| intersect | boolean | true | if true, the hover mode only applies when the mouse position intersects an item on the chart.
+| intersect | boolean | `true` | if `true`, the hover mode only applies when the mouse position intersects an item on the chart.
 | mode | [InteractionMode](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/InteractionMode.java) | InteractionMode.nearest | Sets which elements appear in the tooltip.
 
 

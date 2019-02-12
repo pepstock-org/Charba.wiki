@@ -9,9 +9,7 @@ The class is named [AtLeastOneDatasetHandler](https://github.com/pepstock-org/Ch
 To set the event handler, you can set to the chart, as following:
 
 ```java
-
 chart.addHandler(new AtLeastOneDatasetHandler(), LegendClickEvent.TYPE);
-
 ```
 
 ## NoSelectedDatasetTicksCallback callback implementation
@@ -23,7 +21,5 @@ The class is named [NoSelectedDatasetTicksCallback](https://github.com/pepstock-
 To set the callback, you can set an instance to the axis options, as following:
 
 ```java
-
 axis.getTicks().setCallback(new NoSelectedDatasetTicksCallback());
-
 ```

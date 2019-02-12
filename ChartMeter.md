@@ -59,7 +59,7 @@ The following are the attributes that you can set:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| animatedDisplay | boolean | false | if the display will be shown based on the animation of chart.
+| animatedDisplay | boolean | `false` | if the display will be shown based on the animation of chart.
 | cutoutPercentage | double | 90 | ALWAYS 90. 
 | display | [MeterDisplay]((https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/charts/MeterDisplay.java)) | MeterDisplay.value | Determines which information must be displayed into meter chart.
 | displayFontColor | [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | rgba(128, 128, 128) | Color of font color 

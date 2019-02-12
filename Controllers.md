@@ -73,7 +73,7 @@ public interface Controller {
     * 
     * @param context context of controller
     * @param chart chart instance
-    * @param reset if true, put the elements into a reset state so they can animate to their final values
+    * @param reset if `true`, put the elements into a reset state so they can animate to their final values
     */
    void update(Context context, AbstractChart<?, ?> chart, boolean reset);
 }

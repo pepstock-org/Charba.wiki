@@ -18,8 +18,8 @@ The following animation options are available.
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| animateRotate | boolean | true | If true, the chart will animate in with a rotation animation.  
-| animateScale | boolean | false | If true, will animate scaling the chart from the center outwards.
+| animateRotate | boolean | `true` | If `true`, the chart will animate in with a rotation animation.  
+| animateScale | boolean | `false` | If `true`, will animate scaling the chart from the center outwards.
 | duration | int | 1000 | The number of milliseconds an animation takes.
 | easing | [Easing](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/Easing.java) | Easing.easeOutQuart | Easing function to use.
 
@@ -117,10 +117,10 @@ The following legend options are available.
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| display | boolean | true | is the legend shown.
-| fullWidth | boolean | true | Marks that this box should take the full width of the canvas (pushing down other boxes).
+| display | boolean | `true` | is the legend shown.
+| fullWidth | boolean | `true` | Marks that this box should take the full width of the canvas (pushing down other boxes).
 | position | [Position](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/Position.java) | Position.top | Position of the legend.
-| reverse | boolean | false | Legend will show datasets in reverse order.
+| reverse | boolean | `false` | Legend will show datasets in reverse order.
 
 ## onClick event
 
@@ -194,7 +194,7 @@ The following are the attributes that you can set:
 | fontSize | int | 12 | Font size of text. 
 | fontStyle | [FontStyle](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.normal | Font style of text.
 | padding | int | 10 | Padding between rows of colored boxes.
-| usePointStyle | boolean | false | Label style will match corresponding point style (size is based on fontSize, boxWidth is not used in this case). 
+| usePointStyle | boolean | `false` | Label style will match corresponding point style (size is based on fontSize, boxWidth is not used in this case). 
 
 ### generateLabels callback
 
@@ -268,12 +268,12 @@ The following are the attributes that you can set:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| display | boolean | false | is the title shown.
+| display | boolean | `false` | is the title shown.
 | fontColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | '#666' | Font color.
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family for the title text.
 | fontSize | int | 12 | Font size. 
 | fontStyle | [FontStyle](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.bold | Font style.
-| fullWidth | boolean | true |  Marks that this box should take the full width of the canvas (pushing down other boxes). 
+| fullWidth | boolean | `true` |  Marks that this box should take the full width of the canvas (pushing down other boxes). 
 | lineHeight | double | 1.2 | Height of an individual line of text. 
 | padding | int | 10 | Number of pixels to add above and below the title text.
 | position | [Position](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/Position.java) | Poistion.top | Position of title.
@@ -310,8 +310,8 @@ The following are the attributes that you can set:
 | caretPadding | int | 2 | Extra distance to move the end of the tooltip arrow away from the tooltip point. 
 | caretSize | int | 5 | Size, in px, of the tooltip arrow.
 | cornerRadius | int | 6 | Radius of tooltip corner curves. 
-| displayColors | boolean | true | if true, color boxes are shown in the tooltip.
-| enabled | boolean | true | Are on-canvas tooltips enabled.
+| displayColors | boolean | `true` | if `true`, color boxes are shown in the tooltip.
+| enabled | boolean | `true` | Are on-canvas tooltips enabled.
 | footerAlign | [TextAlign](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/TextAlign.java) | TextAlign.left | Alignment of footer element of the tooltips. 
 | footerFontColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | '#fff' | Footer font color.
 | footerFontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Footer font.
@@ -319,7 +319,7 @@ The following are the attributes that you can set:
 | footerFontStyle | [FontStyle](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/FontStyle.java) | FontStyle.bold | Footer font style.
 | footerMarginTop | int | 6 | Margin to add before drawing the footer.
 | footerSpacing | int | 2 | Spacing to add to top and bottom of each footer line.
-| intersect | boolean | true | if true, the tooltip mode applies only when the mouse position intersects with an element. If false, the mode will be applied at all times.
+| intersect | boolean | `true` | if `true`, the tooltip mode applies only when the mouse position intersects with an element. If `false`, the mode will be applied at all times.
 | mode | [InteractionMode](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/InteractionMode.java) | InteractionMode.nearest | Sets which elements appear in the tooltip.  
 | multiKeyBackground | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | '#fff' | Color to draw behind the colored boxes when multiple items are in the tooltip.
 | position | [TooltipPosition](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/TooltipPosition.java) | TooltipPosition.average | The mode for positioning the tooltip.
@@ -724,9 +724,9 @@ The following are the attributes that you can set:
 | borderDashOffset | int | 0 | Line dash offset (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)).
 | borderJoinStyle | [JoinStyle](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/JoinStyle.java) | JoinStyle.miter | Line join style (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin)).
 | borderWidth | int | 3 | Line stroke width.
-| capBezierPoints | boolean | true | `true` to keep Bezier control inside the chart, `false` for no restriction.
+| capBezierPoints | boolean | `true` | `true` to keep Bezier control inside the chart, `false` for no restriction.
 | fill | [Fill](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/Fill.java) | Fill.nofill | Fill location.
-| stepped | boolean | false | `true` to show the line as a stepped line (`tension` will be ignored).
+| stepped | boolean | `false` | `true` to show the line as a stepped line (`tension` will be ignored).
 | tension | double | 0.4 | Bezier curve tension (`0` for no Bezier curves).
 
 ## Arc

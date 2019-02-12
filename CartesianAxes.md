@@ -19,15 +19,15 @@ Table with options:
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | id | String | null | The ID is used to link datasets and scale axes together.
-| offset | boolean | false | If true, extra space is added to the both edges and the axis is scaled to fit into the chart area. This is set to `true` in the bar chart by default.
+| offset | boolean | `false` | If `true`, extra space is added to the both edges and the axis is scaled to fit into the chart area. This is set to `true` in the bar chart by default.
 | position | [Position](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/Position.java) | Position.top | Position of the axis in the chart.
-| stacked | boolean | false | if the axis are stacked or not.
+| stacked | boolean | `false` | if the axis are stacked or not.
 
 ## Axis ID
-The properties `dataset.xAxisID` or `dataset.yAxisID` have to match the scale properties `scales.xAxes.id` or `scales.yAxes.id`. This is especially needed if multi-axes charts are used:
+
+The properties `xAxisID` or `yAxisID`, at dataset level, have to match the scale properties, by setting methods `xAxes.setId` and `yAxes.setId`. This is especially needed if multi-axes charts are used:
 
 ```java
-
 CartesianLinearAxis axis1 = new CartesianLinearAxis(chart);
 axis1.setId("y-axis-1");
 axis1.setPosition(Position.left);
@@ -50,7 +50,6 @@ dataset2.setLabel("dataset 2");
 dataset2.setYAxisID("y-axis-2");
 
 chart.getData().setDatasets(dataset1, dataset2);
-
 ```
 
 All cartesian axes could be created specifying the type (horizontal or vertical) at constructor level. See [CartesianAxisType](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/CartesianAxisType.java) object which enumerates all possible values. 
@@ -61,9 +60,7 @@ CartesianAxisType contains:
  * **y** to set the axes as vertical
  
 ```java
-
 CartesianLinearAxis axis1 = new CartesianLinearAxis(chart, CartesianAxisType.y);
-
 ```
 
 Every cartesian axis has got own default type, as following:
@@ -85,12 +82,12 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| autoSkip | boolean | true | If true, automatically calculates how many labels that can be shown and hides labels accordingly. Turn it off to show all labels no matter what
+| autoSkip | boolean | `true` | If `true`, automatically calculates how many labels that can be shown and hides labels accordingly. Turn it off to show all labels no matter what
 | autoSkipPadding | int | 0 | Padding between the ticks on the horizontal axis when `autoSkip` is enabled.
 | labelOffset | int | 0 | Distance in pixels to offset the label from the centre point of the tick (in the y direction for the x axis, and the x direction for the y axis). 
 | maxRotation | int | 90 | Maximum rotation for tick labels when rotating to condense labels. Note: Rotation doesn't occur until necessary. *Note: Only applicable to horizontal scales.*
 | minRotation | int | 0 | Minimum rotation for tick labels. *Note: Only applicable to horizontal scales.*
-| mirror | boolean | false | Flips tick labels around axis, displaying the labels inside the chart instead of outside. *Note: Only applicable to vertical scales.*
+| mirror | boolean | `false` | Flips tick labels around axis, displaying the labels inside the chart instead of outside. *Note: Only applicable to vertical scales.*
 | padding | int | 10 | Padding between the tick label and the axis. When set on a vertical axis, this applies in the horizontal (X) direction. When set on a horizontal axis, this applies in the vertical (Y) direction.
 | precision | int | 0 | If defined and stepSize is not specified, the step size will be rounded to this many decimal places.
 
@@ -104,18 +101,16 @@ Cartesian axis defines options for the scale title. Note that this only applies 
 All cartesian axes are providing the capability to set and get the options, by the **set** and **get** methods of options as following:
 
 ```java
-
 CartesianLinearAxis axis = new CartesianLinearAxis(chart);
 axis.getScaleLabel().setFontSize(16);
 axis.getScaleLabel().getFontSize();
-
 ```
 
 Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| display | boolean | false | If true, display the axis title.
+| display | boolean | `false` | If `true`, display the axis title.
 | labelString | String | "" | The text for the title. 
 | lineHeight | double | 1.2 | Height of an individual line of text.
 | fontColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) | #666 | Font color for scale title.
@@ -130,10 +125,8 @@ Padding to apply around scale labels. Only `top` and `bottom` are implemented.
 The [Padding](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/configuration/CartesianPadding.java) configuration is nested below the scale configuration using 
 
 ```java
-
 CartesianLinearAxis axis = new CartesianLinearAxis(chart);
 axis.getScaleLabel().getPadding().setTop(10);
-
 ```
 
 The following are the attributes that you can set:
