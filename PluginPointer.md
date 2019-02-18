@@ -10,17 +10,10 @@ The implementation is [ChartPointer](https://github.com/pepstock-org/Charba/blob
 
 ```java
 // GLOBAL
-try {
-   Defaults.get().getPlugins().register(new ChartPointer());
-} catch (InvalidPluginIdException e) {
-   // exception
-}
+Defaults.get().getPlugins().register(new ChartPointer());
+
 // INLINE
-try {
-   chart.getPlugins().add(new ChartPointer());
-} catch (InvalidPluginIdException e) {
-   // exception
-}
+chart.getPlugins().add(new ChartPointer());
 ```
 
 The ID of plugin is `cursorpointer`.
@@ -34,53 +27,31 @@ In this case you should instantiate a [ChartPointerOptions](https://github.com/p
 // Set "crosshair" overriding the default cursor
 ChartPointerOptions option = new ChartPointerOptions();
 option.setCursorPointer(Cursor.CROSSHAIR);
-try {
-   chart.getOptions().getPlugins().setOptions(ChartPointer.ID, option);
-} catch (InvalidPluginIdException e) {
-   // exception
-}
+
+chart.getOptions().getPlugins().setOptions(ChartPointer.ID, option);
 
 // GLOBAL
 // Set "crosshair" overriding the default cursor
 ChartPointerOptions option = new ChartPointerOptions();
 option.setCursorPointer(Cursor.CROSSHAIR);
-try {
-   Defaults.get().getOptions().getPlugins().setOptions(ChartPointer.ID, option);
-} catch (InvalidPluginIdException e) {
-   // exception
-}
 
+Defaults.get().getOptions().getPlugins().setOptions(ChartPointer.ID, option);
 ```
 
-If you need to read the plugin options, there is the specific factory, [org.pepstock.charba.client.impl.plugins.ChartPointerOptionsFactory](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/ChartPointerOptionsFactory.java) which can be used to retrieve the options form chart, as following:
+If you need to read the plugin options, there is the specific factory, [org.pepstock.charba.client.impl.plugins.ChartPointerOptionsFactory](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/ChartPointerOptionsFactory.java) as static reference inside the [plugin](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/ChartPointer.java) which can be used to retrieve the options form chart, as following:
 
 ```java
-
-// creates the factory. Could be better to have a static final instance
-ChartPointerOptionsFactory factory = new ChartPointerOptionsFactory();
-
 // INLINE
 // reads the options from chart
 ChartPointerOptions option = null;
-try {
-   if (chart.getOptions().getPlugins().hasOptions(ChartPointer.ID)){
-      options = chart.getOptions().getPlugins().getOptions(ChartPointer.ID, factory);
-   }
-} catch (InvalidPluginIdException e) {
-   // exception
+if (chart.getOptions().getPlugins().hasOptions(ChartPointer.ID)){
+   options = chart.getOptions().getPlugins().getOptions(ChartPointer.ID, ChartPointer.FACTORY);
 }
 
 // GLOBAL
-// reads the options from global options
-ChartPointerOptions option = null;
-try {
-   if (Defaults.get().getOptions().getPlugins().hasOptions(ChartPointer.ID)){
-      options = Defaults.get().getOptions().getPlugins().getOptions(ChartPointer.ID, factory);
-   }
-} catch (InvalidPluginIdException e) {
-   // exception
+if (Defaults.get().getOptions().getPlugins().hasOptions(ChartPointer.ID)){
+   options = Defaults.get().getOptions().getPlugins().getOptions(ChartPointer.ID, ChartPointer.FACTORY);
 }
-
 ```
 
 The following are the attributes that you can set to plugin options:
@@ -88,4 +59,4 @@ The following are the attributes that you can set to plugin options:
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | cursorPointer | [com.google.gwt.dom.client.Style.Cursor](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Style.Cursor.html) | Cursor.POINTER | Cursor style when it's over of selectable dataset on chart. 
-| cursorDefault | [com.google.gwt.dom.client.Style.Cursor](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Style.Cursor.html) | Cursor.DEFAULT | Cursor style when it's NOT over of selectable dataset on chart.
+

@@ -56,7 +56,7 @@ Apart of the image, to create a pattern you could decide how to repeat the patte
 
 If repetition is not specified creating a pattern, a value of ["repeat"](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.Repetition.html#REPEAT) will be used.
 
-A pattern is an alternative option is to configure a dataset by [Pattern](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/data/Pattern.java) object, instead of using a color.
+A pattern is an alternative option is to configure a dataset by [Pattern](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/Pattern.java) object, instead of using a color.
 
 [[images/pattern.png|align=center]]
 

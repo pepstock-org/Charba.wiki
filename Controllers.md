@@ -81,36 +81,29 @@ public interface Controller {
 
 **Pay attention** that not all methods of [Chart.JS controller](https://www.chartjs.org/docs/latest/developers/charts.html) are implemented and furthermore the few documentation about what every method should do enabling new chart, is suggesting to implement controllers ONLY extending existing chart types. 
 
-The easy way to implement a controller is to extends the [AbstractController](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/controllers/AbstractController.java) class and implement `getType` which returne the new chart type to register.
+The easy way to implement a controller is to extends the [AbstractController](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/controllers/AbstractController.java) class and implement `getType` which returns the new chart type to register.
 
 A controller must be registered at global level as following:
 
 ```java
-
 // REGISTER
-try {
-   Defaults.get().getControllers().extend(new MyController());
-} catch (InvalidControllerTypeExceptio e) {
-   // exception
-}
-
+Defaults.get().getControllers().extend(new MyController());
 ```
 
 ## Controller type
 
 Controllers must define a unique id in order to be configurable.
 
-This id should follow the name convention:
+This id should follow the name convention  (otherwise an [illegal argument](https://docs.oracle.com/javase/8/docs/api/java/lang/IllegalArgumentException.html) exception will be thrown):
 
  * can not start with a dot or an underscore
  * can not contain any non-URL-safe characters
  
-The [ControllerType](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/controllers/ControllerType.java) is an entity which must be implemented for every controller you want to implement. A controller type implements [Type](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/Type.java) intergace like all other chart types available out-of-the-box. 
+The [ControllerType](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/controllers/ControllerType.java) is an entity which must be implemented for every controller you want to implement. A controller type implements [Type](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/Type.java) interface like all other chart types available out-of-the-box. 
 
 Here are the way how to create a controller type:
 
 ```java
-
 // in this case the scale type of chart is MULTI scale by default
 ControllerType chartFromScratch = new ControllerType("completelynew");
 
@@ -119,7 +112,6 @@ ControllerType chartFromScratchWithScale = new ControllerType("completelynewwith
 
 // in this case is creating a chart extending the existing chart LINE
 ControllerType chartExtendLine = new ControllerType("extendedline", ChartType.line);
-
 ```
 
 ## Extending 
@@ -133,41 +125,37 @@ Here is an example.
 First of all, creates and registers a controller:
 
 ```java
-try {
-   Defaults.get().getControllers().extend(new AbstractController() {
+Defaults.get().getControllers().extend(new AbstractController() {
 
-      /* (non-Javadoc)
-       * @see org.pepstock.charba.client.Controller#getType()
-       */
-      @Override
-      public ControllerType getType() {
-         return LineMyChart.TYPE;
-      }
+   /* (non-Javadoc)
+    * @see org.pepstock.charba.client.Controller#getType()
+    */
+   @Override
+   public ControllerType getType() {
+      return LineMyChart.TYPE;
+   }
 
-      /* (non-Javadoc)
-       * @see org.pepstock.charba.client.controllers.AbstractController#draw(org.pepstock.charba.client.controllers.Context, org.pepstock.charba.client.AbstractChart, double)
-       */
-      @Override
-      public void draw(Context jsThis, AbstractChart<?, ?> chart, double ease) {
-         super.draw(jsThis, chart, ease);
-           // Now we can do some custom drawing for this dataset. Here we'll draw a red box around the first point in each dataset
+   /* (non-Javadoc)
+    * @see org.pepstock.charba.client.controllers.AbstractController#draw(org.pepstock.charba.client.controllers.Context, org.pepstock.charba.client.AbstractChart, double)
+    */
+   @Override
+   public void draw(Context jsThis, AbstractChart<?, ?> chart, double ease) {
+      super.draw(jsThis, chart, ease);
+      // Now we can do some custom drawing for this dataset. Here we'll draw a red box around the first point in each dataset
          
-         DatasetMetaItem metaItem = chart.getDatasetMeta(jsThis.getIndex());
-         List<DatasetItem> items = metaItem.getDatasets();
-         for (DatasetItem item : items) {
-            DatasetViewItem view = item.getView();
-            Context2d ctx = chart.getCanvas().getContext2d();
-            ctx.save();
-            ctx.setStrokeStyle(view.getBorderColorAsString());
-            ctx.setLineWidth(1D);
-            ctx.strokeRect(view.getX() - 10, view.getY() - 10,  20, 20);
-            ctx.restore();
-         }
+      DatasetMetaItem metaItem = chart.getDatasetMeta(jsThis.getIndex());
+      List<DatasetItem> items = metaItem.getDatasets();
+      for (DatasetItem item : items) {
+         DatasetViewItem view = item.getView();
+         Context2d ctx = chart.getCanvas().getContext2d();
+         ctx.save();
+         ctx.setStrokeStyle(view.getBorderColorAsString());
+         ctx.setLineWidth(1D);
+         ctx.strokeRect(view.getX() - 10, view.getY() - 10,  20, 20);
+         ctx.restore();
       }
-   });
-} catch (InvalidControllerTypeException e) {
-   // error!
-}
+   }
+});
 ```
 
 The best practice, extending existing chart, is to call `super.draw(jsThis, chart, ease);` (or whatever other method) in order that the parent chart can do own work.

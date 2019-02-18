@@ -15,11 +15,9 @@ The following options are used to configure angled lines that radiate from the c
 The [RadialAngleLines](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/configuration/RadialAngleLines.java) provides all **set** and **get** methods to manage the configuration, as following:
 
 ```java
-
 RadialAxis axis = new RadialAxis(chart);
 axis.getAngleLines().setLineWidth(2);
 chart.getOptions().setAxis(axis);
-
 ```
 
 Table with options:
@@ -37,11 +35,9 @@ The following options are used to configure the point labels that are shown on t
 The [RadialPointLabels](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/configuration/RadialPointLabels.java) provides all **set** and **get** methods to manage the configuration, as following:
 
 ```java
-
 RadialAxis axis = new RadialAxis(chart);
 axis.getPointLabels().setFontSize(16);
 chart.getOptions().setAxis(axis);
-
 ```
 
 Table with options:
@@ -60,7 +56,6 @@ Callback implementation can transform data labels to point labels. The default i
 To set a callback, you can set a [RadialPointLabelCallback](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/callbacks/RadialPointLabelCallback.java) instance to the axis options, as following:
 
 ```java
-
 RadialAxis axis = new RadialAxis(chart);
 axis.getPointLabels().setCallBack(new RadialPointLabelCallback() {
 
@@ -78,7 +73,6 @@ axis.getPointLabels().setCallBack(new RadialPointLabelCallback() {
    }
          
 });
-
 ```
 
 ## Tick Configuration
@@ -108,4 +102,3 @@ The `suggestedMax` and `suggestedMin` settings only change the data values that 
 In contrast to the `suggested*` settings, the `min` and `max` settings set explicit ends to the axes. When these are set, some data points may not be visible.
 
 If `stepSize` set, the scale ticks will be enumerated by multiple of stepSize, having one tick per increment. If not set, the ticks are labeled automatically using the nice numbers algorithm.
-

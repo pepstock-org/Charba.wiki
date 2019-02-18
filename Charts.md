@@ -15,7 +15,6 @@ The charts can be implemented leveraging on [UIBinder](http://www.gwtproject.org
 Using as example a Line chart, here is an example how to include it into a UIBinder file:
 
 ```xml
-
 <ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
    xmlns:g="urn:import:com.google.gwt.user.client.ui"
    xmlns:c="urn:import:org.pepstock.charba.client">
@@ -242,3 +241,52 @@ The method provides the [canvas](http://www.gwtproject.org/javadoc/latest/com/go
 
 The method provides an object which maps all [Chart.JS](http://www.chartjs.org/) internal objects used at runtime to draw and manage the chart. This is helpful when a plugin or controller is created to work directly on the canvas. The root object is mapped by [ChartNode](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ChartNode.java).
 
+## Charts lifecycle handlers
+
+It could be helpful to listen the lifecycle of charts instances without activating a plugin to all charts avoiding that someone can activate or deactivate the plugins, programmatically.
+
+For this reason, a lifecyle listener interface has been implemented in order to be able to catch when a chart has been created and/or destroy.
+
+The interface [ChartsLifecycleListener](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/ChartsLifecycleListener.java) is the following:
+
+```java
+/**
+ * Called before initializing 'chart'.
+ * 
+ * @param chart the chart instance.
+ */
+void onBeforeInit(AbstractChart<?, ?> chart);
+
+/**
+ * Called after 'chart' has been initialized and before the first update.
+ * 
+ * @param chart the chart instance.
+ */
+void onAfterInit(AbstractChart<?, ?> chart);
+
+/**
+ * Called before the chart as been destroyed.
+ * 
+ * @param chart the chart instance.
+ */
+void onBeforeDestroy(AbstractChart<?, ?> chart);
+
+/**
+ * Called after the chart as been destroyed.
+ * 
+ * @param chart the chart instance.
+ */
+void onAfterDestroy(AbstractChart<?, ?> chart);
+```
+
+To help the implementation of this interface, an abstract class ([AbstractChartsLifecycleListener](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/AbstractChartsLifecycleListener.java)) is provided which implements all methods doing nothing and then who can implement only some methods is enough to extend the methods.
+
+To enable the lifecycle listener, you must add the listener instance as following:
+
+```java
+// Charts object contains all live charts instances
+// add new listener
+Charts.addLifecycleListener(listener);
+// remove existing listener
+Charts.removeLifecycleListener(listener); 
+```

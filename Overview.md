@@ -76,7 +76,10 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
     * Radial (linear)
  * All charts [API](http://www.chartjs.org/docs/latest/developers/api.html)
  * All [plugins](http://www.chartjs.org/docs/latest/developers/plugins.html) capabilities
- * Almost all [controller](https://www.chartjs.org/docs/latest/developers/charts.html) capabilities to create own chart types.
+ * [Controller](https://www.chartjs.org/docs/latest/developers/charts.html) capabilities to create own chart types.
+ * Provided some CHART:JS plugins as components of Charba:
+    * [DataLabels](https://github.com/chartjs/chartjs-plugin-datalabels) which is a highly customizable plugin that displays labels on data for any type of charts.
+    * [Labels](https://github.com/emn178/chartjs-plugin-labels) which is a light weight plugin to display labels on pie, doughnut and polar area chart. Original PieceLabel.
  
 # Out-of-the-box 
 
@@ -92,3 +95,6 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
  * Callbacks
     * Tick callback to format the axis number values when all datasets are hidden
     * Legend callback to avoid to hide all datasets
+    * Datalabels listeners callback to change cursor hovering the labels
+    * Datalabels listeners callback to select the labels, leveraging on [DatasetSelectionEventHandler](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/events/DatasetSelectionEventHandler.java) 
+    * Datalabels formatter callback to return the percentage as value to show in the chart

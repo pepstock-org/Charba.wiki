@@ -78,7 +78,7 @@ Table with options:
 | isoWeekday | boolean | `false` | If `true` and the unit is set to 'week', then the first day of the week will be Monday. Otherwise, it will be Sunday.
 | max | java.util.Date | `null` | If defined, this will override the data maximum
 | min | java.util.Date | `null` | If defined, this will override the data minimum
-| parser | String | `null` | interpreted as a custom format to be used to parse the date.
+| parser | String | `null` | interpreted as a custom format to be used to parse the date
 | round | [TimeUnit](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/TimeUnit.java) | null | If defined, dates will be rounded to the start of this unit.
 | tooltipFormat | String | `null` | Format string to use for the tooltip.
 | unit | [TimeUnit](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/TimeUnit.java) | null | If defined, will force the unit to be a certain type.

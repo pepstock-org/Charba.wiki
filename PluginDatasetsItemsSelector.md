@@ -14,17 +14,10 @@ The implementation is [DatasetsItemsSelector](https://github.com/pepstock-org/Ch
 
 ```java
 // GLOBAL
-try {
-   Defaults.get().getPlugins().register(new DatasetsItemsSelector());
-} catch (InvalidPluginIdException e) {
-   // exception
-}
+Defaults.get().getPlugins().register(new DatasetsItemsSelector());
+
 // INLINE
-try {
-   chart.getPlugins().add(new DatasetsItemsSelector());
-} catch (InvalidPluginIdException e) {
-   // exception
-}
+chart.getPlugins().add(new DatasetsItemsSelector());
 ```
 
 The ID of plugin is `datasetsitemsselector`.
@@ -38,53 +31,33 @@ In this case you should instantiate a [DatasetsItemsSelectorOptions](https://git
 // Set "green" by HtmlColor
 DatasetsItemsSelectorOptions option = new DatasetsItemsSelectorOptions();
 option.setColor(HtmlColor.Green);
-try {
-   chart.getOptions().getPlugins().setOptions(DatasetsItemsSelector.ID, option);
-} catch (InvalidPluginIdException e) {
-   // exception
-}
+
+chart.getOptions().getPlugins().setOptions(DatasetsItemsSelector.ID, option);
 
 // GLOBAL
 // Set "green" by HtmlColor
 DatasetsItemsSelectorOptions option = new DatasetsItemsSelectorOptions();
 option.setColor(HtmlColor.Green);
-try {
-   Defaults.get().getOptions().getPlugins().setOptions(DatasetsItemsSelector.ID, option);
-} catch (InvalidPluginIdException e) {
-   // exception
-}
 
+Defaults.get().getOptions().getPlugins().setOptions(DatasetsItemsSelector.ID, option);
 ```
 
-If you need to read the plugin options, there is the specific factory, [org.pepstock.charba.client.impl.plugins.DatasetsItemsSelectorOptionsFactory](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelectorOptionsFactory.java) which can be used to retrieve the options form chart, as following:
+If you need to read the plugin options, there is the specific factory, [DatasetsItemsSelectorOptionsFactory](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelectorOptionsFactory.java) as static reference inside the [plugin](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelector.java) which can be used to retrieve the options form chart, as following:
 
 ```java
-
-// creates the factory. Could be better to have a static final instance
-DatasetsItemsSelectorOptionsFactory factory = new DatasetsItemsSelectorOptionsFactory();
-
 // INLINE
 // reads the options from chart
 DatasetsItemsSelectorOptions option = null;
-try {
-   if (chart.getOptions().getPlugins().hasOptions(DatasetsItemsSelector.ID)){
-      options = chart.getOptions().getPlugins().getOptions(DatasetsItemsSelector.ID, factory);
-   }
-} catch (InvalidPluginIdException e) {
-   // exception
+if (chart.getOptions().getPlugins().hasOptions(DatasetsItemsSelector.ID)){
+   options = chart.getOptions().getPlugins().getOptions(DatasetsItemsSelector.ID, DatasetsItemsSelector.FACTORY);
 }
 
 // GLOBAL
 // reads the options from global options
 DatasetsItemsSelectorOptions option = null;
-try {
-   if (Defaults.get().getOptions().getPlugins().hasOptions(DatasetsItemsSelector.ID)){
-      options = Defaults.get().getOptions().getPlugins().getOptions(DatasetsItemsSelector.ID, factory);
-   }
-} catch (InvalidPluginIdException e) {
-   // exception
+if (Defaults.get().getOptions().getPlugins().hasOptions(DatasetsItemsSelector.ID)){
+   options = Defaults.get().getOptions().getPlugins().getOptions(DatasetsItemsSelector.ID, DatasetsItemsSelector.FACTORY);
 }
-
 ```
 
 The following are the attributes that you can set to plugin options:
@@ -104,7 +77,6 @@ When the selection of area on chart has been finished, an event will fire apssin
 To catch the event and manage it, you can add a [DatasetRangeSelectionEventHandler](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEventHandler.java) instance to the chart options, as following:
 
 ```java
-
 chart.addHandler(new DatasetRangeSelectionEventHandler() {
 
    /**
@@ -118,7 +90,6 @@ chart.addHandler(new DatasetRangeSelectionEventHandler() {
    }
          
 }, DatasetRangeSelectionEvent.TYPE);
-
 ```
 
 The [event](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEvent.java) provides 2 methods to get the range of the selected datasets:
@@ -136,7 +107,6 @@ To reset a selection, the plugin provides 2 methods:
 In case of the event will be fired, the [event](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEvent.java) will report from both methods (`getFrom()` and `getTo()`) a DatasetRangeSelectionEvent.RESET_SELECTION value.
 
 ```java
-
 chart.addHandler(new DatasetRangeSelectionEventHandler() {
 
    /**
@@ -154,7 +124,6 @@ chart.addHandler(new DatasetRangeSelectionEventHandler() {
    }
          
 }, DatasetRangeSelectionEvent.TYPE);
-
 ```
 
 To update a current selection is NOT mandatory to reset it but it's enough to reselect new area on the chart.

@@ -244,27 +244,16 @@ The easy way to implement a plugin is to extends the [AbstractPlugin](https://gi
 A plugin can be registered/unregistered at global level as following:
 
 ```java
-
 // REGISTER
-try {
-   Defaults.get().getPlugins().register(new ChartBackgroundColor());
-} catch (InvalidPluginIdException e) {
-   // exception
-}
+Defaults.get().getPlugins().register(new ChartBackgroundColor());
 
 // UNREGISTER
-try {
-   Defaults.get().getPlugins().unregister("pluginid");
-} catch (InvalidPluginIdException e) {
-   // exception
-}
-
+Defaults.get().getPlugins().unregister("pluginid");
 ```
 
 At chart level, this is an example how to register it:
 
 ```java
-
 AbstractPlugin p = new AbstractPlugin() {
          
    @Override
@@ -280,24 +269,15 @@ AbstractPlugin p = new AbstractPlugin() {
       // logic
    }
 };
-try {
-   chart.getPlugins().add(p);
-} catch (InvalidPluginIdException e) {
-   // exception
-}
 
+chart.getPlugins().add(p);
 ```
 
 Only for inline plugins, you can also enable/disable them , as following:
 
 ```java
-
-try {
-   if (!chart.getPlugins().isEnabled("pluginid")){
-      chart.getPlugins().setEnabled("pluginid", true);
-   }
-} catch (InvalidPluginIdException e) {
-   // exception
+if (!chart.getPlugins().isEnabled("pluginid")){
+   chart.getPlugins().setEnabled("pluginid", true);
 }
 ```
 
@@ -306,7 +286,7 @@ try {
 
 Plugins must define a unique id in order to be configurable.
 
-This id should follow the name convention:
+This id should follow the name convention (otherwise an [illegal argument](https://docs.oracle.com/javase/8/docs/api/java/lang/IllegalArgumentException.html) exception will be thrown):
 
  * can not start with a dot or an underscore
  * can not contain any non-URL-safe characters
@@ -317,10 +297,8 @@ To do that, see the following samples:
 
 
 ```java
-    
 // ONLY GLOBAL
 Set<String> ids = Defaults.get().getPlugins().getIds();
-
 ```
 
 ## Options
@@ -336,7 +314,6 @@ A plugin can consume configuration by options from:
 Here is same example how to set options:
 
 ```java
-
 // GLOBAL options
 Defaults.get().getOptions().getPlugin().setOptions("pluginID", options);
 
@@ -345,7 +322,6 @@ chart.getOptions().getPlugin().setOptions("pluginID", options);
 
 // Dataset 
 dataset.setOptions("pluginID", options);
-
 ```
 
 The `options` to store must extend and internal object of **Charba**, [org.pepstock.charba.client.commons.NativeObjectContainer](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/commons/NativeObjectContainer.java) and leverage on available methods to store the plugin configuration.
@@ -353,7 +329,6 @@ The `options` to store must extend and internal object of **Charba**, [org.pepst
 To read the stored configuration, here are some example: 
 
 ```java
-
 // GLOBAL options
 if (Defaults.get().getOptions().getPlugin().hasOptions("pluginID")){
    Defaults.get().getOptions().getPlugin().getOptions("pluginID", factory);
@@ -367,7 +342,6 @@ if (chart.getOptions().getPlugin().hasOptions("pluginID")){
 if (dataset.hasOptions("pluginID")){
    dataset.getOptions("pluginID", factory);
 }
-
 ```
 
 The `factory` is an implementation of [org.pepstock.charba.client.commons.NativeObjectContainerFactory](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/commons/NativeObjectContainerFactory.java) interface necessary to enable **Charba** to create your options, passing the java script object which maintain the configuration.
@@ -377,15 +351,10 @@ See [here](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/char
 Here is how to create the instance and pass to chart options:
 
 ```java
-
 ChartBackgroundColorOptions option = new ChartBackgroundColorOptions();
 option.setBackgroundColor("green");
-try {
-   chart.getOptions().getPlugins().setOptions(ChartBackgroundColor.ID, option);
-} catch (InvalidPluginIdException e) {
-   // exception
-}
 
+chart.getOptions().getPlugins().setOptions(ChartBackgroundColor.ID, option);
 ```
 
 ## Importing existing Chart.JS plugins 
@@ -416,7 +385,5 @@ option.setPrecision(2);
 option.setFontColor("white");
 option.setFontSize(16);
 
-chart.getOptions().merge(option, PieceLabelOptions.ID);
+chart.getOptions().getPlugins().setOptions(PieceLabelOptions.ID, option);
 ```
-
-The `merge` method has been created on configuration options (all elements) to add a java script object in another one. In this case this enables to add the plugin configuration in any other configuration object of **Charba**. 
