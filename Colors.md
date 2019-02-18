@@ -219,9 +219,44 @@ The dimension of the area to use to calculate the gradient are defined into an e
 	</tr>
 </table>
 
+### Adding colors to gradient
+
+To complete a gradient configuration, you need to set a list of colors, adds a new color stop to the gradient, setting the offset, as value between 0 and 1 for where the color stop is located, and the color at the stop, as following:
+
+```java
+Gradient gradient  = new Gradient(GradientType.linear, GradientOrientation.leftRight, GradientScope.chart);
+// setting the 2 colors and their offset
+gradient.addColorStop(0, HtmlColor.Orange);
+gradient.addColorStop(0.5, HtmlColor.Yellow);
+gradient.addColorStop(1, HtmlColor.Purple);
+
+// or setting the 2 colors directly
+// with offset 0 and 1
+gradient.addColorsStartStop(HtmlColor.Orange, HtmlColor.Purple);
+```
 
 ### Resizing and Gradients
 
 **Charba** recalculated the gradients every time the dimension of chart or canvas occurs. In this way it maintains always the gradients even if the chart has got a different size comparing with it at creation time.
 
 This is a difference comparing with CHART.js behavior where you define the gradient at configuration but is not responsive.
+
+## Filling modes
+
+Both [line](ChartLine) and [radar](ChartRadar) charts support a `fill` option on the dataset object which can be used to create area between two datasets or a dataset and a boundary.
+
+### Filling modes
+
+**Charba** is providing an enumeration for fixed [filling modes](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enum/Fill.java). On top of these, you can set other kind of filling mode, as following:
+
+| Mode | Type | Values |
+| :--- | :--- | :--- |
+| Absolute dataset index | int | `1`, `2`, `3`, ... |
+| Relative dataset index | String | `"-1"`, `"-2"`, `"+1"`, ... |
+
+To get absolute dataset index, you can get it by `Fill.getFill(int)` and you get a IsFill mode that you can set to **Charba** configuration.
+
+To get relative dataset index, you can get it by `Fill.getFill(String)` and you get a IsFill mode that you can set to **Charba** configuration.
+
+Furthermore **Charba** configuration enables the possibility to set directly absolute or relative filling mode, by `setFill(int)` or `setFill(String)` methods. 
+  

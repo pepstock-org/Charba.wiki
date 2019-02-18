@@ -17,7 +17,7 @@
        * [Legend](Defaults#legend)
        * [Elements](Defaults#elements)
        * [Layout](Defaults#layout)
-     * [Scales](Defaults#scales)
+       * [Scales](Defaults#scales)
        * [GridLines](Defaults#gridlines)
        * [Ticks](Defaults#ticks)
        * [ScaleLabel](Defaults#scalelabel)
@@ -59,7 +59,11 @@
         * [Linear axes](RadialAxes)
   * [Plugins](Plugins)
   * [Controllers](Controllers)
-  * [Colors](Colors)
+  * Coloring
+     * [Colors](Colors)
+     * [Patterns](Colors#patterns)
+     * [Gradients](Colors#gradients)
+     * [Filling modes](Colors#filling-modes) 
   * Implementation
      * Charts
        * [Meter](ChartMeter)
@@ -70,5 +74,10 @@
        * [Datasets items selector](PluginDatasetsItemsSelector)
      * [Callbacks](Callbacks)  
   * [Extensions](Extensions)
-      * [DataLabels plugin](DataLabels)
-      * Labels pluign
+     * [DataLabels plugin](DataLabels)
+     * [Labels pluign](Labels)
+  * Utilities
+      * Windows
+      * Console
+      * JSON
+      * HTML Annotation Builder    
