@@ -30,7 +30,7 @@ DataLabelsPlugin.enable();
 DataLabelsPlugin.enable(true)
 ```
 
-To activate the plguin in a specfic chart, it0's enough to provide the configuration options (see [below](Datalabels#configuration)) or enabling it by:
+To activate the plugin in a specific chart, it's enough to provide the configuration options (see [below](Datalabels#configuration)) or enabling it by:
 
 ```java
 // --------------------------------------
@@ -44,6 +44,17 @@ chart.getOptions().getPlugins().setOptions(DataLabelsPlugin.ID, options);
 // by a boolean using default
 // --------------------------------------
 chart.getOptions().getPlugins().setEnabled(DataLabelsPlugin.ID, true);
+```
+
+If you need to read the plugin options, there is the specific factory, [DataLabelsOptionsFactory](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/datalabels/DataLabelsOptionsFactory.java) as static reference inside the [DataLabels](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/datalabels/DataLabels.java) entry point which can be used to retrieve the options form chart as following:
+
+```java
+// reads the options form chart
+DataLabelsOptions options = null;
+
+if (chart.getOptions().getPlugins().hasOptions(DataLabelsPlugin.ID)){
+   options = chart.getOptions().getPlugins().getOptions(DataLabelsPlugin.ID, DataLabelsPlugin.FACTORY);
+}
 ```
 
 ## Configuration
