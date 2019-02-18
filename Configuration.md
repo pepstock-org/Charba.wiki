@@ -686,7 +686,7 @@ The following are the attributes that you can set:
 | borderJoinStyle | [JoinStyle](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/JoinStyle.html) | JoinStyle.miter | Line join style (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin)).
 | borderWidth | int | 3 | Line stroke width.
 | capBezierPoints | boolean | `true` | `true` to keep Bezier control inside the chart, `false` for no restriction.
-| fill | [Fill](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/Fill.html) | Fill.nofill | Fill location.
+| fill |  String - int - boolean - [IsFill](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/IsFill.html) | Fill.nofill | Fill location. See [Filling modes](Colors#filling-modes)
 | stepped | boolean | `false` | `true` to show the line as a stepped line (`tension` will be ignored).
 | tension | double | 0.4 | Bezier curve tension (`0` for no Bezier curves).
 

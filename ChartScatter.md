@@ -24,7 +24,7 @@ The following are the attributes that you can set:
 | borderJoinStyle | [JoinStyle](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/JoinStyle.html) | Line joint style. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin) 
 | borderWidth | int | The width of the line in pixels.
 | cubicInterpolationMode | String | Algorithm used to interpolate a smooth curve from the discrete data points.
-| fill | [Fill](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/Fill.html) | How to fill the area under the line. 
+| fill |  String - int - boolean - [IsFill](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/IsFill.html) | How to fill the area under the line. See [Filling modes](Colors#filling-modes)
 | hidden | boolean | if the dataset will appear or not.
 | label | String | The label for the dataset which appears in the legend and tooltips. 
 | lineTension | double | Bezier curve tension of the line. Set to 0 to draw straightlines. This option is ignored if monotone cubic interpolation is used.
