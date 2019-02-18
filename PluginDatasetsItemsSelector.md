@@ -6,11 +6,11 @@ The goal is to enable zooming or drill down/up of the data on chart instance.
 
 [[images/datasetsItemsSelector.png|align=center]]
 
-It works ONLY with chart [line](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/ChartType.hrml) and [bar](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/ChartType.hrml) types.
+It works ONLY with chart [line](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/ChartType.html) and [bar](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/ChartType.html) types.
 
 This plugin can be set both at global and at chart level.
 
-The implementation is [DatasetsItemsSelector](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelector.hrml) and can be set as following:
+The implementation is [DatasetsItemsSelector](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelector.html) and can be set as following:
 
 ```java
 // GLOBAL
@@ -24,7 +24,7 @@ The ID of plugin is `datasetsitemsselector`.
 
 It could be that you set this plugin as global one for all your charts but you want to change it for only one instance.
 
-In this case you should instantiate a [DatasetsItemsSelectorOptions](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelectorOptions.hrml) and set it to your chart options as following, setting the color you want:
+In this case you should instantiate a [DatasetsItemsSelectorOptions](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelectorOptions.html) and set it to your chart options as following, setting the color you want:
 
 ```java
 // INLINE
@@ -42,7 +42,7 @@ option.setColor(HtmlColor.Green);
 Defaults.get().getOptions().getPlugins().setOptions(DatasetsItemsSelector.ID, option);
 ```
 
-If you need to read the plugin options, there is the specific factory, [DatasetsItemsSelectorOptionsFactory](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelectorOptionsFactory.hrml) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelector.hrml) which can be used to retrieve the options form chart, as following:
+If you need to read the plugin options, there is the specific factory, [DatasetsItemsSelectorOptionsFactory](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelectorOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelector.html) which can be used to retrieve the options form chart, as following:
 
 ```java
 // INLINE
@@ -64,9 +64,9 @@ The following are the attributes that you can set to plugin options:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| color | String - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.hrml) | GwtMaterialColor ORANGE_LIGHTEN_3.alpha(0.3D) | The color of selected area on chart. 
+| color | String - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.html) | GwtMaterialColor ORANGE_LIGHTEN_3.alpha(0.3D) | The color of selected area on chart. 
 | xAxisID | String | [Scales.DEFAULT_X_AXIS_ID](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/options/Scales.java#L39) | the ID of the x axis (cartesian category or time axis) to use to calculate the amount of selectable items
-| borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.hrml) | GwtMaterialColor GREY_DARKEN_2 | the border color of the selected area.
+| borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.html) | GwtMaterialColor GREY_DARKEN_2 | the border color of the selected area.
 | borderDash | int[] | [] | the line dash pattern used when stroking lines, using an array of values which specify alternating lengths of lines and gaps which describe the pattern.
 | borderWidth | int | 0 | the border width of the selected area.
 
@@ -74,7 +74,7 @@ The following are the attributes that you can set to plugin options:
 
 When the selection of area on chart has been finished, an event will fire apssing the range of the selected datasets items.
 
-To catch the event and manage it, you can add a [DatasetRangeSelectionEventHandler](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEventHandler.hrml) instance to the chart options, as following:
+To catch the event and manage it, you can add a [DatasetRangeSelectionEventHandler](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new DatasetRangeSelectionEventHandler() {
@@ -92,7 +92,7 @@ chart.addHandler(new DatasetRangeSelectionEventHandler() {
 }, DatasetRangeSelectionEvent.TYPE);
 ```
 
-The [event](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEvent.hrml) provides 2 methods to get the range of the selected datasets:
+The [event](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEvent.html) provides 2 methods to get the range of the selected datasets:
 
   * `getFrom()` provides the starting index on datasets
   * `getTo()` provides the ending index on datasets
@@ -104,7 +104,7 @@ To reset a selection, the plugin provides 2 methods:
   * `reset(AbstractChart<?, ?> chart)` which resets the selected area on passed chart instance WITHOUT firing any events
   * `reset(AbstractChart<?, ?> chart, boolean fireEvent)` which resets the selected area on passed chart instance, setting if the event must be fired
 
-In case of the event will be fired, the [event](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEvent.hrml) will report from both methods (`getFrom()` and `getTo()`) a DatasetRangeSelectionEvent.RESET_SELECTION value.
+In case of the event will be fired, the [event](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEvent.html) will report from both methods (`getFrom()` and `getTo()`) a DatasetRangeSelectionEvent.RESET_SELECTION value.
 
 ```java
 chart.addHandler(new DatasetRangeSelectionEventHandler() {

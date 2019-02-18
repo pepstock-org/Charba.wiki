@@ -4,7 +4,7 @@
 
 **Charba** provides common implementation for legend click event handler to enable the control about how many datasets are hidden, in order to have at least 1 dataset visible and avoid to have an empty chart.
 
-The class is named [AtLeastOneDatasetHandler](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/callbacks/AtLeastOneDatasetHandler.hrml) into package `org.pepstock.charba.client.impl.callbacks`.
+The class is named [AtLeastOneDatasetHandler](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/callbacks/AtLeastOneDatasetHandler.html) into package `org.pepstock.charba.client.impl.callbacks`.
 
 To set the event handler, you can set to the chart, as following:
 
@@ -16,7 +16,7 @@ chart.addHandler(new AtLeastOneDatasetHandler(), LegendClickEvent.TYPE);
 
 **Charba** provides common implementation for tick callback to format the number of ticks in case of all datasets are hidden, to avoid the annoying standard format of double.
 
-The class is named [NoSelectedDatasetTicksCallback](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/callbacks/NoSelectedDatasetTicksCallback.hrml) into package `org.pepstock.charba.client.impl.callbacks`.
+The class is named [NoSelectedDatasetTicksCallback](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/callbacks/NoSelectedDatasetTicksCallback.html) into package `org.pepstock.charba.client.impl.callbacks`.
 
 To set the callback, you can set an instance to the axis options, as following:
 

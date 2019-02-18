@@ -12,18 +12,18 @@ This type of chart is often useful when we want to show a comparison data simila
 
 ## Dataset
 
-The polar area chart allows a number of properties to be specified for each [polar area dataset](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/data/PolarAreaDataset.hrml). These are used to set display properties for a specific dataset. 
+The polar area chart allows a number of properties to be specified for each [polar area dataset](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/data/PolarAreaDataset.html). These are used to set display properties for a specific dataset. 
 
 The following are the attributes that you can set:
 
 | Name | Type | Description
 | ---- | ---- | -----------
-| backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.hrml)[] - [Pattern](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Pattern.hrml)[] - [Gradient](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Gradient.hrml)[] | The fill color/pattern of the arcs in the dataset.
-| borderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.hrml)[] - [Gradient](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Gradient.hrml)[] | The border color of the arcs in the dataset. 
+| backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Gradient.html)[] | The fill color/pattern of the arcs in the dataset.
+| borderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Gradient.html)[] | The border color of the arcs in the dataset. 
 | borderWidth | int[] | The border width of the arcs in the dataset.
 | hidden | boolean | if the dataset will appear or not.
-| hoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.hrml)[] - [Pattern](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Pattern.hrml)[] - [Gradient](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Gradient.hrml)[] | The fill color/pattern of the arcs when hovered. 
-| hoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.hrml)[] - [Gradient](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Gradient.hrml)[] | The stroke color of the arcs when hovered.
+| hoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Gradient.html)[] | The fill color/pattern of the arcs when hovered. 
+| hoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Gradient.html)[] | The stroke color of the arcs when hovered.
 | hoverBorderWidth | int[] | The stroke width of the arcs when hovered.
 | label | String | The label for the dataset which appears in the legend and tooltips. 
 
