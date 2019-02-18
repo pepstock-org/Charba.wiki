@@ -4,24 +4,24 @@ Stacked bar charts can be configured like bar charts and changes the settings on
 
 ## Dataset
 
-The stacked bar chart allows a number of properties to be specified for each [stacked bar dataset](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/data/StackedBarDataset.java). These are used to set display properties for a specific dataset. For example, the color of the bars is generally set this way.
+The stacked bar chart allows a number of properties to be specified for each [stacked bar dataset](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/data/StackedBarDataset.hrml). These are used to set display properties for a specific dataset. For example, the color of the bars is generally set this way.
 
 The following are the attributes that you can set:
 
 | Name | Type | Description
 | ---- | ---- | -----------
-| backgroundColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java)[] - [Pattern](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/Pattern.java)[] - [Gradient](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/Gradient.java)[] | The fill color/pattern of the bar
-| borderColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java)[] - [Gradient](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/Gradient.java)[] | The color of the bar border. 
-| borderSkipped | [Position](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/Position.java) | Which edge to skip drawing the border for.
+| backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.hrml)[] - [Pattern](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Pattern.hrml)[] - [Gradient](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Gradient.hrml)[] | The fill color/pattern of the bar
+| borderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.hrml)[] - [Gradient](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Gradient.hrml)[] | The color of the bar border. 
+| borderSkipped | [Position](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/Position.hrml) | Which edge to skip drawing the border for.
 | borderWidth | int[] | The stroke width of the bar in pixels.
 | hidden | boolean | if the dataset will appear or not.
-| hoverBackgroundColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java)[] - [Pattern](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/Pattern.java)[] - [Gradient](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/Gradient.java)[] | The fill color/pattern of the bars when hovered.
-| hoverBorderColor | String[] - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java)[] - [Gradient](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/Gradient.java)[] | The stroke color of the bars when hovered.
+| hoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.hrml)[] - [Pattern](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Pattern.hrml)[] - [Gradient](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Gradient.hrml)[] | The fill color/pattern of the bars when hovered.
+| hoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.hrml)[] - [Gradient](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Gradient.hrml)[] | The stroke color of the bars when hovered.
 | hoverBorderWidth | int[] | The stroke width of the bars when hovered.
 | label | String | The label for the dataset which appears in the legend and tooltips. 
-| type | [Type](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/enums/Type.java) | The type of dataset based on type of chart.
-| xAxisID | String | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis. See [Scales](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/options/Scales.java#L39) object.
-| yAxisID | String | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis. See [Scales](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/options/Scales.java#L44) object.
+| type | [Type](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/Type.hrml) | The type of dataset based on type of chart.
+| xAxisID | String | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis. See [Scales](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/options/Scales.java#L39) object.
+| yAxisID | String | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis. See [Scales](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/options/Scales.java#L44) object.
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 

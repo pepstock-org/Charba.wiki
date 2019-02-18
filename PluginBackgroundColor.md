@@ -2,7 +2,7 @@
 
 **Charba** provides an plugin implementation to set the background color, pattern or gradient of the chart. This plugin can be set both at global and at chart level.
 
-The implementation is [ChartBackgroundColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/ChartBackgroundColor.java) and can be set as following:
+The implementation is [ChartBackgroundColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/ChartBackgroundColor.hrml) and can be set as following:
 
 ```java
 // GLOBAL
@@ -12,7 +12,7 @@ Defaults.get().getPlugins().register(new ChartBackgroundColor());
 chart.getPlugins().add(new ChartBackgroundColor());
 ```
 
-The ID of plugin is `backgroundcolor` ([ID](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/ChartBackgroundColor.java)).
+The ID of plugin is `backgroundcolor` ([ID](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/ChartBackgroundColor.hrml)).
 
 To set the background color or pattern or gradient, you must create the instance passing the color or pattern or gradient into constructor:
 
@@ -36,7 +36,7 @@ new ChartBackgroundColor(pattern);
 
 It could be that you set this plugin as global one for all your charts but you want to change it for only one instance.
 
-In this case you should instantiate a [ChartBackgroundColorOptions](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/ChartBackgroundColorOptions.java) and set it to your chart options as following, setting the color  or pattern or gradient you want:
+In this case you should instantiate a [ChartBackgroundColorOptions](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/ChartBackgroundColorOptions.hrml) and set it to your chart options as following, setting the color  or pattern or gradient you want:
 
 ```java
 // Set "green" overriding the GLOBAL one
@@ -56,7 +56,7 @@ option.setBackgroundColor(pattern);
 chart.getOptions().getPlugins().setOptions(ChartBackgroundColor.ID, option);
 ```
 
-If you need to read the plugin options, there is the specific factory, [ChartBackgroundColorOptionsFactory](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/ChartBackgroundColorOptionsFactory.java) as static reference inside the [plugin](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/impl/plugins/ChartBackgroundColor.java) which can be used to retrieve the options form chart as following:
+If you need to read the plugin options, there is the specific factory, [ChartBackgroundColorOptionsFactory](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/ChartBackgroundColorOptionsFactory.hrml) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/ChartBackgroundColor.hrml) which can be used to retrieve the options form chart as following:
 
 ```java
 // reads the options form chart
@@ -71,4 +71,4 @@ The following are the attributes that you can set to plugin options:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| backgroundColor | String - [IsColor](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/IsColor.java) - [Pattern](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/Pattern.java) - [Gradient](https://github.com/pepstock-org/Charba/blob/2.0/src/org/pepstock/charba/client/colors/Gradient.java) | HtmlColor.white | The fill color of the chart background. 
+| backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.hrml) - [Pattern](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Pattern.hrml) - [Gradient](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Gradient.hrml) | HtmlColor.white | The fill color of the chart background. 
