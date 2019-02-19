@@ -63,7 +63,9 @@
      * [Colors](Colors)
      * [Patterns](Colors#patterns)
      * [Gradients](Colors#gradients)
-     * [Filling modes](Colors#filling-modes) 
+     * [Filling modes](Colors#filling-modes)
+     * [HTML color names table](Colors#html-color-names-table)
+     * [GWT Material color table](Colors#gwt-material-color-table) 
   * Implementation
      * Charts
        * [Meter](ChartMeter)
