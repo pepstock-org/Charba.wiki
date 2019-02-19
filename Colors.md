@@ -269,7 +269,7 @@ Furthermore **Charba** configuration enables the possibility to set directly abs
     <th>RGB</th>
     <th>Color</th>
   </tr>
-  <tr>
+  <tr style="background-color:#ffebee !important;">
     <td>RED_LIGHTEN_5</td>
     <td>#ffebee</td>
     <td>rgb(255,235,238)</td>
