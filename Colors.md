@@ -259,21 +259,3 @@ To get absolute dataset index, you can get it by `Fill.getFill(int)` and you get
 To get relative dataset index, you can get it by `Fill.getFill(String)` and you get a IsFill mode that you can set to **Charba** configuration.
 
 Furthermore **Charba** configuration enables the possibility to set directly absolute or relative filling mode, by `setFill(int)` or `setFill(String)` methods. 
-
-
-<table style="border-width: 1px;"> 
-  <tr> 
-    <th>Name</th> 
-    <th>Hex</th> 
-    <th>RGB</th> 
-    <th>Color</th> 
-  </tr> 
-  <tr> 
-    <td>RED_LIGHTEN_5</td> 
-    <td>#ffebee</td> 
-    <td>rgb(255,235,238)</td> 
-    <td style="background-color:#ffebee;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td> 
-  </tr> 
-</table> 
-
-  
