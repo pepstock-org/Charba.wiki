@@ -83,7 +83,7 @@ Table with options:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| devicePixelRatio | double | window.devicePixelRatio | Override the window's default devicePixelRatio.
+| devicePixelRatio | double | [Window.getDevicePixelRatio()](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/utils/Window.html#getDevicePixelRatio--) | Override the window's default devicePixelRatio.
 
 # Interactions
 
@@ -119,7 +119,7 @@ Table with options:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| events | [Event](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/Event.html)[] | [Event.mousemove, Event.mouseout, Event.click, Event.touchstart, Event.touchmove, Event.touchend] | The events option defines the browser events that the chart should listen to for tooltips and hovering.
+| events | [Event](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/Event.html)[] | Event.mousemove, Event.mouseout, Event.click, Event.touchstart, Event.touchmove, Event.touchend | The events option defines the browser events that the chart should listen to for tooltips and hovering.
 
 ## onClick event
 

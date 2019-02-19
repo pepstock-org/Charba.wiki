@@ -42,8 +42,8 @@ The following are the attributes that you can set:
 | showLines | boolean | If `false`, the line is not drawn for this dataset. 
 | spanGaps | boolean | If `true`, lines will be drawn between points with no or null data. If `false`, points with `NaN` data will create a break in the line
 | steppedLine | [SteppedLine](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/SteppedLine.html) | If the line is shown as a stepped line.
-| xAxisID | String | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis. See [Scales](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/options/Scales.java#L39) object.
-| yAxisID | String | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis. See [Scales](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/options/Scales.java#L44) object.
+| xAxisID | String | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis. See [Scales](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/options/Scales.html#DEFAULT_X_AXIS_ID) object.
+| yAxisID | String | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis. See [Scales](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/options/Scales.html#DEFAULT_Y_AXIS_ID) object.
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 

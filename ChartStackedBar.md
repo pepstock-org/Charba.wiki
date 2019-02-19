@@ -20,8 +20,8 @@ The following are the attributes that you can set:
 | hoverBorderWidth | int[] | The stroke width of the bars when hovered.
 | label | String | The label for the dataset which appears in the legend and tooltips. 
 | type | [Type](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/Type.html) | The type of dataset based on type of chart.
-| xAxisID | String | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis. See [Scales](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/options/Scales.java#L39) object.
-| yAxisID | String | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis. See [Scales](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/options/Scales.java#L44) object.
+| xAxisID | String | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis. See [Scales](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/options/Scales.html#DEFAULT_X_AXIS_ID) object.
+| yAxisID | String | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis. See [Scales](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/options/Scales.html#DEFAULT_Y_AXIS_ID) object.
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 

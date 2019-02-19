@@ -12,7 +12,7 @@ Defaults.get().getPlugins().register(new ChartBackgroundColor());
 chart.getPlugins().add(new ChartBackgroundColor());
 ```
 
-The ID of plugin is `backgroundcolor` ([ID](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/ChartBackgroundColor.html)).
+The ID of plugin is `backgroundcolor` ([ChartBackgroundColor.ID](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/ChartBackgroundColor.html#ID)).
 
 To set the background color or pattern or gradient, you must create the instance passing the color or pattern or gradient into constructor:
 

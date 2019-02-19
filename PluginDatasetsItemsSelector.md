@@ -65,7 +65,7 @@ The following are the attributes that you can set to plugin options:
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | color | String - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.html) | GwtMaterialColor ORANGE_LIGHTEN_3.alpha(0.3D) | The color of selected area on chart. 
-| xAxisID | String | [Scales.DEFAULT_X_AXIS_ID](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/options/Scales.java#L39) | the ID of the x axis (cartesian category or time axis) to use to calculate the amount of selectable items
+| xAxisID | String | [Scales.DEFAULT_X_AXIS_ID](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/options/Scales.html#DEFAULT_X_AXIS_ID) | the ID of the x axis (cartesian category or time axis) to use to calculate the amount of selectable items
 | borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.html) | GwtMaterialColor GREY_DARKEN_2 | the border color of the selected area.
 | borderDash | int[] | [] | the line dash pattern used when stroking lines, using an array of values which specify alternating lengths of lines and gaps which describe the pattern.
 | borderWidth | int | 0 | the border width of the selected area.

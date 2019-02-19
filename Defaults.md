@@ -26,7 +26,7 @@ The options, set to the chart to configure the chart, are cloned by CHART.JS the
 // --------------------------------------
 // Chart options, cloned and update at runtime
 // --------------------------------------
-chart.gteNode().getOptions();
+chart.getNode().getOptions();
 ```
  
 With above methods you can get all global configuration of [Chart.JS](http://www.chartjs.org/) and you have got all `set` and `get` methods to change or retrieve the global configuration items.
@@ -52,8 +52,8 @@ The following are the attributes that you can set:
 | defaultFontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Default font family for all text.
 | defaultFontSize | int | 12 | Default font size (in px) for text. Does not apply to radialLinear scale point labels.
 | defaultFontStyle | [FontStyle](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Default font style. Does not apply to tooltip title or footer. Does not apply to chart title.
-| devicePixelRatio | double | window.devicePixelRatio | Default device pixel ratio. By default the chart's canvas will use a 1:1 pixel ratio, unless the physical display has a higher pixel ratio.
-| events | [Event](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/Event.html)[] | [Event.mousemove, Event.mouseout, Event.click, Event.touchstart, Event.touchmove, Event.touchend] | The events option defines the browser events that the chart should listen to for tooltips and hovering.
+| devicePixelRatio | double | [Window.getDevicePixelRatio()](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/utils/Window.html#getDevicePixelRatio--) | Default device pixel ratio. By default the chart's canvas will use a 1:1 pixel ratio, unless the physical display has a higher pixel ratio.
+| events | [Event](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/Event.html)[] | Event.mousemove, Event.mouseout, Event.click, Event.touchstart, Event.touchmove, Event.touchend | The events option defines the browser events that the chart should listen to for tooltips and hovering.
 | maintainAspectRatio | boolean | `true` | Maintain the original canvas aspect ratio (width / height) when resizing.
 | aspectRatio | double | 2 | Canvas aspect ratio (i.e. width / height, a value of 1 representing a square canvas).
 | responsive | boolean |  `true` | Resizes the chart canvas when its container does.

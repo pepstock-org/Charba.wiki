@@ -102,10 +102,10 @@ The complete options are described by following table:
 | render | [Render](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/labels/enums/Render.html) | [Yes](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/labels/callbacks/RenderCallback.html) | Render.percentage | Value to render
 | precision | int | | 0 | Precision for percentage
 | showZero | boolean | | `false` | Identifies whether or not labels of value 0 are displayed
-| fontSize | int | | Default.get().getGlobal().getDefaultFontSize() | Font size
-| fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/labels/callbacks/FontColorCallback.html) | Default.get().getGlobal().getDefaultFontColor() | Font color
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/FontStyle.html) | |  Default.get().getGlobal().getDefaultFontStyle() | Font style
-| fontFamily | String | | Default.get().getGlobal().getDefaultFontFamily() | Font family
+| fontSize | int | | [defaultFontSize](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontSize--) | Font size
+| fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/labels/callbacks/FontColorCallback.html) | [defaultFontColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontColorAsString--) | Font color
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/FontStyle.html) | | [defaultFontStyle](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontStyle--) | Font style
+| fontFamily | String | | [defaultFontSize](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontFamily--) | Font family
 | textShadow | boolean | | `false` | Draw text shadows under labels
 | shadowBlur | int | | 6 | Text shadow intensity
 | shadowOffsetX | int | | 3 | Text shadow X offset

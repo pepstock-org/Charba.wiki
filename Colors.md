@@ -118,7 +118,7 @@ The gradient is mapped into [Gradient](http://www.pepstock.org/Charba/2.0/org/pe
 
 ### Gradient types
 
-Every gradient must be created setting which type represents. The [gradient type](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/GradientType.html) must be passed to constructor of new gradient. If omitted, the default is [linear](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/GradientType.java#L37).
+Every gradient must be created setting which type represents. The [gradient type](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/GradientType.html) must be passed to constructor of new gradient. If omitted, the default is [linear](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/GradientType.html#linear).
 
 ### Gradient orientation
 
