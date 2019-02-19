@@ -261,9 +261,6 @@ AbstractPlugin p = new AbstractPlugin() {
       return "test";
    }
    
-   /* (non-Javadoc)
-    * @see org.pepstock.charba.client.plugins.AbstractPlugin#onAfterDatasetsDraw(org.pepstock.charba.client.AbstractChart, double)
-    */
    @Override
    public void onAfterDatasetsDraw(AbstractChart<?, ?> chart, double easing) {
       // logic
@@ -324,7 +321,7 @@ chart.getOptions().getPlugin().setOptions("pluginID", options);
 dataset.setOptions("pluginID", options);
 ```
 
-The `options` to store must extend and internal object of **Charba**, [org.pepstock.charba.client.commons.NativeObjectContainer](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/commons/NativeObjectContainer.html) and leverage on available methods to store the plugin configuration.
+The `options` to store must extend and internal object of **Charba**, [NativeObjectContainer](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/commons/NativeObjectContainer.html) and leverage on available methods to store the plugin configuration.
 
 To read the stored configuration, here are some example: 
 
@@ -344,7 +341,7 @@ if (dataset.hasOptions("pluginID")){
 }
 ```
 
-The `factory` is an implementation of [org.pepstock.charba.client.commons.NativeObjectContainerFactory](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/commons/NativeObjectContainerFactory.html) interface necessary to enable **Charba** to create your options, passing the java script object which maintain the configuration.
+The `factory` is an implementation of [NativeObjectContainerFactory](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/commons/NativeObjectContainerFactory.html) interface necessary to enable **Charba** to create your options, passing the java script object which maintain the configuration.
 
 See [here](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/) the out of the box plugins available that you can use for your implementation.
 

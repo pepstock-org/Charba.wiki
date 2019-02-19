@@ -127,17 +127,11 @@ First of all, creates and registers a controller:
 ```java
 Defaults.get().getControllers().extend(new AbstractController() {
 
-   /* (non-Javadoc)
-    * @see org.pepstock.charba.client.Controller#getType()
-    */
    @Override
    public ControllerType getType() {
       return LineMyChart.TYPE;
    }
 
-   /* (non-Javadoc)
-    * @see org.pepstock.charba.client.controllers.AbstractController#draw(org.pepstock.charba.client.controllers.Context, org.pepstock.charba.client.AbstractChart, double)
-    */
    @Override
    public void draw(Context jsThis, AbstractChart<?, ?> chart, double ease) {
       super.draw(jsThis, chart, ease);
@@ -167,9 +161,6 @@ public class LineMyChart extends LineChart {
    
    public static final ControllerType TYPE = new ControllerType("myline", ChartType.line);
 
-   /* (non-Javadoc)
-    * @see org.pepstock.charba.client.LineChart#getType()
-    */
    @Override
    public Type getType() {
       return TYPE;

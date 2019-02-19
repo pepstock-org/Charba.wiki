@@ -352,7 +352,7 @@ The following are the attributes that you can set:
 
 # Scales
 
-To change the global scale, **Charba** is providing the method `getScale` in the [org.pepstock.charba.client.Defaults](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/Defaults.html).
+To change the global scale, **Charba** is providing the method `getScale` in the [Defaults](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/Defaults.html).
 
 With this method you can get all global configuration of [Chart.JS](http://www.chartjs.org/) for scale (common one, not related to chart type) and you have got all `set` and `get` methods to change or retrieve the global configuration items.
 
@@ -600,7 +600,7 @@ To change the global scale for a specific chart type, **Charba** is providing th
 
 With this method you can get all global configuration for a specific chart of [Chart.JS](http://www.chartjs.org/) and you have got all `set` and `get` methods to change or retrieve the global configuration items.
 
-The chart type are defined into a enumeration, [org.pepstock.charba.client.ChartType](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/ChartType.html) but, by controllers, you can create your chart type, therefore the method will accept a [Type](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/Type.html) object.
+The chart type are defined into a enumeration, [ChartType](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/ChartType.html) but, by controllers, you can create your chart type, therefore the method will accept a [Type](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/Type.html) object.
 
 ```java
 // --------------------------------------

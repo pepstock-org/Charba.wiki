@@ -38,7 +38,7 @@ option.setCursorPointer(Cursor.CROSSHAIR);
 Defaults.get().getOptions().getPlugins().setOptions(ChartPointer.ID, option);
 ```
 
-If you need to read the plugin options, there is the specific factory, [org.pepstock.charba.client.impl.plugins.ChartPointerOptionsFactory](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/ChartPointerOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/ChartPointer.html) which can be used to retrieve the options form chart, as following:
+If you need to read the plugin options, there is the specific factory, [ChartPointerOptionsFactory](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/ChartPointerOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/ChartPointer.html) which can be used to retrieve the options form chart, as following:
 
 ```java
 // INLINE

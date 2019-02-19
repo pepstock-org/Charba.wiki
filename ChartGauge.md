@@ -8,7 +8,7 @@ A gauge charts are divided into segments, the arc of each segment shows the prop
 
 This chart doesn't allow any legend, hover, layout and tooltips components.
 
-All elements for meter chart are in [org.pepstock.charba.client.impl.charts](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/charts/) package.
+All elements for meter chart are in [org.pepstock.charba.client.impl.charts](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/charts/package-summary.html) package.
 
 ## Dataset
 

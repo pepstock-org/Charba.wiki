@@ -2,7 +2,7 @@ The colors on charts is very important because can make the difference to have a
 
 Usually the colors are managed as string, following the syntax defined for CSS, but sometimes this is annoying because its' easier to have the name of the color.
 
-**Charba** provides a package `org.pepstock.charba.client.colors` with:
+**Charba** provides a package [org.pepstock.charba.client.colors](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/package-summary.html) with:
 
   * [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.html) interface to manage colors
   * [Color](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Color.html) entity to create and manage colors
