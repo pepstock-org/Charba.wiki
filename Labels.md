@@ -105,7 +105,7 @@ The complete options are described by following table:
 | fontSize | int | | [defaultFontSize](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontSize--) | Font size
 | fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/labels/callbacks/FontColorCallback.html) | [defaultFontColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontColorAsString--) | Font color
 | fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/FontStyle.html) | | [defaultFontStyle](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontStyle--) | Font style
-| fontFamily | String | | [defaultFontSize](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontFamily--) | Font family
+| fontFamily | String | | [defaultFontFamily](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontFamily--) | Font family
 | textShadow | boolean | | `false` | Draw text shadows under labels
 | shadowBlur | int | | 6 | Text shadow intensity
 | shadowOffsetX | int | | 3 | Text shadow X offset
@@ -155,7 +155,7 @@ option.setRender(new RenderCallback<String>() {
 
 The callback is receiving the chart instance and item instance with all information in order to assign the render.
 
-The callback can have [Render](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/labels/enums/Render.html), [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html), [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html) or [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html) as type.
+The callback can have string, [Render](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/labels/enums/Render.html), [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html), [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html) or [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html) as type.
 
 ## Options builder
 

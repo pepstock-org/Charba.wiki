@@ -95,7 +95,7 @@ The complete options are described by following table:
 | borderWidth | int | [Yes](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/datalabels/callbacks/BorderWidthCallback.html) | 0
 | [clamp](DataLabels#clamping) | boolean | [Yes](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/datalabels/callbacks/ClampCallback.html) | false
 | [clip](DataLabels#clipping) | boolean | [Yes](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/datalabels/callbacks/ClipCallback.html) | false
-| color | String - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/datalabels/callbacks/ColorCallback.html) |[defaultFontColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/options/Options.html)
+| color | String - [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/datalabels/callbacks/ColorCallback.html) |[defaultFontColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontColorAsString--) 
 | [display](DataLabels#visibility) | [Display](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/datalabels/enums/Display.html) | [Yes](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/datalabels/callbacks/DisplayCallback.html) | Display.isTrue
 | [offset](DataLabels#alignment-and-offset) | doubel | [Yes](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/datalabels/callbacks/OffsetCallback.html) | 4
 | opacity | double | [Yes](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/datalabels/callbacks/OpacityCallback.html) | 1
@@ -119,9 +119,9 @@ The complete options are described by following table:
 
 | Name | Type |  Default
 | ---- | ---- | ----
-| fontFamily | String | [defaultFontFamily](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/options/Options.html)
-| fontSize | int | [defaultFontSize](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/options/Options.html)
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/FontStyle.html) | [defaultFontStyle](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/options/Options.html)
+| fontFamily | String | [defaultFontFamily](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontFamily--)
+| fontSize | int | [defaultFontSize](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontSize--)
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/FontStyle.html) | [defaultFontStyle](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontStyle--)
 | weight | [Weight](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/datalabels/enums/Weight.html) | Weight.normal
 | [lineHeight](DataLabels#multiline-labels) | double | 1.2
 
