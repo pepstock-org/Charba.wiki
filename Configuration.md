@@ -658,7 +658,7 @@ The following are the attributes that you can set:
 | hitRadius | int | 1 | Extra radius added to point radius for hit detection. 
 | hoverBorderWidth | int | 1 | Stroke width when hovered. 
 | hoverRadius | int | 4 | Point radius when hovered. 
-| pointStyle | [PointStyle](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/PointStyle.html) | PointStyle.circle | Point style.
+| pointStyle | [PointStyle](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/PointStyle.html) - [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html) - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html) - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html) | PointStyle.circle | Point style.
 | radius | int | 3 | Point radius.
 | rotation | double | 0 | the point rotation (in degrees).
 

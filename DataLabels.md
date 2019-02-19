@@ -371,6 +371,31 @@ This plugin currently supports the following label events and interface to be im
 
 **Charba** event that need to be enabled in order to get the associated label event working.
 
-### Charba listener
+**Charba** provides an abstract handler implementation with all interfaces ([AbstractEventHandler](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/datalabels/events/AbstractEventHandler.html)) which can be extended, only with needed methods, and add easily as following:
 
-**Charba** provides an implementation of events handler to change the cursor when hover on labels. See [DataLabelsPointer](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/callbacks/DataLabelsPointer.html), where you can override the onClick method to apply your logic.
+```java
+DataLabelsOptions options = new DataLabelsOptions();
+options.setListenersHandler(new AbstractEventHandler() {
+
+	// overrides methods
+
+});
+```
+
+
+## Options builder
+
+**Charba** provides a builder to create options using the **set** methods in sequence and get the options object at the end of configuration.
+
+```java
+DataLabelsOptions options = DataLabelsOptionsBuilder.create().setAlign(Align.center).setBackgroundColor(new BackgroundColorCallback<IsColor>() {
+
+   @Override
+   public IsColor backgroundColor(AbstractChart<?, ?> chart, Context context) {
+      LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
+      return ds.getBackgroundColor();
+   }
+}).build();
+
+chart.getOptions().getPlugins().setOptions(DataLabelsPlugin.ID, options);
+```

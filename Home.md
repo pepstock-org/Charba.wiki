@@ -72,12 +72,17 @@
        * [Chart background color](PluginBackgroundColor)
        * [Chart cursor](PluginPointer)
        * [Datasets items selector](PluginDatasetsItemsSelector)
-     * [Callbacks](Callbacks)  
+     * Callbacks
+       * [Legend click event - AtLeastOneDatasetHandler](Callbacks#atleastonedatasethandler-event)
+       * [Tick callback - NoSelectedDatasetTicksCallback](Callbacks#noselecteddatasettickscallback-callback)
+       * [Datalabels plugin - cursor pointer listener hanlder](Callbacks#datalabelspointerhandler-handler)
+       * [Datalabels plugin - dataset selection listener handler](Callbacks#datalabelsselectionhandler-handler)
+       * [Datalabels plugin - percentage formatter](Callbacks#percentagecallback-formatter)
   * [Extensions](Extensions)
      * [DataLabels plugin](DataLabels)
      * [Labels pluign](Labels)
   * Utilities
-      * Windows
-      * Console
-      * JSON
-      * HTML Annotation Builder    
+      * [HTML Annotation Builder](Utilities#html-annotation-builder)    
+      * [Window](Utilities#window)
+      * [Console](Utilities#console)
+      * [JSON](Utilities#json)

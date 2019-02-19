@@ -35,7 +35,7 @@ The following are the attributes that you can set:
 | pointHoverBorderWidth | int[] | Border width of point when hovered. 
 | pointHoverRadius | double[] | The radius of the point when hovered.
 | pointRadius | double[] | The radius of the point shape. If set to 0, the point is not rendered.
-| pointStyle | [PointStyle](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/PointStyle.html)[] - [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html)[] - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)[]| Style of the point.   
+| pointStyle | [PointStyle](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enums/PointStyle.html)[] - [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html)[] - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)[] - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html)[] | Style of the point.   
 | pointRotation | double[] | the rotation of the point in degrees.
 | showLines | boolean | If `false`, the line is not drawn for this dataset. 
 | spanGaps | boolean | If `true`, lines will be drawn between points with no or null data. If `false`, points with `NaN` data will create a break in the line

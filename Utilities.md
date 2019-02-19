@@ -1,0 +1,41 @@
+**Charba** provides out of the box some utilities to used inside your code.
+
+## HTML annotation Builder
+
+One of most frequent requests is how to add HTML code into canvas. This enables the user to add easily information into chart, leveraging on HTML code.
+
+[HTML annotation Builder](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/utils/AnnotationBuilder.html) provides methods to create images to add to canvas where the chart is drawing. It is leveraging on `SVG+XML` and `foreign object` to create an image that you can add to the chart by a plugin, controller or with whatever else method.
+
+You can pass the HTML as string or by an [element](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Element.html). If you use a string, the string must be XML well-formed otherwise an exception will occurs.
+
+Here is a sample how to use it:
+
+```java
+// creates an image with the test in bold
+ImageElement image = AnnotationBuilder.build("<b>This is an annotation", chart.getCanvas().getOffsetWidth(), 100);
+// uses the context 2d of canvas to draw the image at point 0,0					
+ctx.drawImage(image, 0, 0);
+```
+
+## Window
+
+It's a global variable, representing the window in which the script is running, is exposed to JavaScript code.
+
+Some methods are mapped in order to be executed inside your GWT project.
+
+See [here](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/utils/Window.html) the complete list of methods.
+
+## Console
+
+One of the method of Window object, returns the console.
+
+The console provides access to the browser's debugging console. The specifics of how it works varies from browser to browser, but there is a de facto set of features that are typically provided.
+
+See [here](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/utils/Console.html) the complete list of methods.
+
+## JSON
+
+The JSON object contains methods for converting values to JSON.
+
+See [here](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/utils/JSON.html) the complete list of methods.
+
