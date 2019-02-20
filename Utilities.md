@@ -8,7 +8,7 @@ One of most frequent requests is how to add HTML code into canvas. This enables 
 
 Leveraging on `<foreignObject>`, check [here](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/foreignObject#Browser_compatibility) the compatibility matrix on browsers.
 
-You can pass the HTML as string or by an [element](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Element.html). If you use a string, the string must be XML well-formed otherwise an exception will occurs.
+You can pass the HTML as string or by an [element](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Element.html). If you use a string, the string must be XML well-formed, following the [xHTML specification](http://www.w3.org/1999/xhtml) otherwise an exception will occurs.
 
 [[images/htmlAnnotation.png|align=center]]
 
@@ -20,6 +20,8 @@ ImageElement image = AnnotationBuilder.build("<b>This is an annotation</b>", cha
 // uses the context 2d of canvas to draw the image at point 0,0					
 ctx.drawImage(image, 0, 0);
 ```
+
+**Pay attention** that drawing the image on canvas, you could get the java script error `NS_ERROR_NOT_AVAILABLE` which means that if even the content is well-formed, it contains some invalid characters, not allowed into xHTML (for instance `#` char).
 
 ## Window
 
