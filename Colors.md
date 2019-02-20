@@ -2,21 +2,21 @@ The colors on charts is very important because can make the difference to have a
 
 Usually the colors are managed as string, following the syntax defined for CSS, but sometimes this is annoying because its' easier to have the name of the color.
 
-**Charba** provides a package [org.pepstock.charba.client.colors](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/package-summary.html) with:
+**Charba** provides a package [org.pepstock.charba.client.colors](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/package-summary.html) with:
 
-  * [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.html) interface to manage colors
-  * [Color](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Color.html) entity to create and manage colors
+  * [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) interface to manage colors
+  * [Color](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Color.html) entity to create and manage colors
   * 2 enumerations with
-     * all [color names](Colors#html-color-names-table) defined for HTML, by enumeration [HtmlColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/HtmlColor.html)
-     * all [color names](Colors#gwt-material-color-table) defined for GWT Material, by enumeration [GwtMaterialColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/GwtMaterialColor.html)
+     * all [color names](Colors#html-color-names-table) defined for HTML, by enumeration [HtmlColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/HtmlColor.html)
+     * all [color names](Colors#gwt-material-color-table) defined for GWT Material, by enumeration [GwtMaterialColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/GwtMaterialColor.html)
 
-**Charba**is using [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.html) and colors as string in the methods where you must define a color.
+**Charba**is using [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) and colors as string in the methods where you must define a color.
 
 ## Building colors
 
 Even if the usual method is to use strings with are representing colors. Leveraging on colors structure of Charba, you can use color as objects, defined your base colors and play with transparency without creating for a specific string every time.
 
-The [IsColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/IsColor.html) interface (and then all colors defined out of the box) has got a method which returns a another color instance, based from source one, as following:
+The [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) interface (and then all colors defined out of the box) has got a method which returns a another color instance, based from source one, as following:
 
 ```java
 // it can be a static reference
@@ -25,7 +25,7 @@ Color myColor = new Color(255,0,0);
 IsColor myColorWithAlpha = myColor.alpha(0.2D);
 ```
  
-Another interesting utility the [ColorBuilder](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/ColorBuilder.html) which can create IsColor instances by a string.
+Another interesting utility the [ColorBuilder](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/ColorBuilder.html) which can create IsColor instances by a string.
 
 ```java
 // parses color and creates new color.
@@ -39,9 +39,9 @@ IsColor myColorRGBA = ColorBuilder.parse("rgba(255, 0, 0, 0.5)");
 IsColor myColorName = ColorBuilder.parse("red");
 ```
 
-The parser of [ColorBuilder](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/ColorBuilder.html) is able to parse color string representation by HEX, RGB, RGBA.
+The parser of [ColorBuilder](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/ColorBuilder.html) is able to parse color string representation by HEX, RGB, RGBA.
 
-The parser can also use HTML color names, the only one defined inside of enumeration [HtmlColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/HtmlColor.html). 
+The parser can also use HTML color names, the only one defined inside of enumeration [HtmlColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/HtmlColor.html). 
 
 ## Patterns
 
@@ -56,7 +56,7 @@ Apart of the image, to create a pattern you could decide how to repeat the patte
 
 If repetition is not specified creating a pattern, a value of ["repeat"](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.Repetition.html#REPEAT) will be used.
 
-A pattern is an alternative option is to configure a dataset by [Pattern](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Pattern.html) object, instead of using a color.
+A pattern is an alternative option is to configure a dataset by [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html) object, instead of using a color.
 
 [[images/pattern.png|align=center]]
 
@@ -114,19 +114,19 @@ As with any interpolation involving colors, gradients are calculated in the alph
 
 **Charba** enables the usage of gradient providing some helpful configuration in order to the user to do not use any dimensions or calculate them.
 
-The gradient is mapped into [Gradient](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/Gradient.html), which can configure both Linear and Radial gradients.
+The gradient is mapped into [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html), which can configure both Linear and Radial gradients.
 
 **Pay attention** that gradients are available ONLY at dataset level.
 
 ### Gradient types
 
-Every gradient must be created setting which type represents. The [gradient type](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/GradientType.html) must be passed to constructor of new gradient. If omitted, the default is [linear](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/GradientType.html#linear).
+Every gradient must be created setting which type represents. The [gradient type](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/GradientType.html) must be passed to constructor of new gradient. If omitted, the default is [linear](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/GradientType.html#linear).
 
 ### Gradient orientation
 
 The **Charba** gradient implementation doesn't provide you to define the imaginary line or the direction from center but provides you a predefined sets of value, which can be used to create the canvas gradient.
 
-The orientation values of the imaginary line or the direction from/to center are defined into an enumeration, [gradient orientation](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/GradientOrientation.html).
+The orientation values of the imaginary line or the direction from/to center are defined into an enumeration, [gradient orientation](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/GradientOrientation.html).
 
 <table style="border-width: 1px;">
 	<tr>
@@ -201,7 +201,7 @@ The orientation values of the imaginary line or the direction from/to center are
 
 The **Charba** gradient implementation doesn't provide you to define the imaginary line or the direction from center but provides you a predefined sets of value, which can be used to create the canvas gradient.
 
-The dimension of the area to use to calculate the gradient are defined into an enumeration, [gradient scope](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/colors/GradientScope.html).
+The dimension of the area to use to calculate the gradient are defined into an enumeration, [gradient scope](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/GradientScope.html).
 
 <table style="border-width: 1px;">
 	<tr style="background-color:">
@@ -251,7 +251,7 @@ Both [line](ChartLine) and [radar](ChartRadar) charts support a `fill` option on
 
 ### Filling modes
 
-**Charba** is providing an enumeration for fixed [filling modes](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enum/Fill.html). 
+**Charba** is providing an enumeration for fixed [filling modes](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enum/Fill.html). 
 
 On top of these, you can set other kind of filling mode, as following:
 
