@@ -103,6 +103,8 @@ Image.prefetch(Images.INSTANCE.pattern().getSafeUri());
 
 A gradient is a special type of image that consists of a progressive transition between two or more colors.
 
+[[images/radialGradient.png|align=center]]
+
 The gradient data type is defined with one of the types listed below.
 
  * **Linear** where transitions colors progressively along an imaginary line. 
@@ -221,6 +223,8 @@ The dimension of the area to use to calculate the gradient are defined into an e
 
 ### Adding colors to gradient
 
+[[images/linearGradient.png|align=center]]
+
 To complete a gradient configuration, you need to set a list of colors, adds a new color stop to the gradient, setting the offset, as value between 0 and 1 for where the color stop is located, and the color at the stop, as following:
 
 ```java
@@ -247,12 +251,16 @@ Both [line](ChartLine) and [radar](ChartRadar) charts support a `fill` option on
 
 ### Filling modes
 
-**Charba** is providing an enumeration for fixed [filling modes](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enum/Fill.html). On top of these, you can set other kind of filling mode, as following:
+**Charba** is providing an enumeration for fixed [filling modes](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/enum/Fill.html). 
+
+On top of these, you can set other kind of filling mode, as following:
 
 | Mode | Type | Values |
 | :--- | :--- | :--- |
 | Absolute dataset index | int | `1`, `2`, `3`, ... |
 | Relative dataset index | String | `"-1"`, `"-2"`, `"+1"`, ... |
+
+[[images/fillingMode.png|align=center]]
 
 To get absolute dataset index, you can get it by `Fill.getFill(int)` and you get a IsFill mode that you can set to **Charba** configuration.
 

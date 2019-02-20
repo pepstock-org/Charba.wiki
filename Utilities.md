@@ -4,7 +4,9 @@
 
 One of most frequent requests is how to add HTML code into canvas. This enables the user to add easily information into chart, leveraging on HTML code.
 
-[HTML annotation Builder](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/utils/AnnotationBuilder.html) provides methods to create images to add to canvas where the chart is drawing. It is leveraging on `SVG+XML` and `foreign object` to create an image that you can add to the chart by a plugin, controller or with whatever else method.
+[HTML annotation Builder](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/utils/AnnotationBuilder.html) provides methods to create images to add to canvas where the chart is drawing. It is leveraging on `SVG+XML` and `<foreignObject>` to create an image that you can add to the chart by a plugin, controller or with whatever else method.
+
+Leveraging on `<foreignObject>`, check [here](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/foreignObject#Browser_compatibility) the compatibility matrix on browsers.
 
 You can pass the HTML as string or by an [element](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Element.html). If you use a string, the string must be XML well-formed otherwise an exception will occurs.
 
@@ -12,10 +14,12 @@ Here is a sample how to use it:
 
 ```java
 // creates an image with the test in bold
-ImageElement image = AnnotationBuilder.build("<b>This is an annotation", chart.getCanvas().getOffsetWidth(), 100);
+ImageElement image = AnnotationBuilder.build("<b>This is an annotation</b>", chart.getCanvas().getOffsetWidth(), 100);
 // uses the context 2d of canvas to draw the image at point 0,0					
 ctx.drawImage(image, 0, 0);
 ```
+
+
 
 ## Window
 

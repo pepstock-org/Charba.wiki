@@ -2,6 +2,8 @@
 
 **Charba** provides an plugin implementation to set the background color, pattern or gradient of the chart. This plugin can be set both at global and at chart level.
 
+[[images/backgroundGradient.png|align=center]]
+
 The implementation is [ChartBackgroundColor](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/impl/plugins/ChartBackgroundColor.html) and can be set as following:
 
 ```java
