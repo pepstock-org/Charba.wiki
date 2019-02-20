@@ -2,6 +2,8 @@
 
 The time scale is used to display times and dates. When building its ticks, it will automatically calculate the most comfortable unit base on the size of the scale.
 
+[[images/timeScale.png|align=center]]
+
 ## Datasets
 
 To use time series, you must use [DataPoint](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/data/DataPoint.html) in order to set the date object into axis. 

@@ -2,6 +2,8 @@
 
 Controllers are able to extend existing chart types or creating new onex implementing a specific interface. Leveraging on [Chart.JS](http://www.chartjs.org/) implementation, **Charba** provides the features to set a controller.
 
+[[images/controller.png|align=center]]
+
 A controller must implement the [Controller](http://www.pepstock.org/Charba/2.0/org/pepstock/charba/client/Controller.html) interface:
 
 ```java

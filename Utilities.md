@@ -10,6 +10,8 @@ Leveraging on `<foreignObject>`, check [here](https://developer.mozilla.org/en-U
 
 You can pass the HTML as string or by an [element](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Element.html). If you use a string, the string must be XML well-formed otherwise an exception will occurs.
 
+[[images/htmlAnnotation.png|align=center]]
+
 Here is a sample how to use it:
 
 ```java
@@ -18,8 +20,6 @@ ImageElement image = AnnotationBuilder.build("<b>This is an annotation</b>", cha
 // uses the context 2d of canvas to draw the image at point 0,0					
 ctx.drawImage(image, 0, 0);
 ```
-
-
 
 ## Window
 
