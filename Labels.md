@@ -1,5 +1,3 @@
-**Coming soon with version 2.1**
-
 **Charba** provides out of the box the feature to enable [Labels](https://github.com/emn178/chartjs-plugin-labels) which is a light weight plugin to display labels on pie, doughnut and polar area chart (former name was PieceLabel).
 
 **Charba** is injecting the `chartjs-plugin-labels.min.js`, the released version [1.1.0](https://github.com/emn178/chartjs-plugin-labels/releases/tag/v1.1.0).
