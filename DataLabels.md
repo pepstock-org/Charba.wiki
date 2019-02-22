@@ -194,13 +194,35 @@ The colored properties (backgroundColor, borderColor, color, textStrokeColor and
 
 ```java
 DataLabelsOptions options = new DataLabelsOptions();
-options.setBackgroundColor(new BackgroundColorCallback<Gradient>() {
+options.setBackgroundColor(new BackgroundColorCallback<Pattern>() {
 
    @Override
-   public Gradient backgroundColor(AbstractChart<?, ?> chart, Context context) {
+   public Pattern backgroundColor(AbstractChart<?, ?> chart, Context context) {
       LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
-      return ds.getBackgroundColorAsGradient();
+      return ds.getBackgroundColorAsPattern();
    }
+});
+```
+
+**PAY ATTENTION** that with the current release of DATALABELS plugin, the GRADIENT coordinates are relative the the label coordinates (local), not relative to the canvas coordinates (global), as reported in [this thread](https://github.com/chartjs/chartjs-plugin-datalabels/issues/114), therefore DO NOT USE [gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html) Charba object but directly the [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html) if you need to use gradients, waiting for DATALABELS enhancement.
+
+See the example here how to use gradients in the meantime:
+
+```java
+DataLabelsOptions options = new DataLabelsOptions();
+options.setBackgroundColor(new BackgroundColorCallback<CanvasGradient>() {
+			
+	CanvasGradient gradient = null;
+
+	@Override
+	public CanvasGradient backgroundColor(AbstractChart<?, ?> chart, Context context) {
+		if (gradient == null) {
+			gradient = chart.getCanvas().getContext2d().createLinearGradient(-25, -25, 25, 25);
+			gradient.addColorStop(0, "#fff000");
+			gradient.addColorStop(1, "#000fff");
+		}
+		return gradient;
+	}
 });
 ```
 
