@@ -226,6 +226,22 @@ options.setBackgroundColor(new BackgroundColorCallback<CanvasGradient>() {
 });
 ```
 
+As workaround, you can use the following code which get the color at specific offset from a gradient:
+
+```java
+DataLabelsOptions options = new DataLabelsOptions();
+option.setBackgroundColor(new BackgroundColorCallback<IsColor>() {
+			
+	@Override
+	public IsColor backgroundColor(AbstractChart<?, ?> chart, Context context) {
+		LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
+		Gradient gradient = ds.getBackgroundColorAsGradient();
+		double factor = ds.getData().size() > 0 ? context.getIndex() * 1D / (ds.getData().size() -1) : 0;
+		return gradient.getInterpolatedColorByOffset(factor);
+	}
+});
+```
+
 ## Option Context
 
 The option context is used to give contextual information when resolving options. It mainly applies to all callbacks (not only to set properties, but also for listeners and formatter).
