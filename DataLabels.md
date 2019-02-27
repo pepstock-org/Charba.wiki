@@ -418,7 +418,6 @@ options.setListenersHandler(new AbstractEventHandler() {
 });
 ```
 
-
 ## Options builder
 
 **Charba** provides a builder to create options using the **set** methods in sequence and get the options object at the end of configuration.

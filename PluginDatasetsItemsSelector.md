@@ -175,6 +175,24 @@ chart.addHandler(new DatasetRangeSelectionEventHandler() {
 
 To update a current selection is NOT mandatory to reset it but it's enough to reselect new area on the chart.
 
+## Options builder
+
+**Charba** provides a builder to create options using the **set** methods in sequence and get the options object at the end of configuration.
+
+```java
+DatasetsItemsSelectorOptions options = DatasetsItemsSelectorOptionsBuilder.create()
+	.setBorderWidth(5)
+	.setBorderDash(6, 2, 3)
+	.setFireEventOnClearSelection(true)
+	.setDisplay(true)
+	.setFontSize(18)
+	.setAlign(Align.right_chartArea)
+	.setUseSelectionStyle(true)
+	.build();
+
+chart.getOptions().getPlugins().setOptions(DatasetsItemsSelector.ID, options);
+```
+
 ### Constraints
 
 The plugin is working only with **line** and **bar** chart types.
