@@ -100,7 +100,7 @@ The complete options are described by following table:
 | fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) | GwtMaterialColor GREY_DARKEN_2 | font color of label
 | align | [Align](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/enums/Align.html) | Align.right | Alignment of element
 | position | [Position](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/Position.html) | Position.bottom | Position of the element in the chart. `left` and `right` are ignored and use `bottom`
-| image | [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html) - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html) - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html) | Resources.INSTANCE.clearSelection18() | the image to show into the element
+| image | [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html) - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html) - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html) | clearSelection18() | the image to show into the element
 | render | [Render](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/enums/Render.html) | Render.image_label | defines if label or image or both will e showed into element
 | margin | int | 2 | distance with the canvas borders
 | padding | int | 4 | padding around the render element
