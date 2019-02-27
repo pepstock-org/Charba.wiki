@@ -1,6 +1,6 @@
 ## Datasets Items Selector plugin
 
-**Charba** provides an plugin implementation to select an area on the chart which represents a set of dataset items of the chart and inform you by event about the range of dataset items selected.
+**Charba** provides an plugin implementation to select an area on the chart which represents a set of datasets items of the chart and inform you by event about the range of datasets items selected.
 
 The goal is to enable zooming or drill down/up of the data on chart instance.
 
@@ -69,10 +69,57 @@ The following are the attributes that you can set to plugin options:
 | borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) | GwtMaterialColor GREY_DARKEN_2 | the border color of the selected area.
 | borderDash | int[] | [] | the line dash pattern used when stroking lines, using an array of values which specify alternating lengths of lines and gaps which describe the pattern.
 | borderWidth | int | 0 | the border width of the selected area.
+| fireEventOnClearSelection | boolean | `false` | `true` for firing event after reset of selection.
+
+## Clear selection element
+
+Every options has got a inner element to set clear selection options. The [clear selection](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/CleanSelection.html) element allows to reset the selection directly from the chart. 
+
+[[images/clearSelection.png|align=center]]
+
+It adds a label and/or image on top or bottom of the chart which will be visible only when there is a selection on datasets.
+
+```java
+options.getClearSelection().setDisplay(true);
+options.getClearSelection().setFontSize(18);
+options.getClearSelection().setAlign(Align.right_chartArea);
+options.getClearSelection().setPosition(Position.bottom);
+options.getClearSelection().setRender(Render.image_label);
+options.getClearSelection().setUseSelectionStyle(true);
+```
+
+The complete options are described by following table:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| display | boolean | `false` | if `true` the element will be showed to chart
+| label | String | "Clear selection" | the label to show into the element
+| fontSize | int | [defaultFontSize](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontSize--) | font size of label
+| fontFamily | String | [defaultFontFamily](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontFamily--) | font family of label
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/FontStyle.html) | [defaultFontStyle](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontStyle--) | font style of label
+| fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) | GwtMaterialColor GREY_DARKEN_2 | font color of label
+| align | [Align](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/enums/Align.html) | Align.right | Alignment of element
+| position | [Position](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/Position.html) | Position.bottom | Position of the element in the chart. `left` and `right` are ignored and use `bottom`
+| image | [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html) - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html) - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html) | Resources.INSTANCE.clearSelection18() | the image to show into the element
+| render | [Render](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/enums/Render.html) | Render.image_label | defines if label or image or both will e showed into element
+| margin | int | 2 | distance with the canvas borders
+| padding | int | 4 | padding around the render element
+| spacing | int | 3 | distance between image and label into element
+| useSelectionStyle | boolean | `false` | if `true` the element will use the style used for selection area
+
+The [clear selection](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/CleanSelection.html) adds on top of padding configuration of the chart the space needed to be added. Therefore if padding were set, it maintains the original padding adding what is necessary.
+
+It could be necessary to know how much space has been added (maybe during a plugin or controller implementation). The added space is provided by the plugin instance, as following:
+
+```java
+DatasetsItemsSelector plugin = new DatasetsItemsSelector());
+...
+double paddingUsedByPlugin = plugin.getPadding(chartInstance);
+```
 
 ## Events
 
-When the selection of area on chart has been finished, an event will fire apssing the range of the selected datasets items.
+When the selection of area on chart has been finished, an event will fire passing the range of the selected datasets items.
 
 To catch the event and manage it, you can add a [DatasetRangeSelectionEventHandler](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEventHandler.html) instance to the chart options, as following:
 
@@ -99,10 +146,10 @@ The [event](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/p
 
 ## Selection reset
 
-To reset a selection, the plugin provides 2 methods:
+To reset a selection programmatically, without using [clear selection](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/CleanSelection.html) element, the plugin provides 2 methods:
 
-  * `reset(AbstractChart<?, ?> chart)` which resets the selected area on passed chart instance WITHOUT firing any events
-  * `reset(AbstractChart<?, ?> chart, boolean fireEvent)` which resets the selected area on passed chart instance, setting if the event must be fired
+  * `clearSelection(AbstractChart<?, ?> chart)` which resets the selected area on passed chart instance using the `fireEventOnClearSelection` property of the plugin options to enable firing event on reset if set to `true` otherwise without any firing.
+  * `clearSelection(AbstractChart<?, ?> chart, boolean fireEvent)` which resets the selected area on passed chart instance, setting if the event must be fired
 
 In case of the event will be fired, the [event](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEvent.html) will report from both methods (`getFrom()` and `getTo()`) a DatasetRangeSelectionEvent.RESET_SELECTION value.
 
@@ -116,7 +163,7 @@ chart.addHandler(new DatasetRangeSelectionEventHandler() {
     */
    @Override 
    public void onSelect(DatasetRangeSelectionEvent event){
-      if (event.getTo() == DatasetRangeSelectionEvent.RESET_SELECTION) {
+      if (event.getTo() == DatasetRangeSelectionEvent.CLEAR_SELECTION) {
          // reset!
       } else {
          // selection!
@@ -127,3 +174,14 @@ chart.addHandler(new DatasetRangeSelectionEventHandler() {
 ```
 
 To update a current selection is NOT mandatory to reset it but it's enough to reselect new area on the chart.
+
+### Constraints
+
+The plugin is working only with **line** and **bar** chart types.
+
+The tooltips are disabled.
+
+Only events `Event.click` and `Event.touchstart` are activated.
+
+It adds [AtLeastOneDatasetHandler](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/callbacks/AtLeastOneDatasetHandler.html) legend click handler by default to avoid to remove all datasets from chart by legend.
+
