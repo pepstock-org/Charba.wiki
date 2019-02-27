@@ -77,7 +77,7 @@ Every options has got a inner element to set clear selection options. The [clear
 
 [[images/clearSelection.png|align=center]]
 
-It adds a label and/or image on top or bottom of the chart which will be visible only when there is a selection on datasets.
+It adds a label and/or image on top or bottom of the chart which will be visible only when there is a selection on datasets. Clicking on the element, the selection on chart is clear.
 
 ```java
 options.getClearSelection().setDisplay(true);
