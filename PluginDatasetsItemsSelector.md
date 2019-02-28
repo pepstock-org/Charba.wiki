@@ -73,7 +73,7 @@ The following are the attributes that you can set to plugin options:
 
 ## Clear selection element
 
-Every options has got a inner element to set clear selection options. The [clear selection](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/CleanSelection.html) element allows to reset the selection directly from the chart. 
+Every options has got a inner element to set clear selection options. The [clear selection](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/ClearSelection.html) element allows to reset the selection directly from the chart. 
 
 [[images/clearSelection.png|align=center]]
 
@@ -107,7 +107,7 @@ The complete options are described by following table:
 | spacing | int | 3 | distance between image and label into element
 | useSelectionStyle | boolean | `false` | if `true` the element will use the style used for selection area
 
-The [clear selection](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/CleanSelection.html) adds on top of padding configuration of the chart the space needed to be added. Therefore if padding were set, it maintains the original padding adding what is necessary.
+The [clear selection](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/ClearSelection.html) adds on top of padding configuration of the chart the space needed to be added. Therefore if padding were set, it maintains the original padding adding what is necessary.
 
 It could be necessary to know how much space has been added (maybe during a plugin or controller implementation). The added space is provided by the plugin instance, as following:
 
@@ -146,7 +146,7 @@ The [event](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/p
 
 ## Selection reset
 
-To reset a selection programmatically, without using [clear selection](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/CleanSelection.html) element, the plugin provides 2 methods:
+To reset a selection programmatically, without using [clear selection](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/ClearSelection.html) element, the plugin provides 2 methods:
 
   * `clearSelection(AbstractChart<?, ?> chart)` which resets the selected area on passed chart instance using the `fireEventOnClearSelection` property of the plugin options to enable firing event on reset if set to `true` otherwise without any firing.
   * `clearSelection(AbstractChart<?, ?> chart, boolean fireEvent)` which resets the selected area on passed chart instance, setting if the event must be fired
