@@ -23,7 +23,7 @@ See here the license and versions matrix.
 Building
 --------
 
-To build **Charba**, you can check out the project and to run [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.0/build.xml).
+To build **Charba**, you can check out the project and to run [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.1/build.xml).
 
 It creates a `charba.[version.release].jar` file into `dist` folder, ready to be included into your project.
 
@@ -40,20 +40,20 @@ If you are using [Apache Maven](https://maven.apache.org/):
 <dependency>
     <groupId>org.pepstock</groupId>
     <artifactId>charba</artifactId>
-    <version>2.0</version>
+    <version>2.1</version>
 </dependency>
 ```
 
 If you are using [Apache Ivy](http://ant.apache.org/ivy/):
 
 ```xml
-<dependency org="org.pepstock" name="charba" rev="2.0"/>
+<dependency org="org.pepstock" name="charba" rev="2.1"/>
 ```
 
 If you are using [Gradle](https://gradle.org/):
 
 ```json
-compile group: 'org.pepstock', name: 'charba', version: '2.0'
+compile group: 'org.pepstock', name: 'charba', version: '2.1'
 ```
 
 To install in your GWT project, you must the following configuration into your GWT project module configuration:
