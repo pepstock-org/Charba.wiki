@@ -1,4 +1,4 @@
-# Gauge chart (under-review)
+# Gauge chart
 
 A GAUGE chart is **Charba** extension of [Chart.JS](http://www.chartjs.org/) doughnut chart, by a [controller](Controllers) implementation.
 
