@@ -105,6 +105,8 @@ Image.prefetch(Images.INSTANCE.pattern().getSafeUri());
 
 [Patternomaly](https://github.com/ashiguruma/patternomaly#patternomaly) easily generate patterns for use in data graphics and it has been integrate with Charba [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html). 
 
+[[images/patternomaly.png|align=center]]
+
 To use [Patternomaly](https://github.com/ashiguruma/patternomaly#patternomaly), you can use [Patternomaly](FIXME) singleton to create [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html) or [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html).
 
 ```java
