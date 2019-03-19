@@ -112,7 +112,7 @@ Table with options:
 | -----| ---- | --------| -----------
 | display | boolean | `false` | If `true`, display the axis title.
 | labelString | String | "" | The text for the title. 
-| lineHeight | double | 1.2 | Height of an individual line of text.
+| lineHeight | double - String | 1.2 | Height of an individual line of text.
 | fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) | #666 | Font color for scale title.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the scale title, follows CSS font-family options.
 | fontSize | int | 12 | Font size for scale title.

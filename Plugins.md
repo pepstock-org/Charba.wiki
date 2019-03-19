@@ -384,3 +384,7 @@ option.setFontSize(16);
 
 chart.getOptions().getPlugins().setOptions(PieceLabelOptions.ID, option);
 ```
+
+The configurable options have got a method to add additional configuration.
+
+The `merge` method has been created on configuration options (all elements) to add a java script object in another one. This enables to add the plugin configuration in any other configuration object of **Charba**. 

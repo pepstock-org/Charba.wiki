@@ -14,31 +14,31 @@ The radar chart allows a number of properties to be specified for each [radar da
 
 The following are the attributes that you can set:
 
-| Name | Type | Description
-| ---- | ---- | -----------
-| backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) - [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html) - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)| The fill color under the line.
-| borderCapStyle | [CapStyle](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/CapStyle.html) | Cap style of the line. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineCap)
-| borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)| The color of the line.
-| borderDash | int[] | Length and spacing of dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash)
-| borderDashOffset | int | Offset for line dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)
-| borderJoinStyle | [JoinStyle](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/JoinStyle.html) | Line joint style. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin) 
-| borderWidth | int | The width of the line in pixels.
-| fill |  String - int - boolean - [IsFill](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/IsFill.html) | How to fill the area under the line. [Filling modes](Colors#filling-modes)
-| hidden | boolean | if the dataset will appear or not.
-| label | String | The label for the dataset which appears in the legend and tooltips. 
-| lineTension | double | Bezier curve tension of the line. Set to 0 to draw straightlines. This option is ignored if monotone cubic interpolation is used.
-| pointBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | The fill color for points.
-| pointBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] |  The border color for points.
-| pointBorderWidth | int[] | The width of the point border in pixels.
-| pointHitRadius | double[] | The pixel size of the non-displayed point that reacts to mouse events.
-| pointHoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | Point background color when hovered.
-| pointHoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | Point border color when hovered.
-| pointHoverBorderWidth | int[] | Border width of point when hovered. 
-| pointHoverRadius | double[] | The radius of the point when hovered.
-| pointRadius | double[] | The radius of the point shape. If set to 0, the point is not rendered.
-| pointStyle | [PointStyle](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/PointStyle.html)[] - [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html)[] - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)[] - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html)[] | Style of the point.  
-| pointRotation | double[] | the rotation of the point in degrees.
-| type | [Type](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/Type.html) | The type of dataset based on type of chart.
+| Name | Type | Callback | Description
+| ---- | ---- | -------- | -----------
+| backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) - [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html) - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)| - | The fill color under the line.
+| borderCapStyle | [CapStyle](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/CapStyle.html) | - | Cap style of the line. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineCap)
+| borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html) | - | The color of the line.
+| borderDash | int[] | - | Length and spacing of dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash)
+| borderDashOffset | int | - | Offset for line dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)
+| borderJoinStyle | [JoinStyle](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/JoinStyle.html) | - | Line joint style. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin) 
+| borderWidth | int | - | The width of the line in pixels.
+| fill |  String - int - boolean - [IsFill](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/IsFill.html) | - | How to fill the area under the line. [Filling modes](Colors#filling-modes)
+| hidden | boolean | - | if the dataset will appear or not.
+| label | String | - | The label for the dataset which appears in the legend and tooltips. 
+| lineTension | double | - | Bezier curve tension of the line. Set to 0 to draw straightlines. This option is ignored if monotone cubic interpolation is used.
+| pointBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The fill color for points.
+| pointBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The border color for points.
+| pointBorderWidth | int[] | Yes | The width of the point border in pixels.
+| pointHitRadius | double[] | Yes | The pixel size of the non-displayed point that reacts to mouse events.
+| pointHoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | Point background color when hovered.
+| pointHoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | Point border color when hovered.
+| pointHoverBorderWidth | int[] | Yes | Border width of point when hovered. 
+| pointHoverRadius | double[] | Yes | The radius of the point when hovered.
+| pointRadius | double[] | Yes | The radius of the point shape. If set to 0, the point is not rendered.
+| pointStyle | [PointStyle](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/PointStyle.html)[] - [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html)[] - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)[] - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html)[] | Yes | Style of the point.  
+| pointRotation | double[] | Yes | the rotation of the point in degrees.
+| type | [Type](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/Type.html) | - | The type of dataset based on type of chart.
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 

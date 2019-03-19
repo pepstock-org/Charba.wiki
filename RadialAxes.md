@@ -44,7 +44,7 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) | #666 | Font color for point labels.
+| fontColor | String - String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] | #666 | Font color for point labels.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family to use when rendering labels.
 | fontSize | int | 10 | font size in pixels
 | fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Font style to use when rendering point labels.

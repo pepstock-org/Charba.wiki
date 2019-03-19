@@ -99,6 +99,24 @@ To avoid to have patterns without loaded images, it's suggested to pre-fetch the
 Image.prefetch(Images.INSTANCE.pattern().getSafeUri());
 ```
 
+### Patternomaly
+
+**Charba** provides [Patternomaly](https://github.com/ashiguruma/patternomaly#patternomaly) java script library as component and which can be used out of the box. See [](http://betweentwobrackets.com/data-graphics-and-colour-vision/) about why this component has been imported.
+
+[Patternomaly](https://github.com/ashiguruma/patternomaly#patternomaly) easily generate patterns for use in data graphics and it has been integrate with Charba [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html). 
+
+To use [Patternomaly](https://github.com/ashiguruma/patternomaly#patternomaly), you can use [Patternomaly](FIXME) singleton to create [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html) or [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html).
+
+```java
+DoughnutDataset dataset = chart.newDataset();
+
+Pattern p1 = Patternomaly.get().createPattern(Shape.square, Colors.ALL[0]);
+Pattern p2 = Patternomaly.get().createPattern(Shape.zigzag_vertical, Colors.ALL[1]);
+Pattern p3 = Patternomaly.get().createPattern(Shape.diagonal, Colors.ALL[2]);
+Pattern p4 = Patternomaly.get().createPattern(Shape.ring, Colors.ALL[3]);
+dataset.setBackgroundColor(p1, p2, p3, p4);
+```
+
 ## Gradients
 
 A gradient is a special type of image that consists of a progressive transition between two or more colors.

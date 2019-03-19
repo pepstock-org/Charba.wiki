@@ -156,6 +156,28 @@ chart.addHandler(new LegendHoverEventHandler() {
 
 The event provides the [legend item](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/items/LegendItem.html) object with all information about the clicked item.
 
+## onLeave event
+
+The leave event is throw when a 'mouseout' event is registered on top of a label item. To catch the event and manage it, you can add a [LegendLeaveEventHandler](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/events/LegendLeaveEventHandler.html) instance to the chart options, as following:
+
+```java
+chart.addHandler(new LegendleaveEventHandler() {
+
+   /**
+    * Invoked when the user leaves on the chart legend.
+    * 
+    * @param event legend leave event
+    */
+   @Override 
+   public void onLeave(LegendLeaveEvent event){
+      // logic
+   }
+         
+}, LegendLeaveEvent.TYPE);
+```
+
+The event provides the [legend item](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/items/LegendItem.html) object with all information about the clicked item.
+
 ## Legend Labels
 
 The chart legend labels to configure the legend labels.
@@ -252,7 +274,7 @@ The following are the attributes that you can set:
 | fontSize | int | 12 | Font size. 
 | fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.bold | Font style.
 | fullWidth | boolean | `true` |  Marks that this box should take the full width of the canvas (pushing down other boxes). 
-| lineHeight | double | 1.2 | Height of an individual line of text. 
+| lineHeight | double - String | 1.2 | Height of an individual line of text. 
 | padding | int | 10 | Number of pixels to add above and below the title text.
 | position | [Position](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/Position.html) | Poistion.top | Position of title.
 | text | String/String[] | "" | Title text to display. If specified as an array, text is rendered on multiple lines.
@@ -308,6 +330,47 @@ The following are the attributes that you can set:
 | titleSpacing | int | 2 | Spacing to add to top and bottom of each title line. 
 | xPadding | int | 6 | Padding to add on left and right of tooltip.
 | yPadding | int | 6 | Padding to add on top and bottom of tooltip.
+
+## Position Modes
+
+Possible modes out-of the box are:
+* `'average'`
+* `'nearest'`
+
+`'average'` mode will place the tooltip at the average position of the items displayed in the tooltip. `'nearest'` will place the tooltip at the position of the element closest to the event position.
+
+New modes can be defined by adding a custom implementation, by [TooltipPositioner](FIXME) to create new tooltip position.
+
+By [Positioner](FIXME) singleton you could register and unregister your positioner. 
+
+```java
+CustomTooltipPosition myPosition = new CustomTooltipPosition("myPosition");
+//
+// register new tooltip positioner
+//
+Positioner.get().register(new TooltipPositioner() {
+
+		@Override
+		public CustomTooltipPosition getName() {
+			return newPosition;
+		}
+
+		@Override
+		public Point computePosition(AbstractChart<?, ?> chart, List<DatasetItem> items, Point eventPoint) {
+			ChartAreaNode area = chart.getNode().getChartArea();
+			Point p = new Point();
+			p.setX(area.getLeft());
+			p.setY(area.getTop());
+			return p;
+		}
+	});
+}		
+....
+// sets new tooltip position to chart options
+chart.getOptions().getTooltips().setPosition(myPosition);
+```
+
+**PAY ATTENTION** that if you unregister a positioner and a chart still is configured with the custom tooltip position, **Charba** will throw an exception when the chart will be updated.
 
 ## itemSort callback
 
@@ -685,6 +748,7 @@ The following are the attributes that you can set:
 | borderDashOffset | int | 0 | Line dash offset (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)).
 | borderJoinStyle | [JoinStyle](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/JoinStyle.html) | JoinStyle.miter | Line join style (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin)).
 | borderWidth | int | 3 | Line stroke width.
+| cubicInterpolationMode | String | "" |Algorithm used to interpolate a smooth curve from the discrete data points.
 | capBezierPoints | boolean | `true` | `true` to keep Bezier control inside the chart, `false` for no restriction.
 | fill |  String - int - boolean - [IsFill](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/IsFill.html) | Fill.nofill | Fill location. See [Filling modes](Colors#filling-modes)
 | stepped | boolean | `false` | `true` to show the line as a stepped line (`tension` will be ignored).
@@ -709,6 +773,8 @@ The following are the attributes that you can set:
 | backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) | rgba(0,0,0,0.1) | Arc fill color.
 | borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) | '#fff' | Arc stroke color.
 | borderWidth | int | 2 | Arc stroke width.
+| borderAlign | [BorderAlign](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/BorderAlign.html) | BorderAlign.center  | Arc stroke alignment.
+| weight | double | - | The relative thickness of the dataset. Providing a value for weight will cause the pie or doughnut dataset to be drawn with a thickness relative to the sum of all the dataset weight values.
 
 ## Rectangle
 
@@ -728,5 +794,5 @@ The following are the attributes that you can set:
 | ---- | ---- | ------- | -----------
 | backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) | rgba(0,0,0,0.1) | Bar fill color.
 | borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) | rgba(0,0,0,0.1) | Bar stroke color.
-| borderSkipped | [Position](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/Position.html) | Position.bottom | Skipped (excluded) border.
+| borderSkipped | [BorderSkipped](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/BorderSkipped.html) | BorderSkipped.bottom | Skipped (excluded) border.
 | borderWidth | int | 0 | Bar stroke width.

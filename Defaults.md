@@ -179,7 +179,7 @@ The following are the attributes that you can set:
 | fontSize | int | 12 | Font size. 
 | fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.bold | Font style.
 | fullWidth | boolean | `true` |  Marks that this box should take the full width of the canvas (pushing down other boxes). 
-| lineHeight | double | 1.2 | Height of an individual line of text. 
+| lineHeight | double - String | 1.2 | Height of an individual line of text. 
 | padding | int | 10 | Number of pixels to add above and below the title text.
 | position | [Position](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/Position.html) | Poistion.top | Position of title.
 
@@ -370,6 +370,7 @@ The following are the attributes that you can set:
 | display | boolean | `true` | If `true`, shows the axis.
 | id | String | null | The ID is used to link datasets and scale axes together. 
 | maxBarThickness | int | 0 | The maximum bar thickness, to ensure that bars are not sized thicker than this.
+| minBarLength | int | 0 | Set this to ensure that bars have a minimum length in pixels.
 | offset | boolean | `false` | If `true`, extra space is added to the both edges and the axis is scaled to fit into the chart area. 
 | position | [Position](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/Position.html) | Position.top |  Position of the axis in the chart. 
 | stacked | boolean | `false` | if the axis are stacked.
@@ -450,6 +451,7 @@ The following are the attributes that you can set:
 | suggestedMin | double | Double.MIN_VALUE | Adjustment used when calculating the minimum data value.
 | precision | int | 0 | If defined and `stepSize` is not specified, the step size will be rounded to this many decimal places.
 | source | [TickSource](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/TickSource.html) | TickSource.auto | How ticks are generated on axis time
+| lineHeight | double - String | 1.2 | Height of an individual line of text (see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height))
 
 ### Minor Tick
 
@@ -469,6 +471,7 @@ The following are the attributes that you can set:
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
 | fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Font style for the tick labels, follows CSS font-style options
+| lineHeight | double - String | 1.2 | Height of an individual line of text (see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height))
 
 ### Major Tick
 
@@ -484,10 +487,12 @@ The following are the attributes that you can set:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
+| enabled | boolean | false | If `true`, major tick options are used to show major ticks.
 | fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) | '#666' | Font color for tick labels.
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
 | fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Font style for the tick labels, follows CSS font-style options
+| lineHeight | double - String | 1.2 | Height of an individual line of text (see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height))
 
 ## ScaleLabel
 
@@ -509,7 +514,7 @@ The following are the attributes that you can set:
 | fontSize | int | 12 | Font size for scale title.
 | fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Font style for the scale title, follows CSS font-style options 
 | labelString | String | '' | The text for the title.
-| lineHeight | double | 1.2 | Height of an individual line of text (see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height))
+| lineHeight | double - String | 1.2 | Height of an individual line of text (see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height))
 
 ### Padding
 
@@ -546,6 +551,7 @@ The following are the attributes that you can set:
 | -----| ---- | --------| -----------
 | color | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) | rgba(0, 0, 0, 0.1)` | Color of angled lines. 
 | display | boolean | `true` | if `true`, angle lines are shown.
+| borderDash | int[] | [] | Length and spacing of dashes on grid lines. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash)
 | lineWidth | int | 1 | Width of angled lines.
 
 ## PointLabels
@@ -563,10 +569,11 @@ The following are the attributes that you can set:
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | display | boolean | `true` | if `true`, point labels are shown.
-| fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) | '#666' | Font color for point labels.
+| fontColor | String - String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) -[IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] | '#666' | Font color for point labels.
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family to use when rendering labels.
 | fontSize | int | 10 | font size in pixels
 | fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Font style to use when rendering point labels.
+| lineHeight | double - String | 1.2 | Height of an individual line of text (see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height))
 
 ## Time
 

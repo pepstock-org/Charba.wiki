@@ -47,6 +47,36 @@ Programmatically, you could implement a line chart as following:
    ...
 ```
 
+## Callbacks on datasets options
+
+Scriptable options at dataset level also accept a callback which is called for each of the underlying data values and that takes 2 arguments, [ScriptableContext](FIXME) representing contextual information and chart instance. Many of datasets properties can be set at runtime by this method.
+
+Example:
+
+```java
+LineDataset dataset = chart.newDataset();
+dataset.setBackgroundColor(new BackgroundColorCallback<IsColor>() {
+
+	@Override
+	public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		return HtmlColor.Pink;
+	}
+
+});
+```
+
+## Option Context
+
+The option context is used to give contextual information when resolving options. It mainly applies to all callbacks.
+
+The context object contains the following properties:
+
+| Name | Type |  Description
+| ---- | ---- | ----
+| active | boolean | Whether the associated element is hovered, default is `false` (only for DATALABELS plugin). 
+| datasetIndex | int | index of the associated dataset
+| index | int | index of the associated data
+
 ## CHART.JS methods 
 
 For each chart, there are a set of methods which are wrapping the [Chart.JS API](http://www.chartjs.org/docs/latest/developers/api.html). These are available on all charts created with **Charba**.

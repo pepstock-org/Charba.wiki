@@ -8,11 +8,11 @@ The stacked bar chart allows a number of properties to be specified for each [st
 
 The following are the attributes that you can set:
 
-| Name | Type | Description
-| ---- | ---- | -----------
+| Name | Type | Callback | Description
+| ---- | ---- | -------- | -----------
 | backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | The fill color/pattern of the bar
 | borderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | The color of the bar border. 
-| borderSkipped | [Position](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/Position.html) | Which edge to skip drawing the border for.
+| borderSkipped | [BorderSkipped](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/BorderSkipped.html) | Which edge to skip drawing the border for.
 | borderWidth | int[] | The stroke width of the bar in pixels.
 | hidden | boolean | if the dataset will appear or not.
 | hoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | The fill color/pattern of the bars when hovered.

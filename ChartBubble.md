@@ -16,21 +16,21 @@ The bubble chart allows a number of properties to be specified for each [bubble 
 
 The following are the attributes that you can set:
 
-| Name | Type | Description
-| ---- | ---- | -----------
-| backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | bubble background color 
-| borderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | bubble border color 
-| borderWidth | int[] | bubble border width (in pixels)
-| hidden | boolean | if the dataset will appear or not.
-| hitRadius | double[] | bubble additional radius for hit detection (in pixels)
-| hoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | bubble background color when hovered
-| hoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | bubble border color hovered
-| hoverBorderWidth | int[] | bubble border width when hovered (in pixels) 
-| hoverRadius | double[] | bubble additional radius when hovered (in pixels)
-| label | String | The label for the dataset which appears in the legend and tooltips.  
-| pointStyle | PointStyle[] | bubble shape style
-| radius | double[] | bubble radius (in pixels) 
-| rotation | double[] |the rotation of the point in degrees.
+| Name | Type | Callback | Description
+| ---- | ---- | -------- | -----------
+| backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | bubble background color 
+| borderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | bubble border color 
+| borderWidth | int[] | Yes | bubble border width (in pixels)
+| hidden | boolean | - | if the dataset will appear or not.
+| hitRadius | double[] | Yes | bubble additional radius for hit detection (in pixels)
+| hoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | bubble background color when hovered
+| hoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | bubble border color hovered
+| hoverBorderWidth | int[] | Yes | bubble border width when hovered (in pixels) 
+| hoverRadius | double[] | Yes | bubble additional radius when hovered (in pixels)
+| label | String | - | The label for the dataset which appears in the legend and tooltips.  
+| pointStyle | PointStyle[] | Yes | bubble shape style
+| radius | double[] | Yes | bubble radius (in pixels) 
+| rotation | double[] | Yes | the rotation of the point in degrees.
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 

@@ -12,7 +12,7 @@ The following properties are common to all axes provided by Chart.js
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| display | boolean | `true` | If set to `false` the axis is hidden from view. Overrides *gridLines.display*, *scaleLabel.display*, and *ticks.display*.
+| display | [Display](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/Display.html) | Display.yes | If set to `false` the axis is hidden from view. Overrides *gridLines.display*, *scaleLabel.display*, and *ticks.display*.
 | weight | int | 0 | The weight used to sort the axis. Higher weights are further away from the chart area.
 | type | [AxisType](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/AxisType.html) | AxisType.linear | Type of scale being employed. 
 
