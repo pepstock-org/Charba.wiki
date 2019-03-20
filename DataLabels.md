@@ -311,7 +311,7 @@ Every options has got a inner element to set formatter callback.
 option.setFormatter(new FormatterCallback() {
          
    @Override
-   public String format(AbstractChart<?, ?> chart, double value, ScriptableContext context) {
+   public String invoke(AbstractChart<?, ?> chart, double value, ScriptableContext context) {
       // your logic
       return formettedValue;
    }
@@ -330,7 +330,7 @@ Example:
 option.setFormatter(new FormatterCallback() {
          
    @Override
-   public String format(AbstractChart<?, ?> chart, double value, ScriptableContext context) {
+   public String invoke(AbstractChart<?, ?> chart, double value, ScriptableContext context) {
       StringBuffer sb = new StringBuffer();
       sb.append("line1").append('\n').append("line2").append('\n').append(value);
       return sb.toString();

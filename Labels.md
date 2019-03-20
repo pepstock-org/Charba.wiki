@@ -71,7 +71,7 @@ option.setFontColor(HtmlColor.FloralWhite);
 option.setRender(new RenderCallback<String>() {
 			
 	@Override
-	public String render(AbstractChart<?, ?> chart, RenderItem item) {
+	public String invoke(AbstractChart<?, ?> chart, RenderItem item) {
 		return "$$ "+ (int)(item.getValue() * item.getPercentage() / 100);
 	}
 });
@@ -126,7 +126,7 @@ DataLabelsOptions options = new DataLabelsOptions();
 option.setFontColor(new FontColorCallback<IsColor>() {
 			
 	@Override
-	public IsColor color(AbstractChart<?, ?> chart, FontColorItem item) {
+	public IsColor invoke(AbstractChart<?, ?> chart, FontColorItem item) {
 		return item.getValue() > 25 ? HtmlColor.Red : HtmlColor.Black;
 	}
 });
@@ -145,7 +145,7 @@ LabelsOptions option = new LabelsOptions();
 option.setRender(new RenderCallback<String>() {
 			
 	@Override
-	public String render(AbstractChart<?, ?> chart, RenderItem item) {
+	public String invoke(AbstractChart<?, ?> chart, RenderItem item) {
 		return "$$ "+ (int)(item.getValue() * item.getPercentage() / 100);
 	}
 });
