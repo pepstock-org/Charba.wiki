@@ -43,38 +43,37 @@ The following are the attributes that you can set:
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
 ```java
-   RadarChart chart = new RadarChart();
-   RadarDataset dataset = chart.newDataset();
-   ...
-   ...
-   RadarDataset datasetNew = new RadarDataset();
-   ...
-   chart.getData().setDatasets(dataset, datasetNew);
+RadarChart chart = new RadarChart();
+RadarDataset dataset = chart.newDataset();
+...
+...
+RadarDataset datasetNew = new RadarDataset();
+...
+chart.getData().setDatasets(dataset, datasetNew);
 ```
-
 
 ## Data structure
 
 The data of a dataset for a radar chart is specified as a an array of numbers. Each point in the data array corresponds to the label at the same index on the x axis.
 
 ```java
-   ...
-   dataset.setData(1,2,3,4,6);
-   ...
-   List<Double> list = new LinkedList<>();
-   list.add(1);
-   list.add(2);
-   list.add(3);
-   ....
-   dataset.setData(list);
+...
+dataset.setData(1,2,3,4,6);
+...
+List<Double> list = new LinkedList<>();
+list.add(1);
+list.add(2);
+list.add(3);
+....
+dataset.setData(list);
 ```
 
 For a radar chart, to provide context of what each point means, we include an array of strings that show around each point in the chart.
 
 ```java
-   ...
-   chart.getData().setLabels("label1", "label2");
-   ...
+...
+chart.getData().setLabels("label1", "label2");
+...
 ```
 
 ## Options
@@ -87,3 +86,121 @@ To set the options at chart level, you can get a typed object accordingly with t
 RadarChart chart = new RadarChart();
 RadarOptions options = chart.getOptions();
 ```
+
+## Scriptable options for dataset
+
+Scriptable options at dataset level also accept a callback which is called for each of the underlying data values. See more details in [charts definition](Charts#callbacks_on_datasets_options) session. 
+
+```java
+RadarChart chart = new RadarChart();
+RadarDataset dataset = chart.newDataset();
+
+dataset.setPointBackgroundColor(new BackgroundColorCallback<IsColor>() {
+
+   @Override
+   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+dataset.setPointBorderColor(new BorderColorCallback<IsColor>() {
+
+   @Override
+   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+
+dataset.setPointBorderWidth(new BorderWidthCallback() {
+			
+	@Override
+	public Integer invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return borderWidth;
+	}
+});
+
+// -------------
+// HOVER
+// -------------
+dataset.setPointHoverBackgroundColor(new BackgroundColorCallback<IsColor>() {
+
+   @Override
+   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+dataset.setPointHoverBorderColor(new BorderColorCallback<IsColor>() {
+
+   @Override
+   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+
+dataset.setPointHoverBorderWidth(new BorderWidthCallback() {
+			
+	@Override
+	public Integer invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return borderWidth;
+	}
+});
+
+// -------------
+// RADIUS
+// -------------
+dataset.setPointRadius(new RadiusCallback() {
+
+	@Override
+	public Double invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return radius;
+	}
+});
+dataset.setPointHoverRadius(new RadiusCallback() {
+
+	@Override
+	public Double invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return radius;
+	}
+});
+dataset.setPointHitRadius(new RadiusCallback() {
+
+	@Override
+	public Double invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return radius;
+	}
+});
+// -------------
+// Others
+// -------------
+dataset.setPointRotation(new RotationCallback() {
+
+	@Override
+	public Double invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return rotation;
+	}
+});
+dataset.setPointStyle(new PointStyleCallback<PointStyle>() {
+
+	@Override
+	public PointStyle invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return pointStyle;
+	}
+});
+```
+
+The backgroundColor properties can be set (by callbacks) also to a [pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html), [gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html), [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+
+The borderColor properties can be set (by callbacks) also to a [gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+
+The pointStyle property can be set (by callbacks) also to a [pointStyle](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/PointStyle.html), [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html), [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)[] or [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html).
+

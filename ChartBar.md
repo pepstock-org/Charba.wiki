@@ -19,7 +19,7 @@ The following are the attributes that you can set:
 | backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | Yes |The fill color/pattern of the bar
 | borderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The color of the bar border. 
 | borderSkipped | [BorderSkipped](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/BorderSkipped.html) | Yes | Which edge to skip drawing the border for.
-| borderWidth | int[] | Yes | The stroke width of the bar in pixels.
+| borderWidth | int[] - [BarBorderWidth](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/data/BarBorderWidth.html) | Yes | The stroke width of the bar in pixels.
 | hidden | boolean | - |if the dataset will appear or not.
 | hoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | - | The fill color/pattern of the bars when hovered.
 | hoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | - | The stroke color of the bars when hovered.
@@ -86,3 +86,51 @@ To set the options at chart level, you can get a typed object accordingly with t
 BarChart chart = new BarChart();
 BarOptions options = chart.getOptions();
 ```
+
+## Scriptable options for dataset
+
+Scriptable options at dataset level also accept a callback which is called for each of the underlying data values. See more details in [charts definition](Charts#callbacks_on_datasets_options) session. 
+
+```java
+BarChart chart = new BarChart();
+BarDataset dataset = chart.newDataset();
+
+dataset.setBackgroundColor(new BackgroundColorCallback<IsColor>() {
+
+   @Override
+   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+dataset.setBorderColor(new BorderColorCallback<IsColor>() {
+
+   @Override
+   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+
+dataset.setBorderWidth(new BorderWidthCallback() {
+			
+	@Override
+	public Integer invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return borderWidth;
+	}
+});
+dataset.setBorderSkipped(new BorderSkippedCallback() {
+			
+	@Override
+	public BorderSkipped invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return borderSkipped;
+	}
+});
+```
+
+The backgroundColor property can be set (by callbacks) also to a [pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html), [gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html), [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+
+The borderColor property can be set (by callbacks) also to a [gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+

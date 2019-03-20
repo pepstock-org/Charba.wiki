@@ -32,13 +32,13 @@ The following are the attributes that you can set:
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
 ```java
-   DoughnutChart chart = new DoughnutChart();
-   DoughnutDataset dataset = chart.newDataset();
-   ...
-   ...
-   DoughnutDataset datasetNew = new DoughnutDataset();
-   ...
-   chart.getData().setDatasets(dataset, datasetNew);
+DoughnutChart chart = new DoughnutChart();
+DoughnutDataset dataset = chart.newDataset();
+...
+...
+DoughnutDataset datasetNew = new DoughnutDataset();
+...
+chart.getData().setDatasets(dataset, datasetNew);
 ```
 
 
@@ -47,23 +47,23 @@ Every chart has got a method to create a typed dataset accordingly with the char
 The data of a dataset for a doughnut chart is specified as a an array of numbers. Each point in the data array corresponds to the label at the same index on the x axis.
 
 ```java
-   ...
-   dataset.setData(1,2,3,4,6);
-   ...
-   List<Double> list = new LinkedList<>();
-   list.add(1);
-   list.add(2);
-   list.add(3);
-   ....
-   dataset.setData(list);
+...
+dataset.setData(1,2,3,4,6);
+...
+List<Double> list = new LinkedList<>();
+list.add(1);
+list.add(2);
+list.add(3);
+....
+dataset.setData(list);
 ```
 
 For a doughnut chart, to provide context of what each point means, we include an array of strings that show around each point in the chart.
 
 ```java
-   ...
-   chart.getData().setLabels("label1", "label2");
-   ...
+...
+chart.getData().setLabels("label1", "label2");
+...
 ```
 
 ## Options
@@ -84,4 +84,77 @@ The following are the attributes that you can set, on top of [common options](Ge
 | circumference | double | 2 * Math.PI | Sweep to allow arcs to cover
 | cutoutPercentage | double | 50 | The percentage of the chart that is cut out of the middle. 
 | rotation | double | -0.5 * Math.PI | Starting angle to draw arcs from.
+
+## Scriptable options for dataset
+
+Scriptable options at dataset level also accept a callback which is called for each of the underlying data values. See more details in [charts definition](Charts#callbacks_on_datasets_options) session. 
+
+```java
+DoughnutChart chart = new DoughnutChart();
+DoughnutDataset dataset = chart.newDataset();
+
+dataset.setBackgroundColor(new BackgroundColorCallback<IsColor>() {
+
+   @Override
+   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+dataset.setBorderColor(new BorderColorCallback<IsColor>() {
+
+   @Override
+   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+dataset.setBorderWidth(new BorderWidthCallback() {
+			
+	@Override
+	public Integer invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return borderWidth;
+	}
+});
+dataset.setBorderAlign(new BorderAlignCallback() {
+			
+	@Override
+	public BorderSkipped invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return borderAlign;
+	}
+});
+// -------------
+// HOVER
+// -------------
+dataset.setHoverBackgroundColor(new BackgroundColorCallback<IsColor>() {
+
+   @Override
+   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+dataset.setHoverBorderColor(new BorderColorCallback<IsColor>() {
+
+   @Override
+   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+dataset.setHoverBorderWidth(new BorderWidthCallback() {
+			
+	@Override
+	public Integer invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return borderWidth;
+	}
+});
+```
+
+The backgroundColor properties can be set (by callbacks) also to a [pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html), [gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html), [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+
+The borderColor properties can be set (by callbacks) also to a [gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
 

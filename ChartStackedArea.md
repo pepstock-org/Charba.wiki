@@ -45,13 +45,13 @@ The following are the attributes that you can set:
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
 ```java
-   StackedAreaChart chart = new StackedAreaChart();
-   StackedAreaDataset dataset = chart.newDataset();
-   ...
-   ...
-   StackedAreaDataset datasetNew = new StackedAreaDataset();
-   ...
-   chart.getData().setDatasets(dataset, datasetNew);
+StackedAreaChart chart = new StackedAreaChart();
+StackedAreaDataset dataset = chart.newDataset();
+...
+...
+StackedAreaDataset datasetNew = new StackedAreaDataset();
+...
+chart.getData().setDatasets(dataset, datasetNew);
 ```
 
 
@@ -60,31 +60,31 @@ Every chart has got a method to create a typed dataset accordingly with the char
 The data of a dataset for a stacked area chart can be passed in two formats.
 
 ```java
-   ...
-   dataset.setData(1,2,3,4,6);
-   ...
-   List<Double> list = new LinkedList<>();
-   list.add(1);
-   list.add(2);
-   list.add(3);
-   ....
-   dataset.setData(list);
+...
+dataset.setData(1,2,3,4,6);
+...
+List<Double> list = new LinkedList<>();
+list.add(1);
+list.add(2);
+list.add(3);
+....
+dataset.setData(list);
 ```
 
 When the data is an array or list of doubles, the x axis is generally a category. The points are placed onto the axis using their position in the array. When a stacked area chart is created with a category axis, the labels property of the data object must be specified.
 
 ```java
-   ...
-   DataPoint dp1 = new DataPoint();
-   dp1.setX(10);
-   dp1.setY(20);
+...
+DataPoint dp1 = new DataPoint();
+dp1.setX(10);
+dp1.setY(20);
    
-   DataPoint dp2 = new DataPoint();
-   dp2.setX(30);
-   dp2.setY(40);
+DataPoint dp2 = new DataPoint();
+dp2.setX(30);
+dp2.setY(40);
    
-   dataset.setDataPoint(dp1, dp2);
-   ...
+dataset.setDataPoint(dp1, dp2);
+...
 ```
 
 ## Options
@@ -104,3 +104,118 @@ The following are the attributes that you can set, on top of [common options](Ge
 | ---- | ---- | ------- | -----------
 | showLines | boolean | `true` | If `false`, the lines between points are not drawn. 
 | spanGaps | boolean | `false` | If `false`, NaN data causes a break in the line.
+
+## Scriptable options for dataset
+
+Scriptable options at dataset level also accept a callback which is called for each of the underlying data values. See more details in [charts definition](Charts#callbacks_on_datasets_options) session. 
+
+```java
+StackedAreaChart chart = new StackedAreaChart();
+StackedAreaDataset dataset = chart.newDataset();
+
+dataset.setPointBackgroundColor(new BackgroundColorCallback<IsColor>() {
+
+   @Override
+   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+dataset.setPointBorderColor(new BorderColorCallback<IsColor>() {
+
+   @Override
+   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+
+dataset.setPointBorderWidth(new BorderWidthCallback() {
+			
+	@Override
+	public Integer invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return borderWidth;
+	}
+});
+
+// -------------
+// HOVER
+// -------------
+dataset.setPointHoverBackgroundColor(new BackgroundColorCallback<IsColor>() {
+
+   @Override
+   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+dataset.setPointHoverBorderColor(new BorderColorCallback<IsColor>() {
+
+   @Override
+   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+
+dataset.setPointHoverBorderWidth(new BorderWidthCallback() {
+			
+	@Override
+	public Integer invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return borderWidth;
+	}
+});
+
+// -------------
+// RADIUS
+// -------------
+dataset.setPointRadius(new RadiusCallback() {
+
+	@Override
+	public Double invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return radius;
+	}
+});
+dataset.setPointHoverRadius(new RadiusCallback() {
+
+	@Override
+	public Double invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return radius;
+	}
+});
+dataset.setPointHitRadius(new RadiusCallback() {
+
+	@Override
+	public Double invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return radius;
+	}
+});
+// -------------
+// Others
+// -------------
+dataset.setPointRotation(new RotationCallback() {
+
+	@Override
+	public Double invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return rotation;
+	}
+});
+dataset.setPointStyle(new PointStyleCallback<PointStyle>() {
+
+	@Override
+	public PointStyle invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return pointStyle;
+	}
+});
+```
+
+The backgroundColor properties can be set (by callbacks) also to a [pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html), [gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html), [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+
+The borderColor properties can be set (by callbacks) also to a [gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).

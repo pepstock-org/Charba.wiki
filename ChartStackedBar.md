@@ -80,3 +80,51 @@ To set the options at chart level, you can get a typed object accordingly with t
 StackedBarChart chart = new StackedBarChart();
 BarOptions options = chart.getOptions();
 ```
+
+## Scriptable options for dataset
+
+Scriptable options at dataset level also accept a callback which is called for each of the underlying data values. See more details in [charts definition](Charts#callbacks_on_datasets_options) session. 
+
+```java
+StackedBarChart chart = new StackedBarChart();
+BarDataset dataset = chart.newDataset();
+
+dataset.setBackgroundColor(new BackgroundColorCallback<IsColor>() {
+
+   @Override
+   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+dataset.setBorderColor(new BorderColorCallback<IsColor>() {
+
+   @Override
+   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+
+dataset.setBorderWidth(new BorderWidthCallback() {
+			
+	@Override
+	public Integer invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return borderWidth;
+	}
+});
+dataset.setBorderSkipped(new BorderSkippedCallback() {
+			
+	@Override
+	public BorderSkipped invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+		// logic
+		return borderSkipped;
+	}
+});
+```
+
+The backgroundColor property can be set (by callbacks) also to a [pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html), [gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html), [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+
+The borderColor property can be set (by callbacks) also to a [gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+
