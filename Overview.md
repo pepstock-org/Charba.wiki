@@ -80,7 +80,6 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
  * Provided some CHART:JS plugins as components of Charba:
     * [DataLabels](https://github.com/chartjs/chartjs-plugin-datalabels) which is a highly customizable plugin that displays labels on data for any type of charts.
     * [Labels](https://github.com/emn178/chartjs-plugin-labels) which is a light weight plugin to display labels on pie, doughnut and polar area chart. Original PieceLabel.
- * [Patternomaly](https://github.com/ashiguruma/patternomaly) interface to easily generate patterns for use in data graphics 
  
 # Out-of-the-box 
 
@@ -112,8 +111,6 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
 
 **Charba** has got embedded [Labels](https://github.com/emn178/chartjs-plugin-labels), currently the [version 1.1.0](https://github.com/emn178/chartjs-plugin-labels/releases/tag/v1.1.0).
 
-**Charba** has got embedded [Patternomaly](https://github.com/ashiguruma/patternomaly#patternomaly) javascript library, currently the [version 1.3.2](https://github.com/ashiguruma/patternomaly/releases/tag/v1.3.2).
-
 See here the license and versions matrix.
 
 | Component | Version | License
@@ -123,7 +120,6 @@ See here the license and versions matrix.
 | Chart.JS | [2.8.0](https://github.com/chartjs/Chart.js/releases/tag/v2.8.0) | [MIT](https://raw.githubusercontent.com/chartjs/Chart.js/v2.8.0/LICENSE.md)
 | DataLabels | [0.6.0](https://github.com/chartjs/chartjs-plugin-datalabels/releases/tag/v0.6.0) | [MIT](https://raw.githubusercontent.com/chartjs/chartjs-plugin-datalabels/v0.6.0/LICENSE.md)
 | Labels | [1.1.0](https://github.com/emn178/chartjs-plugin-labels/releases/tag/v1.1.0) | [MIT](https://raw.githubusercontent.com/emn178/chartjs-plugin-labels/v1.1.0/LICENSE.txt)
-| Patternomaly | [1.3.2](https://github.com/ashiguruma/patternomaly/releases/tag/v1.3.2) | [MIT](https://raw.githubusercontent.com/ashiguruma/patternomaly/v1.3.2/LICENSE)
 
 To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20190215, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.2/build.xml).
 

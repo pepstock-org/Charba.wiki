@@ -99,25 +99,43 @@ To avoid to have patterns without loaded images, it's suggested to pre-fetch the
 Image.prefetch(Images.INSTANCE.pattern().getSafeUri());
 ```
 
-### Patternomaly
+### Tile builder
 
-**Charba** provides [Patternomaly](https://github.com/ashiguruma/patternomaly#patternomaly) java script library as component and which can be used out of the box. See [](http://betweentwobrackets.com/data-graphics-and-colour-vision/) about why this component has been imported.
+**Charba** provides a tile builders which can easily generate canvas or **Charba** patterns with a set of shapes in order to use them in datasets.
 
-[Patternomaly](https://github.com/ashiguruma/patternomaly#patternomaly) easily generate patterns for use in data graphics and it has been integrate with Charba [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html). 
+[[images/tiles.png|align=center]]
 
-[[images/patternomaly.png|align=center]]
-
-To use [Patternomaly](https://github.com/ashiguruma/patternomaly#patternomaly), you can use [Patternomaly](FIXME) singleton to create [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html) or [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html).
+The main class to use this feature is [TilesBuilder](FIXME) which provides a set of methods to get a tile as canvas pattern or as **Charba** pattern which can be used into datasets.
 
 ```java
 DoughnutDataset dataset = chart.newDataset();
 
-Pattern p1 = Patternomaly.get().createPattern(Shape.square, Colors.ALL[0]);
-Pattern p2 = Patternomaly.get().createPattern(Shape.zigzag_vertical, Colors.ALL[1]);
-Pattern p3 = Patternomaly.get().createPattern(Shape.diagonal, Colors.ALL[2]);
-Pattern p4 = Patternomaly.get().createPattern(Shape.ring, Colors.ALL[3]);
+Pattern p1 = TilesBuilder.get().createPattern(Shape.square, "#0000FF");
+Pattern p2 = TilesBuilder.get().createPattern(Shape.verticalZigzag, "#FFFFFF");
+Pattern p3 = TilesBuilder.get().createPattern(Shape.diagonal, "#FF0000");
+Pattern p4 = TilesBuilder.get().createPattern(Shape.ring, "#OOFFOO");
+
 dataset.setBackgroundColor(p1, p2, p3, p4);
 ```
+
+The tiles builder can also create canvas patterns to use wherever you want in your application:
+
+```java
+CanvasPattern canvasPattern = TilesBuilder.get().createTile(Shape.square, "#0000FF");
+```
+
+The tiles builder has got a default configuration which can be updated in order that new configuration can be used for all tiles.
+
+The complete configuration items are described by following table:
+
+| Name | Type | Default  | Description
+| ---- | ---- | -------- | -----------
+| shape | [Shape](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/tiles/Shape.html) | Shape.square | the shape to apply on tile
+| backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) | rgba(100, 100, 100, 0.7) | the background color of tile
+| shapeColor | String - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html) | rgba(255, 255, 255, 0.8) | the shape color on tile
+| size | int | 20 | the size of the tile (always a square)
+| lineCap | [LineCap](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.LineCap.html) | LineCap.ROUND | determines the shape used to draw the end points of lines
+| lineJoin | [lineJoin](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.LineJoin.html) | LineJoin.ROUND | determines the shape used to join two line segments where they meet
 
 ## Gradients
 

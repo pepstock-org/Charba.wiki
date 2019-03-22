@@ -4,7 +4,7 @@
 
 Injecting java script resources, the GWT application could be pretty big, mainly due to CHART.JS minified file that is more than 200 KB of size.
 
-Therefore, since version 2.2, **Charba** forces the user to define which kind of resources must be applied to GWT project, before start using Charba. That means before calling whatever Charba API, the resource to use to inject CHART.JS must be set, otherwise an exception will occur.
+Therefore, since version 2.2, **Charba** forces the user to define which kind of resources must be applied to GWT project, before start using **Charba**. That means before calling whatever **Charba** API, the resource to use to inject CHART.JS must be set, otherwise an exception will occur.
 
 **Charba** provides 2 objects, where CHART.JS module are defined in different way:
 
@@ -21,7 +21,7 @@ ResourcesType.setClientBundle(DeferredResources.INSTANCE);
 
 Setting the embedded one, nothing change comapring with previous versions of Charba.
 
-For users who wants to leverage on asynchronously loading of CHART.js module or wnato to leverage on [GWT code splitting](http://www.gwtproject.org/doc/latest/DevGuideCodeSplitting.html), they should use the deferred resources and start using Charba inside the callback of successfully load of CHART.JS.
+For users who wants to leverage on asynchronously loading of CHART.js module or wnato to leverage on [GWT code splitting](http://www.gwtproject.org/doc/latest/DevGuideCodeSplitting.html), they should use the deferred resources and start using **Charba** inside the callback of successfully load of CHART.JS.
 
 To help the users who wnat to use the deferred resources, **Charba** provides an utility, [EntryPointStarter](FIXME) which waits the callback for you. The following is an example related to GWT code splitting:
 
