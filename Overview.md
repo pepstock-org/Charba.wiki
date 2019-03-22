@@ -117,7 +117,7 @@ See here the license and versions matrix.
 | Component | Version | License
 | --------- | ------- | -------
 | Google Web Toolkit | [2.8.2](https://github.com/gwtproject/gwt/releases/tag/2.8.2) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
-| jsinterop-annotations | 1.0.2 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+| JSInterop Annotations | 1.0.2 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 | Chart.JS | [2.8.0](https://github.com/chartjs/Chart.js/releases/tag/v2.8.0) | [MIT](https://raw.githubusercontent.com/chartjs/Chart.js/v2.8.0/LICENSE.md)
 | DataLabels | [0.6.0](https://github.com/chartjs/chartjs-plugin-datalabels/releases/tag/v0.6.0) | [MIT](https://raw.githubusercontent.com/chartjs/chartjs-plugin-datalabels/v0.6.0/LICENSE.md)
 | Labels | [1.1.0](https://github.com/emn178/chartjs-plugin-labels/releases/tag/v1.1.0) | [MIT](https://raw.githubusercontent.com/emn178/chartjs-plugin-labels/v1.1.0/LICENSE.txt)
