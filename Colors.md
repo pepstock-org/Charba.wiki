@@ -35,11 +35,15 @@ IsColor myColorHex = ColorBuilder.parse("#FF0000");
 IsColor myColorRGB = ColorBuilder.parse("rgb(255, 0, 0)");
 // by RGBA representation
 IsColor myColorRGBA = ColorBuilder.parse("rgba(255, 0, 0, 0.5)");
+// by HSL representation
+IsColor myColorHSL = ColorBuilder.parse("hsl(100, 100%, 50%)");
+// by HSLA representation
+IsColor myColorHSLA = ColorBuilder.parse("hsla(100, 100%, 50%, 0.5)");
 // by color names representation
 IsColor myColorName = ColorBuilder.parse("red");
 ```
 
-The parser of [ColorBuilder](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/ColorBuilder.html) is able to parse color string representation by HEX, RGB, RGBA.
+The parser of [ColorBuilder](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/ColorBuilder.html) is able to parse color string representation by HEX, RGB, RGBA, HSL and HSLA.
 
 The parser can also use HTML color names, the only one defined inside of enumeration [HtmlColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/HtmlColor.html). 
 
