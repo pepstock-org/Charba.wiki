@@ -6,24 +6,24 @@ A horizontal bar chart is a variation on a bar chart. It is sometimes used to sh
 
 ## Dataset
 
-The bar chart allows a number of properties to be specified for each [bar dataset](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/data/BarDataset.html). These are used to set display properties for a specific dataset. For example, the color of the bars is generally set this way.
+The bar chart allows a number of properties to be specified for each [bar dataset](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/data/BarDataset.html). These are used to set display properties for a specific dataset. For example, the color of the bars is generally set this way.
 
 The following are the attributes that you can set:
 
 | Name | Type | Callback | Description
 | ---- | ---- | -------- | -----------
-| backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html)[]- [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The fill color/pattern of the bar
-| borderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The color of the bar border. 
-| borderSkipped | [BorderSkipped](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/BorderSkipped.html) | Yes | Which edge to skip drawing the border for.
+| backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/Pattern.html)[]- [Gradient](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The fill color/pattern of the bar
+| borderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The color of the bar border. 
+| borderSkipped | [BorderSkipped](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/enums/BorderSkipped.html) | Yes | Which edge to skip drawing the border for.
 | borderWidth | int[] | Yes | The stroke width of the bar in pixels.
 | hidden | boolean | - | if the dataset will appear or not.
-| hoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | - | The fill color/pattern of the bars when hovered.
-| hoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html)[] | - | The stroke color of the bars when hovered.
+| hoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/Gradient.html)[] | - | The fill color/pattern of the bars when hovered.
+| hoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/Gradient.html)[] | - | The stroke color of the bars when hovered.
 | hoverBorderWidth | int[] | - | The stroke width of the bars when hovered.
 | label | String | - | The label for the dataset which appears in the legend and tooltips. 
-| type | [Type](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/enums/Type.html) | The type of dataset based on type of chart.
-| xAxisID | String | - | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis. See [Scales](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/options/Scales.html#DEFAULT_X_AXIS_ID) object.
-| yAxisID | String | - | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis. See [Scales](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/options/Scales.html#DEFAULT_Y_AXIS_ID) object.
+| type | [Type](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/enums/Type.html) | The type of dataset based on type of chart.
+| xAxisID | String | - | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis. See [Scales](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/options/Scales.html#DEFAULT_X_AXIS_ID) object.
+| yAxisID | String | - | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis. See [Scales](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/options/Scales.html#DEFAULT_Y_AXIS_ID) object.
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
@@ -126,7 +126,7 @@ dataset.setBorderSkipped(new BorderSkippedCallback() {
 });
 ```
 
-The backgroundColor property can be set (by callbacks) also to a [pattern](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Pattern.html), [gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html), [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+The backgroundColor property can be set (by callbacks) also to a [pattern](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/Pattern.html), [gradient](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/Gradient.html), [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
 
-The borderColor property can be set (by callbacks) also to a [gradient](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/colors/Gradient.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+The borderColor property can be set (by callbacks) also to a [gradient](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/Gradient.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
 

@@ -6,7 +6,7 @@ The goal is to change the style of [cursor](http://www.gwtproject.org/javadoc/la
 
 This plugin can be set both at global and at chart level.
 
-The implementation is [ChartPointer](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/ChartPointer.html) and can be set as following:
+The implementation is [ChartPointer](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/impl/plugins/ChartPointer.html) and can be set as following:
 
 ```java
 // GLOBAL
@@ -20,7 +20,7 @@ The ID of plugin is `cursorpointer`.
 
 It could be that you set this plugin as global one for all your charts but you want to change it for only one instance.
 
-In this case you should instantiate a [ChartPointerOptions](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/ChartPointerOptions.html) and set it to your chart options as following, setting the color you want:
+In this case you should instantiate a [ChartPointerOptions](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/impl/plugins/ChartPointerOptions.html) and set it to your chart options as following, setting the color you want:
 
 ```java
 // INLINE
@@ -38,7 +38,7 @@ option.setCursorPointer(Cursor.CROSSHAIR);
 Defaults.get().getOptions().getPlugins().setOptions(ChartPointer.ID, option);
 ```
 
-If you need to read the plugin options, there is the specific factory, [ChartPointerOptionsFactory](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/ChartPointerOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.1/org/pepstock/charba/client/impl/plugins/ChartPointer.html) which can be used to retrieve the options form chart, as following:
+If you need to read the plugin options, there is the specific factory, [ChartPointerOptionsFactory](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/impl/plugins/ChartPointerOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/impl/plugins/ChartPointer.html) which can be used to retrieve the options form chart, as following:
 
 ```java
 // INLINE
