@@ -88,6 +88,7 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
  * Charts (by controllers)
     * Meter
     * Gauge
+ * Tiles builder to create patterns   
  * Plugins
     * Chart background color
     * Chart cursor pointer when a dataset selection event handler has been added
@@ -121,7 +122,7 @@ See here the license and versions matrix.
 | DataLabels | [0.6.0](https://github.com/chartjs/chartjs-plugin-datalabels/releases/tag/v0.6.0) | [MIT](https://raw.githubusercontent.com/chartjs/chartjs-plugin-datalabels/v0.6.0/LICENSE.md)
 | Labels | [1.1.0](https://github.com/emn178/chartjs-plugin-labels/releases/tag/v1.1.0) | [MIT](https://raw.githubusercontent.com/emn178/chartjs-plugin-labels/v1.1.0/LICENSE.txt)
 
-To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20190215, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.2/build.xml).
+To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20190301, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.2/build.xml).
 
 # Building
 
