@@ -128,6 +128,41 @@ The tiles builder can also create canvas patterns to use wherever you want in yo
 CanvasPattern canvasPattern = TilesBuilder.get().createTile(Shape.square, "#0000FF");
 ```
 
+This is the [list](SHAPE FIXME) of shapes out-of-the-box:
+
+  * box
+  * cross
+  * crossDash
+  * dash
+  * diagonal
+  * diamond
+  * diamondBox
+  * disc
+  * dot
+  * dotDash
+  * invertedDiagonal
+  * invertedTriangle
+  * line
+  * plus
+  * ring
+  * solid
+  * star
+  * square
+  * triangle
+  * weave
+  * zigzag
+  * verticalLine
+  * verticalZigzag
+
+There is also another shape which can use an image and apply (scaling it) into tile, by [ImageShape](FIXME). The vantage is that we can decide the background of the image if it has got a transparent background.
+
+```java
+ImageShape imageShape = new ImageShape(Images.INSTANCE.myImage());
+...		
+Pattern pattern = TilesBuilder.get().createPattern(imageShape, "#990099");
+...
+```
+
 The tiles builder has got a default configuration which can be updated in order that new configuration can be used for all tiles.
 
 The complete configuration items are described by following table:
