@@ -62,6 +62,7 @@
   * Coloring
      * [Colors](Colors)
      * [Patterns](Colors#patterns)
+     * [Tiles](Colors#tile-builder)
      * [Gradients](Colors#gradients)
      * [Filling modes](Colors#filling-modes)
      * [HTML color names table](Colors#html-color-names-table)

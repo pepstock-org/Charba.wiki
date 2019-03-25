@@ -85,7 +85,7 @@ BarOptions options = chart.getOptions();
 
 ## Scriptable options for dataset
 
-Scriptable options at dataset level also accept a callback which is called for each of the underlying data values. See more details in [charts definition](Charts#callbacks_on_datasets_options) session. 
+Scriptable options at dataset level also accept a callback which is called for each of the underlying data values. See more details in [charts definition](Charts#callbacks-on-datasets-options) session. 
 
 ```java
 HorizontalBarChart chart = new HorizontalBarChart();

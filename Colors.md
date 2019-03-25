@@ -174,7 +174,7 @@ The complete configuration items are described by following table:
 | shapeColor | String - [IsColor](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/IsColor.html) | rgba(255, 255, 255, 0.8) | the shape color on tile
 | size | int | 20 | the size of the tile (always a square)
 | lineCap | [LineCap](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.LineCap.html) | LineCap.ROUND | determines the shape used to draw the end points of lines
-| lineJoin | [lineJoin](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.LineJoin.html) | LineJoin.ROUND | determines the shape used to join two line segments where they meet
+| lineJoin | [LineJoin](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.LineJoin.html) | LineJoin.ROUND | determines the shape used to join two line segments where they meet
 
 ## Gradients
 
