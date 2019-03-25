@@ -748,7 +748,7 @@ The following are the attributes that you can set:
 | borderDashOffset | int | 0 | Line dash offset (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)).
 | borderJoinStyle | [JoinStyle](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/enums/JoinStyle.html) | JoinStyle.miter | Line join style (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin)).
 | borderWidth | int | 3 | Line stroke width.
-| cubicInterpolationMode | String | "" |Algorithm used to interpolate a smooth curve from the discrete data points.
+| cubicInterpolationMode | [CubicInterpolationMode](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/enums/CubicInterpolationMode.html) | CubicInterpolationMode.defaults |Algorithm used to interpolate a smooth curve from the discrete data points.
 | capBezierPoints | boolean | `true` | `true` to keep Bezier control inside the chart, `false` for no restriction.
 | fill |  String - int - boolean - [IsFill](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/enums/IsFill.html) | Fill.nofill | Fill location. See [Filling modes](Colors#filling-modes)
 | stepped | boolean | `false` | `true` to show the line as a stepped line (`tension` will be ignored).

@@ -15,13 +15,13 @@ The following are the attributes that you can set:
 | backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/Pattern.html)[]- [Gradient](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The fill color/pattern of the bar
 | borderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The color of the bar border. 
 | borderSkipped | [BorderSkipped](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/enums/BorderSkipped.html) | Yes | Which edge to skip drawing the border for.
-| borderWidth | int[] | Yes | The stroke width of the bar in pixels.
+| borderWidth | int[] - [BarBorderWidth](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/data/BarBorderWidth.html) | Yes | The stroke width of the bar in pixels.
 | hidden | boolean | - | if the dataset will appear or not.
 | hoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/Gradient.html)[] | - | The fill color/pattern of the bars when hovered.
 | hoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/Gradient.html)[] | - | The stroke color of the bars when hovered.
 | hoverBorderWidth | int[] | - | The stroke width of the bars when hovered.
 | label | String | - | The label for the dataset which appears in the legend and tooltips. 
-| type | [Type](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/enums/Type.html) | The type of dataset based on type of chart.
+| type | [Type](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/enums/Type.html) | - | The type of dataset based on type of chart.
 | xAxisID | String | - | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis. See [Scales](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/options/Scales.html#DEFAULT_X_AXIS_ID) object.
 | yAxisID | String | - | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis. See [Scales](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/options/Scales.html#DEFAULT_Y_AXIS_ID) object.
 

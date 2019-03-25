@@ -23,7 +23,7 @@ The following are the attributes that you can set:
 | borderDashOffset | int | - | Offset for line dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)
 | borderJoinStyle | [JoinStyle](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/enums/JoinStyle.html) | - | Line joint style. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin) 
 | borderWidth | int | - | The width of the line in pixels.
-| cubicInterpolationMode | - | String | Algorithm used to interpolate a smooth curve from the discrete data points.
+| cubicInterpolationMode | [CubicInterpolationMode](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/enums/CubicInterpolationMode.html) | - | Algorithm used to interpolate a smooth curve from the discrete data points.
 | fill |  String - int - boolean - [IsFill](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/enums/IsFill.html) | - | How to fill the area under the line. See [Filling modes](Colors#filling-modes)
 | hidden | boolean | - | if the dataset will appear or not.
 | label | String | - | The label for the dataset which appears in the legend and tooltips. 
@@ -38,7 +38,7 @@ The following are the attributes that you can set:
 | pointHoverRadius | double[] | Yes | The radius of the point when hovered.
 | pointRadius | double[] | Yes | The radius of the point shape. If set to 0, the point is not rendered.
 | pointStyle | [PointStyle](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/enums/PointStyle.html)[] | Yes | Style of the point.  
-| pointRotation | double[] | the rotation of the point in degrees.
+| pointRotation | double[] | Yes | the rotation of the point in degrees.
 | showLine | boolean | - | If `false`, the line is not drawn for this dataset. 
 | spanGaps | boolean | - | If `true`, lines will be drawn between points with no or null data. If `false`, points with `NaN` data will create a break in the line
 | steppedLine | [SteppedLine](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/enums/SteppedLine.html) | - | If the line is shown as a stepped line.
