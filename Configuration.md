@@ -339,9 +339,9 @@ Possible modes out-of the box are:
 
 `'average'` mode will place the tooltip at the average position of the items displayed in the tooltip. `'nearest'` will place the tooltip at the position of the element closest to the event position.
 
-New modes can be defined by adding a custom implementation, by [TooltipPositioner](FIXME) to create new tooltip position.
+New modes can be defined by adding a custom implementation, by [TooltipPositioner](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/positioner/TooltipPositioner.html) to create new tooltip position.
 
-By [Positioner](FIXME) singleton you could register and unregister your positioner. 
+By [Positioner](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/positioner/Positioner.html) singleton you could register and unregister your positioner. 
 
 ```java
 CustomTooltipPosition myPosition = new CustomTooltipPosition("myPosition");

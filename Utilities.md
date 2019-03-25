@@ -21,6 +21,8 @@ ImageElement image = AnnotationBuilder.build("<b>This is an annotation</b>", cha
 ctx.drawImage(image, 0, 0);
 ```
 
+**Pay attention** that this capability DOES NOT work on IE11 and on MS Edge.
+
 **Pay attention** that drawing the image on canvas, you could get the java script error `NS_ERROR_NOT_AVAILABLE` which means that if even the content is well-formed, it contains some invalid characters, not allowed into xHTML (for instance `#` char).
 
 ## Window

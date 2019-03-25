@@ -49,7 +49,7 @@ Programmatically, you could implement a line chart as following:
 
 ## Callbacks on datasets options
 
-Scriptable options at dataset level also accept a callback which is called for each of the underlying data values and that takes 2 arguments, [ScriptableContext](FIXME) representing contextual information and chart instance. Many of datasets properties can be set at runtime by this method.
+Scriptable options at dataset level also accept a callback which is called for each of the underlying data values and that takes 2 arguments, [ScriptableContext](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/callbacks/ScriptableContext.html) representing contextual information and chart instance. Many of datasets properties can be set at runtime by this method.
 
 Example:
 

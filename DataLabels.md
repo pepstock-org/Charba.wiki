@@ -172,7 +172,7 @@ options.setPadding(new PaddingCallback() {
 
 ## Callbacks on options
 
-All options also accept a callback which is called for each data and that takes the 2 argument2, [ScriptableContext](FIXME) representing contextual information (see [option context](DataLabels#option-context)) and chart instance.
+All options also accept a callback which is called for each data and that takes the 2 argument2, [ScriptableContext](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/callbacks/ScriptableContext.html) representing contextual information (see [option context](DataLabels#option-context)) and chart instance.
 
 All callbacks will be invoked passing the context and the chart instance.
 

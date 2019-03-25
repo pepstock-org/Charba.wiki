@@ -109,7 +109,7 @@ Image.prefetch(Images.INSTANCE.pattern().getSafeUri());
 
 [[images/tiles.png|align=center]]
 
-The main class to use this feature is [TilesBuilder](FIXME) which provides a set of methods to get a tile as canvas pattern or as **Charba** pattern which can be used into datasets.
+The main class to use this feature is [TilesBuilder](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/tiles/TilesBuilder.html) which provides a set of methods to get a tile as canvas pattern or as **Charba** pattern which can be used into datasets.
 
 ```java
 DoughnutDataset dataset = chart.newDataset();
@@ -128,7 +128,7 @@ The tiles builder can also create canvas patterns to use wherever you want in yo
 CanvasPattern canvasPattern = TilesBuilder.get().createTile(Shape.square, "#0000FF");
 ```
 
-This is the [list](SHAPE FIXME) of shapes out-of-the-box:
+This is the [list](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/tiles/Shape.html) of shapes out-of-the-box:
 
   * box
   * cross
@@ -140,6 +140,7 @@ This is the [list](SHAPE FIXME) of shapes out-of-the-box:
   * disc
   * dot
   * dotDash
+  * emptyStar
   * invertedDiagonal
   * invertedTriangle
   * line
@@ -154,7 +155,7 @@ This is the [list](SHAPE FIXME) of shapes out-of-the-box:
   * verticalLine
   * verticalZigzag
 
-There is also another shape which can use an image and apply (scaling it) into tile, by [ImageShape](FIXME). The vantage is that we can decide the background of the image if it has got a transparent background.
+There is also another shape which can use an image and apply (scaling it) into tile, by [ImageShape](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/tiles/ImageShape.html). The vantage is that we can decide the background of the image if it has got a transparent background.
 
 ```java
 ImageShape imageShape = new ImageShape(Images.INSTANCE.myImage());
