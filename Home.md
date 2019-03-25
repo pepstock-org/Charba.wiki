@@ -83,7 +83,7 @@
        * [Datalabels plugin - percentage formatter](Callbacks#percentagecallback-formatter)
   * [Extensions](Extensions)
      * [DataLabels plugin](DataLabels)
-     * [Labels pluign](Labels)
+     * [Labels plugin](Labels)
   * Utilities
       * [HTML Annotation Builder](Utilities#html-annotation-builder)    
       * [Window](Utilities#window)
