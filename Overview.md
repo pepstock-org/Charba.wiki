@@ -124,6 +124,24 @@ See here the license and versions matrix.
 
 To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20190301, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.2/build.xml).
 
+# Components matrix 
+
+This is the matrix about which version of components are released in all **Charba** versions: 
+
+| Charba | Google Web toolkit | JsInterop | Chart.js | Datalabels | Labels | Google Closure |
+| ------ | -------------------| --------- | -------- | ---------- | ------ | ---------------|
+| 1.0    | 2.8.2              | -         | 2.7.1    | -          | -      | -              |
+| 1.1    | 2.8.2              | -         | 2.7.1    | -          | -      | -              |
+| 1.2    | 2.8.2              | -         | 2.7.1    | -          | -      | -              |
+| 1.3    | 2.8.2              | -         | 2.7.1    | -          | -      | -              |
+| 1.4    | 2.8.2              | -         | 2.7.1    | -          | -      | -              |
+| 1.5    | 2.8.2              | -         | 2.7.2    | -          | -      | -              |
+| 1.6    | 2.8.2              | -         | 2.7.2    | -          | -      | -              |
+| 1.7    | 2.8.2              | -         | 2.7.3    | -          | -      | -              |
+| 2.0    | 2.8.2              | 1.0.2     | 2.7.3    | -          | -      | -              |
+| 2.1    | 2.8.2              | 1.0.2     | 2.7.3    | 0.5.0      | 1.1.0  | -              |
+| 2.2    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190301      |
+
 # Building
 
 To build **Charba**, you can check out the project and to run [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.2/build.xml).
