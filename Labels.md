@@ -8,7 +8,7 @@
 
 The labels plugin is injected directly into document.
 
-The plugin ID is a constant everywhere available, `LabelsPlugin.ID`, in [LabelsPlugin](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/labels/LabelsPlugin.html) entry point.
+The plugin ID is a constant everywhere available, `LabelsPlugin.ID`, in [LabelsPlugin](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/LabelsPlugin.html) entry point.
 
 This plugin registers itself globally, meaning that once injected, all charts will display labels. In case you want it enabled only for a few charts, you can enable it as following:
 
@@ -42,7 +42,7 @@ chart.getOptions().getPlugins().setOptions(LabelsPlugin.ID, options);
 chart.getOptions().getPlugins().setEnabled(LabelsPlugin.ID, true);
 ```
 
-If you need to read the plugin options, there is the specific factory, [LabelsOptionsFactory](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/labels/LabelsOptionsFactory.html) as static reference inside the [Labels](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/labels/Labels.html) entry point which can be used to retrieve the options form chart as following:
+If you need to read the plugin options, there is the specific factory, [LabelsOptionsFactory](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/LabelsOptionsFactory.html) as static reference inside the [Labels](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/Labels.html) entry point which can be used to retrieve the options form chart as following:
 
 ```java
 // reads the options form chart
@@ -60,7 +60,7 @@ The plugin options can be changed at 2 different levels and are evaluated with t
   * per chart by `chart.getOptions().getPlugins().setOptions` method
   * or globally by `Defaults.get().getGlobal().getPlugins().setOptions` method
   
-The configuration class [LabelsOptions](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/labels/LabelsOptions.html) contains all properties needed to configure the plugin.
+The configuration class [LabelsOptions](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/LabelsOptions.html) contains all properties needed to configure the plugin.
 
 ```java
 // --------------------------------------
@@ -97,20 +97,20 @@ The complete options are described by following table:
 
 | Name | Type | Callback | Default | Description
 | ---- | ---- | -------- | ------- | -----------
-| render | [Render](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/labels/enums/Render.html) | [Yes](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/labels/callbacks/RenderCallback.html) | Render.percentage | Value to render
+| render | [Render](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/enums/Render.html) | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/callbacks/RenderCallback.html) | Render.percentage | Value to render
 | precision | int | | 0 | Precision for percentage
 | showZero | boolean | | `false` | Identifies whether or not labels of value 0 are displayed
-| fontSize | int | | [defaultFontSize](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontSize--) | Font size
-| fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/labels/callbacks/FontColorCallback.html) | [defaultFontColor](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontColorAsString--) | Font color
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/enums/FontStyle.html) | | [defaultFontStyle](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontStyle--) | Font style
-| fontFamily | String | | [defaultFontFamily](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontFamily--) | Font family
+| fontSize | int | | [defaultFontSize](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontSize--) | Font size
+| fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/callbacks/FontColorCallback.html) | [defaultFontColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontColorAsString--) | Font color
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | | [defaultFontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontStyle--) | Font style
+| fontFamily | String | | [defaultFontFamily](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontFamily--) | Font family
 | textShadow | boolean | | `false` | Draw text shadows under labels
 | shadowBlur | int | | 6 | Text shadow intensity
 | shadowOffsetX | int | | 3 | Text shadow X offset
 | shadowOffsetY | int | | 3 | Text shadow Y offset
-| shadowColor | String - [IsColor](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/colors/IsColor.html) | | rgba(0,0,0,0.3) | Text shadow color
+| shadowColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | | rgba(0,0,0,0.3) | Text shadow color
 | arc | boolean | | `false` | Draw label in arc. Bar chart ignores this
-| position | [Position](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/labels/enums/Position.html) | | Position.defaults | Position to draw label. Bar chart ignores this
+| position | [Position](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/enums/Position.html) | | Position.defaults | Position to draw label. Bar chart ignores this
 | overlap | boolean | | `true` | Draw label even it's overlap. Bar chart ignores this
 | showActualPercentages | boolean | | `false` | Show the real calculated percentages from the values and don't apply the additional logic to fit the percentages to 100 in total
 | images | [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html)[] - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)[] - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html)[] | | `null` | Set images when `render` is `image`
@@ -119,7 +119,7 @@ The complete options are described by following table:
 
 ## Font Color callback
 
-The font color property can be set by [callback](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/labels/callbacks/FontColorCallback.html), as following:
+The font color property can be set by [callback](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/callbacks/FontColorCallback.html), as following:
 
 ```java
 DataLabelsOptions options = new DataLabelsOptions();
@@ -138,7 +138,7 @@ The callback can have String or IScolor as type.
 
 ## Render callback
 
-The render property can be set by [callback](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/labels/callbacks/RenderCallback.html), as following:
+The render property can be set by [callback](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/callbacks/RenderCallback.html), as following:
 
 ```java
 LabelsOptions option = new LabelsOptions();
@@ -153,7 +153,7 @@ option.setRender(new RenderCallback<String>() {
 
 The callback is receiving the chart instance and item instance with all information in order to assign the render.
 
-The callback can have string, [Render](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/labels/enums/Render.html), [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html), [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html) or [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html) as type.
+The callback can have string, [Render](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/enums/Render.html), [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html), [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html) or [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html) as type.
 
 ## Options builder
 

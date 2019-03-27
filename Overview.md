@@ -97,7 +97,7 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
     * Tick callback to format the axis number values when all datasets are hidden
     * Legend callback to avoid to hide all datasets
     * Datalabels listeners callback to change cursor hovering the labels
-    * Datalabels listeners callback to select the labels, leveraging on [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/2.2/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) 
+    * Datalabels listeners callback to select the labels, leveraging on [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) 
     * Datalabels formatter callback to return the percentage as value to show in the chart
     
 # Requirements
@@ -122,7 +122,7 @@ See here the license and versions matrix.
 | DataLabels | [0.6.0](https://github.com/chartjs/chartjs-plugin-datalabels/releases/tag/v0.6.0) | [MIT](https://raw.githubusercontent.com/chartjs/chartjs-plugin-datalabels/v0.6.0/LICENSE.md)
 | Labels | [1.1.0](https://github.com/emn178/chartjs-plugin-labels/releases/tag/v1.1.0) | [MIT](https://raw.githubusercontent.com/emn178/chartjs-plugin-labels/v1.1.0/LICENSE.txt)
 
-To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20190301, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.2/build.xml).
+To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20190301, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.3/build.xml).
 
 # Components matrix 
 
@@ -140,11 +140,12 @@ This is the matrix about which version of components are released in all **Charb
 | 1.7    | 2.8.2              | -         | 2.7.3    | -          | -      | -              |
 | 2.0    | 2.8.2              | 1.0.2     | 2.7.3    | -          | -      | -              |
 | 2.1    | 2.8.2              | 1.0.2     | 2.7.3    | 0.5.0      | 1.1.0  | -              |
-| 2.2    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190301      |
+| 2.2    | 2.8.2              | 1.0.2     | 2.7.3    | 0.5.0      | 1.1.0  | v20190301      |
+| 2.3    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190301      |
 
 # Building
 
-To build **Charba**, you can check out the project and to run [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.2/build.xml).
+To build **Charba**, you can check out the project and to run [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.3/build.xml).
 
 To build the project, execute `build-bin` target.
 
@@ -162,20 +163,20 @@ If you are using [Apache Maven](https://maven.apache.org/):
 <dependency>
     <groupId>org.pepstock</groupId>
     <artifactId>charba</artifactId>
-    <version>2.2</version>
+    <version>2.3</version>
 </dependency>
 ```
 
 If you are using [Apache Ivy](http://ant.apache.org/ivy/):
 
 ```xml
-<dependency org="org.pepstock" name="charba" rev="2.2"/>
+<dependency org="org.pepstock" name="charba" rev="2.3"/>
 ```
 
 If you are using [Gradle](https://gradle.org/):
 
 ```json
-compile group: 'org.pepstock', name: 'charba', version: '2.2'
+compile group: 'org.pepstock', name: 'charba', version: '2.3'
 ```
 
 To install in your GWT project, you must the following configuration into your GWT project module configuration:
