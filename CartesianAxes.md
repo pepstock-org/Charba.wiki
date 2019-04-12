@@ -20,7 +20,7 @@ Table with options:
 | -----| ---- | --------| -----------
 | id | String | null | The ID is used to link datasets and scale axes together.
 | offset | boolean | `false` | If `true`, extra space is added to the both edges and the axis is scaled to fit into the chart area. This is set to `true` in the bar chart by default.
-| position | [Position](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Position.html) | Position.top | Position of the axis in the chart.
+| position | [Position](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Position.html) | Position.TOP | Position of the axis in the chart.
 | stacked | boolean | `false` | if the axis are stacked or not.
 
 ## Axis ID
@@ -30,12 +30,12 @@ The properties `xAxisID` or `yAxisID`, at dataset level, have to match the scale
 ```java
 CartesianLinearAxis axis1 = new CartesianLinearAxis(chart);
 axis1.setId("y-axis-1");
-axis1.setPosition(Position.left);
+axis1.setPosition(Position.LEFT);
 axis1.setDisplay(true);
 
 CartesianLinearAxis axis2 = new CartesianLinearAxis(chart);
 axis2.setId("y-axis-2");
-axis2.setPosition(Position.right);
+axis2.setPosition(Position.RIGHT);
 axis2.setDisplay(true);
 axis2.getGrideLines().setDrawOnChartArea(false);
 
@@ -116,7 +116,7 @@ Table with options:
 | fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | #666 | Font color for scale title.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the scale title, follows CSS font-family options.
 | fontSize | int | 12 | Font size for scale title.
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Font style for the scale title, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style for the scale title, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 
 ### Padding
 

@@ -65,8 +65,8 @@
      * [Tiles](Colors#tile-builder)
      * [Gradients](Colors#gradients)
      * [Filling modes](Colors#filling-modes)
-     * [HTML color names table](Colors#html-color-names-table)
-     * [GWT Material color table](Colors#gwt-material-color-table) 
+     * [HTML color names table](HTMLColorsNames)
+     * [GWT Material color table](GWTMaterialColors) 
   * Implementation
      * Charts
        * [Meter](ChartMeter)

@@ -1,6 +1,6 @@
 **Charba** provides out of the box the feature to enable [DataLabels](https://github.com/chartjs/chartjs-plugin-datalabels) which is a highly customizable plugin that displays labels on data for any type of charts, with all its capabilities.
 
-**Charba** is injecting the `chartjs-plugin-datalabels.min.js`, the released version [0.5.0](https://github.com/chartjs/chartjs-plugin-datalabels/releases/tag/v0.5.0).
+**Charba** is injecting the `chartjs-plugin-datalabels.min.js`, the released version [0.6.0](https://github.com/chartjs/chartjs-plugin-datalabels/releases/tag/v0.6.0).
 
 [[images/dataLabels.png|align=center]]
 
@@ -70,11 +70,11 @@ The configuration class [DataLabelsOptions](http://www.pepstock.org/Charba/2.3/o
 // creating object and setting some properties
 // --------------------------------------
 DataLabelsOptions options = new DataLabelsOptions();
-options.setAlign(Align.center);
-options.setBackgroundColor(new BackgroundColorCallback<IsColor>() {
+options.setAlign(Align.CENTER);
+options.setBackgroundColor(new BackgroundColorCallback() {
 
    @Override
-   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public IsColor invoke(IsChart chart, ScriptableContext context) {
       LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
       return ds.getBackgroundColor();
    }
@@ -85,8 +85,8 @@ The complete options are described by following table:
 
 | Name | Type | Callback | Default
 | ---- | ---- | -------- | ----
-| [align](DataLabels#alignment-and-offset) | [Align](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/enums/Align.html) | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/AlignCallback.html) | Align.center
-| [anchor](DataLabels#anchoring) | [Anchor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/enums/Anchor.html) | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/AnchorCallback.html) | Anchor.center
+| [align](DataLabels#alignment-and-offset) | [Align](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/enums/Align.html) | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/AlignCallback.html) | Align.CENTER
+| [anchor](DataLabels#anchoring) | [Anchor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/enums/Anchor.html) | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/AnchorCallback.html) | Anchor.CENTER
 | backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/BackgroundColorCallback.html) | `null`
 | borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/BorderColorCallback.html) | `null`
 | borderRadius | double | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/BorderRadiusCallback.html) | 0
@@ -94,11 +94,11 @@ The complete options are described by following table:
 | [clamp](DataLabels#clamping) | boolean | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/ClampCallback.html) | false
 | [clip](DataLabels#clipping) | boolean | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/ClipCallback.html) | false
 | color | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/ColorCallback.html) |[defaultFontColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontColorAsString--) 
-| [display](DataLabels#visibility) | [Display](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Display.html) | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/DisplayCallback.html) | Display.yes
+| [display](DataLabels#visibility) | [Display](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Display.html) | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/DisplayCallback.html) | Display.TRUE
 | [offset](DataLabels#alignment-and-offset) | doubel | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/OffsetCallback.html) | 4
 | opacity | double | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/OpacityCallback.html) | 1
 | [rotation](DataLabels#rotation) | double | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/RotationCallback.html) | 0
-| [textAlign](DataLabels#text-alignment) | [TextAlign](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/enums/TextAlign.html) | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/TextAlignCallback.html) | TextAlign.start
+| [textAlign](DataLabels#text-alignment) | [TextAlign](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/enums/TextAlign.html) | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/TextAlignCallback.html) | TextAlign.START
 | textStrokeColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/TextStrokeColorCallback.html) | the `color` property
 | textStrokeWidth | int | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/TextStrokeWidthCallback.html) | 0
 | textShadowBlur | double | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/TextShadowBlurCallback.html) | 0
@@ -110,7 +110,7 @@ Every options has got a inner element to set font options.
 
 ```java
 options.getFont().setFontSize(12);
-options.getFont().setWeight(Weight.bold);
+options.getFont().setWeight(Weight.BOLD);
 ```
 
 The complete options are described by following table:
@@ -120,7 +120,7 @@ The complete options are described by following table:
 | fontFamily | String | [defaultFontFamily](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontFamily--)
 | fontSize | int | [defaultFontSize](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontSize--)
 | fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | [defaultFontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontStyle--)
-| weight | [Weight](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/enums/Weight.html) | Weight.normal
+| weight | [Weight](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/enums/Weight.html) | Weight.NORMAL
 | [lineHeight](DataLabels#multiline-labels) | double - String | 1.2
 
 The font element can be set by [callback](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/datalabels/callbacks/FontCallback.html), as following:
@@ -130,7 +130,7 @@ DataLabelsOptions options = new DataLabelsOptions();
 options.setFont(new FontCallback() {
 
    @Override
-   public Font invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public Font invoke(IsChart chart, ScriptableContext context) {
       Font font = new Font(); 
       // your logic
       return font;
@@ -162,7 +162,7 @@ DataLabelsOptions options = new DataLabelsOptions();
 options.setPadding(new PaddingCallback() {
 
    @Override
-   public Padding invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public Padding invoke(IsChart chart, ScriptableContext context) {
       Padding padding = new Padding(); 
       // your logic
       return padding;
@@ -180,10 +180,10 @@ Example:
 
 ```java
 DataLabelsOptions options = new DataLabelsOptions();
-options.setBackgroundColor(new BackgroundColorCallback<IsColor>() {
+options.setBackgroundColor(new BackgroundColorCallback() {
 
    @Override
-   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public IsColor invoke(IsChart chart, ScriptableContext context) {
       LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
       return ds.getBackgroundColor();
    }
@@ -194,10 +194,10 @@ The colored properties (backgroundColor, borderColor, color, textStrokeColor and
 
 ```java
 DataLabelsOptions options = new DataLabelsOptions();
-options.setBackgroundColor(new BackgroundColorCallback<Pattern>() {
+options.setBackgroundColor(new BackgroundColorCallback() {
 
    @Override
-   public Pattern invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public Pattern invoke(IsChart chart, ScriptableContext context) {
       LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
       return ds.getBackgroundColorAsPattern();
    }
@@ -210,12 +210,12 @@ See the example here how to use gradients in the meantime:
 
 ```java
 DataLabelsOptions options = new DataLabelsOptions();
-options.setBackgroundColor(new BackgroundColorCallback<CanvasGradient>() {
+options.setBackgroundColor(new BackgroundColorCallback() {
 			
 	CanvasGradient gradient = null;
 
 	@Override
-	public CanvasGradient invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+	public CanvasGradient invoke(IsChart chart, ScriptableContext context) {
 		if (gradient == null) {
 			gradient = chart.getCanvas().getContext2d().createLinearGradient(-25, -25, 25, 25);
 			gradient.addColorStop(0, "#fff000");
@@ -230,10 +230,10 @@ As workaround, you can use the following code which get the color at specific of
 
 ```java
 DataLabelsOptions options = new DataLabelsOptions();
-option.setBackgroundColor(new BackgroundColorCallback<IsColor>() {
+option.setBackgroundColor(new BackgroundColorCallback() {
 			
 	@Override
-	public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+	public IsColor invoke(IsChart chart, ScriptableContext context) {
 		LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
 		Gradient gradient = ds.getBackgroundColorAsGradient();
 		double factor = ds.getData().size() > 0 ? context.getIndex() * 1D / (ds.getData().size() -1) : 0;
@@ -285,19 +285,19 @@ This option controls the clockwise rotation angle (in degrees) of the label, the
 
 The [Display](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Display.html) option controls the visibility of labels and accepts the following values:
 
-- `yes` (default): the label is drawn
-- `no`: the label is hidden
+- `true` (default): the label is drawn
+- `false`: the label is hidden
 - `auto`: the label is hidden if it overlaps with another label
 
 ## Overlap
 
 The [Display](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Display.html) is `auto` option can be used to prevent overlapping labels, based on the following rules when two labels overlap:
 
-- if both labels are `yes`, they will be drawn overlapping
+- if both labels are `true`, they will be drawn overlapping
 - if both labels are `auto`, the one with the highest data index will be hidden. If labels are at the same data index, the one with the lowest dataset index will be hidden
-- if one label is `yes` and the other one is `auto`, the one with `auto` will be hidden (whatever the data/dataset indices)
+- if one label is `true` and the other one is `auto`, the one with `auto` will be hidden (whatever the data/dataset indices)
 
-Labels with `no` don't contribute to the overlap detection.
+Labels with `false` don't contribute to the overlap detection.
 
 ## Clipping
 
@@ -311,7 +311,7 @@ Every options has got a inner element to set formatter callback.
 option.setFormatter(new FormatterCallback() {
          
    @Override
-   public String invoke(AbstractChart<?, ?> chart, double value, ScriptableContext context) {
+   public String invoke(IsChart chart, double value, ScriptableContext context) {
       // your logic
       return formettedValue;
    }
@@ -330,7 +330,7 @@ Example:
 option.setFormatter(new FormatterCallback() {
          
    @Override
-   public String invoke(AbstractChart<?, ?> chart, double value, ScriptableContext context) {
+   public String invoke(IsChart chart, double value, ScriptableContext context) {
       StringBuffer sb = new StringBuffer();
       sb.append("line1").append('\n').append("line2").append('\n').append(value);
       return sb.toString();
@@ -360,7 +360,7 @@ Every options has got a inner element to set listener handlers.
 option.getListeners().setEnterEventHandler(new EnterEventHandler() {
       
    @Override
-   public boolean onEnter(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public boolean onEnter(IsChart chart, ScriptableContext context) {
       chart.getCanvas().getElement().getStyle().setCursor(Cursor.POINTER);
       return true;
    }
@@ -368,7 +368,7 @@ option.getListeners().setEnterEventHandler(new EnterEventHandler() {
 option.getListeners().setLeaveEventHandler(new LeaveEventHandler() {
          
    @Override
-   public boolean onLeave(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public boolean onLeave(IsChart chart, ScriptableContext context) {
       chart.getCanvas().getElement().getStyle().setCursor(Cursor.DEFAULT);
       return true;
    }
@@ -411,10 +411,10 @@ options.setListenersHandler(new AbstractEventHandler() {
 **Charba** provides a builder to create options using the **set** methods in sequence and get the options object at the end of configuration.
 
 ```java
-DataLabelsOptions options = DataLabelsOptionsBuilder.create().setAlign(Align.center).setBackgroundColor(new BackgroundColorCallback<IsColor>() {
+DataLabelsOptions options = DataLabelsOptionsBuilder.create().setAlign(Align.center).setBackgroundColor(new BackgroundColorCallback() {
 
    @Override
-   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public IsColor invoke(IsChart chart, ScriptableContext context) {
       LineDataset ds = (LineDataset)chart.getData().getDatasets().get(context.getDatasetIndex());
       return ds.getBackgroundColor();
    }

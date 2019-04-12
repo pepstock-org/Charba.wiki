@@ -93,18 +93,18 @@ Scriptable options at dataset level also accept a callback which is called for e
 PieChart chart = new PieChart();
 PieDataset dataset = chart.newDataset();
 
-dataset.setBackgroundColor(new BackgroundColorCallback<IsColor>() {
+dataset.setBackgroundColor(new BackgroundColorCallback() {
 
    @Override
-   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public IsColor invoke(IsChart chart, ScriptableContext context) {
       // logic
       return color;
    }
 });
-dataset.setBorderColor(new BorderColorCallback<IsColor>() {
+dataset.setBorderColor(new BorderColorCallback() {
 
    @Override
-   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public IsColor invoke(IsChart chart, ScriptableContext context) {
       // logic
       return color;
    }
@@ -112,7 +112,7 @@ dataset.setBorderColor(new BorderColorCallback<IsColor>() {
 dataset.setBorderWidth(new BorderWidthCallback() {
 			
 	@Override
-	public Integer invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+	public Integer invoke(IsChart chart, ScriptableContext context) {
 		// logic
 		return borderWidth;
 	}
@@ -120,7 +120,7 @@ dataset.setBorderWidth(new BorderWidthCallback() {
 dataset.setBorderAlign(new BorderAlignCallback() {
 			
 	@Override
-	public BorderSkipped invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+	public BorderSkipped invoke(IsChart chart, ScriptableContext context) {
 		// logic
 		return borderAlign;
 	}
@@ -128,18 +128,18 @@ dataset.setBorderAlign(new BorderAlignCallback() {
 // -------------
 // HOVER
 // -------------
-dataset.setHoverBackgroundColor(new BackgroundColorCallback<IsColor>() {
+dataset.setHoverBackgroundColor(new BackgroundColorCallback() {
 
    @Override
-   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public IsColor invoke(IsChart chart, ScriptableContext context) {
       // logic
       return color;
    }
 });
-dataset.setHoverBorderColor(new BorderColorCallback<IsColor>() {
+dataset.setHoverBorderColor(new BorderColorCallback() {
 
    @Override
-   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public IsColor invoke(IsChart chart, ScriptableContext context) {
       // logic
       return color;
    }
@@ -147,7 +147,7 @@ dataset.setHoverBorderColor(new BorderColorCallback<IsColor>() {
 dataset.setHoverBorderWidth(new BorderWidthCallback() {
 			
 	@Override
-	public Integer invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+	public Integer invoke(IsChart chart, ScriptableContext context) {
 		// logic
 		return borderWidth;
 	}

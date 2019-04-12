@@ -12,9 +12,9 @@ The following properties are common to all axes provided by Chart.js
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| display | [Display](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Display.html) | Display.yes | If set to `false` the axis is hidden from view. Overrides *gridLines.display*, *scaleLabel.display*, and *ticks.display*.
+| display | [Display](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Display.html) | Display.TRUE | If set to `false` the axis is hidden from view. Overrides *gridLines.display*, *scaleLabel.display*, and *ticks.display*.
 | weight | int | 0 | The weight used to sort the axis. Higher weights are further away from the chart area.
-| type | [AxisType](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/AxisType.html) | AxisType.linear | Type of scale being employed. 
+| type | [AxisType](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/AxisType.html) | AxisType.LINEAR | Type of scale being employed. 
 
 ## Callbacks
 
@@ -264,7 +264,7 @@ Table with options:
 | fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | #666 | Font color for tick labels.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 | reverse | boolean | `false` | Reverses order of tick labels.
 
 The further customization of ticks, a callback and other 2 ticks objects are provided.
@@ -312,7 +312,7 @@ Table with options:
 | fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | #666 | Font color for tick labels.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 
 The minor tick can contain a specific callback for customization, see [here](#callback).
 
@@ -333,6 +333,6 @@ Table with options:
 | fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | #666 | Font color for tick labels.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 
 The major tick can contain a specific callback for customization, see [here](#callback).

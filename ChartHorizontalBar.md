@@ -91,18 +91,18 @@ Scriptable options at dataset level also accept a callback which is called for e
 HorizontalBarChart chart = new HorizontalBarChart();
 BarDataset dataset = chart.newDataset();
 
-dataset.setBackgroundColor(new BackgroundColorCallback<IsColor>() {
+dataset.setBackgroundColor(new BackgroundColorCallback() {
 
    @Override
-   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public IsColor invoke(IsChart chart, ScriptableContext context) {
       // logic
       return color;
    }
 });
-dataset.setBorderColor(new BorderColorCallback<IsColor>() {
+dataset.setBorderColor(new BorderColorCallback() {
 
    @Override
-   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public IsColor invoke(IsChart chart, ScriptableContext context) {
       // logic
       return color;
    }
@@ -111,7 +111,7 @@ dataset.setBorderColor(new BorderColorCallback<IsColor>() {
 dataset.setBorderWidth(new BorderWidthCallback() {
 			
 	@Override
-	public Integer invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+	public Integer invoke(IsChart chart, ScriptableContext context) {
 		// logic
 		return borderWidth;
 	}
@@ -119,7 +119,7 @@ dataset.setBorderWidth(new BorderWidthCallback() {
 dataset.setBorderSkipped(new BorderSkippedCallback() {
 			
 	@Override
-	public BorderSkipped invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+	public BorderSkipped invoke(IsChart chart, ScriptableContext context) {
 		// logic
 		return borderSkipped;
 	}

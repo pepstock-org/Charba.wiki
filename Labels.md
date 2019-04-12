@@ -67,11 +67,11 @@ The configuration class [LabelsOptions](http://www.pepstock.org/Charba/2.3/org/p
 // creating object and setting some properties
 // --------------------------------------
 LabelsOptions options = new LabelsOptions();
-option.setFontColor(HtmlColor.FloralWhite);
-option.setRender(new RenderCallback<String>() {
+option.setFontColor(HtmlColor.FLORAL_WHITE);
+option.setRender(new RenderCallback() {
 			
 	@Override
-	public String invoke(AbstractChart<?, ?> chart, RenderItem item) {
+	public String invoke(IsChart chart, RenderItem item) {
 		return "$$ "+ (int)(item.getValue() * item.getPercentage() / 100);
 	}
 });
@@ -81,14 +81,14 @@ The labels plugin enables to add more than 1 options in order to configure it, b
 
 ```java
 LabelsOptions option1 = new LabelsOptions();
-option1.setRender(Render.label);
-option1.setFontColor(HtmlColor.Black);
+option1.setRender(Render.LABEL);
+option1.setFontColor(HtmlColor.BLACK);
 option1.setArc(true);
-option1.setPosition(Position.outside);
+option1.setPosition(Position.OUTSIDE);
 
 LabelsOptions option2 = new LabelsOptions();
-option2.setRender(Render.percentage);
-option2.setFontColor(HtmlColor.White);
+option2.setRender(Render.PERCENTAGE);
+option2.setFontColor(HtmlColor.WHITE);
 
 chart.getOptions().getPlugins().setOptions(LabelsPlugin.ID, Arrays.asList(option1, option2));
 ```
@@ -97,7 +97,7 @@ The complete options are described by following table:
 
 | Name | Type | Callback | Default | Description
 | ---- | ---- | -------- | ------- | -----------
-| render | [Render](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/enums/Render.html) | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/callbacks/RenderCallback.html) | Render.percentage | Value to render
+| render | [Render](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/enums/Render.html) | [Yes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/callbacks/RenderCallback.html) | Render.PERCENTAGE | Value to render
 | precision | int | | 0 | Precision for percentage
 | showZero | boolean | | `false` | Identifies whether or not labels of value 0 are displayed
 | fontSize | int | | [defaultFontSize](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontSize--) | Font size
@@ -110,7 +110,7 @@ The complete options are described by following table:
 | shadowOffsetY | int | | 3 | Text shadow Y offset
 | shadowColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | | rgba(0,0,0,0.3) | Text shadow color
 | arc | boolean | | `false` | Draw label in arc. Bar chart ignores this
-| position | [Position](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/enums/Position.html) | | Position.defaults | Position to draw label. Bar chart ignores this
+| position | [Position](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/enums/Position.html) | | Position.DEFAULT | Position to draw label. Bar chart ignores this
 | overlap | boolean | | `true` | Draw label even it's overlap. Bar chart ignores this
 | showActualPercentages | boolean | | `false` | Show the real calculated percentages from the values and don't apply the additional logic to fit the percentages to 100 in total
 | images | [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html)[] - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)[] - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html)[] | | `null` | Set images when `render` is `image`
@@ -123,10 +123,10 @@ The font color property can be set by [callback](http://www.pepstock.org/Charba/
 
 ```java
 DataLabelsOptions options = new DataLabelsOptions();
-option.setFontColor(new FontColorCallback<IsColor>() {
+option.setFontColor(new FontColorCallback() {
 			
 	@Override
-	public IsColor invoke(AbstractChart<?, ?> chart, FontColorItem item) {
+	public IsColor invoke(IsChart chart, FontColorItem item) {
 		return item.getValue() > 25 ? HtmlColor.Red : HtmlColor.Black;
 	}
 });
@@ -134,18 +134,16 @@ option.setFontColor(new FontColorCallback<IsColor>() {
 
 The callback is receiving the chart instance and item instance with all information in order to assign the color.
 
-The callback can have String or IScolor as type.  
-
 ## Render callback
 
 The render property can be set by [callback](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/callbacks/RenderCallback.html), as following:
 
 ```java
 LabelsOptions option = new LabelsOptions();
-option.setRender(new RenderCallback<String>() {
+option.setRender(new RenderCallback() {
 			
 	@Override
-	public String invoke(AbstractChart<?, ?> chart, RenderItem item) {
+	public String invoke(IsChart chart, RenderItem item) {
 		return "$$ "+ (int)(item.getValue() * item.getPercentage() / 100);
 	}
 });
@@ -153,14 +151,12 @@ option.setRender(new RenderCallback<String>() {
 
 The callback is receiving the chart instance and item instance with all information in order to assign the render.
 
-The callback can have string, [Render](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/labels/enums/Render.html), [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html), [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html) or [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html) as type.
-
 ## Options builder
 
 **Charba** provides a builder to create options using the **set** methods in sequence and get the options object at the end of configuration.
 
 ```java
-LabelsOptions options = LabelsOptionsBuilder.create().setRender(Render.percentage).setFontColor(HtmlColor.White).setPrecision(2).build();
+LabelsOptions options = LabelsOptionsBuilder.create().setRender(Render.PERCENTAGE).setFontColor(HtmlColor.WHITE).setPrecision(2).build();
 chart.getOptions().getPlugins().setOptions(LabelsPlugin.ID, options);
 ```
  

@@ -51,9 +51,9 @@ The following are the attributes that you can set:
 | defaultFontColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | '#666' | Default font color for all text.
 | defaultFontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Default font family for all text.
 | defaultFontSize | int | 12 | Default font size (in px) for text. Does not apply to radialLinear scale point labels.
-| defaultFontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Default font style. Does not apply to tooltip title or footer. Does not apply to chart title.
+| defaultFontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Default font style. Does not apply to tooltip title or footer. Does not apply to chart title.
 | devicePixelRatio | double | [Window.getDevicePixelRatio()](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/utils/Window.html#getDevicePixelRatio--) | Default device pixel ratio. By default the chart's canvas will use a 1:1 pixel ratio, unless the physical display has a higher pixel ratio.
-| events | [Event](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Event.html)[] | Event.mousemove, Event.mouseout, Event.click, Event.touchstart, Event.touchmove, Event.touchend | The events option defines the browser events that the chart should listen to for tooltips and hovering.
+| events | [Event](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Event.html)[] | Event.MOUSEMOVE, Event.MOUSEOUT, Event.CLICK, Event.TOUCHSTART, Event.TOUCHMOVE, Event.TOUCHEND | The events option defines the browser events that the chart should listen to for tooltips and hovering.
 | maintainAspectRatio | boolean | `true` | Maintain the original canvas aspect ratio (width / height) when resizing.
 | aspectRatio | double | 2 | Canvas aspect ratio (i.e. width / height, a value of 1 representing a square canvas).
 | responsive | boolean |  `true` | Resizes the chart canvas when its container does.
@@ -81,9 +81,9 @@ The following are the attributes that you can set:
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | animationDuration | int | 400 | Duration in milliseconds it takes to animate hover style changes.
-| axis | [InteractionAxis](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/InteractionAxis.html) | InteractionAxis.x | Define which directions are used in calculating distances.
+| axis | [InteractionAxis](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/InteractionAxis.html) | InteractionAxis.X | Define which directions are used in calculating distances.
 | intersect | boolean | `true` | if `true`, the hover mode only applies when the mouse position intersects an item on the chart.
-| mode | [InteractionMode](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/InteractionMode.html) | InteractionMode.nearest | Sets which elements appear in the tooltip.
+| mode | [InteractionMode](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/InteractionMode.html) | InteractionMode.NEAREST | Sets which elements appear in the tooltip.
 
 ## Animation
 
@@ -105,7 +105,7 @@ The following are the attributes that you can set:
 | animateRotate | boolean | `true` | If `true`, the chart will animate in with a rotation animation.  
 | animateScale | boolean | `false` | If `true`, will animate scaling the chart from the center outwards.
 | duration | int | 1000 | The number of milliseconds an animation takes.
-| easing | [Easing](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Easing.html) | Easing.easeOutQuart | Easing function to use.
+| easing | [Easing](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Easing.html) | Easing.EASE_OUT_QUART | Easing function to use.
 
 See [Robert Penner's easing equations](http://robertpenner.com/easing/).
 
@@ -125,11 +125,11 @@ The following are the attributes that you can set:
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | rgba(0,0,0,0.8) | Background color of the tooltips.
-| bodyAlign | [TextAlign](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TextAlign.html) | TextAlign.left | Alignment of body element of the tooltips.
+| bodyAlign | [TextAlign](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TextAlign.html) | TextAlign.LEFT | Alignment of body element of the tooltips.
 | bodyFontColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | '#fff' | Body font color.
 | bodyFontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Body line font.
 | bodyFontSize | int | 12 | Body font size. 
-| bodyFontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontSytle.normal | Body font style 
+| bodyFontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontSytle.NORMAL | Body font style 
 | bodySpacing | int | 2 | Spacing to add to top and bottom of each tooltip item. 
 | borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | rgba(0,0,0,0)' | Color of the border.
 | borderWidth | int | 0 | Size of the border. 
@@ -138,22 +138,22 @@ The following are the attributes that you can set:
 | cornerRadius | int | 6 | Radius of tooltip corner curves. 
 | displayColors | boolean | `true` | if `true`, color boxes are shown in the tooltip.
 | enabled | boolean | `true` | Are on-canvas tooltips enabled.
-| footerAlign | [TextAlign](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TextAlign.html) | TextAlign.left | Alignment of footer element of the tooltips. 
+| footerAlign | [TextAlign](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TextAlign.html) | TextAlign.LEFT | Alignment of footer element of the tooltips. 
 | footerFontColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | '#fff' | Footer font color.
 | footerFontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Footer font.
 | footerFontSize | int | 12 | Footer font size.
-| footerFontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.bold | Footer font style.
+| footerFontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.BOLD | Footer font style.
 | footerMarginTop | int | 6 | Margin to add before drawing the footer.
 | footerSpacing | int | 2 | Spacing to add to top and bottom of each footer line.
 | intersect | boolean | `true` | if `true`, the tooltip mode applies only when the mouse position intersects with an element. If `false`, the mode will be applied at all times.
-| mode | [InteractionMode](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/InteractionMode.html) | InteractionMode.nearest | Sets which elements appear in the tooltip.  
+| mode | [InteractionMode](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/InteractionMode.html) | InteractionMode.NEAREST | Sets which elements appear in the tooltip.  
 | multiKeyBackground | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | '#fff' | Color to draw behind the colored boxes when multiple items are in the tooltip.
-| position | [TooltipPosition](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TooltipPosition.html) | TooltipPosition.average | The mode for positioning the tooltip.
-| titleAlign | [TextAlign](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TextAlign.html) | TextAlign.left | Alignment of title element of the tooltips.
+| position | [TooltipPosition](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TooltipPosition.html) | TooltipPosition.AVERAGE | The mode for positioning the tooltip.
+| titleAlign | [TextAlign](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TextAlign.html) | TextAlign.LEFT | Alignment of title element of the tooltips.
 | titleFontColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | '#fff' | Title font color 
 | titleFontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Title font 
 | titleFontSize | int | 12 | Title font size 
-| titleFontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.bold | Title font style
+| titleFontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.BOLD | Title font style
 | titleMarginBottom | int | 6 | Margin to add on bottom of title section.
 | titleSpacing | int | 2 | Spacing to add to top and bottom of each title line. 
 | xPadding | int | 6 | Padding to add on left and right of tooltip.
@@ -177,11 +177,11 @@ The following are the attributes that you can set:
 | fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | '#666' | Font color.
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family for the title text.
 | fontSize | int | 12 | Font size. 
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.bold | Font style.
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.BOLD | Font style.
 | fullWidth | boolean | `true` |  Marks that this box should take the full width of the canvas (pushing down other boxes). 
 | lineHeight | double - String | 1.2 | Height of an individual line of text. 
 | padding | int | 10 | Number of pixels to add above and below the title text.
-| position | [Position](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Position.html) | Poistion.top | Position of title.
+| position | [Position](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Position.html) | Poistion.TOP | Position of title.
 
 ## Legend
 
@@ -199,7 +199,7 @@ The following are the attributes that you can set:
 | ---- | ---- | ------- | -----------
 | display | boolean | `true` | is the legend shown.
 | fullWidth | boolean | `true` | Marks that this box should take the full width of the canvas (pushing down other boxes).
-| position | [Position](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Position.html) | Position.top | Position of the legend.
+| position | [Position](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Position.html) | Position.TOP | Position of the legend.
 | reverse | boolean | `false` | Legend will show datasets in reverse order.
 
 ### Legend Labels
@@ -218,7 +218,7 @@ The following are the attributes that you can set:
 | fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | '#666' | Color of text.
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family of legend text.
 | fontSize | int | 12 | Font size of text. 
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Font style of text.
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style of text.
 | padding | int | 10 | Padding between rows of colored boxes.
 | usePointStyle | boolean | `false` | Label style will match corresponding point style (size is based on fontSize, boxWidth is not used in this case). 
 
@@ -252,7 +252,7 @@ The following are the attributes that you can set:
 | hitRadius | int | 1 | Extra radius added to point radius for hit detection. 
 | hoverBorderWidth | int | 1 | Stroke width when hovered. 
 | hoverRadius | int | 4 | Point radius when hovered. 
-| pointStyle | [PointStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/PointStyle.html) - [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html) - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html) - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html) | PointStyle.circle | Point style.
+| pointStyle | [PointStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/PointStyle.html) - [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html) - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html) - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html) | PointStyle.CIRCLE | Point style.
 | radius | int | 3 | Point radius.
 | rotation | double | 0 | the point rotation (in degrees).
 
@@ -271,14 +271,14 @@ The following are the attributes that you can set:
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | rgba(0,0,0,0.1) | Line fill color.
-| borderCapStyle | [CapStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/CapStyle.html) | CapStyle.butt | Line cap style (see [MDN](https://developer.mozilla.org/en/docs/Web/API/CanvasRenderingContext2D/lineCap)).
+| borderCapStyle | [CapStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/CapStyle.html) | CapStyle.BUTT | Line cap style (see [MDN](https://developer.mozilla.org/en/docs/Web/API/CanvasRenderingContext2D/lineCap)).
 | borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | rgba(0,0,0,0.1) | Line stroke color. 
 | borderDash | int[] | [] | Line dash (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash)).
 | borderDashOffset | int | 0 | Line dash offset (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)).
-| borderJoinStyle | [JoinStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/JoinStyle.html) | JoinStyle.miter | Line join style (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin)).
+| borderJoinStyle | [JoinStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/JoinStyle.html) | JoinStyle.MITER | Line join style (see [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin)).
 | borderWidth | int | 3 | Line stroke width.
 | capBezierPoints | boolean | `true` | `true` to keep Bezier control inside the chart, `false` for no restriction.
-| fill |  String - int - boolean - [IsFill](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/IsFill.html) | Fill.nofill | Fill location. See [Filling modes](Colors#filling-modes)
+| fill |  String - int - boolean - [IsFill](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/IsFill.html) | Fill.FALSE | Fill location. See [Filling modes](Colors#filling-modes)
 | stepped | boolean | `false` | `true` to show the line as a stepped line (`tension` will be ignored).
 | tension | double | 0.4 | Bezier curve tension (`0` for no Bezier curves).
 
@@ -316,7 +316,7 @@ The following are the attributes that you can set:
 | ---- | ---- | ------- | -----------
 | backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | rgba(0,0,0,0.1) | Bar fill color.
 | borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | rgba(0,0,0,0.1) | Bar stroke color.
-| borderSkipped | [Position](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Position.html) | Position.bottom | Skipped (excluded) border.
+| borderSkipped | [Position](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Position.html) | Position.BOTTOM | Skipped (excluded) border.
 | borderWidth | int | 0 | Bar stroke width.
 
 ## Layout
@@ -372,12 +372,12 @@ The following are the attributes that you can set:
 | maxBarThickness | int | 0 | The maximum bar thickness, to ensure that bars are not sized thicker than this.
 | minBarLength | int | 0 | Set this to ensure that bars have a minimum length in pixels.
 | offset | boolean | `false` | If `true`, extra space is added to the both edges and the axis is scaled to fit into the chart area. 
-| position | [Position](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Position.html) | Position.top |  Position of the axis in the chart. 
+| position | [Position](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Position.html) | Position.TOP |  Position of the axis in the chart. 
 | stacked | boolean | `false` | if the axis are stacked.
-| type | [AxisType](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/AxisType.html) | AxisType.linear | Type of scale being employed. 
+| type | [AxisType](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/AxisType.html) | AxisType.LINEAR | Type of scale being employed. 
 | weight | int | 0 | The weight used to sort the axis. Higher weights are further away from the chart area. 
-| distribution | [ScaleDistribution](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/ScaleDistribution.html) | ScaleDistribution.linear | How data is plotted on time axis. 
-| bounds | [ScaleBounds](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/ScaleBounds.html) | ScaleBounds.data | Determines the scale bounds on time axis. 
+| distribution | [ScaleDistribution](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/ScaleDistribution.html) | ScaleDistribution.LINEAR | How data is plotted on time axis. 
+| bounds | [ScaleBounds](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/ScaleBounds.html) | ScaleBounds.DATA | Determines the scale bounds on time axis. 
 
 
 ## GridLines
@@ -435,22 +435,22 @@ The following are the attributes that you can set:
 | fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | '#666' | Font color for tick labels.
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Font style for the tick labels, follows CSS font-style options.
-| labelOffset | int | 0 | The distance in pixels to offset the label from the centre point of the tick
-| max | double | Double.MAX_VALUE | User defined maximum number for the scale, overrides maximum value from data. 
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style for the tick labels, follows CSS font-style options.
+| labelOffset | int | 0 | The distance in pixels to offset the label from the center point of the tick
+| max | double | `Double.MAX_VALUE` | User defined maximum number for the scale, overrides maximum value from data. 
 | maxRotation | int | 50 | The maximum rotation for tick labels when rotating to condense labels.
 | maxTicksLimit | int | 11 | Maximum number of ticks and gridlines to show.
-| min | double | Double.MIN_VALUE | User defined minimum number for the scale, overrides minimum value from data.
+| min | double | `Double.MIN_VALUE` | User defined minimum number for the scale, overrides minimum value from data.
 | minRotation | int | 0 | The minimum rotation for tick labels.
 | mirror | boolean | `false` | The flips tick labels around axis, displaying the labels inside the chart instead of outside.
 | padding | int | 0 | The padding between the tick label and the axis.
 | reverse | boolean | `false` | Reverses order of tick labels.
 | showLabelBackdrop | boolean | `true` | If `true`, draw a background behind the tick labels
-| stepSize | double | Double.MIN_VALUE | User defined fixed step size for the scale.
-| suggestedMax | double | Double.MAX_VALUE | Adjustment used when calculating the maximum data value.
-| suggestedMin | double | Double.MIN_VALUE | Adjustment used when calculating the minimum data value.
+| stepSize | double | `Double.MIN_VALUE` | User defined fixed step size for the scale.
+| suggestedMax | double | `Double.MAX_VALUE` | Adjustment used when calculating the maximum data value.
+| suggestedMin | double | `Double.MIN_VALUE` | Adjustment used when calculating the minimum data value.
 | precision | int | 0 | If defined and `stepSize` is not specified, the step size will be rounded to this many decimal places.
-| source | [TickSource](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TickSource.html) | TickSource.auto | How ticks are generated on axis time
+| source | [TickSource](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TickSource.html) | TickSource.AUTO | How ticks are generated on axis time
 | lineHeight | double - String | 1.2 | Height of an individual line of text (see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height))
 
 ### Minor Tick
@@ -470,7 +470,7 @@ The following are the attributes that you can set:
 | fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | '#666' | Font color for tick labels.
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Font style for the tick labels, follows CSS font-style options
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NROMAL | Font style for the tick labels, follows CSS font-style options
 | lineHeight | double - String | 1.2 | Height of an individual line of text (see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height))
 
 ### Major Tick
@@ -491,7 +491,7 @@ The following are the attributes that you can set:
 | fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | '#666' | Font color for tick labels.
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Font style for the tick labels, follows CSS font-style options
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style for the tick labels, follows CSS font-style options
 | lineHeight | double - String | 1.2 | Height of an individual line of text (see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height))
 
 ## ScaleLabel
@@ -512,7 +512,7 @@ The following are the attributes that you can set:
 | fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | '#666' | Font color for scale title.
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family for the scale title, follows CSS font-family options.
 | fontSize | int | 12 | Font size for scale title.
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Font style for the scale title, follows CSS font-style options 
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style for the scale title, follows CSS font-style options 
 | labelString | String | '' | The text for the title.
 | lineHeight | double - String | 1.2 | Height of an individual line of text (see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height))
 
@@ -572,7 +572,7 @@ The following are the attributes that you can set:
 | fontColor | String - String[] - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) -[IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html)[] | '#666' | Font color for point labels.
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Font family to use when rendering labels.
 | fontSize | int | 10 | font size in pixels
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Font style to use when rendering point labels.
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style to use when rendering point labels.
 | lineHeight | double - String | 1.2 | Height of an individual line of text (see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height))
 
 ## Time
@@ -590,14 +590,14 @@ The following are the attributes that you can set:
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | isoWeekday | boolean | `false` | If `true` and the unit is set to 'week', then the first day of the week will be Monday. Otherwise, it will be Sunday.
-| max | java.util.Date | null | If defined, this will override the data maximum
-| min | java.util.Date | null | If defined, this will override the data minimum
-| parser | String | null | interpreted as a custom format to be used to parse the date.
-| round | [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) | null | If defined, dates will be rounded to the start of this unit.
+| max | java.util.Date | `null` | If defined, this will override the data maximum
+| min | java.util.Date | `null` | If defined, this will override the data minimum
+| parser | String | `null` | interpreted as a custom format to be used to parse the date.
+| round | [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) | `null` | If defined, dates will be rounded to the start of this unit.
 | tooltipFormat | String | null | Format string to use for the tooltip.
-| unit | [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) | null | If defined, will force the unit to be a certain type.
+| unit | [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) | `null` | If defined, will force the unit to be a certain type.
 | stepSize | int | 1 | The number of units between grid lines.
-| minUnit | [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) | TimeUnit.millisecond | The minimum display format to be used for a time unit.
+| minUnit | [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) | TimeUnit.MILLISECOND | The minimum display format to be used for a time unit.
 
 For more details, have a look how to configure a [cartesian time axis](CartesianTimeAxes).
 
@@ -613,10 +613,10 @@ The chart type are defined into a enumeration, [ChartType](http://www.pepstock.o
 // --------------------------------------
 // GLOBAL options for specific chart type
 // --------------------------------------
-Defaults.get().getOptions(ChartType.line).setResponsive(false);
-Defaults.get().getOptions(ChartType.line).setMaintainAspectRatio(true);
+Defaults.get().getOptions(ChartType.LINE).setResponsive(false);
+Defaults.get().getOptions(ChartType.LINE).setMaintainAspectRatio(true);
 
-double circumference = Defaults.get().getOptions(ChartType.line).getCircumference();
+double circumference = Defaults.get().getOptions(ChartType.LINE).getCircumference();
 
-Defaults.get().getOptions(ChartType.line).getElements().getPoint().setPointStyle(PointStyle.rect);
+Defaults.get().getOptions(ChartType.LINE).getElements().getPoint().setPointStyle(PointStyle.RECT);
 ``` 

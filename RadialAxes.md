@@ -47,7 +47,7 @@ Table with options:
 | fontColor | String - String[] - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html)[] | #666 | Font color for point labels.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family to use when rendering labels.
 | fontSize | int | 10 | font size in pixels
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.normal | Font style to use when rendering point labels.
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style to use when rendering point labels.
 
 ### Point Labels Callback
 
@@ -87,12 +87,12 @@ Table with options:
 | backdropPaddingX | int | 2 | Horizontal padding of label backdrop.
 | backdropPaddingY | int | 2 | Vertical padding of label backdrop.
 | beginAtZero | boolean | `false` | if `true`, scale will include 0 if it is not already included.
-| min | double | Double.MIN_VALUE | User defined minimum number for the scale, overrides minimum value from data.
-| max | double | Double.MAX_VALUE | User defined maximum number for the scale, overrides maximum value from data.
+| min | double | `Double.MIN_VALUE` | User defined minimum number for the scale, overrides minimum value from data.
+| max | double | `Double.MAX_VALUE` | User defined maximum number for the scale, overrides maximum value from data.
 | maxTicksLimit | int | 11 | Maximum number of ticks and gridlines to show.
-| stepSize | double | Double.MIN_VALUE | User defined fixed step size for the scale.
-| suggestedMax | double | Double.MAX_VALUE | Adjustment used when calculating the maximum data value.
-| suggestedMin | double | Double.MIN_VALUE | Adjustment used when calculating the minimum data value.
+| stepSize | double | `Double.MIN_VALUE` | User defined fixed step size for the scale.
+| suggestedMax | double | `Double.MAX_VALUE` | Adjustment used when calculating the maximum data value.
+| suggestedMin | double | `Double.MIN_VALUE` | Adjustment used when calculating the minimum data value.
 | showLabelBackdrop | boolean | `true` | If `true`, draw a background behind the tick labels
 
 Given the number of axis range settings, it is important to understand how they all interact with each other.

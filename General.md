@@ -99,7 +99,7 @@ The hover configuration is passed to a chart by:
 
 ```java
 // example
-chart.getOptions().getHover().setMode(InteractionMode.nearest);
+chart.getOptions().getHover().setMode(InteractionMode.NEAREST);
 chart.getOptions().getHover().setIntersect(true);
 chart.getOptions().getHover().setAnimationDuration(1000);
 ```
@@ -109,9 +109,9 @@ Table with options:
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | animationDuration | int | 400 | Duration in milliseconds it takes to animate hover style changes.
-| axis | [InteractionAxis](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/InteractionAxis.html) | InteractionAxis.x | Define which directions are used in calculating distances.
+| axis | [InteractionAxis](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/InteractionAxis.html) | InteractionAxis.X | Define which directions are used in calculating distances.
 | intersect | boolean | `true` | if `true`, the hover mode only applies when the mouse position intersects an item on the chart.
-| mode | [InteractionMode](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/InteractionMode.html) | InteractionMode.nearest | Sets which elements appear in the tooltip.
+| mode | [InteractionMode](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/InteractionMode.html) | InteractionMode.NERAEST | Sets which elements appear in the tooltip.
 
 
 # Events
@@ -120,18 +120,18 @@ You can set which events must be caught and how to manage them by event handlers
 
 ```java
 // example
-chart.getOptions().setEvents(Event.click, Event.mousemove);
+chart.getOptions().setEvents(Event.CLICK, Event.MOUSEMOVE);
 ```
 
 Table with options:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| events | [Event](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Event.html)[] | Event.mousemove, Event.mouseout, Event.click, Event.touchstart, Event.touchmove, Event.touchend | The events option defines the browser events that the chart should listen to for tooltips and hovering.
+| events | [Event](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Event.html)[] | Event.MOUSEMOVE, Event.MOUSEOUT, Event.CLICK, Event.TOUCHSTART, Event.TOUCHMOVE, Event.TOUCHEND | The events option defines the browser events that the chart should listen to for tooltips and hovering.
 
 ## onClick event
 
-The click event is throw if the event is of type 'mouseup' or 'click'. To catch the event and manage it, you can add a [ChartClickEventHandler](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/events/ChartClickEventHandler.html) instance to the chart options, as following:
+The click event is throw if the event is of type `mouseup` or `click`. To catch the event and manage it, you can add a [ChartClickEventHandler](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/events/ChartClickEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new ChartClickEventHandler() {
@@ -171,7 +171,7 @@ chart.addHandler(new ChartHoverEventHandler() {
 
 ## onSelect event for dataset selection
 
-The click event is throw if the event is of type 'mouseup' or 'click'. When the vent is fired hovering a dataset element, you can add a [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) instance to the chart options, as following:
+The click event is throw if the event is of type `mouseup` or `click`. When the vent is fired hovering a dataset element, you can add a [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new DatasetSelectionEventHandler() {
@@ -201,5 +201,5 @@ To set the options, see the following example:
 
 ```java
 // chart
-chart.getOptions().getHover().setMode(InteractionMode.nearest);
+chart.getOptions().getHover().setMode(InteractionMode.NEAREST);
 ```

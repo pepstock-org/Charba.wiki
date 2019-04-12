@@ -55,11 +55,11 @@ Example:
 
 ```java
 LineDataset dataset = chart.newDataset();
-dataset.setBackgroundColor(new BackgroundColorCallback<IsColor>() {
+dataset.setBackgroundColor(new BackgroundColorCallback() {
 
 	@Override
-	public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
-		return HtmlColor.Pink;
+	public IsColor invoke(IsChart chart, ScriptableContext context) {
+		return HtmlColor.PINK;
 	}
 
 });
@@ -129,7 +129,7 @@ Example:
 
 ```java
 UpdateConfiguration config = new UpdateConfiguration();
-config.setEasing(Easing.easeInOutQuart);
+config.setEasing(Easing.EASE_IN_OUT_QUART);
 config.setDuration(4000);
 ...
 chart.update(config);
@@ -151,7 +151,7 @@ See `.update(config)` for more details on the config object.
 
 ```java
 UpdateConfiguration config = new UpdateConfiguration();
-config.setEasing(Easing.easeInOutQuart);
+config.setEasing(Easing.EASE_IN_OUT_QUART);
 config.setDuration(4000);
 
 chart.render(config);
@@ -178,6 +178,8 @@ chart.resize();
 ### clear()
 
 Will clear the chart canvas. Used extensively internally between animation frames, but you might find it useful.
+
+Pay attention that this method override the `clear` method of [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html) without calling it.
 
 ```java
 // Will clear the canvas that myLineChart is drawn on
@@ -285,28 +287,28 @@ The interface [ChartsLifecycleListener](http://www.pepstock.org/Charba/2.3/org/p
  * 
  * @param chart the chart instance.
  */
-void onBeforeInit(AbstractChart<?, ?> chart);
+void onBeforeInit(IsChart chart);
 
 /**
  * Called after 'chart' has been initialized and before the first update.
  * 
  * @param chart the chart instance.
  */
-void onAfterInit(AbstractChart<?, ?> chart);
+void onAfterInit(IsChart chart);
 
 /**
  * Called before the chart as been destroyed.
  * 
  * @param chart the chart instance.
  */
-void onBeforeDestroy(AbstractChart<?, ?> chart);
+void onBeforeDestroy(IsChart chart);
 
 /**
  * Called after the chart as been destroyed.
  * 
  * @param chart the chart instance.
  */
-void onAfterDestroy(AbstractChart<?, ?> chart);
+void onAfterDestroy(IsChart chart);
 ```
 
 To help the implementation of this interface, an abstract class ([AbstractChartsLifecycleListener](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/AbstractChartsLifecycleListener.html)) is provided which implements all methods doing nothing and then who can implement only some methods is enough to extend the methods.

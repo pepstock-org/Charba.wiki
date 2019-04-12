@@ -30,14 +30,14 @@ In this case you should instantiate a [DatasetsItemsSelectorOptions](http://www.
 // INLINE
 // Set "green" by HtmlColor
 DatasetsItemsSelectorOptions option = new DatasetsItemsSelectorOptions();
-option.setColor(HtmlColor.Green);
+option.setColor(HtmlColor.GREEN);
 
 chart.getOptions().getPlugins().setOptions(DatasetsItemsSelector.ID, option);
 
 // GLOBAL
 // Set "green" by HtmlColor
 DatasetsItemsSelectorOptions option = new DatasetsItemsSelectorOptions();
-option.setColor(HtmlColor.Green);
+option.setColor(HtmlColor.GREEN);
 
 Defaults.get().getOptions().getPlugins().setOptions(DatasetsItemsSelector.ID, option);
 ```
@@ -82,9 +82,9 @@ It adds a label and/or image on top or bottom of the chart which will be visible
 ```java
 options.getClearSelection().setDisplay(true);
 options.getClearSelection().setFontSize(18);
-options.getClearSelection().setAlign(Align.right_chartArea);
-options.getClearSelection().setPosition(Position.bottom);
-options.getClearSelection().setRender(Render.image_label);
+options.getClearSelection().setAlign(Align.RIGHT_CHART_AREA);
+options.getClearSelection().setPosition(Position.BOTTOM);
+options.getClearSelection().setRender(Render.IMAGE_LABEL);
 options.getClearSelection().setUseSelectionStyle(true);
 ```
 
@@ -98,10 +98,10 @@ The complete options are described by following table:
 | fontFamily | String | [defaultFontFamily](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontFamily--) | font family of label
 | fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/FontStyle.html) | [defaultFontStyle](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontStyle--) | font style of label
 | fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) | GwtMaterialColor GREY_DARKEN_2 | font color of label
-| align | [Align](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/impl/plugins/enums/Align.html) | Align.right | Alignment of element
-| position | [Position](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Position.html) | Position.bottom | Position of the element in the chart. `left` and `right` are ignored and use `bottom`
+| align | [Align](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/impl/plugins/enums/Align.html) | Align.RIGHT | Alignment of element
+| position | [Position](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Position.html) | Position.BOTTOM | Position of the element in the chart. `left` and `right` are ignored and use `bottom`
 | image | [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html) - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html) - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html) | clearSelection18() | the image to show into the element
-| render | [Render](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/impl/plugins/enums/Render.html) | Render.image_label | defines if label or image or both will e showed into element
+| render | [Render](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/impl/plugins/enums/Render.html) | Render.IMAGE_LABEL | defines if label or image or both will e showed into element
 | margin | int | 2 | distance with the canvas borders
 | padding | int | 4 | padding around the render element
 | spacing | int | 3 | distance between image and label into element
@@ -148,8 +148,8 @@ The [event](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/impl/p
 
 To reset a selection programmatically, without using [clear selection](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/impl/plugins/ClearSelection.html) element, the plugin provides 2 methods:
 
-  * `clearSelection(AbstractChart<?, ?> chart)` which resets the selected area on passed chart instance using the `fireEventOnClearSelection` property of the plugin options to enable firing event on reset if set to `true` otherwise without any firing.
-  * `clearSelection(AbstractChart<?, ?> chart, boolean fireEvent)` which resets the selected area on passed chart instance, setting if the event must be fired
+  * `clearSelection(IsChart chart)` which resets the selected area on passed chart instance using the `fireEventOnClearSelection` property of the plugin options to enable firing event on reset if set to `true` otherwise without any firing.
+  * `clearSelection(IsChart chart, boolean fireEvent)` which resets the selected area on passed chart instance, setting if the event must be fired
 
 In case of the event will be fired, the [event](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEvent.html) will report from both methods (`getFrom()` and `getTo()`) a DatasetRangeSelectionEvent.RESET_SELECTION value.
 
@@ -186,7 +186,7 @@ DatasetsItemsSelectorOptions options = DatasetsItemsSelectorOptionsBuilder.creat
 	.setFireEventOnClearSelection(true)
 	.setDisplay(true)
 	.setFontSize(18)
-	.setAlign(Align.right_chartArea)
+	.setAlign(Align.RIGHT_CHART_AREA)
 	.setUseSelectionStyle(true)
 	.build();
 
@@ -199,7 +199,7 @@ The plugin is working only with **line** and **bar** chart types.
 
 The tooltips are disabled.
 
-Only events `Event.click` and `Event.touchstart` are activated.
+Only events `Event.CLICK` and `Event.TOUCHSTART` are activated.
 
 It adds [AtLeastOneDatasetHandler](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/impl/callbacks/AtLeastOneDatasetHandler.html) legend click handler by default to avoid to remove all datasets from chart by legend.
 

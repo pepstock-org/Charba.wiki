@@ -25,11 +25,11 @@ new ChartBackgroundColor();
 // Set "green"
 new ChartBackgroundColor("green");
 // Set "green" by HtmlColor
-new ChartBackgroundColor(HtmlColor.Green);
+new ChartBackgroundColor(HtmlColor.GREEN);
 // Set gradient
-Gradient gradient = new Gradient(GradientType.radial, GradientOrientation.inOut,  GradientScope.canvas);
-gradient.addColorStop(0, HtmlColor.White);
-gradient.addColorStop(1, HtmlColor.Gray);
+Gradient gradient = new Gradient(GradientType.RADIAL, GradientOrientation.IN_OUT,  GradientScope.CANVAS);
+gradient.addColorStop(0, HtmlColor.WHITE);
+gradient.addColorStop(1, HtmlColor.GRAY);
 new ChartBackgroundColor(gradient);
 // Set pattern
 Pattern pattern = new Pattern(Images.INSTANCE.pattern());
@@ -43,12 +43,12 @@ In this case you should instantiate a [ChartBackgroundColorOptions](http://www.p
 ```java
 // Set "green" overriding the GLOBAL one
 ChartBackgroundColorOptions option = new ChartBackgroundColorOptions();
-option.setBackgroundColor(HtmlColor.Green);
+option.setBackgroundColor(HtmlColor.GREEN);
 
 // Set a gradient overriding the GLOBAL one
-Gradient gradient = new Gradient(GradientType.radial, GradientOrientation.inOut,  GradientScope.canvas);
-gradient.addColorStop(0, HtmlColor.White);
-gradient.addColorStop(1, HtmlColor.Gray);
+Gradient gradient = new Gradient(GradientType.RADIAL, GradientOrientation.IN_OUT,  GradientScope.CANVAS);
+gradient.addColorStop(0, HtmlColor.WHITE);
+gradient.addColorStop(1, HtmlColor.GRAY);
 option.setBackgroundColor(gradient);
 
 // Set a pattern overriding the GLOBAL one
@@ -73,4 +73,4 @@ The following are the attributes that you can set to plugin options:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) - [Pattern](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/Pattern.html) - [Gradient](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/Gradient.html) | HtmlColor.white | The fill color of the chart background. 
+| backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html) - [Pattern](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/Pattern.html) - [Gradient](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/Gradient.html) | HtmlColor.WHITE | The fill color of the chart background. 

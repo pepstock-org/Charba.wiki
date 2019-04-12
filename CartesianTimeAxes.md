@@ -41,15 +41,15 @@ The time axes are providing the capability to set and get the options, by the **
 
 ```java
 CartesianTimeAxis axis = new CartesianTimeAxis(chart);
-axis.setDistribution(ScaleDistribution.series);
+axis.setDistribution(ScaleDistribution.SERIES);
 ```
 
 Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| distribution | [ScaleDistribution](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/ScaleDistribution.html) | ScaleDistribution.linear | How data is plotted. 
-| bounds | [ScaleBounds](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/ScaleBounds.html) | ScaleBounds.data | Determines the scale bounds. 
+| distribution | [ScaleDistribution](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/ScaleDistribution.html) | ScaleDistribution.LINEAR | How data is plotted. 
+| bounds | [ScaleBounds](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/ScaleBounds.html) | ScaleBounds.DATA | Determines the scale bounds. 
 
 The `distribution` [object](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/ScaleDistribution.html) controls the data distribution along the scale:
 
@@ -69,7 +69,7 @@ The time axis provides a [Time](http://www.pepstock.org/Charba/2.3/org/pepstock/
 ```java
 CartesianTimeAxis axis = new CartesianTimeAxis(chart);
 
-axis.getTime().setUnit(TimeUnit.day);
+axis.getTime().setUnit(TimeUnit.DAY);
 axis.getTime().setTooltipFormat(TimeUnit.day.getDefaultFormat());
 ```
 
@@ -85,7 +85,7 @@ Table with options:
 | tooltipFormat | String | `null` | Format string to use for the tooltip.
 | unit | [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) | null | If defined, will force the unit to be a certain type.
 | stepSize | int | 1 | The number of units between grid lines.
-| minUnit | [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) | TimeUnit.millisecond | The minimum display format to be used for a time unit.
+| minUnit | [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) | TimeUnit.MILLISECOND | The minimum display format to be used for a time unit.
 
 The following time measurements are supported and are mapped into [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) enumeration, to force a certain unit:
 
@@ -107,8 +107,8 @@ The [DisplayFormats](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/clie
 ```java
 CartesianTimeAxis axis = new CartesianTimeAxis(chart);
 
-axis.getTime().setUnit(TimeUnit.day);
-axis.getTime.getDisplayFormats().setDisplayFormat(TimeUnit.day, "MMM D h:mm a");
+axis.getTime().setUnit(TimeUnit.DAY);
+axis.getTime.getDisplayFormats().setDisplayFormat(TimeUnit.DAY, "MMM D h:mm a");
 ```
 
 This method can override the defaults:
@@ -155,7 +155,7 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| source | [TickSource](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TickSource.html) | TickSource.auto | How ticks are generated on axis time
+| source | [TickSource](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TickSource.html) | TickSource.AUTO | How ticks are generated on axis time
 
 The `source` [object](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TickSource.html) controls the ticks generation
 
@@ -168,5 +168,5 @@ Here is an example:
 ```java
 CartesianTimeAxis axis = new CartesianTimeAxis(chart);
 
-axis.getTicks().setSource(TickSource.data);
+axis.getTicks().setSource(TickSource.DATA);
 ```

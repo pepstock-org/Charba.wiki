@@ -81,18 +81,18 @@ Scriptable options at dataset level also accept a callback which is called for e
 BubbleChart chart = new BubbleChart();
 BubbleDataset dataset = chart.newDataset();
 
-dataset.setBackgroundColor(new BackgroundColorCallback<IsColor>() {
+dataset.setBackgroundColor(new BackgroundColorCallback() {
 
    @Override
-   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public IsColor invoke(IsChart chart, ScriptableContext context) {
       // logic
       return color;
    }
 });
-dataset.setBorderColor(new BorderColorCallback<IsColor>() {
+dataset.setBorderColor(new BorderColorCallback() {
 
    @Override
-   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public IsColor invoke(IsChart chart, ScriptableContext context) {
       // logic
       return color;
    }
@@ -100,7 +100,7 @@ dataset.setBorderColor(new BorderColorCallback<IsColor>() {
 dataset.setBorderWidth(new BorderWidthCallback() {
 			
 	@Override
-	public Integer invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+	public Integer invoke(IsChart chart, ScriptableContext context) {
 		// logic
 		return borderWidth;
 	}
@@ -108,18 +108,18 @@ dataset.setBorderWidth(new BorderWidthCallback() {
 // -------------
 // HOVER
 // -------------
-dataset.setHoverBackgroundColor(new BackgroundColorCallback<IsColor>() {
+dataset.setHoverBackgroundColor(new BackgroundColorCallback() {
 
    @Override
-   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public IsColor invoke(IsChart chart, ScriptableContext context) {
       // logic
       return color;
    }
 });
-dataset.setHoverBorderColor(new BorderColorCallback<IsColor>() {
+dataset.setHoverBorderColor(new BorderColorCallback() {
 
    @Override
-   public IsColor invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+   public IsColor invoke(IsChart chart, ScriptableContext context) {
       // logic
       return color;
    }
@@ -127,7 +127,7 @@ dataset.setHoverBorderColor(new BorderColorCallback<IsColor>() {
 dataset.setHoverBorderWidth(new BorderWidthCallback() {
 			
 	@Override
-	public Integer invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+	public Integer invoke(IsChart chart, ScriptableContext context) {
 		// logic
 		return borderWidth;
 	}
@@ -138,7 +138,7 @@ dataset.setHoverBorderWidth(new BorderWidthCallback() {
 dataset.setRadius(new RadiusCallback() {
 
 	@Override
-	public Double invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+	public Double invoke(IsChart chart, ScriptableContext context) {
 		// logic
 		return radius;
 	}
@@ -146,7 +146,7 @@ dataset.setRadius(new RadiusCallback() {
 dataset.setHoverRadius(new RadiusCallback() {
 
 	@Override
-	public Double invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+	public Double invoke(IsChart chart, ScriptableContext context) {
 		// logic
 		return radius;
 	}
@@ -154,7 +154,7 @@ dataset.setHoverRadius(new RadiusCallback() {
 dataset.setHitRadius(new RadiusCallback() {
 
 	@Override
-	public Double invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+	public Double invoke(IsChart chart, ScriptableContext context) {
 		// logic
 		return radius;
 	}
@@ -165,15 +165,15 @@ dataset.setHitRadius(new RadiusCallback() {
 dataset.setRotation(new RotationCallback() {
 
 	@Override
-	public Double invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+	public Double invoke(IsChart chart, ScriptableContext context) {
 		// logic
 		return rotation;
 	}
 });
-dataset.setPointStyle(new PointStyleCallback<PointStyle>() {
+dataset.setPointStyle(new PointStyleCallback() {
 
 	@Override
-	public PointStyle invoke(AbstractChart<?, ?> chart, ScriptableContext context) {
+	public PointStyle invoke(IsChart chart, ScriptableContext context) {
 		// logic
 		return pointStyle;
 	}
