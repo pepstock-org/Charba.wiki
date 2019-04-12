@@ -93,6 +93,7 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
     * Chart background color
     * Chart cursor pointer when a dataset selection event handler has been added
     * Chart dataset items selector (for drill down and zooming)
+    * Color schemes which enables to pick the color combination for charts from the predefined or custom schemes
  * Callbacks
     * Tick callback to format the axis number values when all datasets are hidden
     * Legend callback to avoid to hide all datasets

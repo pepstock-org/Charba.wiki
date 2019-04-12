@@ -190,7 +190,44 @@ chart.addHandler(new DatasetSelectionEventHandler() {
 
 The dataset selection [event](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/events/DatasetSelectionEvent.html) contains the selected dataset item.
  
+## onClick event for title selection
 
+The click event is throw if the event is of type `mouseup` or `click`. When the vent is fired hovering the title element, you can add a [TitleClickEventHandler](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/events/TitleClickEventHandler.html) instance to the chart options, as following:
+
+```java
+chart.addHandler(new TitleClickEventHandler() {
+	
+	/**
+	 * Invoked when the user clicks on the chart title.
+	 * 
+	 * @param event title click event
+	 */
+	@Override
+	public onClick(TitleClickEvent event) {
+		// logic
+	}
+}, TitleClickEvent.TYPE);
+```
+
+## onClick event for axis selection
+
+The click event is throw if the event is of type `mouseup` or `click`. When the vent is fired hovering an axis element, you can add a [AxisClickEventHandler](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/events/AxisClickEventHandler.html) instance to the chart options, as following:
+
+```java
+chart.addHandler(new AxisClickEventHandler() {
+	
+	/**
+	 * Invoked when the user clicks on the chart axis.
+	 * 
+	 * @param event axis click event
+	 */
+	@Override
+	public onClick(AxisClickEvent event) {
+		// logic
+	}
+}, AxisClickEvent.TYPE);
+```
+ 
 # Modes
 
 When configuring interaction with the chart via hover or tooltips, a number of different modes are available.

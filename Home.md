@@ -75,6 +75,7 @@
        * [Chart background color](PluginBackgroundColor)
        * [Chart cursor](PluginPointer)
        * [Datasets items selector](PluginDatasetsItemsSelector)
+       * [Color schemes](PluginColorSchemes)
      * Callbacks
        * [Legend click event - AtLeastOneDatasetHandler](Callbacks#atleastonedatasethandler-event)
        * [Tick callback - NoSelectedDatasetTicksCallback](Callbacks#noselecteddatasettickscallback-callback)

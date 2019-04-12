@@ -1,0 +1,80 @@
+## Chart background color plugin
+
+**Charba** provides an plugin implementation to use color schemes instead the single colors for border and background colors of charts.
+It enables to pick the color combination for charts from the predefined or custom color schemes.
+This plugin can be set both at global and at chart level.
+
+[[images/colorSchemes.png|align=center]]
+
+The implementation is [ColorSchemes](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/impl/plugins/ColorSchemes.html) and can be set as following:
+
+```java
+// GLOBAL
+Defaults.get().getPlugins().register(new ColorSchemes());
+
+// INLINE
+chart.getPlugins().add(new ColorSchemes());
+```
+
+The ID of plugin is `charbacolorschemes` ([ColorSchemes.ID](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/impl/plugins/ColorSchemes.html#ID)).
+
+It could be that you set this plugin as global one for all your charts but you want to change it for only one instance.
+
+In this case you should instantiate a [ColorSchemesOptions](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/impl/plugins/ColorSchemesOptions.html) and set it to your chart options as following, setting the color scheme you want:
+
+```java
+// at global level
+ColorSchemesOptions option = new ColorSchemesOptions();
+options.setScheme(BrewerScheme.PAIRED12);
+options.setBackgroundColorAlpha(0.5D);
+
+Default.get().getGlobal().getPlugins().setOptions(ColorSchemes.ID, option);
+
+// at chart level
+ColorSchemesOptions option = new ColorSchemesOptions();
+options.setScheme(BrewerScheme.PAIRED12);
+options.setBackgroundColorAlpha(0.5D);
+
+chart.getOptions().getPlugins().setOptions(ColorSchemes.ID, option);
+```
+
+If you need to read the plugin options, there is the specific factory, [ColorSchemesOptionsFactory](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/impl/plugins/ColorSchemesOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/impl/plugins/ColorSchemes.html) which can be used to retrieve the options form chart as following:
+
+```java
+// reads the options form chart
+ColorSchemesOptions option = null;
+
+if (chart.getOptions().getPlugins().hasOptions(ColorSchemes.ID)){
+   options = chart.getOptions().getPlugins().getOptions(ColorSchemes.ID, ColorSchemes.FACTORY);
+}
+```
+
+The following are the attributes that you can set to plugin options:
+
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| schemeScope | [SchemeScope](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/impl/plugins/enums/SchemeScope.html) | SchemeScope.DATASET | if set to `data`, the color scheme is applied to the data instead of dataset. This can be set only for BAR or BUBBLE charts.
+| scheme | [ColorScheme](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/impl/plugins/ColorScheme.html) | BrewerScheme.PAIRED12 | defines the name of color scheme to apply
+| backgroundColorAlpha | double | 0.5 | The transparency value for the background color. Must be a number between 0.0 (fully transparent) and 1.0 (no transparency).
+| reverse | boolean | `false` | if set to `true`, the order of the colors in the selected scheme is reversed.
+
+## Color scheme
+
+**Charba** provides 4 color schemes collection out of the box:
+
+ * **Brewer**, with a set of color schemes described [here](http://colorbrewer2.org/). Here the complete [list](ColorSchemeBrewer).
+ * **Office**, with a set of color schemes of MS Office suite. Here the complete [list](ColorSchemeOffice).
+ * **Tableau**, with a set of color schemes of Tableau suite. Here the complete [list](ColorSchemeTableau).
+ * **GWT material**, with a set of color schemes taken from [GWT Material color table](GWTMaterialColors). Here the complete [list](ColorSchemeGwtMaterial).
+
+You can also create your own color schemes, implementing the [ColorScheme](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/impl/plugins/ColorScheme.html) interface.
+
+## Options builder
+
+**Charba** provides a builder to create options using the **set** methods in sequence and get the options object at the end of configuration.
+
+```java
+ColorSchemesOptions option = ColorSchemesOptionsBuilder.create().setScheme(BrewerScheme.PAIRED12).setBackgroundColorAlpha(0.5D).build();
+
+chart.getOptions().getPlugins().setOptions(ColorSchemes.ID, option);
+```

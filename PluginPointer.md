@@ -59,4 +59,6 @@ The following are the attributes that you can set to plugin options:
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | cursorPointer | [Cursor](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Style.Cursor.html) | Cursor.POINTER | Cursor style when it's over of selectable dataset on chart. 
+| elements | [PointElement](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/impl/plugins/enums/PointElement.html) | PointElement.DATASET, PointElement.TITLE, PointElement.AXES, PointElement.LEGEND | Chart elements where, when it's over of element on chart, the cursor pointer will be applied. 
 
+By `elements` array property, you can decide on which chart elements the cursor pointer will be applied.
