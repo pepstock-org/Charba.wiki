@@ -12,19 +12,19 @@ They are excellent at showing the relational proportions between data.
 
 ## Dataset
 
-The pie chart allows a number of properties to be specified for each [pie dataset](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/data/PieDataset.html). These are used to set display properties for a specific dataset. For example, the color of a the dataset's arc are generally set this way.
+The pie chart allows a number of properties to be specified for each [pie dataset](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/PieDataset.html). These are used to set display properties for a specific dataset. For example, the color of a the dataset's arc are generally set this way.
 
 The following are the attributes that you can set:
 
 | Name | Type | Callback | Description
 | ---- | ---- | -------- | -----------
-| backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The fill color/pattern of the arcs in the dataset.
-| borderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The border color of the arcs in the dataset. 
+| backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The fill color/pattern of the arcs in the dataset.
+| borderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The border color of the arcs in the dataset. 
 | borderWidth | int[] | Yes | The border width of the arcs in the dataset.
-| borderAlign | [BorderAlign](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/BorderAlign.html) | Yes | The borders alignment of arcs.
+| borderAlign | [BorderAlign](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/BorderAlign.html) | Yes | The borders alignment of arcs.
 | hidden | boolean | - | if the dataset will appear or not.
-| hoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The fill color/pattern of the arcs when hovered. 
-| hoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The stroke color of the arcs when hovered.
+| hoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The fill color/pattern of the arcs when hovered. 
+| hoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The stroke color of the arcs when hovered.
 | hoverBorderWidth | int[] | Yes | The stroke width of the arcs when hovered.
 | label | String | - | The label for the dataset which appears in the legend and tooltips. 
 | weight | double | - | The relative thickness of the dataset. Providing a value for weight will cause the pie or doughnut dataset to be drawn with a thickness relative to the sum of all the dataset weight values.
@@ -154,7 +154,7 @@ dataset.setHoverBorderWidth(new BorderWidthCallback() {
 });
 ```
 
-The backgroundColor properties can be set (by callbacks) also to a [pattern](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/Pattern.html), [gradient](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/Gradient.html), [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+The backgroundColor properties can be set (by callbacks) also to a [pattern](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Pattern.html), [gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html), [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
 
-The borderColor properties can be set (by callbacks) also to a [gradient](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/colors/Gradient.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+The borderColor properties can be set (by callbacks) also to a [gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
 

@@ -2,13 +2,13 @@ Every **Charba** chart has got a common structure to define the chart configurat
 
 There 3 main sections:
 
-  1. **Type** which represents the chart type. See [Type](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/Type.html) and [ChartType](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/ChartType.html) enumeration, with all available chart types out of the box. By controllers, you can create own charts and different types.
-  2. **Data** which represents the data which must be showed by the chart. This part contains the [datasets](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/data/Dataset.html) with data and configuration how data should be showed. See [Data](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/data/).
-  3. **Options** which represents a set of options to configure the chart. See [Options](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/configuration/).
+  1. **Type** which represents the chart type. See [Type](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/Type.html) and [ChartType](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/ChartType.html) enumeration, with all available chart types out of the box. By controllers, you can create own charts and different types.
+  2. **Data** which represents the data which must be showed by the chart. This part contains the [datasets](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/Dataset.html) with data and configuration how data should be showed. See [Data](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/).
+  3. **Options** which represents a set of options to configure the chart. See [Options](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/).
   
 ## Usage
 
-A **Charba** chart extends always [AbstractChart](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/AbstractChart.html) which is a [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html).
+A **Charba** chart extends always [AbstractChart](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/AbstractChart.html) which is a [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html).
 
 The charts can be implemented leveraging on [UIBinder](http://www.gwtproject.org/doc/latest/DevGuideUiBinder.html) feature of GWT or also programmatically.  
 
@@ -49,7 +49,7 @@ Programmatically, you could implement a line chart as following:
 
 ## Callbacks on datasets options
 
-Scriptable options at dataset level also accept a callback which is called for each of the underlying data values and that takes 2 arguments, [ScriptableContext](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/callbacks/ScriptableContext.html) representing contextual information and chart instance. Many of datasets properties can be set at runtime by this method.
+Scriptable options at dataset level also accept a callback which is called for each of the underlying data values and that takes 2 arguments, [ScriptableContext](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/ScriptableContext.html) representing contextual information and chart instance. Many of datasets properties can be set at runtime by this method.
 
 Example:
 
@@ -118,12 +118,12 @@ for (Dataset ds : datasets){
 chart.update();
 ```
 
-A [configuration object](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/UpdateConfiguration.html) can be provided with additional configuration for the update process. This is useful when `update` is manually called inside an event handler and some different animation is desired.
+A [configuration object](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/UpdateConfiguration.html) can be provided with additional configuration for the update process. This is useful when `update` is manually called inside an event handler and some different animation is desired.
 
 The following properties are supported:
 * **duration** (integer): Time for the animation of the redraw in milliseconds
 * **lazy** (boolean): If `true`, the animation can be interrupted by other animations
-* **easing** ([Easing](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Easing.html)): The animation easing function.
+* **easing** ([Easing](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/Easing.html)): The animation easing function.
 
 Example:
 
@@ -206,7 +206,7 @@ String legend = chart.generateLegend();
 
 Looks for the dataset that matches the current index and returns that metadata. This returned data has all of the metadata that is used to construct the chart.
 
-The [metadata](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/items/DatasetMetaItem.html) will contain information about dataset depending on the chart type.
+The [metadata](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/DatasetMetaItem.html) will contain information about dataset depending on the chart type.
 
 ```java
 DatasetMetaItem meta = chart.getDatasetMeta(0);
@@ -220,7 +220,7 @@ if (meta.isHidden()){
 
 Looks for the dataset that matches the position of the event and returns that metadata. This returned data has all of the metadata that is used to construct the chart.
 
-The [metadata](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/items/DatasetMetaItem.html) will contain information about dataset depending on the chart type.
+The [metadata](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/DatasetMetaItem.html) will contain information about dataset depending on the chart type.
 
 ```java
 DatasetMetaItem meta = chart.getDatasetAtEvent(event);
@@ -243,7 +243,7 @@ if (chart.isDatasetVisible(0)){
 
 ### getVisibleDatasetCount()
 
-This methods returns the amount t of visible datasets on the chart. If chart is not initiated, it returns a [undefined value](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/items/UndefinedValues.html).
+This methods returns the amount t of visible datasets on the chart. If chart is not initiated, it returns a [undefined value](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/UndefinedValues.html).
 
 ```java
 int amount = chart.getVisibleDatasetCount();
@@ -271,7 +271,7 @@ The method provides the [canvas](http://www.gwtproject.org/javadoc/latest/com/go
 
 ### getNode()
 
-The method provides an object which maps all [Chart.JS](http://www.chartjs.org/) internal objects used at runtime to draw and manage the chart. This is helpful when a plugin or controller is created to work directly on the canvas. The root object is mapped by [ChartNode](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/ChartNode.html).
+The method provides an object which maps all [Chart.JS](http://www.chartjs.org/) internal objects used at runtime to draw and manage the chart. This is helpful when a plugin or controller is created to work directly on the canvas. The root object is mapped by [ChartNode](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/ChartNode.html).
 
 ## Charts lifecycle handlers
 
@@ -279,7 +279,7 @@ It could be helpful to listen the lifecycle of charts instances without activati
 
 For this reason, a lifecyle listener interface has been implemented in order to be able to catch when a chart has been created and/or destroy.
 
-The interface [ChartsLifecycleListener](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/ChartsLifecycleListener.html) is the following:
+The interface [ChartsLifecycleListener](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/ChartsLifecycleListener.html) is the following:
 
 ```java
 /**
@@ -311,7 +311,7 @@ void onBeforeDestroy(IsChart chart);
 void onAfterDestroy(IsChart chart);
 ```
 
-To help the implementation of this interface, an abstract class ([AbstractChartsLifecycleListener](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/AbstractChartsLifecycleListener.html)) is provided which implements all methods doing nothing and then who can implement only some methods is enough to extend the methods.
+To help the implementation of this interface, an abstract class ([AbstractChartsLifecycleListener](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/AbstractChartsLifecycleListener.html)) is provided which implements all methods doing nothing and then who can implement only some methods is enough to extend the methods.
 
 To enable the lifecycle listener, you must add the listener instance as following:
 

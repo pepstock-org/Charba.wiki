@@ -44,7 +44,7 @@ Table with options:
 
 ## OnResize event
 
-The resize event is throw when the chart has been resized. To catch the event and manage it, you can add a [ChartResizeEventHandler](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/events/ChartClickEventHandler.html) instance to the chart options, as following:
+The resize event is throw when the chart has been resized. To catch the event and manage it, you can add a [ChartResizeEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/ChartClickEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new ChartResizeEventHandler() {
@@ -91,7 +91,7 @@ Table with options:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| devicePixelRatio | double | [Window.getDevicePixelRatio()](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/utils/Window.html#getDevicePixelRatio--) | Override the window's default devicePixelRatio.
+| devicePixelRatio | double | [Window.getDevicePixelRatio()](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/utils/Window.html#getDevicePixelRatio--) | Override the window's default devicePixelRatio.
 
 # Interactions
 
@@ -109,9 +109,9 @@ Table with options:
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | animationDuration | int | 400 | Duration in milliseconds it takes to animate hover style changes.
-| axis | [InteractionAxis](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/InteractionAxis.html) | InteractionAxis.X | Define which directions are used in calculating distances.
+| axis | [InteractionAxis](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/InteractionAxis.html) | InteractionAxis.X | Define which directions are used in calculating distances.
 | intersect | boolean | `true` | if `true`, the hover mode only applies when the mouse position intersects an item on the chart.
-| mode | [InteractionMode](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/InteractionMode.html) | InteractionMode.NERAEST | Sets which elements appear in the tooltip.
+| mode | [InteractionMode](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/InteractionMode.html) | InteractionMode.NERAEST | Sets which elements appear in the tooltip.
 
 
 # Events
@@ -127,11 +127,11 @@ Table with options:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| events | [Event](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/Event.html)[] | Event.MOUSEMOVE, Event.MOUSEOUT, Event.CLICK, Event.TOUCHSTART, Event.TOUCHMOVE, Event.TOUCHEND | The events option defines the browser events that the chart should listen to for tooltips and hovering.
+| events | [Event](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/Event.html)[] | Event.MOUSEMOVE, Event.MOUSEOUT, Event.CLICK, Event.TOUCHSTART, Event.TOUCHMOVE, Event.TOUCHEND | The events option defines the browser events that the chart should listen to for tooltips and hovering.
 
 ## onClick event
 
-The click event is throw if the event is of type `mouseup` or `click`. To catch the event and manage it, you can add a [ChartClickEventHandler](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/events/ChartClickEventHandler.html) instance to the chart options, as following:
+The click event is throw if the event is of type `mouseup` or `click`. To catch the event and manage it, you can add a [ChartClickEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/ChartClickEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new ChartClickEventHandler() {
@@ -151,7 +151,7 @@ chart.addHandler(new ChartClickEventHandler() {
 
 ## onHover event
 
-The hover event is throw when any of the events fire. To catch the event and manage it, you can add a [ChartHoverEvent](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/events/ChartHoverEvent.html) instance to the chart options, as following:
+The hover event is throw when any of the events fire. To catch the event and manage it, you can add a [ChartHoverEvent](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/ChartHoverEvent.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new ChartHoverEventHandler() {
@@ -171,7 +171,7 @@ chart.addHandler(new ChartHoverEventHandler() {
 
 ## onSelect event for dataset selection
 
-The click event is throw if the event is of type `mouseup` or `click`. When the vent is fired hovering a dataset element, you can add a [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) instance to the chart options, as following:
+The click event is throw if the event is of type `mouseup` or `click`. When the vent is fired hovering a dataset element, you can add a [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new DatasetSelectionEventHandler() {
@@ -188,11 +188,11 @@ chart.addHandler(new DatasetSelectionEventHandler() {
 }, DatasetSelectionEvent.TYPE);
 ```
 
-The dataset selection [event](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/events/DatasetSelectionEvent.html) contains the selected dataset item.
+The dataset selection [event](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/DatasetSelectionEvent.html) contains the selected dataset item.
  
 ## onClick event for title selection
 
-The click event is throw if the event is of type `mouseup` or `click`. When the vent is fired hovering the title element, you can add a [TitleClickEventHandler](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/events/TitleClickEventHandler.html) instance to the chart options, as following:
+The click event is throw if the event is of type `mouseup` or `click`. When the vent is fired hovering the title element, you can add a [TitleClickEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/TitleClickEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new TitleClickEventHandler() {
@@ -211,7 +211,7 @@ chart.addHandler(new TitleClickEventHandler() {
 
 ## onClick event for axis selection
 
-The click event is throw if the event is of type `mouseup` or `click`. When the vent is fired hovering an axis element, you can add a [AxisClickEventHandler](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/events/AxisClickEventHandler.html) instance to the chart options, as following:
+The click event is throw if the event is of type `mouseup` or `click`. When the vent is fired hovering an axis element, you can add a [AxisClickEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/AxisClickEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new AxisClickEventHandler() {
@@ -232,7 +232,7 @@ chart.addHandler(new AxisClickEventHandler() {
 
 When configuring interaction with the chart via hover or tooltips, a number of different modes are available.
 
-The modes are detailed [here](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/InteractionMode.html) and how they behave in conjunction with the intersect setting.
+The modes are detailed [here](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/InteractionMode.html) and how they behave in conjunction with the intersect setting.
 
 To set the options, see the following example:
 
