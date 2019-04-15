@@ -43,7 +43,7 @@ If you need to read the plugin options, there is the specific factory, [ChartPoi
 ```java
 // INLINE
 // reads the options from chart
-ChartPointerOptions option = null;
+ChartPointerOptions option;
 if (chart.getOptions().getPlugins().hasOptions(ChartPointer.ID)){
    options = chart.getOptions().getPlugins().getOptions(ChartPointer.ID, ChartPointer.FACTORY);
 }

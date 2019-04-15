@@ -47,14 +47,14 @@ If you need to read the plugin options, there is the specific factory, [Datasets
 ```java
 // INLINE
 // reads the options from chart
-DatasetsItemsSelectorOptions option = null;
+DatasetsItemsSelectorOptions option;
 if (chart.getOptions().getPlugins().hasOptions(DatasetsItemsSelector.ID)){
    options = chart.getOptions().getPlugins().getOptions(DatasetsItemsSelector.ID, DatasetsItemsSelector.FACTORY);
 }
 
 // GLOBAL
 // reads the options from global options
-DatasetsItemsSelectorOptions option = null;
+DatasetsItemsSelectorOptions option;
 if (Defaults.get().getOptions().getPlugins().hasOptions(DatasetsItemsSelector.ID)){
    options = Defaults.get().getOptions().getPlugins().getOptions(DatasetsItemsSelector.ID, DatasetsItemsSelector.FACTORY);
 }

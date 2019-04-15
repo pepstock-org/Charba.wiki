@@ -62,7 +62,7 @@ If you need to read the plugin options, there is the specific factory, [ChartBac
 
 ```java
 // reads the options form chart
-ChartBackgroundColorOptions option = null;
+ChartBackgroundColorOptions option;
 
 if (chart.getOptions().getPlugins().hasOptions(ChartBackgroundColor.ID)){
    options = chart.getOptions().getPlugins().getOptions(ChartBackgroundColor.ID, ChartBackgroundColor.FACTORY);

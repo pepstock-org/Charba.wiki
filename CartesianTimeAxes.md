@@ -81,9 +81,9 @@ Table with options:
 | max | java.util.Date | `null` | If defined, this will override the data maximum
 | min | java.util.Date | `null` | If defined, this will override the data minimum
 | parser | String | `null` | interpreted as a custom format to be used to parse the date
-| round | [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) | null | If defined, dates will be rounded to the start of this unit.
+| round | [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) | `null` | If defined, dates will be rounded to the start of this unit.
 | tooltipFormat | String | `null` | Format string to use for the tooltip.
-| unit | [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) | null | If defined, will force the unit to be a certain type.
+| unit | [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) | `null` | If defined, will force the unit to be a certain type.
 | stepSize | int | 1 | The number of units between grid lines.
 | minUnit | [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) | TimeUnit.MILLISECOND | The minimum display format to be used for a time unit.
 

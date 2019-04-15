@@ -42,7 +42,7 @@ If you need to read the plugin options, there is the specific factory, [ColorSch
 
 ```java
 // reads the options form chart
-ColorSchemesOptions option = null;
+ColorSchemesOptions option;
 
 if (chart.getOptions().getPlugins().hasOptions(ColorSchemes.ID)){
    options = chart.getOptions().getPlugins().getOptions(ColorSchemes.ID, ColorSchemes.FACTORY);

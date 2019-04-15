@@ -48,7 +48,7 @@ If you need to read the plugin options, there is the specific factory, [DataLabe
 
 ```java
 // reads the options form chart
-DataLabelsOptions options = null;
+DataLabelsOptions options;
 
 if (chart.getOptions().getPlugins().hasOptions(DataLabelsPlugin.ID)){
    options = chart.getOptions().getPlugins().getOptions(DataLabelsPlugin.ID, DataLabelsPlugin.FACTORY);

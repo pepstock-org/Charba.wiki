@@ -368,7 +368,7 @@ The following are the attributes that you can set:
 | barThickness | int | 0 | The width of each bar in pixels.
 | categoryPercentage | double | 0.8 | The percent (0-1) of the available width each category should be within the sample width.
 | display | boolean | `true` | If `true`, shows the axis.
-| id | String | null | The ID is used to link datasets and scale axes together. 
+| id | String | `null` | The ID is used to link datasets and scale axes together. 
 | maxBarThickness | int | 0 | The maximum bar thickness, to ensure that bars are not sized thicker than this.
 | minBarLength | int | 0 | Set this to ensure that bars have a minimum length in pixels.
 | offset | boolean | `false` | If `true`, extra space is added to the both edges and the axis is scaled to fit into the chart area. 
@@ -594,7 +594,7 @@ The following are the attributes that you can set:
 | min | java.util.Date | `null` | If defined, this will override the data minimum
 | parser | String | `null` | interpreted as a custom format to be used to parse the date.
 | round | [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) | `null` | If defined, dates will be rounded to the start of this unit.
-| tooltipFormat | String | null | Format string to use for the tooltip.
+| tooltipFormat | String | `null` | Format string to use for the tooltip.
 | unit | [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) | `null` | If defined, will force the unit to be a certain type.
 | stepSize | int | 1 | The number of units between grid lines.
 | minUnit | [TimeUnit](http://www.pepstock.org/Charba/2.3/org/pepstock/charba/client/enums/TimeUnit.html) | TimeUnit.MILLISECOND | The minimum display format to be used for a time unit.

@@ -46,7 +46,7 @@ If you need to read the plugin options, there is the specific factory, [LabelsOp
 
 ```java
 // reads the options form chart
-LabelsOptions options = null;
+LabelsOptions options;
 
 if (chart.getOptions().getPlugins().hasOptions(LabelsPlugin.ID)){
    options = chart.getOptions().getPlugins().getOptions(LabelsPlugin.ID, LabelsPlugin.FACTORY);
