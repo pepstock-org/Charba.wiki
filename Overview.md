@@ -123,7 +123,7 @@ See here the license and versions matrix.
 | DataLabels | [0.6.0](https://github.com/chartjs/chartjs-plugin-datalabels/releases/tag/v0.6.0) | [MIT](https://raw.githubusercontent.com/chartjs/chartjs-plugin-datalabels/v0.6.0/LICENSE.md)
 | Labels | [1.1.0](https://github.com/emn178/chartjs-plugin-labels/releases/tag/v1.1.0) | [MIT](https://raw.githubusercontent.com/emn178/chartjs-plugin-labels/v1.1.0/LICENSE.txt)
 
-To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20190301, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.3/build.xml).
+To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20190325, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.3/build.xml).
 
 # Components matrix 
 
@@ -143,6 +143,7 @@ This is the matrix about which version of components are released in all **Charb
 | 2.1    | 2.8.2              | 1.0.2     | 2.7.3    | 0.5.0      | 1.1.0  | -              |
 | 2.2    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190301      |
 | 2.3    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190301      |
+| 2.4    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190325      |
 
 # Building
 
