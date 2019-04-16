@@ -4,7 +4,7 @@ The BREWER color schemes are stored in [BrewerScheme](http://www.pepstock.org/Ch
 
 | Name | Scheme |
 | :--- | :--- |
-| YL_GN3 | [[images/BrewerScheme-YL_GN3.png|align=center]] |
+| `YL_GN3` | [[images/BrewerScheme-YL_GN3.png|align=center]] |
 | YL_GN4 | [[images/BrewerScheme-YL_GN4.png|align=center]] |
 | YL_GN5 | [[images/BrewerScheme-YL_GN5.png|align=center]] |
 | YL_GN6 | [[images/BrewerScheme-YL_GN6.png|align=center]] |
