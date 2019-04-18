@@ -7,7 +7,7 @@
     * [Features](Overview#features)
     * [Requirements](Overview#requirements)
     * [Installation](Overview#installation)
-  * [Get started](GettingStarted)
+  * [Getting started](GettingStarted)
   * [Defaults](Defaults)
      * [Options](Defaults#options)
        * [Hover](Defaults#hover)

@@ -1,15 +1,15 @@
-# Get Started
+# Getting Started
 
-**Charba** is injecting java script resources, by [ClientBundle](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html#TextResource) in order to have a self-consistent package without any dependencies with other configuration (for instance HTML page of WGT application).
+**Charba** is injecting java script resources, by [ClientBundle](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html#TextResource) in order to have a self-consistent package without any dependencies with other configuration (for instance into HTML page of GWT application).
 
 Injecting java script resources, the GWT application could be pretty big, mainly due to CHART.JS minified file that is more than 200 KB of size.
 
-Therefore, since version 2.3, **Charba** forces the user to define which kind of resources must be applied to GWT project, before start using **Charba**. That means before calling whatever **Charba** API, the resource to use to inject CHART.JS must be set, otherwise an exception will occur.
+Therefore, since version 2.3, **Charba** forces the user to define which kind of resources must be applied to GWT project, before starting using **Charba**. That means before calling whatever **Charba** API, the resource to use to inject CHART.JS must be set, otherwise an exception will occur.
 
 **Charba** provides 2 objects, where CHART.JS module are defined in different way:
 
  1. **[EmbeddedResources](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/resources/EmbeddedResources.html)** where CHART.JS java script file is defined by [TextResource](http://www.gwtproject.org/javadoc/latest/index.html?com/google/gwt/resources/client/TextResource.html), therefore loaded synchronously with GWT application
- 1. **[DeferredResources](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/resources/DeferredResources.html)** where CHART.JS java script file is defined by [ExternalTextResource}(http://www.gwtproject.org/javadoc/latest/index.html?com/google/gwt/resources/client/ExternalTextResource.html), therefore loaded asynchronously with GWT application
+ 1. **[DeferredResources](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/resources/DeferredResources.html)** where CHART.JS java script file is defined by [ExternalTextResource](http://www.gwtproject.org/javadoc/latest/index.html?com/google/gwt/resources/client/ExternalTextResource.html), therefore loaded asynchronously with GWT application
 
 Then, before using **Charba**, you must set which kind of resources you want to use (and that's **mandatory**):
 
@@ -19,11 +19,11 @@ ResourcesType.setClientBundle(EmbeddedResources.INSTANCE);
 ResourcesType.setClientBundle(DeferredResources.INSTANCE);
 ```
 
-Setting the embedded one, nothing change comapring with previous versions of Charba.
+Setting the embedded one, nothing change comparing with previous versions of Charba.
 
-For users who wants to leverage on asynchronously loading of CHART.js module or wnato to leverage on [GWT code splitting](http://www.gwtproject.org/doc/latest/DevGuideCodeSplitting.html), they should use the deferred resources and start using **Charba** inside the callback of successfully load of CHART.JS.
+For users who wants to leverage on asynchronously loading of CHART.js module or want to leverage on [GWT code splitting](http://www.gwtproject.org/doc/latest/DevGuideCodeSplitting.html), they should use the deferred resources and start using **Charba** inside the callback of successfully load of CHART.JS.
 
-To help the users who wnat to use the deferred resources, **Charba** provides an utility, [EntryPointStarter](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/resources/EntryPointStarter.html) which waits the callback for you. The following is an example related to GWT code splitting:
+To help the users who want to use the deferred resources, **Charba** provides an utility, [EntryPointStarter](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/resources/EntryPointStarter.html) which waits the callback for you. The following is an example related to GWT code splitting:
 
 ```java
 GWT.runAsync(new RunAsyncCallback() {
