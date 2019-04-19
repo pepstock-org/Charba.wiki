@@ -20,7 +20,7 @@ There are 3 main defaults entities that you can manage to configure your charts,
 
 To change the global options, **Charba** is providing the method `getGlobal` in the [Defaults](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/Defaults.html) class. These options will be applied to all charts, whatever type of chart.
 
-The options, set to the chart to configure the chart, are cloned by CHART.JS therefore if the options must be changed at runtime, by a plugin, callback or whatever else, you can access to the [options](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/AbstractChart.html#getNode--) by a chart instance, if the chart is initialized (check by `chart.isInitialized()`), as following:
+The options, set to the chart to configure the chart, are cloned by [Chart.JS](http://www.chartjs.org/) therefore if the options must be changed at runtime, by a plugin, callback or whatever else, you can access to the [options](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/AbstractChart.html#getNode--) by a chart instance, if the chart is initialized (check by `chart.isInitialized()`), as following:
 
 ```java
 // --------------------------------------

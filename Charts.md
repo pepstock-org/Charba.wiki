@@ -77,7 +77,7 @@ The context object contains the following properties:
 | datasetIndex | int | index of the associated dataset
 | index | int | index of the associated data
 
-# CHART.JS methods 
+# Chart.JS methods 
 
 For each chart, there are a set of methods which are wrapping the [Chart.JS API](http://www.chartjs.org/docs/latest/developers/api.html). These are available on all charts created with **Charba**.
 

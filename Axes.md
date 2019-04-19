@@ -6,7 +6,7 @@ There are a number of options to allow styling an axis. There are settings to co
 
 ## Common Configuration
 
-The following properties are common to all axes provided by Chart.js
+The following properties are common to all axes provided by [Chart.JS](http://www.chartjs.org/):
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------

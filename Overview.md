@@ -129,7 +129,7 @@ To enable the minifying of javascript objects, not provided out-of-the-box, **Ch
 
 This is the matrix about which version of components are released in all **Charba** versions: 
 
-| Charba | Google Web toolkit | JsInterop | Chart.js | Datalabels | Labels | Google Closure |
+| Charba | Google Web toolkit | JsInterop | Chart.JS | Datalabels | Labels | Google Closure |
 | ------ | -------------------| --------- | -------- | ---------- | ------ | ---------------|
 | 1.0    | 2.8.2              | -         | 2.7.1    | -          | -      | -              |
 | 1.1    | 2.8.2              | -         | 2.7.1    | -          | -      | -              |
