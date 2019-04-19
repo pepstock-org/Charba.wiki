@@ -19,7 +19,7 @@ ResourcesType.setClientBundle(EmbeddedResources.INSTANCE);
 ResourcesType.setClientBundle(DeferredResources.INSTANCE);
 ```
 
-Setting the embedded one, nothing change comparing with previous versions of Charba.
+Setting the embedded one, nothing change comparing with previous versions of **Charba**.
 
 For users who wants to leverage on asynchronously loading of [Chart.JS](http://www.chartjs.org/) module or want to leverage on [GWT code splitting](http://www.gwtproject.org/doc/latest/DevGuideCodeSplitting.html), they should use the deferred resources and start using **Charba** inside the callback of successfully load of [Chart.JS](http://www.chartjs.org/).
 

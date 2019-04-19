@@ -77,7 +77,7 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
  * All charts [API](http://www.chartjs.org/docs/latest/developers/api.html)
  * All [plugins](http://www.chartjs.org/docs/latest/developers/plugins.html) capabilities
  * [Controller](https://www.chartjs.org/docs/latest/developers/charts.html) capabilities to create own chart types.
- * Provided some CHART:JS plugins as components of Charba:
+ * Provided some CHART:JS plugins as components of **Charba**:
     * [DataLabels](https://github.com/chartjs/chartjs-plugin-datalabels) which is a highly customizable plugin that displays labels on data for any type of charts.
     * [Labels](https://github.com/emn178/chartjs-plugin-labels) which is a light weight plugin to display labels on pie, doughnut and polar area chart. Original PieceLabel.
  
