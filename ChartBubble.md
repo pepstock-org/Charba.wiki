@@ -46,7 +46,7 @@ chart.getData().setDatasets(dataset, datasetNew);
 
 ## Data structure
 
-Bubble chart datasets need to contain a data array of points, each points represented by an object containing the following properties:
+Bubble chart datasets need to contain a data array of points, each points represented by an object containing containing `x`, `y` and `r`(radius) properties.
 
 ```java
 ...
@@ -64,9 +64,7 @@ dataset.setDataPoint(dp1);
 
 ## Options
 
-The bubble chart defines the following configuration options. These options are merged with the global chart configuration options to form the options passed to the chart.
-
-To set the options at chart level, you can get a typed object accordingly with the chart type.
+The bubble chart specific [options implementation](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/BubbleOptions.html) to be configured These options are merged with the global chart configuration options to form the options passed to the chart.
 
 ```java
 BubbleChart chart = new BubbleChart();
@@ -180,7 +178,15 @@ dataset.setPointStyle(new PointStyleCallback() {
 });
 ```
 
-The backgroundColor properties can be set (by callbacks) also to a [pattern](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Pattern.html), [gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html), [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+The [backgroundColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/BackgroundColorCallback.html) callback can provide one of the following object types:
 
-The borderColor properties can be set (by callbacks) also to a [gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+ * [Pattern](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Pattern.html)
+ * [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html)
+ * [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html)
+ * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
+
+The [borderColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/BorderColorCallback.html) callback can provide one of the following object types:
+ * [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html)
+ * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
+ 
 

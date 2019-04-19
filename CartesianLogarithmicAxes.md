@@ -1,12 +1,12 @@
 # Cartesian Logarithmic Axes
 
-The logarithmic axis is use to chart numerical data. It can be placed on either the x or y axis. As the name suggests, logarithmic interpolation is used to determine where a value lies on the axis.
+The [logarithmic axis](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/CartesianLogarithmicAxis.html) is use to chart numerical data. It can be placed on either the x or y axis. As the name suggests, logarithmic interpolation is used to determine where a value lies on the axis.
 
 [[images/logScale.png|align=center]]
 
 ## Tick Configuration
 
-The logarithmic axis provides the following options for configuring tick marks. These options extend the [common tick configuration](CartesianAxes#tick-configuration).
+The logarithmic axis provides the following options for configuring [tick marks](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/CartesianLogarithmicTick.html). These options extend the [common tick configuration](CartesianAxes#tick-configuration).
 
 Table with options:
 

@@ -60,7 +60,7 @@ chart.getData().setDatasets(dataset, datasetNew);
 
 ## Data structure
 
-Unlike the line chart where data can be supplied in two different formats, the scatter chart only accepts data in a point format.
+Unlike the line chart where data can be supplied in two different formats, the scatter chart only accepts data in a point format. Each data point is specified using an object containing `x` and `y` properties.
 
 ```java
 ...
@@ -78,9 +78,7 @@ dataset.setDataPoint(dp1, dp2);
 
 ## Options
 
-The scatter chart defines the following configuration options. These options are merged with the global chart configuration options to form the options passed to the chart.
-
-To set the options at chart level, you can get a typed object accordingly with the chart type.
+The scatter chart defines specific [options implementation](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/ScatterOptions.html) to be configured. These options are merged with the global chart configuration options to form the options passed to the chart.
 
 ```java
 ScatterChart chart = new ScatterChart();
@@ -91,7 +89,7 @@ The following are the attributes that you can set, on top of [common options](Ge
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| showLines | boolean | `true` | If `false`, the lines between points are not drawn. 
+| showLine | boolean | `true` | If `false`, the lines between points are not drawn. 
 | spanGaps | boolean | `false` | If `false`, NaN data causes a break in the line.
 
 ## Scriptable options for dataset
@@ -205,6 +203,14 @@ dataset.setPointStyle(new PointStyleCallback<PointStyle>() {
 });
 ```
 
-The backgroundColor properties can be set (by callbacks) also to a [pattern](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Pattern.html), [gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html), [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+The [backgroundColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/BackgroundColorCallback.html) callback can provide one of the following object types:
 
-The borderColor properties can be set (by callbacks) also to a [gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+ * [Pattern](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Pattern.html)
+ * [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html)
+ * [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html)
+ * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
+
+The [borderColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/BorderColorCallback.html) callback can provide one of the following object types:
+ * [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html)
+ * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
+ 

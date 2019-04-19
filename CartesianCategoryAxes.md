@@ -1,10 +1,10 @@
 # Cartesian Category Axes
 
-This type of axes will draw the labels from one of the label arrays included in the chart data.
+The [category axis](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/CartesianCategoryAxis.html) will draw the labels from one of the label arrays included in the chart data.
 
 ## Tick Configuration
 
-The category axis provides the following options for configuring tick marks. These options extend the [common tick configuration](CartesianAxes#tick-configuration).
+The category axis provides the following options for configuring [tick marks](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/CartesianCategoryTick.html). These options extend the [common tick configuration](CartesianAxes#tick-configuration).
 
 Table with options:
 

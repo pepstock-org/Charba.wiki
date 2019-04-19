@@ -1,16 +1,16 @@
 # Radial Axes
 
-Radial axes are used specifically for the radar and polar area chart types. These axes overlay the chart area, rather than being positioned on one of the edges. 
+[Radial axes](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/RadialAxis.html) are used specifically for the radar and polar area chart types. These axes overlay the chart area, rather than being positioned on one of the edges. 
 
 Radial axes could be only 
 
  * **linear**, is use to chart numerical data. As the name suggests, linear interpolation is used to determine where a value lies in relation the center of the axis.
  
-The axis has configuration properties for ticks, angle lines (line that appear in a radar chart outward from the center), pointLabels (labels around the edge in a radar chart):
+The axis has configuration properties for [ticks](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/RadialLinearTick.html), angle lines (line that appear in a radar chart outward from the center), pointLabels (labels around the edge in a radar chart):
 
 ## Angle Line Options
 
-The following options are used to configure angled lines that radiate from the center of the chart to the point labels. They can be found in the angleLines sub options object. Note that these options only apply if `display` is true.
+The following options are used to configure angled lines that radiate from the center of the chart to the point labels. They can be found in the angleLines sub options object. Note that these options only apply if `display` is `true`.
 
 The [RadialAngleLines](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/RadialAngleLines.html) provides all **set** and **get** methods to manage the configuration, as following:
 
@@ -30,7 +30,7 @@ Table with options:
 
 ## Point Labels Options
 
-The following options are used to configure the point labels that are shown on the perimeter of the scale. They can be found in the pointLabels sub options object. Note that these options only apply if `display` is true.
+The following options are used to configure the point labels that are shown on the perimeter of the scale. They can be found in the pointLabels sub options object. Note that these options only apply if `display` is `true`.
 
 The [RadialPointLabels](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/RadialPointLabels.html) provides all **set** and **get** methods to manage the configuration, as following:
 
@@ -53,7 +53,7 @@ Table with options:
 
 Callback implementation can transform data labels to point labels. The default implementation simply returns the current string.
 
-To set a callback, you can set a [RadialPointLabelCallback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/RadialPointLabelCallback.html) instance to the axis options, as following:
+To apply an own callback, you can set a [RadialPointLabelCallback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/RadialPointLabelCallback.html) instance to the axis options, as following:
 
 ```java
 RadialAxis axis = new RadialAxis(chart);
@@ -77,7 +77,7 @@ axis.getPointLabels().setCallBack(new RadialPointLabelCallback() {
 
 ## Tick Configuration
 
-The linear axis provides the following options for configuring tick marks. 
+The linear axis provides the following options for configuring [tick marks](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/RadialLinearTick.html). 
 
 Table with options:
 
@@ -101,4 +101,4 @@ The `suggestedMax` and `suggestedMin` settings only change the data values that 
 
 In contrast to the `suggested*` settings, the `min` and `max` settings set explicit ends to the axes. When these are set, some data points may not be visible.
 
-If `stepSize` set, the scale ticks will be enumerated by multiple of stepSize, having one tick per increment. If not set, the ticks are labeled automatically using the nice numbers algorithm.
+If `stepSize` set, the scale ticks will be enumerated by multiple of `stepSize`, having one tick per increment. If not set, the ticks are labeled automatically using the nice numbers algorithm.

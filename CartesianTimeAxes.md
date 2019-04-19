@@ -1,6 +1,6 @@
 # Cartesian Time Axes
 
-The time scale is used to display times and dates. When building its ticks, it will automatically calculate the most comfortable unit base on the size of the scale.
+The [time axis](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/CartesianTimeAxis.html) is used to display times and dates. When building its [ticks](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/CartesianTimeTick.html), it will automatically calculate the most comfortable unit base on the size of the scale.
 
 [[images/timeScale.png|align=center]]
 
@@ -37,7 +37,7 @@ chart.getData().setDatasets(dataset);
 
 The following options are provided by the time axis. You may also set options provided by the [common cartesian axis](CartesianAxes).
 
-The time axes are providing the capability to set and get the options, by the **set** and **get** methods of options as following:
+The time axes are providing the capability to set and get the options, by the **set** and **get** methods, as following:
 
 ```java
 CartesianTimeAxis axis = new CartesianTimeAxis(chart);
@@ -53,18 +53,17 @@ Table with options:
 
 The `distribution` [object](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/ScaleDistribution.html) controls the data distribution along the scale:
 
-  * `linear`: data are spread according to their time (distances can vary)
-  * `series`: data are spread at the same distance from each other
+  * `LINEAR`: data are spread according to their time (distances can vary)
+  * `SERIES`: data are spread at the same distance from each other
 
-The `bounds` [object](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/ScaleBounds.html) controls the scale boundary strategy (bypassed by min/max time options)
+The `bounds` [property](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/ScaleBounds.html) controls the scale boundary strategy (bypassed by min/max time options)
 
-* `data`: make sure data are fully visible, labels outside are removed
-* `ticks`: make sure ticks are fully visible, data outside are truncated  
-  
+  * `DATA`: make sure data are fully visible, labels outside are removed
+  * `TICKS`: make sure ticks are fully visible, data outside are truncated  
 
 ## Time 
 
-The time axis provides a [Time](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/Time.html) object to configure how times must be managed on axis. It provides the **set** and **get** methods ad following:
+The time axis provides a [Time](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/Time.html) object to configure how times must be managed on axis. It provides the **set** and **get** methods as following:
 
 ```java
 CartesianTimeAxis axis = new CartesianTimeAxis(chart);
@@ -114,7 +113,7 @@ axis.getTime.getDisplayFormats().setDisplayFormat(TimeUnit.DAY, "MMM D h:mm a");
 This method can override the defaults:
 
 |Name | Default | Example
-|-- | -- | --
+|---- | ------- | -------
 |millisecond | 'h:mm:ss.SSS a' | 11:20:01.123 AM
 |second | 'h:mm:ss a' | 11:20:01 AM
 |minute | 'h:mm a' | 11:20 AM
@@ -128,7 +127,7 @@ This method can override the defaults:
 Here is the formats syntax:
 
 |Input | Example | Description
-|-- | -- | --
+|----- | ------- | -----------
 |gggg | 2014 | Locale 4 digit week year
 |gg | 14 | Locale 2 digit week year
 |w ww | 1..53 | Locale week of year
@@ -159,9 +158,9 @@ Table with options:
 
 The `source` [object](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/TickSource.html) controls the ticks generation
 
-* `auto`: generates "optimal" ticks based on scale size and time options.
-* `data`: generates ticks from data (including labels from data `{t|x|y}` objects)
-* `labels`: generates ticks from user given `labels` values of dataset ONLY
+* `AUTO`: generates "optimal" ticks based on scale size and time options.
+* `DATA`: generates ticks from data (including labels from data `{t|x|y}` objects)
+* `LABELS`: generates ticks from user given `labels` values of dataset ONLY
 
 Here is an example:
 

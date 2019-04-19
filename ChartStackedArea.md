@@ -6,7 +6,7 @@ A stacked area chart is a way of plotting data points on a line. Often, it is us
 
 ## Dataset
 
-The stacked area chart allows a number of properties to be specified for each [stacked area dataset](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/StackedAreaDataset.html). These are used to set display properties for a specific dataset. For example, the color of a line is generally set this way.
+The stacked area chart allows a number of properties to be specified for each [stacked area dataset](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/StackedAreaDataset.html). These are used to set display properties for a specific dataset.
 
 The following are the attributes that you can set:
 
@@ -54,10 +54,9 @@ StackedAreaDataset datasetNew = new StackedAreaDataset();
 chart.getData().setDatasets(dataset, datasetNew);
 ```
 
-
 ## Data structure
 
-The data of a dataset for a stacked area chart can be passed in two formats.
+The data of a dataset for a stacked area chart are passed by an array or list of doubles and the x axis is generally a category. When a line chart is created with a category axis, the [labels property of the data object](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/Data.html#setLabels-java.lang.String...-) must be specified.
 
 ```java
 ...
@@ -71,43 +70,25 @@ list.add(3);
 dataset.setData(list);
 ```
 
-When the data is an array or list of doubles, the x axis is generally a category. The points are placed onto the axis using their position in the array. When a stacked area chart is created with a category axis, the labels property of the data object must be specified.
-
-```java
-...
-DataPoint dp1 = new DataPoint();
-dp1.setX(10);
-dp1.setY(20);
-   
-DataPoint dp2 = new DataPoint();
-dp2.setX(30);
-dp2.setY(40);
-   
-dataset.setDataPoint(dp1, dp2);
-...
-```
-
 ## Options
 
-The stacked area chart defines the following configuration options. These options are merged with the global chart configuration options to form the options passed to the chart.
-
-To set the options at chart level, you can get a typed object accordingly with the chart type.
+The stacked area chart specific [options implementation](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/StackedOptions.html) to be configured. These options are merged with the global chart configuration options to form the options passed to the chart.
 
 ```java
 StackedAreaChart chart = new StackedAreaChart();
-StackedAreaOptions options = chart.getOptions();
+StackedOptions options = chart.getOptions();
 ```
 
 The following are the attributes that you can set, on top of [common options](General) and [common elements](Configuration) for all charts:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| showLines | boolean | `true` | If `false`, the lines between points are not drawn. 
+| showLine | boolean | `true` | If `false`, the lines between points are not drawn. 
 | spanGaps | boolean | `false` | If `false`, NaN data causes a break in the line.
 
 ## Scriptable options for dataset
 
-Scriptable options at dataset level also accept a callback which is called for each of the underlying data values. See more details in [charts definition](Charts#callbacks-on-datasets-options) session. 
+Scriptable options at dataset level accept a callback which is called for each of the underlying data values. See more details in [charts definition](Charts#callbacks-on-datasets-options) session. 
 
 ```java
 StackedAreaChart chart = new StackedAreaChart();
@@ -216,6 +197,14 @@ dataset.setPointStyle(new PointStyleCallback<PointStyle>() {
 });
 ```
 
-The backgroundColor properties can be set (by callbacks) also to a [pattern](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Pattern.html), [gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html), [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+The [backgroundColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/BackgroundColorCallback.html) callback can provide one of the following object types:
 
-The borderColor properties can be set (by callbacks) also to a [gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+ * [Pattern](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Pattern.html)
+ * [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html)
+ * [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html)
+ * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
+
+The [borderColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/BorderColorCallback.html) callback can provide one of the following object types:
+ * [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html)
+ * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
+ 

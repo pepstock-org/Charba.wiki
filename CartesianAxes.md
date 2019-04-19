@@ -1,7 +1,7 @@
 # Cartesian Axes
 
 Axes are an integral part of a chart. They are used to determine how data maps to a pixel value on the chart.
-In a cartesian chart, there is 1 or more X axis and 1 or more Y axis to map points onto the 2 dimensional canvas. These axes are know as 'cartesian axes'.
+In a cartesian chart, there is 1 or more X axes and 1 or more Y axes to map points onto the 2 dimensional canvas. These axes are know as 'cartesian axes'.
 
 Axes that follow a cartesian grid are known as 'Cartesian Axes'. Cartesian axes are used for line, bar, and bubble charts. 
 
@@ -25,7 +25,7 @@ Table with options:
 
 ## Axis ID
 
-The properties `xAxisID` or `yAxisID`, at dataset level, have to match the scale properties, by setting methods `xAxes.setId` and `yAxes.setId`. This is especially needed if multi-axes charts are used:
+The properties `xAxisID` or `yAxisID`, at dataset level, have to match the scale properties, by setting `setId` method. This is especially needed if multi-axes charts are used:
 
 ```java
 CartesianLinearAxis axis1 = new CartesianLinearAxis(chart);
@@ -91,14 +91,13 @@ Table with options:
 | padding | int | 10 | Padding between the tick label and the axis. When set on a vertical axis, this applies in the horizontal (X) direction. When set on a horizontal axis, this applies in the vertical (Y) direction.
 | precision | int | 0 | If defined and stepSize is not specified, the step size will be rounded to this many decimal places.
 
-
 ## ScaleLabel
 
 When creating a chart, you want to tell the viewer what data they are viewing. To do this, you need to label the axis.
 
-Cartesian axis defines options for the scale title. Note that this only applies to cartesian axes. 
+Cartesian axis defines [options](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/CartesianScaleLabel.html) for the scale title. Note that this only applies to cartesian axes. 
 
-All cartesian axes are providing the capability to set and get the options, by the **set** and **get** methods of options as following:
+All cartesian axes are providing the capability to set and get the options, by the **set** and **get** methods, as following:
 
 ```java
 CartesianLinearAxis axis = new CartesianLinearAxis(chart);
@@ -111,7 +110,7 @@ Table with options:
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | display | boolean | `false` | If `true`, display the axis title.
-| labelString | String | "" | The text for the title. 
+| labelString | String | `""` | The text for the title. 
 | lineHeight | double - String | 1.2 | Height of an individual line of text.
 | fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/IsColor.html) | #666 | Font color for scale title.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the scale title, follows CSS font-family options.
@@ -120,9 +119,7 @@ Table with options:
 
 ### Padding
 
-Padding to apply around scale labels. Only `top` and `bottom` are implemented.
-
-The [Padding](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/CartesianPadding.html) configuration is nested below the scale configuration using 
+[Padding](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/CartesianPadding.html) to apply around scale labels. Only `top` and `bottom` are implemented.
 
 ```java
 CartesianLinearAxis axis = new CartesianLinearAxis(chart);
