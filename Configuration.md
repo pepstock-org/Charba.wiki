@@ -4,7 +4,7 @@ The configuration is used to change how the chart behaves. There are properties 
 
 [Chart.JS](http://www.chartjs.org/) animates charts out of the box and **Charba** does not change this behavior. A number of options are provided to configure how the animation looks and how long it takes
 
-The animation configuration is passed to a chart by:
+The animation configuration is passed to a chart as following:
 
 ```java
 // example
@@ -24,7 +24,7 @@ The following animation options are available.
 
 ## onProgress event
 
-The progress event is throw on each step of an animation. To catch the event and manage it, you can add a [AnimationProgressEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/AnimationProgressEventHandler.html) instance to the chart options, as following:
+The progress event is thrown on each step of an animation. To catch the event and manage it, you can add a [AnimationProgressEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/AnimationProgressEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new AnimationProgressEventHandler() {
@@ -47,7 +47,7 @@ The event provides the [animation item](http://www.pepstock.org/Charba/2.4/org/p
 
 ## onComplete event
 
-The complete event is throw at the end of an animation. To catch the event and manage it, you can add a [AnimationCompleteEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/AnimationCompleteEventHandler.html) instance to the chart options, as following:
+The complete event is thrown at the end of an animation. To catch the event and manage it, you can add a [AnimationCompleteEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/AnimationCompleteEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new AnimationCompleteEventHandler() {
@@ -72,7 +72,7 @@ The event provides the [animation item](http://www.pepstock.org/Charba/2.4/org/p
 
 The layout component enables the padding configuration to add to a chart.
 
-The layout configuration is passed to a chart by:
+The layout configuration is passed to a chart as following:
 
 ```java
 // example
@@ -94,7 +94,7 @@ The following padding options are available.
 
 The chart legend displays data about the datasets that area appearing on the chart.
 
-The legend configuration is passed to a chart by:
+The legend configuration is passed to a chart as following:
 
 ```java
 // example
@@ -114,7 +114,7 @@ The following legend options are available.
 
 ## onClick event
 
-The click event is throw when a `click` event is registered on a label item. To catch the event and manage it, you can add a [LegendClickEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/LegendClickEventHandler.html) instance to the chart options, as following:
+The click event is thrown when a `click` event is registered on a label item. To catch the event and manage it, you can add a [LegendClickEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/LegendClickEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new LegendClickEventHandler() {
@@ -136,7 +136,7 @@ The event provides the [legend item](http://www.pepstock.org/Charba/2.4/org/peps
 
 ## onHover event
 
-The hover event is throw when a `mousemove` event is registered on top of a label item. To catch the event and manage it, you can add a [LegendHoverEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/LegendHoverEventHandler.html) instance to the chart options, as following:
+The hover event is thrown when a `mousemove` event is registered on top of a label item. To catch the event and manage it, you can add a [LegendHoverEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/LegendHoverEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new LegendHoverEventHandler() {
@@ -154,11 +154,11 @@ chart.addHandler(new LegendHoverEventHandler() {
 }, LegendHoverEvent.TYPE);
 ```
 
-The event provides the [legend item](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/LegendItem.html) object with all information about the clicked item.
+The event provides the [legend item](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/LegendItem.html) object with all information about the hovered item.
 
 ## onLeave event
 
-The leave event is throw when a `mouseout` event is registered on top of a label item. To catch the event and manage it, you can add a [LegendLeaveEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/LegendLeaveEventHandler.html) instance to the chart options, as following:
+The leave event is thrown when a `mouseout` event is registered on top of a label item. To catch the event and manage it, you can add a [LegendLeaveEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/LegendLeaveEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new LegendleaveEventHandler() {
@@ -176,13 +176,13 @@ chart.addHandler(new LegendleaveEventHandler() {
 }, LegendLeaveEvent.TYPE);
 ```
 
-The event provides the [legend item](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/LegendItem.html) object with all information about the clicked item.
+The event provides the [legend item](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/LegendItem.html) object with all information about the left item.
 
 ## Legend Labels
 
-The chart legend labels to configure the legend labels.
+The chart legend labels can configure the labels visible on legend element.
 
-The legend labels configuration is passed to a chart by:
+The legend labels configuration is passed to a chart as following:
 
 ```java
 // example
@@ -206,7 +206,7 @@ The following are the attributes that you can set:
 
 Generates legend label items for each thing in the legend. Default implementation returns the text and styling for the color box. 
 
-To set a custom callback, you can set a [LegendLabelsCallback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/LegendLabelsCallback.html) instance to the chart options, as following:
+To apply a custom callback, you can set a [legend labels callback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/LegendLabelsCallback.html) instance to the chart options, as following:
 
 ```java
 chart.getOptions().getLegend().getLegendLabels().setLabelsCallback(new LegendLabelsCallback() {
@@ -226,13 +226,13 @@ chart.getOptions().getLegend().getLegendLabels().setLabelsCallback(new LegendLab
 });
 ```
 
-The callback returns an array of [LegendLabelItem](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/LegendLabelItem.html).
+The callback returns an array of [label items](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/LegendLabelItem.html), which the properties to be applied.
 
 ### generateLegend callback
 
-Sometimes you need a very complex legend. In these cases, it makes sense to generate an HTML legend. **Charba** provide a generateLegend() method at [chart instance](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/IsChart.html) level that returns an HTML string for the legend.
+Sometimes you need a very complex legend. In these cases, it makes sense to generate an HTML legend. **Charba** provide a `generateLegend()` [method](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/AbstractChart.html#generateLegend--) in every chart instance that returns an HTML string for the legend.
 
-To configure how this legend is generated, you can implement the [LegendCallback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/LegendCallback.html) as following:
+To configure how this legend is generated, you can implement the [legend callback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/LegendCallback.html) as following:
 
 ```java
 chart.getOptions().setLegendCallback(new LegendCallBack() {
@@ -255,7 +255,7 @@ chart.getOptions().setLegendCallback(new LegendCallBack() {
 
 The chart title defines text to draw at the top of the chart.
 
-The title configuration is passed to a chart by:
+The title configuration is passed to a chart as following:
 
 ```java
 // example
@@ -283,7 +283,7 @@ The following are the attributes that you can set:
 
 The chart tooltip defines how a small hover box with information about the chart dataset item being hovered over.
 
-The title configuration is passed to a chart by:
+The tooltip configuration is passed to a chart as following:
 
 ```java
 // example
@@ -333,15 +333,17 @@ The following are the attributes that you can set:
 
 ## Position Modes
 
-Possible modes out-of the box are:
-* `'average'`
-* `'nearest'`
+Possible [modes](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/TooltipPosition.html) out-of the box are:
 
-`'average'` mode will place the tooltip at the average position of the items displayed in the tooltip. `'nearest'` will place the tooltip at the position of the element closest to the event position.
+ * `'AVERAGE'`
+ * `'NEAREST'`
 
-New modes can be defined by adding a custom implementation, by [TooltipPositioner](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/positioner/TooltipPositioner.html) to create new tooltip position.
+['AVERAGE'](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/TooltipPosition.html#AVERAGE) mode will place the tooltip at the average position of the items displayed in the tooltip. 
+['NEAREST'](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/TooltipPosition.html#NEAREST) will place the tooltip at the position of the element closest to the event position.
 
-By [Positioner](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/positioner/Positioner.html) singleton you could register and unregister your positioner. 
+New modes can be defined by adding a custom implementation, by a [TooltipPositioner](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/positioner/TooltipPositioner.html) which  can provide the tooltip position.
+
+By [Positioner](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/positioner/Positioner.html) singleton you could register and unregister custom positioners. 
 
 ```java
 CustomTooltipPosition myPosition = new CustomTooltipPosition("myPosition");
@@ -370,13 +372,13 @@ Positioner.get().register(new TooltipPositioner() {
 chart.getOptions().getTooltips().setPosition(myPosition);
 ```
 
-**PAY ATTENTION** that if you unregister a positioner and a chart still is configured with the custom tooltip position, **Charba** will throw an exception when the chart will be updated.
+**Pay attention** that if you unregister a positioner and a chart still is configured with the custom tooltip position, **Charba** will throw an exception when the chart will be updated.
 
 ## itemSort callback
 
 Allows sorting of tooltip items. 
 
-To set a itemSort callback, you can set a [TooltipItemSortCallbackr](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/TooltipItemSortCallback.html) instance to the chart options, as following:
+To apply a itemSort callback, you can set a [TooltipItemSortCallback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/TooltipItemSortCallback.html) instance to the chart options, as following:
 
 ```java
 chart.getOptions().getTooltips().setItemSortCallback(new TooltipItemSortCallback() {
@@ -399,13 +401,13 @@ chart.getOptions().getTooltips().setItemSortCallback(new TooltipItemSortCallback
 });
 ```
 
-The callback uses couple of [TooltipItem](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/TooltipItem.html).
+The callback uses a couple of [TooltipItem](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/TooltipItem.html) to enable the sort.
 
 ## filter Callback
 
 Allows filtering of tooltip items.
 
-To set a filter callback, you can set a [TooltipFilterCallback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/TooltipFilterCallback.html) instance to the chart options, as following:
+To apply a filter callback, you can set a [TooltipFilterCallback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/TooltipFilterCallback.html) instance to the chart options, as following:
 
 ```java
 chart.getOptions().getTooltips().setFilterCallback(new TooltipFilterCallback() {
@@ -427,14 +429,13 @@ chart.getOptions().getTooltips().setFilterCallback(new TooltipFilterCallback() {
 });
 ```
 
-The callback uses [TooltipItem](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/TooltipItem.html).
+The callback uses [TooltipItem](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/TooltipItem.html) to enable filtering.
 
 ## custom Callback
 
-Custom tooltips allow you to hook into the tooltip rendering process so that you can render the tooltip in your own custom way. 
+Custom tooltips allow you to hook into the tooltip rendering process so that you can render the tooltip in own custom way. 
 
-Generally this is used to create an HTML tooltip instead of an oncanvas one. You can enable custom tooltips in the chart configuration like so:
-Allows filtering of tooltip items.
+Generally this is used to create an HTML tooltip and you can enable custom tooltips in the chart configuration as following:
 
 ```java
 chart.getOptions().getTooltips().setCustomCallback(new TooltipCustomCallback() {
@@ -455,11 +456,11 @@ chart.getOptions().getTooltips().setCustomCallback(new TooltipCustomCallback() {
 });
 ```
 
-The callback uses [TooltipModel](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/TooltipModel.html), with the complete model about the tooltip.
+The callback can use the [tooltip model](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/TooltipModel.html), with the complete model about the tooltip.
 
 ## Tooltip Callbacks
 
-The tooltip label configuration is nested the tooltip configuration using the tooltip callbacks. 
+There are a set of available callbacks to configure and customize own tooltips. The tooltip callbacks configuration is nested into the tooltip configuration. 
 
 To simplify the implementation of all callbacks available in [Chart.JS](http://www.chartjs.org/), **Charba** splits the callbacks in 4 main ones, to manage every single element of a tooltip separately:
 
@@ -515,7 +516,7 @@ public interface TooltipTitleCallback {
 }
 ```
 
-To set a title tooltip callback, you can set a [TooltipTitleCallback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/TooltipTitleCallback.html) instance to the chart options, as following:
+To apply a title tooltip callback, you can set a [TooltipTitleCallback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/TooltipTitleCallback.html) instance to the chart options, as following:
 
 ```java
 chart.getOptions().getTooltips().getCallbacks().setTitleCallback(new TooltipTitleCallback) {
@@ -563,7 +564,7 @@ public interface TooltipBodyCallback {
 }
 ```
 
-To set a body tooltip callback, you can set a [TooltipBodyCallback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/TooltipBodyCallback.html) instance to the chart options, as following:
+To apply a body tooltip callback, you can set a [TooltipBodyCallback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/TooltipBodyCallback.html) instance to the chart options, as following:
 
 ```java
 chart.getOptions().getTooltips().getCallbacks().setBodyCallback(new TooltipBodyCallback) {
@@ -623,7 +624,7 @@ public interface TooltipFooterCallback {
 }
 ```
 
-To set a footer tooltip callback, you can set a [TooltipFooterCallback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/TooltipFooterCallback.html) instance to the chart options, as following:
+To apply a footer tooltip callback, you can set a [TooltipFooterCallback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/TooltipFooterCallback.html) instance to the chart options, as following:
 
 ```java
 chart.getOptions().getTooltips().getCallbacks().setFooterCallback(new TooltipFooterCallback) {
@@ -638,7 +639,7 @@ chart.getOptions().getTooltips().getCallbacks().setFooterCallback(new TooltipFoo
 
 ### Label tooltip callback
 
-The label callback can change the text that displays for a given data point. 
+The label callback can change the text and colors that displays for a given data point. 
 
 This callback must implement the following interface:
 
@@ -691,7 +692,7 @@ public interface TooltipLabelCallback {
    String onAfterLabel(IsChart chart, TooltipItem item);
 ```
 
-To set a label tooltip callback, you can set a [TooltipLabelCallback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/TooltipLabelCallback.html) instance to the chart options, as following:
+To apply a label tooltip callback, you can set a [TooltipLabelCallback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/TooltipLabelCallback.html) instance to the chart options, as following:
 
 ```java
 chart.getOptions().getTooltips().getCallbacks().setLabelCallback(new TooltipLabelCallback) {
@@ -701,7 +702,7 @@ chart.getOptions().getTooltips().getCallbacks().setLabelCallback(new TooltipLabe
 });
 ```
 
-To set the label color, there is a specific class [TooltipLabelColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/TooltipLabelColor.html) to use to return from callback, .
+To set the color of labels, there is [TooltipLabelColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/TooltipLabelColor.html) class which enable the setting of colors.
 
 **Charba** provides an [abstract callback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/AbstractTooltipLabelCallback.html) which implements all methods returning the default ones.
 
@@ -712,9 +713,9 @@ Options can be configured for four different types of elements: **[arc](#arc)**,
 
 ## Point
 
-Point elements are used to represent the points in a line chart or a bubble chart.
+Point element is used to represent the points in a line chart or a bubble chart.
 
-The element point  configuration is passed to a chart by:
+The element point configuration can be used by a chart instance as following:
 
 ```java
 // example
@@ -738,9 +739,9 @@ The following are the attributes that you can set:
 
 ## Line
 
-Line elements are used to represent the line in a line chart.
+Line element is used to represent the line in a line chart.
 
-The element line configuration is passed to a chart by:
+The element line configuration can be used by a chart instance as following:
 
 ```java
 // example
@@ -767,9 +768,9 @@ The following are the attributes that you can set:
 
 ## Arc
 
-Arcs are used in the polar area, doughnut and pie charts.
+Arc element is used in the polar area, doughnut and pie charts.
 
-The element arc configuration is passed to a chart by:
+The element arc configuration can be used by a chart instance as following:
 
 ```java
 // example
@@ -789,9 +790,9 @@ The following are the attributes that you can set:
 
 ## Rectangle
 
-Rectangle elements are used to represent the bars in a bar chart.
+Rectangle element is used to represent the bars in a bar chart.
 
-The element rectangle configuration is passed to a chart by:
+The element rectangle configuration can be used by a chart instance as following:
 
 ```java
 // example

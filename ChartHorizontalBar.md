@@ -6,7 +6,7 @@ A horizontal bar chart is a variation on a bar chart. It is sometimes used to sh
 
 ## Dataset
 
-The bar chart allows a number of properties to be specified for each [bar dataset](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/BarDataset.html). These are used to set display properties for a specific dataset. For example, the color of the bars is generally set this way.
+The bar chart allows a number of properties to be specified for each [bar dataset](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/BarDataset.html). These are used to set display properties for a specific dataset.
 
 The following are the attributes that you can set:
 
@@ -37,10 +37,13 @@ BarDataset datasetNew = new BarDataset();
 chart.getData().setDatasets(dataset, datasetNew);
 ```
 
-
 ## Data structure
 
-The data of a dataset for a bar chart can be passed in two formats.
+The data of a dataset for an horizontal bar chart can be passed in two formats.
+
+#### Data as doubles
+
+When the data is an array or list of doubles, the x axis is generally a category. The points are placed onto the axis using their position in the array. When an horizontal bar chart is created with a category axis, the [labels property of the data object](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/Data.html#setLabels-java.lang.String...-) must be specified.
 
 ```java
 ...
@@ -54,7 +57,10 @@ list.add(3);
 dataset.setData(list);
 ```
 
-When the data is an array or list of doubles, the x axis is generally a category. The points are placed onto the axis using their position in the array. When a bar chart is created with a category axis, the labels property of the data object must be specified.
+#### Data as DataPoint
+
+You can also specify the dataset when using the time series charts. Each data point is specified using an object containing `y` and `t` (as time type) properties for time series.
+
 
 ```java
 ...
@@ -70,13 +76,9 @@ dataset.setDataPoint(dp1, dp2);
 ...
 ```
 
-You can also specify the dataset as x/y coordinates when using the timeseries charts.
-
 ## Options
 
-The horizontal bar chart defines the following configuration options. These options are merged with the global chart configuration options to form the options passed to the chart.
-
-To set the options at chart level, you can get a typed object accordingly with the chart type.
+The horizontal bar chart defines specific [options implementation](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/BarOptions.html) to be configured. These options are merged with the global chart configuration options to form the options passed to the chart.
 
 ```java
 HorizontalBarChart chart = new HorizontalBarChart();
@@ -85,7 +87,7 @@ BarOptions options = chart.getOptions();
 
 ## Scriptable options for dataset
 
-Scriptable options at dataset level also accept a callback which is called for each of the underlying data values. See more details in [charts definition](Charts#callbacks-on-datasets-options) session. 
+Scriptable options at dataset level accept a callback which is called for each of the underlying data values. See more details in [charts definition](Charts#callbacks-on-datasets-options) session. 
 
 ```java
 HorizontalBarChart chart = new HorizontalBarChart();
@@ -126,7 +128,13 @@ dataset.setBorderSkipped(new BorderSkippedCallback() {
 });
 ```
 
-The backgroundColor property can be set (by callbacks) also to a [pattern](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Pattern.html), [gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html), [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+The [backgroundColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/BackgroundColorCallback.html) callback can provide one of the following object types:
 
-The borderColor property can be set (by callbacks) also to a [gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+ * [Pattern](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Pattern.html)
+ * [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html)
+ * [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html)
+ * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
 
+The [borderColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/BorderColorCallback.html) callback can provide one of the following object types:
+ * [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html)
+ * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)

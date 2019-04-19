@@ -14,13 +14,13 @@ There are 3 main defaults entities that you can manage to configure your charts,
 
 **Charba** is providing a singleton [Defaults](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/Defaults.html) which allows you to manage all defaults entities above mentioned.
 
-At global level, there is a restriction that it's not possible to set any callbacks or any events handler at global level, but only on a chart instance.
+**Pay attention** that, at global level, there is a restriction that it's not possible to apply any callbacks or any events handlers at global level, but only on a chart instance.
 
 # Options
 
-To change the global options, **Charba** is providing the method `getGlobal` in the [Defaults](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/Defaults.html). These options will be applied to all charts, whatever type of chart.
+To change the global options, **Charba** is providing the method `getGlobal` in the [Defaults](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/Defaults.html) class. These options will be applied to all charts, whatever type of chart.
 
-The options, set to the chart to configure the chart, are cloned by CHART.JS therefore if the options must be changed at runtime, by a plugin or callback, you can access to the options by a chart instance, if the chart is initialized (check by `chart.isInitialized()`), as following:
+The options, set to the chart to configure the chart, are cloned by CHART.JS therefore if the options must be changed at runtime, by a plugin, callback or whatever else, you can access to the [options](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/AbstractChart.html#getNode--) by a chart instance, if the chart is initialized (check by `chart.isInitialized()`), as following:
 
 ```java
 // --------------------------------------
@@ -29,7 +29,7 @@ The options, set to the chart to configure the chart, are cloned by CHART.JS the
 chart.getNode().getOptions();
 ```
  
-With above methods you can get all global configuration of [Chart.JS](http://www.chartjs.org/) and you have got all `set` and `get` methods to change or retrieve the global configuration items.
+With above method you can get all global configurations of [Chart.JS](http://www.chartjs.org/) and you have got all `set` and `get` methods to change or retrieve the global configuration items.
 
 ```java
 // --------------------------------------
@@ -89,7 +89,7 @@ The following are the attributes that you can set:
 
 **Charba** (leveraging on [Chart.JS](http://www.chartjs.org/)) animates charts out of the box. A number of options are provided to configure how the animation looks and how long it takes
 
-The animation configuration is passed using the [Animation](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Animation.html) object into defaults one:
+The animation configuration is passed using the [animation](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Animation.html) object into defaults one:
 
 ```java
 // --------------------------------------
@@ -111,7 +111,7 @@ See [Robert Penner's easing equations](http://robertpenner.com/easing/).
 
 ## Tooltips
 
-The tooltips configuration is passed using the [Tooltips](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Tooltips.html) object into defaults one:
+The tooltips configuration is passed using the [tooltips](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Tooltips.html) object into defaults one:
 
 ```java
 // --------------------------------------
@@ -226,7 +226,7 @@ The following are the attributes that you can set:
 
 Options can be configured for four different types of elements: **[arc](#arc)**, **[lines](#line)**, **[points](#point)**, and **[rectangles](#rectangle)**.
 
-The [Element](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Elements.html) configuration is nested below the global configuration using 
+The [elements](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Elements.html) configuration is nested into the global configuration as following: 
 
 ```java
 Defaults.get().getGlobal().getElements();
@@ -234,9 +234,9 @@ Defaults.get().getGlobal().getElements();
 
 ### Point
 
-Point elements are used to represent the points in a line chart or a bubble chart.
+Point element is used to represent the points, like in a line or bubble chart.
 
-The [Point](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Point.html) configuration is nested below the elements configuration using 
+The [point](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Point.html) configuration is nested into the elements configuration as following: 
 
 ```java
 Defaults.get().getGlobal().getElements().getPoint();
@@ -258,9 +258,9 @@ The following are the attributes that you can set:
 
 ### Line
 
-Line elements are used to represent the line in a line chart.
+Line element is used to represent the line, like in a line chart.
 
-The [Line](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Line.html) configuration is nested below the elements configuration using 
+The [line](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Line.html) configuration is nested into the elements configuration as following: 
 
 ```java
 Defaults.get().getGlobal().getElements().getLine();
@@ -284,9 +284,9 @@ The following are the attributes that you can set:
 
 ### Arc
 
-Arcs are used in the polar area, doughnut and pie charts.
+Arc element is used in the polar area, doughnut and pie charts.
 
-The [Arc](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Arc.html) configuration is nested below the elements configuration using 
+The [src](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Arc.html) configuration is nested into elements configuration as following:
 
 ```java
 Defaults..get().getGlobal().getElements().getArc();
@@ -302,9 +302,9 @@ The following are the attributes that you can set:
 
 ### Rectangle
 
-Rectangle elements are used to represent the bars in a bar chart.
+Rectangle element is used to represent the bars in a bar chart.
 
-The [Rectangle](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Rectangle.html) configuration is nested below the elements configuration using 
+The [rectangle](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Rectangle.html) configuration is nested into the elements configuration as following:
 
 ```java
 Defaults.get().getGlobal().getElements().getRectangle();
@@ -323,7 +323,7 @@ The following are the attributes that you can set:
 
 Options can be configured for **[padding](#padding)** element.
 
-The [Layout](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Layout.html) configuration is nested below the global configuration using 
+The [layout](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Layout.html) configuration is nested into the global configuration using 
 
 ```java
 Defaults.get().getGlobal().getLayout();
@@ -333,7 +333,7 @@ Defaults.get().getGlobal().getLayout();
 
 The padding to add inside the chart.
 
-The [Padding](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Padding.html) configuration is nested below the layout configuration using 
+The [padding](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Padding.html) configuration is nested into the layout configuration as following: 
 
 ```java
 Defaults.get().getGlobal().getLayout().getPadding();
@@ -352,9 +352,9 @@ The following are the attributes that you can set:
 
 # Scales
 
-To change the global scale, **Charba** is providing the method `getScale` in the [Defaults](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/Defaults.html).
+To change the global scale, **Charba** is providing the method `getScale` in the [defaults](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/Defaults.html).
 
-With this method you can get all global configuration of [Chart.JS](http://www.chartjs.org/) for scale (common one, not related to chart type) and you have got all `set` and `get` methods to change or retrieve the global configuration items.
+With this method you can get all global configuration of [Chart.JS](http://www.chartjs.org/) for [scale](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/GlobalScale.html) (common one, not related to chart type) and you have got all `set` and `get` methods to change or retrieve the global configuration items.
 
 ```java
 Defaults.get().getScale().setStacked(true);
@@ -384,7 +384,7 @@ The following are the attributes that you can set:
 
 The grid line configuration defines options for the grid lines that run perpendicular to the axis.
 
-The [GridLines](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/GridLines.html) configuration is nested below the scale configuration using 
+The [grid lines](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/GridLines.html) configuration is nested into the scale configuration as following:
 
 ```java
 Defaults.get().getScale().getGridLines();
@@ -415,7 +415,7 @@ The following are the attributes that you can set:
 
 The tick configuration defines options for the tick marks that are generated by the axis.
 
-The [Ticks](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Ticks.html) configuration is nested below the scale configuration using 
+The [ticks](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Ticks.html) configuration is nested into the scale configuration as following: 
 
 ```java
 Defaults.get().getScale().getTicks();
@@ -455,9 +455,9 @@ The following are the attributes that you can set:
 
 ### Minor Tick
 
-The minorTick configuration defines options for the minor tick marks that are generated by the axis. Omitted options are inherited from `ticks` configuration.
+The minor tick configuration defines options for the minor tick marks that are generated by the axis. Omitted options are inherited from `ticks` configuration.
 
-The minor ticks configuration is nested below the ticks configuration using 
+The minor ticks configuration is nested into the ticks configuration as following: 
 
 ```java
 Defaults.get().getScale().getTicks().getMinor();
@@ -475,9 +475,9 @@ The following are the attributes that you can set:
 
 ### Major Tick
 
-The majorTick configuration defines options for the major tick marks that are generated by the axis. Omitted options are inherited from `ticks` configuration.
+The major tick configuration defines options for the major tick marks that are generated by the axis. Omitted options are inherited from `ticks` configuration.
 
-The major ticks configuration is nested below the ticks configuration using 
+The major ticks configuration is nested into the ticks configuration as following: 
 
 ```java
 Defaults.get().getScale().getTicks().getMajor();
@@ -498,7 +498,7 @@ The following are the attributes that you can set:
 
 The scale label configuration defines options for the scale title. Note that this only applies to cartesian axes.
 
-The [ScaleLabel](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/ScaleLabel.html) configuration is nested below the scale configuration using 
+The [scale label](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/ScaleLabel.html) configuration is nested into the scale configuration as following: 
 
 ```java
 Defaults.get().getScale().getScaleLabel();
@@ -520,7 +520,7 @@ The following are the attributes that you can set:
 
 Padding to apply around scale labels. Only `top` and `bottom` are implemented.
 
-The [Padding](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/ScaleLabelPadding.html) configuration is nested below the scale configuration using 
+The [padding](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/ScaleLabelPadding.html) configuration is nested into the scale configuration as following:
 
 ```java
 Defaults.get().getScale().getScaleLabel().getPadding();
@@ -539,7 +539,7 @@ The following are the attributes that you can set:
 
 The angle lines options are used to configure angled lines that radiate from the center of the chart to the point labels.
 
-The [AngleLines](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/AngleLines.html) configuration is nested below the scale configuration using 
+The [angle lines](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/AngleLines.html) configuration is nested into the scale configuration as following: 
 
 ```java
 Defaults.get().getScale().getAngleLines();
@@ -558,7 +558,7 @@ The following are the attributes that you can set:
 
 The point labels options are used to configure the point labels that are shown on the perimeter of the scale.
 
-The [PointLabels](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/PointLabels.html) configuration is nested below the scale configuration using 
+The [point labels](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/PointLabels.html) configuration is nested into the scale configuration as following 
 
 ```java
 Defaults.get().getScale().getPointLabels();
@@ -579,7 +579,7 @@ The following are the attributes that you can set:
 
 The time options are used to configure the time axis.
 
-The [Time](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Time.html) configuration is nested below the scale configuration using 
+The [time](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/options/Time.html) configuration is nested into the scale configuration as following: 
 
 ```java
 Defaults.get().getScale().getTime();
@@ -603,9 +603,9 @@ For more details, have a look how to configure a [cartesian time axis](Cartesian
 
 # Charts
 
-To change the global scale for a specific chart type, **Charba** is providing the method `getOptions` in the [Defaults](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/Defaults.html).
+To change the global scale for a specific chart type, **Charba** is providing the method `getOptions` in the [Defaults](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/Defaults.html) class.
 
-With this method you can get all global configuration for a specific chart of [Chart.JS](http://www.chartjs.org/) and you have got all `set` and `get` methods to change or retrieve the global configuration items.
+With this method you can get all global configurations for a specific chart of [Chart.JS](http://www.chartjs.org/) and you have got all `set` and `get` methods to change or retrieve the global configuration items.
 
 The chart type are defined into a enumeration, [ChartType](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/ChartType.html) but, by controllers, you can create your chart type, therefore the method will accept a [Type](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/Type.html) object.
 

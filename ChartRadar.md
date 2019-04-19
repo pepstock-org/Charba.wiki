@@ -10,7 +10,7 @@ They are often useful for comparing the points of two or more different data set
 
 ## Dataset
 
-The radar chart allows a number of properties to be specified for each [radar dataset](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/RadarDataset.html). These are used to set display properties for a specific dataset. For example, the color of a line is generally set this way.
+The radar chart allows a number of properties to be specified for each [radar dataset](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/RadarDataset.html). These are used to set display properties for a specific dataset.
 
 The following are the attributes that you can set:
 
@@ -54,7 +54,7 @@ chart.getData().setDatasets(dataset, datasetNew);
 
 ## Data structure
 
-The data of a dataset for a radar chart is specified as a an array of numbers. Each point in the data array corresponds to the label at the same index on the x axis.
+The data of a dataset for a radar chart is specified as a an array of numbers. Each point in the data array corresponds to the [label](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/Data.html#setLabels-java.lang.String...-) at the same index on the x axis.
 
 ```java
 ...
@@ -68,7 +68,7 @@ list.add(3);
 dataset.setData(list);
 ```
 
-For a radar chart, to provide context of what each point means, we include an array of strings that show around each point in the chart.
+To provide context of what each point means, we include an array of strings that show around each point in the chart.
 
 ```java
 ...
@@ -78,9 +78,7 @@ chart.getData().setLabels("label1", "label2");
 
 ## Options
 
-The radar chart defines the following configuration options. These options are merged with the global chart configuration options to form the options passed to the chart.
-
-To set the options at chart level, you can get a typed object accordingly with the chart type.
+The radar chart defines specific [options implementation](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/RadarOptions.html) to be configured. These options are merged with the global chart configuration options to form the options passed to the chart.
 
 ```java
 RadarChart chart = new RadarChart();
@@ -89,7 +87,7 @@ RadarOptions options = chart.getOptions();
 
 ## Scriptable options for dataset
 
-Scriptable options at dataset level also accept a callback which is called for each of the underlying data values. See more details in [charts definition](Charts#callbacks-on-datasets-options) session. 
+Scriptable options at dataset level accept a callback which is called for each of the underlying data values. See more details in [charts definition](Charts#callbacks-on-datasets-options) session. 
 
 ```java
 RadarChart chart = new RadarChart();
@@ -198,9 +196,20 @@ dataset.setPointStyle(new PointStyleCallback<PointStyle>() {
 });
 ```
 
-The backgroundColor properties can be set (by callbacks) also to a [pattern](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Pattern.html), [gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html), [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+The [backgroundColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/BackgroundColorCallback.html) callback can provide one of the following object types:
 
-The borderColor properties can be set (by callbacks) also to a [gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+ * [Pattern](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Pattern.html)
+ * [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html)
+ * [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html)
+ * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
 
-The pointStyle property can be set (by callbacks) also to a [pointStyle](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/PointStyle.html), [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html), [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)[] or [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html).
+The [borderColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/BorderColorCallback.html) callback can provide one of the following object types:
+ * [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html)
+ * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
 
+The [pointStyle](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/PointStyleCallback.html) callback can provide one of the following object types:
+
+ * [PointStyle](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/PointStyle.html)
+ * [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html)
+ * [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)
+ * [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html)

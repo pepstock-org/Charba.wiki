@@ -8,7 +8,7 @@ A line chart is a type of chart which displays information as a series of data o
 
 ## Dataset
 
-The line chart allows a number of properties to be specified for each [line dataset](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/LineDataset.html). These are used to set display properties for a specific dataset. For example, the color of a line is generally set this way.
+The line chart allows a number of properties to be specified for each [line dataset](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/LineDataset.html). These are used to set display properties for a specific dataset.
 
 The following are the attributes that you can set:
 
@@ -56,10 +56,13 @@ LineDataset datasetNew = new LineDataset();
 chart.getData().setDatasets(dataset, datasetNew);
 ```
 
-
 ## Data structure
 
-The data of a dataset for a line chart can be passed in two formats.
+The data of a dataset for a line chart can be passed in three formats.
+
+#### Data as doubles
+
+When the data is an array or list of doubles, the x axis is generally a category. The points are placed onto the axis using their position in the array. When a line chart is created with a category axis, the [labels property of the data object](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/Data.html#setLabels-java.lang.String...-) must be specified.
 
 ```java
 ...
@@ -73,7 +76,11 @@ list.add(3);
 dataset.setData(list);
 ```
 
-When the data is an array or list of doubles, the x axis is generally a category. The points are placed onto the axis using their position in the array. When a line chart is created with a category axis, the labels property of the data object must be specified.
+#### Data as DataPoint
+
+This alternate is used for sparse datasets, such as those in scatter or time series charts. Each data point is specified using an object containing `x` and `y` properties (for scatter chart) or containing `y` and `t` (as time type) properties for time series.
+
+[[images/scatter.png|align=center]]
 
 ```java
 ...
@@ -89,9 +96,11 @@ dataset.setDataPoint(dp1, dp2);
 ...
 ```
 
-This alternate is used for sparse datasets, such as those in scatter or time series charts. Each data point is specified using an object containing x and y properties.
+#### Data as strings
 
 You can set data of charts as an array of strings. Each point in the data array corresponds to the label at the same index on the x axis.
+
+[[images/dataAsStrings.png|align=center]]
 
 ```java
 ...
@@ -101,9 +110,7 @@ dataset.setDataString("label1", "label2");
 
 ## Options
 
-The line chart defines the following configuration options. These options are merged with the global chart configuration options to form the options passed to the chart.
-
-To set the options at chart level, you can get a typed object accordingly with the chart type.
+The line chart defines specific [options implementation](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/LineOptions.html) to be configured. These options are merged with the global chart configuration options to form the options passed to the chart.
 
 ```java
 LineChart chart = new LineChart();
@@ -114,12 +121,16 @@ The following are the attributes that you can set, on top of [common options](Ge
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| showLines | boolean | `true` | If `false`, the lines between points are not drawn. 
+| showLine | boolean | `true` | If `false`, the lines between points are not drawn. 
 | spanGaps | boolean | `false` | If `false`, NaN data causes a break in the line.
+
+Setting `showLine` to `false`:
+
+[[images/lineShowLines.png|align=center]]
 
 ## Scriptable options for dataset
 
-Scriptable options at dataset level also accept a callback which is called for each of the underlying data values. See more details in [charts definition](Charts#callbacks-on-datasets-options) session. 
+Scriptable options at dataset level accept a callback which is called for each of the underlying data values. See more details in [charts definition](Charts#callbacks-on-datasets-options) session. 
 
 ```java
 LineChart chart = new LineChart();
@@ -225,9 +236,20 @@ dataset.setPointStyle(new PointStyleCallback() {
 });
 ```
 
-The backgroundColor properties can be set (by callbacks) also to a [pattern](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Pattern.html), [gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html), [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+The [backgroundColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/BackgroundColorCallback.html) callback can provide one of the following object types:
 
-The borderColor properties can be set (by callbacks) also to a [gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html) or [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html).
+ * [Pattern](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Pattern.html)
+ * [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html)
+ * [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html)
+ * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
 
-The pointStyle property can be set (by callbacks) also to a [pointStyle](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/PointStyle.html), [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html), [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)[] or [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html).
+The [borderColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/BorderColorCallback.html) callback can provide one of the following object types:
+ * [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html)
+ * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
 
+The [pointStyle](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/PointStyleCallback.html) callback can provide one of the following object types:
+
+ * [PointStyle](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/PointStyle.html)
+ * [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html)
+ * [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)
+ * [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html)

@@ -4,7 +4,7 @@ These sections describe general configuration options that can apply elsewhere i
 * **Responsive** defines responsive chart options that apply to all charts.
 * **Pixel ratio** defines the physical display pixel ratio.
 * **Interactions** defines options that reflect how hovering chart elements works.
-* **Events** defines options that reflect how chart events works.
+* **Events** defines options that reflect how chart events work.
 * **Modes** defines options that reflect how to interact with chart via hover or tooltips.
 
 # Responsive
@@ -12,7 +12,7 @@ These sections describe general configuration options that can apply elsewhere i
 When it comes to change the chart size based on the window size, a major limitation is that the chart canvas *render* size can **not** be expressed with relative values, contrary to the *display* size. 
 Furthermore, these sizes are independent from each other and thus the canvas *render* size does not adjust automatically based on the *display* size, making the rendering inaccurate.
 
-The following examples **do not work** without setting `maintainAspectRatio` to `false`, becuase setting to false, the chart will maintain the provided dimensions:
+The following examples **do not work** without setting `maintainAspectRatio` to `false`, because, setting to `false`, the chart will maintain the provided dimensions:
 
 ```java
 // invalid values, the canvas of chart doesn't resize
@@ -22,9 +22,9 @@ chart.setHeight("80vh");
 chart.getOptions().setMaintainAspectRatio(false);
 ```
 
-Leveraging on [Chart.JS](http://www.chartjs.org/) capabilities, **Charba** provides a options to enable responsiveness and control the resize behavior of charts by detecting when the canvas *display* size changes and update the *render* size accordingly.
+Leveraging on [Chart.JS](http://www.chartjs.org/) capabilities, **Charba** provides options to enable responsiveness and control the resize behavior of charts by detecting when the canvas *display* size changes and update the *render* size accordingly.
 
-To set the options, you can the **set** methods of options, both at chart and global level, as following:
+To change and apply own properties, you can invoke the **set** methods, both at chart and global level, as following:
 
 ```java
 // chart
@@ -44,7 +44,7 @@ Table with options:
 
 ## OnResize event
 
-The resize event is throw when the chart has been resized. To catch the event and manage it, you can add a [ChartResizeEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/ChartClickEventHandler.html) instance to the chart options, as following:
+The resize event is thrown when the chart has been resized. To catch the event and manage it, you can add a [ChartResizeEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/ChartClickEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new ChartResizeEventHandler() {
@@ -76,9 +76,9 @@ By default the chart's canvas will use a 1:1 pixel ratio, unless the physical di
 
 For applications where a chart will be converted to a bitmap, or printed to a higher DPI medium it can be desirable to render the chart at a higher resolution than the default.
 
-Setting `devicePixelRatio` to a value other than 1 will force the canvas size to be scaled by that amount, relative to the container size. There should be no visible difference on screen; the difference will only be visible when the image is zoomed or printed.
+Setting `devicePixelRatio` property to a value other than 1 will force the canvas size to be scaled by that amount, relative to the container size. There should be no visible difference on screen; the difference will only be visible when the image is zoomed or printed.
 
-To set the options, you can the **set** methods of options, both at chart and global level, as following:
+To change and apply own property value, you can invoke the **set** methods, both at chart and global level, as following:
 
 ```java
 // chart
@@ -131,7 +131,7 @@ Table with options:
 
 ## onClick event
 
-The click event is throw if the event is of type `mouseup` or `click`. To catch the event and manage it, you can add a [ChartClickEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/ChartClickEventHandler.html) instance to the chart options, as following:
+The click event is thrown if the event type is `mouseup` or `click`. To catch the event and manage it, you can add a [ChartClickEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/ChartClickEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new ChartClickEventHandler() {
@@ -151,7 +151,7 @@ chart.addHandler(new ChartClickEventHandler() {
 
 ## onHover event
 
-The hover event is throw when any of the events fire. To catch the event and manage it, you can add a [ChartHoverEvent](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/ChartHoverEvent.html) instance to the chart options, as following:
+The hover event is thrown when any of the events fire on the chart. To catch the event and manage it, you can add a [ChartHoverEvent](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/ChartHoverEvent.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new ChartHoverEventHandler() {
@@ -171,7 +171,7 @@ chart.addHandler(new ChartHoverEventHandler() {
 
 ## onSelect event for dataset selection
 
-The click event is throw if the event is of type `mouseup` or `click`. When the vent is fired hovering a dataset element, you can add a [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) instance to the chart options, as following:
+The click event is thrown if the event type is `mouseup` or `click`. When the event is fired hovering a dataset element, you can add a [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new DatasetSelectionEventHandler() {
@@ -188,11 +188,11 @@ chart.addHandler(new DatasetSelectionEventHandler() {
 }, DatasetSelectionEvent.TYPE);
 ```
 
-The dataset selection [event](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/DatasetSelectionEvent.html) contains the selected dataset item.
+The dataset selection [event](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/DatasetSelectionEvent.html) contains the selected dataset [item](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/DatasetItem.html) with all info about the selected dataset and item.
  
 ## onClick event for title selection
 
-The click event is throw if the event is of type `mouseup` or `click`. When the vent is fired hovering the title element, you can add a [TitleClickEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/TitleClickEventHandler.html) instance to the chart options, as following:
+The click event is throw if the event type is `mouseup` or `click`. When the event is fired hovering the title element, you can add a [TitleClickEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/TitleClickEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new TitleClickEventHandler() {
@@ -211,7 +211,7 @@ chart.addHandler(new TitleClickEventHandler() {
 
 ## onClick event for axis selection
 
-The click event is throw if the event is of type `mouseup` or `click`. When the vent is fired hovering an axis element, you can add a [AxisClickEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/AxisClickEventHandler.html) instance to the chart options, as following:
+The click event is throw if the event type is `mouseup` or `click`. When the event is fired hovering an axis element, you can add a [AxisClickEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/AxisClickEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new AxisClickEventHandler() {
@@ -227,14 +227,18 @@ chart.addHandler(new AxisClickEventHandler() {
 	}
 }, AxisClickEvent.TYPE);
 ```
+
+The axis click [event](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/AxisClickEvent.html) contains the selected scale [item](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/ScaleItem.html) with all info about the selected scale.
+
+Due to charts can be created with specific axes, the axis click event can provide the [axes](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/Axis.html) configurations if there are, enabling you to get the instance used to configure the chart.
  
 # Modes
 
 When configuring interaction with the chart via hover or tooltips, a number of different modes are available.
 
-The modes are detailed [here](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/InteractionMode.html) and how they behave in conjunction with the intersect setting.
+The available modes are detailed [here](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/InteractionMode.html) and how they behave in conjunction with the `intersect` property setting, available on [hover](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/Hover.html) and [tooltips](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/Tooltips.html) configuration elements.
 
-To set the options, see the following example:
+To change and apply own properties, see the following example:
 
 ```java
 // chart

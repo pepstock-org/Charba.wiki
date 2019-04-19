@@ -10,7 +10,7 @@ Scatter charts are based on basic line charts with the x axis changed to a linea
 
 ## Dataset
 
-The scatter chart allows a number of properties to be specified for each [scatter dataset](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/ScatterDataset.html). These are used to set display properties for a specific dataset. For example, the color of a line is generally set this way.
+The scatter chart allows a number of properties to be specified for each [scatter dataset](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/ScatterDataset.html). These are used to set display properties for a specific dataset.
 
 The following are the attributes that you can set:
 

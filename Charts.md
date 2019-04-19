@@ -1,14 +1,14 @@
-Every **Charba** chart has got a common structure to define the chart configuration.
+Every **Charba** chart has got a common structure to define own configuration.
 
 There 3 main sections:
 
   1. **Type** which represents the chart type. See [Type](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/Type.html) and [ChartType](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/ChartType.html) enumeration, with all available chart types out of the box. By controllers, you can create own charts and different types.
-  2. **Data** which represents the data which must be showed by the chart. This part contains the [datasets](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/Dataset.html) with data and configuration how data should be showed. See [Data](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/).
+  2. **Data** which represents the data which must be showed by the chart. This part contains the [datasets](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/Dataset.html) with data and configuration how data should be showed and the labels for each dataset and data. See [Data](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/) element.
   3. **Options** which represents a set of options to configure the chart. See [Options](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/).
   
 ## Usage
 
-A **Charba** chart extends always [AbstractChart](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/AbstractChart.html) which is a [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html).
+A **Charba** chart extends always [AbstractChart](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/AbstractChart.html) which is a [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html) and implements [IsChart](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/IsChart.html) interface which is passed to callbacks, events handlers, plugins.
 
 The charts can be implemented leveraging on [UIBinder](http://www.gwtproject.org/doc/latest/DevGuideUiBinder.html) feature of GWT or also programmatically.  
 
@@ -36,9 +36,9 @@ Into GWT component related to UIbinder definition, we could reference it as foll
    ...
 ```
 
-In the java constructor you can set all options and datasets defintions needed for your project.
+In the java constructor of widget, you can set all options and datasets definitions needed for your project.
 
-Programmatically, you could implement a line chart as following:
+Programmatically, you could implement a chart as following:
 
 ```java
    ...
@@ -49,7 +49,7 @@ Programmatically, you could implement a line chart as following:
 
 ## Callbacks on datasets options
 
-Scriptable options at dataset level also accept a callback which is called for each of the underlying data values and that takes 2 arguments, [ScriptableContext](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/ScriptableContext.html) representing contextual information and chart instance. Many of datasets properties can be set at runtime by this method.
+Scriptable options at dataset level accept a callback which is called for each of the underlying data values and that takes 2 arguments, [ScriptableContext](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/ScriptableContext.html) representing contextual information and the chart instance. Many of datasets properties can be set at runtime by this way, using the data of dataset if the configuration must be changed depending on them.
 
 Example:
 
@@ -67,7 +67,7 @@ dataset.setBackgroundColor(new BackgroundColorCallback() {
 
 ## Option Context
 
-The option context is used to give contextual information when resolving options. It mainly applies to all callbacks.
+The option context is used to give contextual information when resolving options. It applies to all scriptable options and their callbacks.
 
 The context object contains the following properties:
 
@@ -77,11 +77,11 @@ The context object contains the following properties:
 | datasetIndex | int | index of the associated dataset
 | index | int | index of the associated data
 
-## CHART.JS methods 
+# CHART.JS methods 
 
 For each chart, there are a set of methods which are wrapping the [Chart.JS API](http://www.chartjs.org/docs/latest/developers/api.html). These are available on all charts created with **Charba**.
 
-### draw()
+## draw()
 
 Use this to draw the chart instance that is created. 
 
@@ -90,23 +90,22 @@ Use this to draw the chart instance that is created.
 chart.draw();
 ```
 
-This method works with another method, **setDrawOnAttach** can be used setting `true` to draw the chart when the chart has been attached to the parent element.
+This method works with another method, **setDrawOnAttach** can be used setting `true` to draw the chart when the chart has been attached to the parent GWT element.
 
-### destroy()
+## destroy()
 
-Use this to destroy any chart instances that are created. This will clean up any references stored to the chart object within **Charba**, along with any associated event listeners attached.
-This must be called before the canvas is reused for a new chart.
+Use this to destroy any chart instances that are created. This will clean up any references stored within **Charba**, along with any associated event listeners attached.
 
 ```java
 // Destroys a specific chart instance
 chart.destroy();
 ```
 
-This method works with another method, **setDestroyOnDetach** can be used setting `true` to destroy the chart when the chart has been detached from the parent element.
+This method works with another method, **setDestroyOnDetach** can be used setting `true` to destroy the chart when the chart has been detached from the parent GWT element.
 
-### update(config)
+## update(config)
 
-Triggers an update of the chart. This can be safely called after updating the data object. This will update all scales, legends, and then re-render the chart.
+Triggers an update of the chart. This can be safely called after updating the data or options object. This will update all scales, legends, and then re-render the chart.
 
 ```java
 // duration is the time for the animation of the redraw in milliseconds
@@ -121,6 +120,7 @@ chart.update();
 A [configuration object](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/UpdateConfiguration.html) can be provided with additional configuration for the update process. This is useful when `update` is manually called inside an event handler and some different animation is desired.
 
 The following properties are supported:
+
 * **duration** (integer): Time for the animation of the redraw in milliseconds
 * **lazy** (boolean): If `true`, the animation can be interrupted by other animations
 * **easing** ([Easing](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/Easing.html)): The animation easing function.
@@ -135,19 +135,19 @@ config.setDuration(4000);
 chart.update(config);
 ```
 
-### reset()
+## reset()
 
-Reset the chart to it's state before the initial animation. A new animation can then be triggered using `update`.
+Resets the chart to it's state before the initial animation. A new animation can then be triggered using `update`.
 
 ```java
 chart.reset();
 ```
 
-### render(config)
+## render(config)
 
 Triggers a redraw of all chart elements. Note, this does not update elements for new data. Use `.update()` in that case.
 
-See `.update(config)` for more details on the config object.
+See `.update(config)` for more details on the [configuration object](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/UpdateConfiguration.html).
 
 ```java
 UpdateConfiguration config = new UpdateConfiguration();
@@ -157,56 +157,56 @@ config.setDuration(4000);
 chart.render(config);
 ```
 
-### stop()
+## stop()
 
-Use this to stop any current animation loop. This will pause the chart during any current animation frame. Call `.render()` to re-animate.
+Uses this to stop any current animation loop. This will pause the chart during any current animation frame. Call `.render()` to re-animate.
 
 ```java
 // Stops the charts animation loop at its current frame
 chart.stop();
 ```
 
-### resize()
+## resize()
 
-Use this to manually resize the chart. This is run each time the chart container is resized, but you can call this method manually if you change the size.
+Uses this to manually resize the chart. This is run each time the chart container is resized, but you can call this method manually if you change the size.
 
 ```java
 // Resizes & redraws to fill its container element
 chart.resize();
 ```
 
-### clear()
+## clear()
 
 Will clear the chart canvas. Used extensively internally between animation frames, but you might find it useful.
 
-Pay attention that this method override the `clear` method of [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html) without calling it.
+**Pay attention** that this method override the `clear` method of [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html) without calling it.
 
 ```java
 // Will clear the canvas that myLineChart is drawn on
 chart.clear();
 ```
 
-### toBase64Image()
+## toBase64Image()
 
-This returns a base 64 encoded string of the chart in it's current state.
+Returns a base 64 encoded string of the chart in it's current state.
 
 ```java
 String image = chart.toBase64Image();
 ```
 
-### generateLegend()
+## generateLegend()
 
-Returns an HTML string of a legend for that chart. The legend is generated from the `legendCallback` in the options.
+Returns an HTML string of a legend for that chart. The legend is generated from the `legendCallback` in the options (if implemented).
 
 ```java
 String legend = chart.generateLegend();
 ```
 
-### getDatasetMeta(index)
+## getDatasetMeta(index)
 
-Looks for the dataset that matches the current index and returns that metadata. This returned data has all of the metadata that is used to construct the chart.
+Looks for the dataset that matches the current index and returns that metadata.
 
-The [metadata](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/DatasetMetaItem.html) will contain information about dataset depending on the chart type.
+The [metadata](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/DatasetMetaItem.html) will contain information about the dataset, depending on the chart type.
 
 ```java
 DatasetMetaItem meta = chart.getDatasetMeta(0);
@@ -216,11 +216,11 @@ if (meta.isHidden()){
 }
 ```
 
-### getDatasetAtEvent(event)
+## getDatasetAtEvent(event)
 
-Looks for the dataset that matches the position of the event and returns that metadata. This returned data has all of the metadata that is used to construct the chart.
+Looks for the dataset that matches the position of the event and returns that metadata.
 
-The [metadata](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/DatasetMetaItem.html) will contain information about dataset depending on the chart type.
+The [metadata](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/DatasetMetaItem.html) will contain information about dataset, depending on the chart type.
 
 ```java
 DatasetMetaItem meta = chart.getDatasetAtEvent(event);
@@ -230,9 +230,9 @@ if (meta != null && meta.isHidden()){
 }
 ```
 
-### isDatasetVisible(index)
+## isDatasetVisible(index)
 
-Looks for the dataset if it's visible or not, selected by index. It returns false if index of out of range or if the dataset is hidden.
+Looks for the dataset if it's visible or not, selected by index. It returns `false` if index of out of range or if the dataset is hidden.
 
 ```java
 if (chart.isDatasetVisible(0)){
@@ -241,9 +241,9 @@ if (chart.isDatasetVisible(0)){
 }
 ```
 
-### getVisibleDatasetCount()
+## getVisibleDatasetCount()
 
-This methods returns the amount t of visible datasets on the chart. If chart is not initiated, it returns a [undefined value](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/UndefinedValues.html).
+Returns the amount of visible datasets on the chart. If chart is not initiated, it returns a [undefined value](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/items/UndefinedValues.html#INTEGER).
 
 ```java
 int amount = chart.getVisibleDatasetCount();
@@ -253,29 +253,29 @@ if (amount > 0){
 }
 ```
 
-## Chart methods 
+# CHARBA chart methods 
 
 For each chart, there are a set of methods which are extending [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html). These are available on all charts created with **Charba**.
 
-### isInitialized()
+## isInitialized()
 
-The method provides `true` if [Chart.JS](http://www.chartjs.org/) chart instance has been initialized, otherwise `false`.
+Provides `true` if [Chart.JS](http://www.chartjs.org/) chart instance has been initialized, otherwise `false`.
 
-### getId()
+## getId()
 
-Unique ID assigned to the chart. This ID is leveraging on GWT capability to provide a unique string ID inside a document, by `Document.get().createUniqueId()`. This is NOT the same id property, used by [Chart.JS](http://www.chartjs.org/).
+Returns the unique ID assigned to the chart. This ID is leveraging on GWT capability to provide a unique string ID inside a document, by `Document.get().createUniqueId()`. This is NOT the same id property, used by [Chart.JS](http://www.chartjs.org/).
 
-### getCanvas()
+## getCanvas()
 
-The method provides the [canvas](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/client/Canvas.html) instance used by [Chart.JS](http://www.chartjs.org/) to draw the chart. This is helpful when a plugin or controller is created to work directly on the canvas.
+Provides the [canvas](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/client/Canvas.html) instance used by [Chart.JS](http://www.chartjs.org/) to draw the chart. This is helpful when a plugin or controller is created to work directly on the canvas.
 
-### getNode()
+## getNode()
 
-The method provides an object which maps all [Chart.JS](http://www.chartjs.org/) internal objects used at runtime to draw and manage the chart. This is helpful when a plugin or controller is created to work directly on the canvas. The root object is mapped by [ChartNode](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/ChartNode.html).
+Provides an object which maps all [Chart.JS](http://www.chartjs.org/) internal objects used at runtime to draw and manage the chart. This is helpful when a plugin or controller is created to work directly on the canvas. The root object is mapped by [ChartNode](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/ChartNode.html) class.
 
-## Charts lifecycle handlers
+# CHARBA chart lifecycle handlers
 
-It could be helpful to listen the lifecycle of charts instances without activating a plugin to all charts avoiding that someone can activate or deactivate the plugins, programmatically.
+It could be helpful to listen when the lifecycle of charts instances is changing, without activating a plugin to all charts, avoiding that someone can activate or deactivate the plugins, programmatically.
 
 For this reason, a lifecyle listener interface has been implemented in order to be able to catch when a chart has been created and/or destroy.
 
@@ -311,7 +311,7 @@ void onBeforeDestroy(IsChart chart);
 void onAfterDestroy(IsChart chart);
 ```
 
-To help the implementation of this interface, an abstract class ([AbstractChartsLifecycleListener](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/AbstractChartsLifecycleListener.html)) is provided which implements all methods doing nothing and then who can implement only some methods is enough to extend the methods.
+To help the implementation of this interface, an abstract class ([AbstractChartsLifecycleListener](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/AbstractChartsLifecycleListener.html)) is provided which implements all methods doing nothing and then you can implement only the methods where you are interested in.
 
 To enable the lifecycle listener, you must add the listener instance as following:
 
