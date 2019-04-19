@@ -1,6 +1,6 @@
 ## Chart background color plugin
 
-**Charba** provides an plugin implementation to use color schemes instead the single colors for border and background colors of charts.
+**Charba** provides an plugin implementation to use color schemes instead of the single colors for border and background colors of charts.
 It enables to pick the color combination for charts from the predefined or custom color schemes.
 This plugin can be set both at global and at chart level.
 
@@ -38,10 +38,10 @@ options.setBackgroundColorAlpha(0.5D);
 chart.getOptions().getPlugins().setOptions(ColorSchemes.ID, option);
 ```
 
-If you need to read the plugin options, there is the specific factory, [ColorSchemesOptionsFactory](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/ColorSchemesOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/ColorSchemes.html) which can be used to retrieve the options form chart as following:
+If you need to read the plugin options, there is the specific factory, [ColorSchemesOptionsFactory](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/ColorSchemesOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/ColorSchemes.html) which can be used to retrieve the options from chart as following:
 
 ```java
-// reads the options form chart
+// reads the options from chart
 ColorSchemesOptions option;
 
 if (chart.getOptions().getPlugins().hasOptions(ColorSchemes.ID)){

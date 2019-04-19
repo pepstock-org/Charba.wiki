@@ -61,7 +61,7 @@ chart.getOptions().getPlugins().setOptions(ChartBackgroundColor.ID, option);
 If you need to read the plugin options, there is the specific factory, [ChartBackgroundColorOptionsFactory](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/ChartBackgroundColorOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/ChartBackgroundColor.html) which can be used to retrieve the options from thechart as following:
 
 ```java
-// reads the options form chart
+// reads the options from chart
 ChartBackgroundColorOptions option;
 
 if (chart.getOptions().getPlugins().hasOptions(ChartBackgroundColor.ID)){

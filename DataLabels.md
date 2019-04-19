@@ -44,10 +44,10 @@ chart.getOptions().getPlugins().setOptions(DataLabelsPlugin.ID, options);
 chart.getOptions().getPlugins().setEnabled(DataLabelsPlugin.ID, true);
 ```
 
-If you need to read the plugin options, there is the specific factory, [DataLabelsOptionsFactory](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/datalabels/DataLabelsOptionsFactory.html) as static reference inside the [DataLabels](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/datalabels/DataLabels.html) entry point which can be used to retrieve the options form chart as following:
+If you need to read the plugin options, there is the specific factory, [DataLabelsOptionsFactory](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/datalabels/DataLabelsOptionsFactory.html) as static reference inside the [DataLabels](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/datalabels/DataLabels.html) entry point which can be used to retrieve the options from chart as following:
 
 ```java
-// reads the options form chart
+// reads the options from chart
 DataLabelsOptions options;
 
 if (chart.getOptions().getPlugins().hasOptions(DataLabelsPlugin.ID)){

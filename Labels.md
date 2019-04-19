@@ -42,10 +42,10 @@ chart.getOptions().getPlugins().setOptions(LabelsPlugin.ID, options);
 chart.getOptions().getPlugins().setEnabled(LabelsPlugin.ID, true);
 ```
 
-If you need to read the plugin options, there is the specific factory, [LabelsOptionsFactory](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/labels/LabelsOptionsFactory.html) as static reference inside the [Labels](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/labels/Labels.html) entry point which can be used to retrieve the options form chart as following:
+If you need to read the plugin options, there is the specific factory, [LabelsOptionsFactory](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/labels/LabelsOptionsFactory.html) as static reference inside the [Labels](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/labels/Labels.html) entry point which can be used to retrieve the options from chart as following:
 
 ```java
-// reads the options form chart
+// reads the options from chart
 LabelsOptions options;
 
 if (chart.getOptions().getPlugins().hasOptions(LabelsPlugin.ID)){
