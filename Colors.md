@@ -2,7 +2,7 @@ The colors on charts is very important because can make the difference to have a
 
 Usually the colors are managed as string, following the syntax defined for CSS, but sometimes this is annoying because its' easier to have the name of the color.
 
-**Charba** provides a package [org.pepstock.charba.client.colors](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/package-summary.html) with:
+**Charba** provides:
 
   * [IsColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/IsColor.html) interface to manage colors
   * [Color](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Color.html) entity to create and manage colors
@@ -10,11 +10,11 @@ Usually the colors are managed as string, following the syntax defined for CSS, 
      * all [color names](HTMLColorsNames) defined for HTML, by enumeration [HtmlColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/HtmlColor.html)
      * all [color names](GWTMaterialColors) defined for GWT Material, by enumeration [GwtMaterialColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/GwtMaterialColor.html)
 
-**Charba**is using [IsColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/IsColor.html) and colors as string in the methods where you must define a color.
+**Charba** is using [IsColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/IsColor.html) and colors as string in the methods where you must define a color.
 
 ## Building colors
 
-Even if the usual method is to use strings with are representing colors. Leveraging on colors structure of Charba, you can use color as objects, defined your base colors and play with transparency without creating for a specific string every time.
+Even if the usual method is to use strings which are representing colors, leveraging on colors structure of **Charba**, you can use color as objects, defining your base colors and play with transparency without creating a specific string every time.
 
 The [IsColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/IsColor.html) interface (and then all colors defined out of the box) has got a method which returns a another color instance, based from source one, as following:
 
@@ -25,7 +25,7 @@ Color myColor = new Color(255,0,0);
 IsColor myColorWithAlpha = myColor.alpha(0.2D);
 ```
  
-Another interesting utility the [ColorBuilder](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/ColorBuilder.html) which can create IsColor instances by a string.
+Another interesting utility is the [ColorBuilder](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/ColorBuilder.html) which can create IsColor instances by a string.
 
 ```java
 // parses color and creates new color.
@@ -47,9 +47,9 @@ The parser of [ColorBuilder](http://www.pepstock.org/Charba/2.4/org/pepstock/cha
 
 The parser can also use HTML color names, the only one defined inside of enumeration [HtmlColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/HtmlColor.html). 
 
-## Patterns
+# Patterns
 
-A pattern represents an opaque object, based on an image, that it can be used to fill or stroke proeprties of a dataset chart.
+A pattern represents an opaque object, based on an image, that it can be used to fill or stroke properties of a dataset chart.
 
 Apart of the image, to create a pattern you could decide how to repeat the pattern's image. Possible values are:
 
@@ -66,7 +66,7 @@ A pattern is an alternative option is to configure a dataset by [Pattern](http:/
 
 **Pay attention** that patterns are available ONLY at dataset level.
 
-For example, if you wanted to fill a dataset with a pattern from an image you could do the following:
+For example, if you wanted to fill a dataset with a pattern from an image, you could do the following:
 
 ```java
 LineDataset dataset = new LineDataset();
@@ -79,7 +79,7 @@ dataset.setBorderColor(HtmlColor.BLACK);
 dataset.setFill(Fill.origin);
 ```
 
-where Images.INSTANCE.pattern() is a method of a ClientBundle, where the image is inside the project, as following:
+where `Images.INSTANCE.pattern()` is a method of a [ClientBundle](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ClientBundle.html), where the image is inside the project, as following:
 
 
 ```java
@@ -95,17 +95,17 @@ public interface Images extends ClientBundle {
    @Source("/images/crossline-lines.png")
    ImageResource pattern();
 ```
-
-To avoid to have patterns without loaded images, it's suggested to pre-fetch the images at starting of application, as following, leveraging on GWT [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html#prefetch-com.google.gwt.safehtml.shared.SafeUri-):
+ 
+To avoid to have patterns without loaded images, it's suggested to prefetch the images at starting of application, leveraging on GWT [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html#prefetch-com.google.gwt.safehtml.shared.SafeUri-) as following:
 
 ```java
 // loads images
 Image.prefetch(Images.INSTANCE.pattern().getSafeUri());
 ```
 
-### Tiles factory
+## Tiles factory
 
-**Charba** provides a tile builders which can easily generate canvas or **Charba** patterns with a set of shapes in order to use them in datasets.
+**Charba** provides a tile builders which can easily generate canvas or **Charba** patterns with a set of shapes in order to use them in datasets, instead of colors.
 
 [[images/tiles.png|align=center]]
 
@@ -130,36 +130,36 @@ CanvasPattern canvasPattern = TilesFactory.createTile(Shape.square, "#0000FF");
 
 This is the [list](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/tiles/Shape.html) of shapes out-of-the-box:
 
-  * backSlashedLine
+  * back slashed line
   * box
   * cross
-  * crossDash
+  * cross dash
   * dash
   * diagonal
   * diamond
-  * diamondBox
+  * diamond box
   * disc
   * dot
-  * dotDash
-  * doubleDiagonal
-  * emptyStar
-  * invertedDiagonal
-  * invertedDoubleDiagonal
-  * invertedTriangle
+  * dot dash
+  * double diagonal
+  * empty star
+  * inverted diagonal
+  * inverted double diagonal
+  * inverted triangle
   * line
   * plus
   * ring
-  * slashedLine
+  * slashed line
   * solid
   * star
   * square
   * triangle
   * weave
   * zigzag
-  * verticalLine
-  * verticalZigzag
+  * vertical line
+  * vertical zigzag
 
-There are other 2 shapes, available out of the box.
+There are other 2 additional shapes, available out of the box.
 
 [ImageShape](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/tiles/ImageShape.html) enables to use an image and apply (scaling it) into tile. The vantage is that we can decide the background of the image if it has got a transparent background.
 
@@ -179,7 +179,7 @@ Pattern pattern = TilesFactory.createPattern(charShape, "#990099");
 ...
 ```
 
-The tiles builder has got a default configuration which can be updated in order that new configuration can be used for all tiles.
+The tiles factory has got a default configuration which can be updated in order that new configuration can be used for all tiles.
 
 The complete configuration items are described by following table:
 
@@ -201,7 +201,7 @@ Pattern pattern = TilesBuilder.create().setShape(Shape.EMPTY_STAR).setBackground
 CanvasPattern canvasPattern = TilesBuilder.create().setShape(Shape.EMPTY_STAR).setBackgroundColor("#990099").asTile();
 ```
 
-## Gradients
+# Gradients
 
 A gradient is a special type of image that consists of a progressive transition between two or more colors.
 
@@ -214,17 +214,17 @@ The gradient data type is defined with one of the types listed below.
  
 As with any interpolation involving colors, gradients are calculated in the alpha-premultiplied color space. This prevents unexpected shades of gray from appearing when both the color and the opacity are changing.
 
-**Charba** enables the usage of gradient providing some helpful configuration in order to the user to do not use any dimensions or calculate them.
+**Charba** enables the usage of gradient providing some helpful configuration in order to enable you to do not use any dimensions or calculate them.
 
-The gradient is mapped into [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html), which can configure both Linear and Radial gradients.
+The gradient is mapped into [Gradient](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/Gradient.html), which can configure both linear and radial gradients.
 
 **Pay attention** that gradients are available ONLY at dataset level.
 
-### Gradient types
+## Gradient types
 
 Every gradient must be created setting which type represents. The [gradient type](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/GradientType.html) must be passed to constructor of new gradient. If omitted, the default is [linear](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/GradientType.html#LINEAR).
 
-### Gradient orientation
+## Gradient orientation
 
 The **Charba** gradient implementation doesn't provide you to define the imaginary line or the direction from center but provides you a predefined sets of value, which can be used to create the canvas gradient.
 
@@ -299,7 +299,7 @@ The orientation values of the imaginary line or the direction from/to center are
 	</tr>	
 </table>
 
-### Gradient scope
+## Gradient scope
 
 The **Charba** gradient implementation doesn't provide you to define the imaginary line or the direction from center but provides you a predefined sets of value, which can be used to create the canvas gradient.
 
@@ -323,7 +323,7 @@ The dimension of the area to use to calculate the gradient are defined into an e
 	</tr>
 </table>
 
-### Adding colors to gradient
+## Adding colors to gradient
 
 [[images/linearGradient.png|align=center]]
 
@@ -341,17 +341,17 @@ gradient.addColorStop(1, HtmlColor.PURPLE);
 gradient.addColorsStartStop(HtmlColor.ORANGE, HtmlColor.PURPLE);
 ```
 
-### Resizing and Gradients
+## Resizing and Gradients
 
-**Charba** recalculated the gradients every time the dimension of chart or canvas occurs. In this way it maintains always the gradients even if the chart has got a different size comparing with it at creation time.
+**Charba** recalculates the gradients every time the dimension of chart or canvas occurs. In this way it maintains always the gradients even if the chart has got a different size comparing with it at creation time.
 
-This is a difference comparing with CHART.js behavior where you define the gradient at configuration but is not responsive.
+This is a difference comparing with Chart.JS behavior where you define the gradient at configuration but is not responsive out of the box.
 
-## Filling modes
+# Filling modes
 
 Both [line](ChartLine) and [radar](ChartRadar) charts support a `fill` option on the dataset object which can be used to create area between two datasets or a dataset and a boundary.
 
-### Filling modes
+## Filling modes
 
 **Charba** is providing an enumeration for fixed [filling modes](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enum/Fill.html). 
 

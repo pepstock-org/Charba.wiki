@@ -38,7 +38,7 @@ new ChartBackgroundColor(pattern);
 
 It could be that you set this plugin as global one for all your charts but you want to change it for only one instance.
 
-In this case you should instantiate a [ChartBackgroundColorOptions](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/ChartBackgroundColorOptions.html) and set it to your chart options as following, setting the color  or pattern or gradient you want:
+In this case you should instantiate a [ChartBackgroundColorOptions](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/ChartBackgroundColorOptions.html) and set it to your chart options as following, setting the color or pattern or gradient you want:
 
 ```java
 // Set "green" overriding the GLOBAL one
@@ -58,7 +58,7 @@ option.setBackgroundColor(pattern);
 chart.getOptions().getPlugins().setOptions(ChartBackgroundColor.ID, option);
 ```
 
-If you need to read the plugin options, there is the specific factory, [ChartBackgroundColorOptionsFactory](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/ChartBackgroundColorOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/ChartBackgroundColor.html) which can be used to retrieve the options form chart as following:
+If you need to read the plugin options, there is the specific factory, [ChartBackgroundColorOptionsFactory](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/ChartBackgroundColorOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/ChartBackgroundColor.html) which can be used to retrieve the options from thechart as following:
 
 ```java
 // reads the options form chart

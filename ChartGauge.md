@@ -1,14 +1,12 @@
 # Gauge chart
 
-A GAUGE chart is **Charba** extension of [Chart.JS](http://www.chartjs.org/) doughnut chart, by a [controller](Controllers) implementation.
+A [gauge chart](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/charts/GaugeChart.html) is **Charba** extension of [Chart.JS](http://www.chartjs.org/) doughnut chart, by a [controller](Controllers) implementation.
 
-A gauge charts are divided into segments, the arc of each segment shows the proportional value of data.
+The gauge charts are divided into segments, the arc of each segment shows the proportional value of data.
 
 [[images/gauge.png|align=center]]
 
 This chart doesn't allow any legend, hover, layout and tooltips components.
-
-All elements for meter chart are in [org.pepstock.charba.client.impl.charts](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/charts/package-summary.html) package.
 
 ## Dataset
 
@@ -24,7 +22,7 @@ The following are the attributes that you can set:
 | percentageThreshold | boolean | if `true`, use the percentage as threshold instead of the value. 
 | thresholds | [Threshold](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/charts/Threshold.html)[] | the thresholds to apply to the gauge 
 
-Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor, passing the maximum value of chart.
+The dataset can be created instantiating the constructor, passing the maximum value of chart.
 
 The default value of maximum value is **100**.
 
@@ -38,7 +36,7 @@ chart.getData().setDatasets(dataset);
 
 ## Data structure
 
-The data of a dataset for a meter chart is specified as single value. pay attention that to set the value into the dataset you must use `setValue` method. Calling `setData` method, an exception will be throw. 
+The data of a dataset for a gauge chart is specified as single value. **Pay attention** that to set the value into the dataset you must use `setValue` method. Calling `setData` method, an exception will be throw. 
 
 ```java
 ...
@@ -48,13 +46,13 @@ dataset.setValue(100);
 
 ## Options
 
-The meter chart defines the following configuration options. It extends the [doughnut chart](ChartDoughnut).
+The gauge chart defines the following configuration options. It extends the [meter options](ChartMeter).
 
 To set the options at chart level, you can get a typed object accordingly with the chart type.
 
 ```java
 GaugeChart chart = new GaugeChart();
-MeterOptions options = chart.getOptions();
+GaugeOptions options = chart.getOptions();
 ```
 
 The following are the attributes that you can set:
@@ -62,7 +60,7 @@ The following are the attributes that you can set:
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | animatedDisplay | boolean | `false` | if the display will be shown based on the animation of chart.
-| cutoutPercentage | double | 90 | ALWAYS 90. 
+| cutoutPercentage | double | 90 | **ALWAYS 90** 
 | display | [MeterDisplay]((http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/charts/MeterDisplay.html)) | MeterDisplay.VALUE | Determines which information must be displayed into meter chart.
 | displayFontColor | [IsColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/IsColor.html) | rgba(128, 128, 128) | Color of font color 
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | font family of label 

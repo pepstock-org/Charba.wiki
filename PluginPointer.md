@@ -1,8 +1,8 @@
 ## Chart cursor pointer plugin
 
-**Charba** provides an plugin implementation to set the cursor of the chart when a dataset selection handler has been activate.
+**Charba** provides a plugin implementation to set the cursor of the chart when a chart and clickable element is hovered.
 
-The goal is to change the style of [cursor](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Style.Cursor.html) to highlight that a dataset could be clickable.
+The goal is to change the style of [cursor](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Style.Cursor.html) to highlight that the element could be clickable.
 
 This plugin can be set both at global and at chart level.
 
@@ -62,3 +62,11 @@ The following are the attributes that you can set to plugin options:
 | elements | [PointerElement](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/enums/PointerElement.html) | PointerElement.DATASET, PointerElement.TITLE, PointerElement.AXES, PointerElement.LEGEND | Chart elements where, when it's over of element on chart, the cursor pointer will be applied. 
 
 By `elements` array property, you can decide on which chart elements the cursor pointer will be applied.
+
+Apart for `PointerElement.LEGEND`, that is always clickable, for all the others the cursor will be applied ONLY if the chart has got a relative click event handler instance.
+
+| Element | Handler
+| ------- | -------
+| PointerElement.DATASET | [DatasetSelectionEventHandle](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html)
+| PointerElement.TITLE | [TitleClickEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/TitleClickEventHandler.html)
+| PointerElement.AXES | [AxisClickEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/AxisClickEventHandler.html)

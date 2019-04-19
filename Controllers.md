@@ -1,6 +1,4 @@
-# Controllers
-
-Controllers are able to extend existing chart types or creating new onex implementing a specific interface. Leveraging on [Chart.JS](http://www.chartjs.org/) implementation, **Charba** provides the features to set a controller.
+Controllers are able to extend existing chart types or creating new one implementing a specific interface. Leveraging on [Chart.JS](http://www.chartjs.org/) implementation, **Charba** provides the features to set a controller.
 
 [[images/controller.png|align=center]]
 
@@ -81,7 +79,7 @@ public interface Controller {
 }
 ```
 
-**Pay attention** that not all methods of [Chart.JS controller](https://www.chartjs.org/docs/latest/developers/charts.html) are implemented and furthermore the few documentation about what every method should do enabling new chart, is suggesting to implement controllers ONLY extending existing chart types. 
+**Pay attention** that not all methods of [Chart.JS controller](https://www.chartjs.org/docs/latest/developers/charts.html) are implemented and furthermore the few documentation about what every method should do for enabling new chart, is suggesting to implement controllers ONLY extending existing chart types. 
 
 The easy way to implement a controller is to extends the [AbstractController](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/controllers/AbstractController.html) class and implement `getType` which returns the new chart type to register.
 
@@ -156,7 +154,7 @@ Defaults.get().getControllers().extend(new AbstractController() {
 
 The best practice, extending existing chart, is to call `super.draw(jsThis, chart, ease);` (or whatever other method) in order that the parent chart can do own work.
 
-Then you can extends the chart with our chart type, as following:
+Then you can extend the chart with your chart type, as following:
 
 ```java
 public class LineMyChart extends LineChart {

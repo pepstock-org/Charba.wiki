@@ -1,5 +1,3 @@
-# Plugins
-
 Plugins are the most efficient way to customize or change the default behavior of a chart. Leveraging on [Chart.JS](http://www.chartjs.org/) implementation, **Charba** provides the features to set a plugin both at global and at chart level (inline plugin).
 
 A plugin must implement the [Plugin](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/Plugin.html) interface:
@@ -270,7 +268,7 @@ AbstractPlugin p = new AbstractPlugin() {
 chart.getPlugins().add(p);
 ```
 
-Only for inline plugins, you can also enable/disable them , as following:
+You can also enable or disable them at chart level, as following:
 
 ```java
 if (!chart.getPlugins().isEnabled("pluginid")){
@@ -279,7 +277,6 @@ if (!chart.getPlugins().isEnabled("pluginid")){
 ```
 
 ## Plugin ID
-
 
 Plugins must define a unique id in order to be configurable.
 
@@ -300,7 +297,7 @@ Set<String> ids = Defaults.get().getPlugins().getIds();
 
 ## Options
 
-A plugin could need to be configured. Apart the public methods that every plugin can expose to set specific values and to be aligned with [Chart.JS](http://www.chartjs.org/) way to pass configuration to plugins, the chart options can host the configuration of the plugin which will pass at runtime to all methods of [Plugin](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/Plugin.html) interface.
+A plugin could need to be configured. Apart the public methods that every plugin can expose to set specific values and to be aligned with [Chart.JS](http://www.chartjs.org/) way to pass configuration to plugins, the chart options can host the configuration of the plugin which could be read at runtime.
 
 A plugin can consume configuration by options from:
 
