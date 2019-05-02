@@ -69,6 +69,7 @@
      * [GWT Material color table](GWTMaterialColors) 
   * Implementation
      * Charts
+       * [TimeSeries](ChartTimeSeries)
        * [Meter](ChartMeter)
        * [Gauge](ChartGauge)
      * Plugins
