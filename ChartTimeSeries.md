@@ -57,8 +57,6 @@ Each data point is specified using an object containing `y` and `t` (as time typ
 
 ```java
 ...
-...
-    
 DataPoint dp1 = new DataPoint();
 dp1.setY(number_value1);
 dp1.setT(new Date(time1));
@@ -66,7 +64,7 @@ dp1.setT(new Date(time1));
 DataPoint dp2 = new DataPoint();
 dp2.setY(number_value1);
 dp2.setT(new Date(time2));
-
+...
 dataset.setDataPoints(dp1, dp2);
 ...
 chart.getData().setDatasets(dataset);
@@ -89,11 +87,14 @@ The time series options have got already axes defined out-of-the-box ([time cart
 ```java
 // time cartesian axis
 CartesianTimeAxis axis1 = chart.getOptions().getScales().getTimeAxis();
+//
 axis1.setDistribution(ScaleDistribution.SERIES);
 axis1.getTicks().setSource(TickSource.DATA);
 axis1.getTime().setUnit(TimeUnit.DAY);
+//
 // linear cartesian axis		
 CartesianLinearAxis axis2 = chart.getOptions().getScales().getLinearAxis();
+//
 axis2.setDisplay(true);
 axis2.getTicks().setBeginAtZero(true);
 axis2.setStacked(true);
