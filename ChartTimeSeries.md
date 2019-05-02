@@ -38,6 +38,8 @@ Even if the methods to load data by these methods are not hidden, you can NOT us
 
 A [time series item](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/data/TimeSeriesItem.html) is a wrapper to the data points in order to simplify how to set data into a time series chart.
 
+The chart instance will sort automatically the time series items by date in ascending mode (as required).
+
 ```java
 ...
 List<TimeSeriesItem> data = new LinkedList<>();
