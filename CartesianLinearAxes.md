@@ -1,10 +1,10 @@
 # Cartesian Linear Axes
 
-The [linear axis](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/CartesianLinearAxis.html) is use to chart numerical data. It can be placed on either the x or y axis.
+The [linear axis](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/configuration/CartesianLinearAxis.html) is use to chart numerical data. It can be placed on either the x or y axis.
 
 ## Tick Configuration
 
-The linear axis provides the following options for configuring [tick marks](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/CartesianLinearTick.html). These options extend the [common tick configuration](CartesianAxes#tick-configuration).
+The linear axis provides the following options for configuring [tick marks](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/configuration/CartesianLinearTick.html). These options extend the [common tick configuration](CartesianAxes#tick-configuration).
 
 Table with options:
 

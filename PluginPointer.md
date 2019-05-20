@@ -6,7 +6,7 @@ The goal is to change the style of [cursor](http://www.gwtproject.org/javadoc/la
 
 This plugin can be set both at global and at chart level.
 
-The implementation is [ChartPointer](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/ChartPointer.html) and can be set as following:
+The implementation is [ChartPointer](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/impl/plugins/ChartPointer.html) and can be set as following:
 
 ```java
 // GLOBAL
@@ -20,7 +20,7 @@ The ID of plugin is `cursorpointer`.
 
 It could be that you set this plugin as global one for all your charts but you want to change it for only one instance.
 
-In this case you should instantiate a [ChartPointerOptions](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/ChartPointerOptions.html) and set it to your chart options as following, setting the color you want:
+In this case you should instantiate a [ChartPointerOptions](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/impl/plugins/ChartPointerOptions.html) and set it to your chart options as following, setting the color you want:
 
 ```java
 // INLINE
@@ -38,7 +38,7 @@ option.setCursorPointer(Cursor.CROSSHAIR);
 Defaults.get().getOptions().getPlugins().setOptions(ChartPointer.ID, option);
 ```
 
-If you need to read the plugin options, there is the specific factory, [ChartPointerOptionsFactory](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/ChartPointerOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/ChartPointer.html) which can be used to retrieve the options from chart, as following:
+If you need to read the plugin options, there is the specific factory, [ChartPointerOptionsFactory](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/impl/plugins/ChartPointerOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/impl/plugins/ChartPointer.html) which can be used to retrieve the options from chart, as following:
 
 ```java
 // INLINE
@@ -59,7 +59,7 @@ The following are the attributes that you can set to plugin options:
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | cursorPointer | [Cursor](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Style.Cursor.html) | Cursor.POINTER | Cursor style when it's over of selectable dataset on chart. 
-| elements | [PointerElement](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/impl/plugins/enums/PointerElement.html) | PointerElement.DATASET, PointerElement.TITLE, PointerElement.AXES, PointerElement.LEGEND | Chart elements where, when it's over of element on chart, the cursor pointer will be applied. 
+| elements | [PointerElement](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/impl/plugins/enums/PointerElement.html) | PointerElement.DATASET, PointerElement.TITLE, PointerElement.AXES, PointerElement.LEGEND | Chart elements where, when it's over of element on chart, the cursor pointer will be applied. 
 
 By `elements` array property, you can decide on which chart elements the cursor pointer will be applied.
 
@@ -67,6 +67,6 @@ Apart for `PointerElement.LEGEND`, that is always clickable, for all the others 
 
 | Element | Handler
 | ------- | -------
-| PointerElement.DATASET | [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html)
-| PointerElement.TITLE | [TitleClickEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/TitleClickEventHandler.html)
-| PointerElement.AXES | [AxisClickEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/AxisClickEventHandler.html)
+| PointerElement.DATASET | [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html)
+| PointerElement.TITLE | [TitleClickEventHandler](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/events/TitleClickEventHandler.html)
+| PointerElement.AXES | [AxisClickEventHandler](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/events/AxisClickEventHandler.html)

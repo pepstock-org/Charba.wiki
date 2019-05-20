@@ -98,7 +98,7 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
     * Tick callback to format the axis number values when all datasets are hidden
     * Legend callback to avoid to hide all datasets
     * Datalabels listeners callback to change cursor hovering the labels
-    * Datalabels listeners callback to select the labels, leveraging on [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) 
+    * Datalabels listeners callback to select the labels, leveraging on [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) 
     * Datalabels formatter callback to return the percentage as value to show in the chart
     
 # Requirements
@@ -144,6 +144,7 @@ This is the matrix about which version of components are released in all **Charb
 | 2.2    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190301      |
 | 2.3    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190301      |
 | 2.4    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190325      |
+| 2.5    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190415      |
 
 # Building
 

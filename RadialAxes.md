@@ -1,18 +1,18 @@
 # Radial Axes
 
-[Radial axes](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/RadialAxis.html) are used specifically for the radar and polar area chart types. These axes overlay the chart area, rather than being positioned on one of the edges. 
+[Radial axes](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/configuration/RadialAxis.html) are used specifically for the radar and polar area chart types. These axes overlay the chart area, rather than being positioned on one of the edges. 
 
 Radial axes could be only 
 
  * **linear**, is use to chart numerical data. As the name suggests, linear interpolation is used to determine where a value lies in relation the center of the axis.
  
-The axis has configuration properties for [ticks](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/RadialLinearTick.html), angle lines (line that appear in a radar chart outward from the center), pointLabels (labels around the edge in a radar chart):
+The axis has configuration properties for [ticks](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/configuration/RadialLinearTick.html), angle lines (line that appear in a radar chart outward from the center), pointLabels (labels around the edge in a radar chart):
 
 ## Angle Line Options
 
 The following options are used to configure angled lines that radiate from the center of the chart to the point labels. They can be found in the angleLines sub options object. Note that these options only apply if `display` is `true`.
 
-The [RadialAngleLines](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/RadialAngleLines.html) provides all **set** and **get** methods to manage the configuration, as following:
+The [RadialAngleLines](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/configuration/RadialAngleLines.html) provides all **set** and **get** methods to manage the configuration, as following:
 
 ```java
 RadialAxis axis = new RadialAxis(chart);
@@ -25,14 +25,14 @@ Table with options:
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | display | boolean | `true` | if `true`, angle lines are shown
-| color | String - [IsColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/IsColor.html) | rgba(0,0,0,0.1) | Color of angled lines
+| color | String - [IsColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/IsColor.html) | rgba(0,0,0,0.1) | Color of angled lines
 | lineWidth | int | 1 | Width of angled lines
 
 ## Point Labels Options
 
 The following options are used to configure the point labels that are shown on the perimeter of the scale. They can be found in the pointLabels sub options object. Note that these options only apply if `display` is `true`.
 
-The [RadialPointLabels](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/RadialPointLabels.html) provides all **set** and **get** methods to manage the configuration, as following:
+The [RadialPointLabels](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/configuration/RadialPointLabels.html) provides all **set** and **get** methods to manage the configuration, as following:
 
 ```java
 RadialAxis axis = new RadialAxis(chart);
@@ -44,16 +44,16 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| fontColor | String - String[] - [IsColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/IsColor.html) - [IsColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/IsColor.html)[] | #666 | Font color for point labels.
+| fontColor | String - String[] - [IsColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/IsColor.html) - [IsColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/IsColor.html)[] | #666 | Font color for point labels.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family to use when rendering labels.
 | fontSize | int | 10 | font size in pixels
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style to use when rendering point labels.
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style to use when rendering point labels.
 
 ### Point Labels Callback
 
 Callback implementation can transform data labels to point labels. The default implementation simply returns the current string.
 
-To apply an own callback, you can set a [RadialPointLabelCallback](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/callbacks/RadialPointLabelCallback.html) instance to the axis options, as following:
+To apply an own callback, you can set a [RadialPointLabelCallback](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/callbacks/RadialPointLabelCallback.html) instance to the axis options, as following:
 
 ```java
 RadialAxis axis = new RadialAxis(chart);
@@ -77,13 +77,13 @@ axis.getPointLabels().setCallBack(new RadialPointLabelCallback() {
 
 ## Tick Configuration
 
-The linear axis provides the following options for configuring [tick marks](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/configuration/RadialLinearTick.html). 
+The linear axis provides the following options for configuring [tick marks](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/configuration/RadialLinearTick.html). 
 
 Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| backdropColor | String - [IsColor](http://www.pepstock.org/Charba/2.4/org/pepstock/charba/client/colors/IsColor.html) | rgba(255,255,255,0.75) | Color of label backdrops
+| backdropColor | String - [IsColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/IsColor.html) | rgba(255,255,255,0.75) | Color of label backdrops
 | backdropPaddingX | int | 2 | Horizontal padding of label backdrop.
 | backdropPaddingY | int | 2 | Vertical padding of label backdrop.
 | beginAtZero | boolean | `false` | if `true`, scale will include 0 if it is not already included.
