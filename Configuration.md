@@ -341,9 +341,9 @@ Possible [modes](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/e
 ['AVERAGE'](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/TooltipPosition.html#AVERAGE) mode will place the tooltip at the average position of the items displayed in the tooltip. 
 ['NEAREST'](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/TooltipPosition.html#NEAREST) will place the tooltip at the position of the element closest to the event position.
 
-New modes can be defined by adding a custom implementation, by a [TooltipPositioner](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/positioner/TooltipPositioner.html) which  can provide the tooltip position.
+New modes can be defined by adding a custom implementation, by a [TooltipPositioner](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/positioner/TooltipPositioner.html) which  can provide the tooltip position.
 
-By [Positioner](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/positioner/Positioner.html) singleton you could register and unregister custom positioners. 
+By [Positioner](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/positioner/Positioner.html) singleton you could register and unregister custom positioners. 
 
 ```java
 CustomTooltipPosition myPosition = new CustomTooltipPosition("myPosition");
