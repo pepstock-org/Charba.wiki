@@ -765,6 +765,7 @@ The following are the attributes that you can set:
 | capBezierPoints | boolean | `true` | `true` to keep Bezier control inside the chart, `false` for no restriction.
 | fill |  String - int - boolean - [IsFill](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/IsFill.html) | Fill.nofill | Fill location. See [Filling modes](Colors#filling-modes)
 | stepped | boolean | `false` | `true` to show the line as a stepped line (`tension` will be ignored).
+| spanGaps | boolean | `true` | If `true`, lines will be drawn between points with no or null data. If `false`, points with `NaN` data will create a break in the line.
 | tension | double | 0.4 | Bezier curve tension (`0` for no Bezier curves).
 
 ## Arc
