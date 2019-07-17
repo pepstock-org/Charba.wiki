@@ -200,6 +200,7 @@ The following are the attributes that you can set:
 | display | boolean | `true` | is the legend shown.
 | fullWidth | boolean | `true` | Marks that this box should take the full width of the canvas (pushing down other boxes).
 | position | [Position](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/Position.html) | Position.TOP | Position of the legend.
+| align | [LegendAlign](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/LegendAlign.html) | LegendAlign.CENTER | Alignment of the legend.
 | reverse | boolean | `false` | Legend will show datasets in reverse order.
 
 ### Legend Labels
