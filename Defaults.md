@@ -11,6 +11,7 @@ There are 3 main defaults entities that you can manage to configure your charts,
   1. [Options](#options): global options contains the configuration items which can be applied to all charts, whatever type of chart. Scale configuration is excluded.
   1. [Scale](#scales): global options related to scale configuration items which can be applied to all charts (with scales), whatever type of chart.
   1. [Chart option](#charts): global options related to a specific type of chart, which contains both options and scales configuration.
+  1. [Scale type](#scale-type): global options related to a specific [type](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/AxisType.html) of scale which can be applied to all charts which are using that type of scale.
 
 **Charba** is providing a singleton [Defaults](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/Defaults.html) which allows you to manage all defaults entities above mentioned.
 
@@ -438,10 +439,10 @@ The following are the attributes that you can set:
 | fontSize | int | 12 | Font size for the tick labels.
 | fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style for the tick labels, follows CSS font-style options.
 | labelOffset | int | 0 | The distance in pixels to offset the label from the center point of the tick
-| max | double | `Double.MAX_VALUE` | User defined maximum number for the scale, overrides maximum value from data. 
+| max | double - java.util.Date  | `Double.MAX_VALUE` | User defined maximum number for the scale, overrides maximum value from data. You can also set the default Date as maximum value for time scale, with `null` as default.
 | maxRotation | int | 50 | The maximum rotation for tick labels when rotating to condense labels.
 | maxTicksLimit | int | 11 | Maximum number of ticks and gridlines to show.
-| min | double | `Double.MIN_VALUE` | User defined minimum number for the scale, overrides minimum value from data.
+| min | double - java.util.Date  | `Double.MIN_VALUE` | User defined minimum number for the scale, overrides minimum value from data. You can also set the default Date as minimum value for time scale, with `null` as default.
 | minRotation | int | 0 | The minimum rotation for tick labels.
 | mirror | boolean | `false` | The flips tick labels around axis, displaying the labels inside the chart instead of outside.
 | padding | int | 0 | The padding between the tick label and the axis.
@@ -604,7 +605,7 @@ For more details, have a look how to configure a [cartesian time axis](Cartesian
 
 # Charts
 
-To change the global scale for a specific chart type, **Charba** is providing the method `getOptions` in the [Defaults](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/Defaults.html) class.
+To change the global options for a specific chart type, **Charba** is providing the method `getOptions` in the [Defaults](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/Defaults.html) class.
 
 With this method you can get all global configurations for a specific chart of [Chart.JS](http://www.chartjs.org/) and you have got all `set` and `get` methods to change or retrieve the global configuration items.
 
@@ -620,4 +621,18 @@ Defaults.get().getOptions(ChartType.LINE).setMaintainAspectRatio(true);
 double circumference = Defaults.get().getOptions(ChartType.LINE).getCircumference();
 
 Defaults.get().getOptions(ChartType.LINE).getElements().getPoint().setPointStyle(PointStyle.RECT);
-``` 
+```
+
+# Scale type
+
+To change the global scale for a specific scale type, **Charba** is providing the method `getScale` in the [Defaults](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/Defaults.html) class, passing the [type](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/AxisType.html)of the scale.
+
+With this method you can get all global configurations for a specific type of scale and you have got all `set` and `get` methods to change or retrieve the global configuration items.
+
+```java
+// --------------------------------------
+// GLOBAL options for specific scale type
+// --------------------------------------
+Defaults.get().getScale(AxisType.LINEAR).setDisaply(false);
+Defaults.get().getScale(AxisType.LINEAR).setBeginAtZero(true);
+```

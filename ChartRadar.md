@@ -16,14 +16,14 @@ The following are the attributes that you can set:
 
 | Name | Type | Callback | Description
 | ---- | ---- | -------- | -----------
-| backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/IsColor.html) - [Pattern](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/Pattern.html) - [Gradient](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/Gradient.html)| - | The fill color under the line.
-| borderCapStyle | [CapStyle](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/CapStyle.html) | - | Cap style of the line. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineCap)
-| borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/IsColor.html) - [Gradient](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/Gradient.html) | - | The color of the line.
-| borderDash | int[] | - | Length and spacing of dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash)
-| borderDashOffset | int | - | Offset for line dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)
-| borderJoinStyle | [JoinStyle](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/JoinStyle.html) | - | Line joint style. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin) 
-| borderWidth | int | - | The width of the line in pixels.
-| fill |  String - int - boolean - [IsFill](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/IsFill.html) | - | How to fill the area under the line. [Filling modes](Colors#filling-modes)
+| backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/IsColor.html) - [Pattern](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/Pattern.html) - [Gradient](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/Gradient.html)| Yes | The fill color under the line.
+| borderCapStyle | [CapStyle](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/CapStyle.html) | Yes | Cap style of the line. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineCap)
+| borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/IsColor.html) - [Gradient](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/Gradient.html) | Yes | The color of the line.
+| borderDash | int[] | Yes | Length and spacing of dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash)
+| borderDashOffset | int | Yes | Offset for line dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)
+| borderJoinStyle | [JoinStyle](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/JoinStyle.html) | Yes | Line joint style. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin) 
+| borderWidth | int | Yes | The width of the line in pixels.
+| fill |  String - int - boolean - [IsFill](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/IsFill.html) | Yes | How to fill the area under the line. [Filling modes](Colors#filling-modes)
 | hidden | boolean | - | if the dataset will appear or not.
 | label | String | - | The label for the dataset which appears in the legend and tooltips. 
 | lineTension | double | - | Bezier curve tension of the line. Set to 0 to draw straightlines. This option is ignored if monotone cubic interpolation is used.
@@ -94,6 +94,66 @@ Scriptable options at dataset level accept a callback which is called for each o
 RadarChart chart = new RadarChart();
 RadarDataset dataset = chart.newDataset();
 
+dataset.setBackgroundColor(new BackgroundColorCallback() {
+
+   @Override
+   public IsColor invoke(IsChart chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+dataset.setBorderColor(new BorderColorCallback() {
+
+   @Override
+   public IsColor invoke(IsChart chart, ScriptableContext context) {
+      // logic
+      return color;
+   }
+});
+
+dataset.setBorderWidth(new BorderWidthCallback() {
+			
+	@Override
+	public Integer invoke(IsChart chart, ScriptableContext context) {
+		// logic
+		return borderWidth;
+	}
+});
+dataset.setBorderCapStyle(new BorderCapStyleCallback() {
+			
+	@Override
+	public BorderCapStyle invoke(IsChart chart, ScriptableContext context) {
+		// logic
+		return borderCapStyle;
+	}
+});
+dataset.setBorderDash(new BorderDashCallback() {
+			
+	@Override
+	public List<Integer> invoke(IsChart chart, ScriptableContext context) {
+		// logic
+		return borderDash;
+	}
+});
+dataset.setBorderDashOffset(new BorderDashOffsetCallback() {
+			
+	@Override
+	public int invoke(IsChart chart, ScriptableContext context) {
+		// logic
+		return borderDashOffset;
+	}
+});
+dataset.setBorderJoinStyle(new BorderJoinStyleCallback() {
+			
+	@Override
+	public BorderJoinStyle invoke(IsChart chart, ScriptableContext context) {
+		// logic
+		return borderJoinStyle;
+	}
+});
+// -------------
+// POINT
+// -------------
 dataset.setPointBackgroundColor(new BackgroundColorCallback() {
 
    @Override
@@ -195,6 +255,14 @@ dataset.setPointStyle(new PointStyleCallback<PointStyle>() {
 		return pointStyle;
 	}
 });
+dataset.setFill(new FillCallback() {
+
+	@Override
+	public Object invoke(IsChart chart, ScriptableContext context) {
+		// logic
+		return fill;
+	}
+});
 ```
 
 The [backgroundColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/callbacks/BackgroundColorCallback.html) callback can provide one of the following object types:
@@ -214,3 +282,11 @@ The [pointStyle](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/c
  * [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html)
  * [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)
  * [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html)
+
+The [fill](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/callbacks/FillCallback.html) callback can provide one of the following object types:
+
+ * [IsFill](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/IsFill.html)
+ * Boolean
+ * [String] (Colors#filling-modes) as relative dataset index 
+ * [Integer] (Colors#filling-modes) as absolute dataset index 
+  

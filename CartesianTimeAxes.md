@@ -77,8 +77,6 @@ Table with options:
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | isoWeekday | boolean | `false` | If `true` and the unit is set to 'week', then the first day of the week will be Monday. Otherwise, it will be Sunday.
-| max | java.util.Date | `null` | If defined, this will override the data maximum
-| min | java.util.Date | `null` | If defined, this will override the data minimum
 | parser | String | `null` | interpreted as a custom format to be used to parse the date
 | round | [TimeUnit](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/TimeUnit.html) | `null` | If defined, dates will be rounded to the start of this unit.
 | tooltipFormat | String | `null` | Format string to use for the tooltip.
@@ -154,6 +152,8 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
+| max | java.util.Date | `null` | If defined, this will override the data maximum
+| min | java.util.Date | `null` | If defined, this will override the data minimum
 | source | [TickSource](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/TickSource.html) | TickSource.AUTO | How ticks are generated on axis time
 
 The `source` [object](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/TickSource.html) controls the ticks generation
