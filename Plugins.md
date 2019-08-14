@@ -364,8 +364,11 @@ These are the steps:
  1. use **Charba Injector** to inject the plugin. It's **IMPORTANT** to inject [Chart.JS](http://www.chartjs.org/) before the plugin because usually the plugin registers itself and therefore [Chart.JS](http://www.chartjs.org/) must be available. Here the example
 
 ```java
-// MUST BE perform before the plugin
-Injector.ensureInjected();
+// Inject CHART.JS and Charba helper before injecting the plugin
+// MUST BE perform before the plugin if before you don't invoke any other Charba API 
+Injector.ensureInjected(ResourcesType.getClientBundle().chartJs());
+Injector.ensureInjected(ResourcesType.getClientBundle().charbaHelper());
+// Inject plugin
 Injector.ensureInjected(Resources.INSTANCE.pieceLabelJsSource());
 ```
 
