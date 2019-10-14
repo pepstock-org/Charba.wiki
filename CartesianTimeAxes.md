@@ -105,7 +105,7 @@ The [DisplayFormats](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/clie
 CartesianTimeAxis axis = new CartesianTimeAxis(chart);
 
 axis.getTime().setUnit(TimeUnit.DAY);
-axis.getTime.getDisplayFormats().setDisplayFormat(TimeUnit.DAY, "MMM D h:mm a");
+axis.getTime().getDisplayFormats().setDisplayFormat(TimeUnit.DAY, "MMM D h:mm a");
 ```
 
 This method can override the defaults:
@@ -169,3 +169,34 @@ CartesianTimeAxis axis = new CartesianTimeAxis(chart);
 
 axis.getTicks().setSource(TickSource.DATA);
 ```
+
+The further customization of ticks, a callback is provided.
+
+### Callback
+
+It is also common to want to change the tick marks to include information about the data type. 
+
+To apply a custom callback, you can set a [TimeTickCallback](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/callbacks/TimeTickCallback.html) instance to the axis options, as following:
+
+```java
+axis.getTicks().setCallback(new TimeTickCallback() {
+
+   /**
+    * Changes the tick marks to include information about the data type.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param value value of tick
+    * @param index index of tick
+    * @param values list of all tick values
+    * @return the tick to apply or if the callback returns null the associated grid line will be hidden.
+    */
+   public String onCallback(Axis axis, String value, int index, List<TimeTickItem> values) {
+		TimeTickItem item = values.get(index);
+		Date date = item.getValue();
+		return FORMAT.format(date);
+	}
+         
+});
+```
+
+The callback is providing a specific list of items ([TimeTickItem](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/items/TimeTickItem.html)) which maps CHART.JS object with the values (as date) and major booleans.
