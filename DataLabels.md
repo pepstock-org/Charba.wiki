@@ -170,6 +170,38 @@ options.setPadding(new PaddingCallback() {
 });
 ```
 
+## Labels element
+
+By default, a single label is created per data, however, it's possible to define multiple labels for each data element using the labels option.
+
+This option is an object where each property represents a new label, the key being the label key and the value being the options specific to each label.
+
+These options are merged on top of the options defined at the chart and dataset levels.
+
+The following example shows as to set multi labels to a dataset:
+
+```java
+PieDataset dataset = chart.newDataset();
+...
+DataLabelsOptions mainOptionForDataset = new DataLabelsOptions();
+...
+DataLabelsOptions index = new DataLabelsOptions();
+index.setAlign(Align.END);
+index.setAnchor(Anchor.END);
+...
+mainOptionForDataset.getLabels().setLabel("index", index);
+...
+DataLabelsOptions name = new DataLabelsOptions();
+name.setAlign(Align.TOP);
+name.getFont().setSize(18);
+...
+mainOptionForDataset.getLabels().setLabel("name", name);
+...
+dataset.setOptions(DataLabelsPlugin.ID, mainOptionForDataset);
+```
+
+**PAY ATTENTION** that options defined under each labels.<key> always override options defined at the chart and dataset level.
+
 ## Callbacks on options
 
 All options also accept a callback which is called for each data and that takes the 2 argument2, [ScriptableContext](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/callbacks/ScriptableContext.html) representing contextual information (see [option context](DataLabels#option-context)) and chart instance.
