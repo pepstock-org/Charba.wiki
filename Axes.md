@@ -35,29 +35,14 @@ axis.setAxisUpdateCallback(new AxisUpdateCallback() {
 
 ### BuildTicks callback
 
-This callback can be used to change parameters in the scale during ticks building. To implement this callback, you must implement [this interface](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/callbacks/AxisBuildTicksCallback.html). 
+This callback can be used to change parameters in the scale during ticks building. Each axis can manage different type of ticks (strings, numbers, dates) and the description how to use the build ticks callback is described in the page of axes:
 
-```java
-public interface AxisBuildTicksCallback {
-
-   /**
-    * Callback that runs before ticks are created.
-    * 
-    * @param axis axis instance where this callback as been defined
-    * @param item axis item instance
-    */
-   void onBeforeBuildTicks(Axis axis, AxisItem item);
-
-   /**
-    * Callback that runs after ticks are created. Useful for filtering ticks.
-    * 
-    * @param axis axis instance where this callback as been defined
-    * @param item axis item instance
-    */
-   void onAfterBuildTicks(Axis axis, AxisItem item);
-
-}
-```
+  * [Category cartesian axes](CartesianCategoryAxes#buildticks-callback)
+  * [Linear cartesian axes](CartesianLinearAxes#buildticks-callback)
+  * [Logarithmic cartesian axes](CartesianLogarithmicAxes#buildticks-callback)
+  * [Time cartesian axes](CartesianTimeAxes#buildticks-callback)
+  * [Linear radial axes](RadialAxes#buildticks-callback)
+  
 
 ### Calculate tick rotation callback
 
@@ -242,7 +227,8 @@ Table with options:
 | zeroLineBorderDash | int[] | [] | Length and spacing of dashes of the grid line for the first index (index 0).
 | zeroLineBorderDashOffset | int | 0 | Offset for line dashes of the grid line for the first index (index 0).
 | offsetGridLines | boolean | `false` | If `true`, grid lines will be shifted to be between labels. This is set to `true` in the bar chart by default.
-| circular | boolean | `false` |If `true`, grid lines are circular (on radar chart only)
+| circular | boolean | `false` |If `true`, grid lines are circular (on radar chart only).
+| z | int | 0 | z-index of gridline layer. Values less than or equals to 0 are drawn under datasets, greater than 0 on top.
 
 ## Ticks
 
@@ -264,6 +250,7 @@ Table with options:
 | fontSize | int | 12 | Font size for the tick labels.
 | fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 | reverse | boolean | `false` | Reverses order of tick labels.
+| z | int | 0 | z-index of tick layer. Useful when ticks are drawn on chart area. Values less than or equals to 0 are drawn under datasets, greater than 0 on top.
 
 The further customization of ticks, a callback (see the axis documentation) and other 2 ticks objects are provided.
 

@@ -159,6 +159,8 @@ The following are the attributes that you can set:
 | titleSpacing | int | 2 | Spacing to add to top and bottom of each title line. 
 | xPadding | int | 6 | Padding to add on left and right of tooltip.
 | yPadding | int | 6 | Padding to add on top and bottom of tooltip.
+| rtl | boolean | `false` | `true` for rendering the tooltips from right to left.
+| textDirection | [TextDirection](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/TextDirection.html) | TextDirection.LEFT_TO_RIGHT | This will force the text direction on the canvas for rendering the tooltips, regardless of the CSS specified on the canvas
 
 ## Title
 
@@ -203,6 +205,9 @@ The following are the attributes that you can set:
 | position | [Position](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/Position.html) | Position.TOP | Position of the legend.
 | align | [LegendAlign](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/LegendAlign.html) | LegendAlign.CENTER | Alignment of the legend.
 | reverse | boolean | `false` | Legend will show datasets in reverse order.
+| rtl | boolean | `false` | `true` for rendering the legends from right to left.
+| textDirection | [TextDirection](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/TextDirection.html) | TextDirection.LEFT_TO_RIGHT | This will force the text direction on the canvas for rendering the legend, regardless of the CSS specified on the canvas
+
 
 ### Legend Labels
 
@@ -298,6 +303,7 @@ The following are the attributes that you can set:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
+| angle | double | `Double.NaN` | Arc angle to cover, for polar chart only.
 | backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/IsColor.html) | rgba(0,0,0,0.1) | Arc fill color.
 | borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/IsColor.html) | '#fff' | Arc stroke color.
 | borderWidth | int | 2 | Arc stroke width.
@@ -411,7 +417,7 @@ The following are the attributes that you can set:
 | zeroLineColor | String - [IsColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/IsColor.html) | rgba(0, 0, 0, 0.25) | Stroke color of the grid line for the first index (index 0).
 | zeroLineWidth | int | 1 | Stroke width of the grid line for the first index (index 0). 
 | circular | boolean | `false` | If `true`, grid lines are circular (on radar chart only).
-
+| z | int | 0 | z-index of gridline layer. Values less than or equals to 0 are drawn under datasets, greater than 0 on top.
 
 ## Ticks
 
@@ -452,8 +458,9 @@ The following are the attributes that you can set:
 | suggestedMax | double | `Double.MAX_VALUE` | Adjustment used when calculating the maximum data value.
 | suggestedMin | double | `Double.MIN_VALUE` | Adjustment used when calculating the minimum data value.
 | precision | int | 0 | If defined and `stepSize` is not specified, the step size will be rounded to this many decimal places.
-| source | [TickSource](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/TickSource.html) | TickSource.AUTO | How ticks are generated on axis time
-| lineHeight | double - String | 1.2 | Height of an individual line of text (see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height))
+| source | [TickSource](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/TickSource.html) | TickSource.AUTO | How ticks are generated on axis time.
+| lineHeight | double - String | 1.2 | Height of an individual line of text (see [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height)).
+| z | int | 0 | z-index of tick layer. Useful when ticks are drawn on chart area. Values less than or equals to 0 are drawn under datasets, greater than 0 on top.
 
 ### Minor Tick
 

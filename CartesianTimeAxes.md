@@ -182,21 +182,48 @@ To apply a custom callback, you can set a [TimeTickCallback](http://www.pepstock
 axis.getTicks().setCallback(new TimeTickCallback() {
 
    /**
-    * Changes the tick marks to include information about the data type.
-    * 
-    * @param axis axis instance where this callback as been defined
-    * @param value value of tick
-    * @param index index of tick
-    * @param values list of all tick values
-    * @return the tick to apply or if the callback returns null the associated grid line will be hidden.
-    */
-   public String onCallback(Axis axis, String value, int index, List<TimeTickItem> values) {
-		TimeTickItem item = values.get(index);
-		Date date = item.getValue();
-		return FORMAT.format(date);
+	 * Changes the tick marks to include information about the data type.
+	 * 
+	 * @param axis axis instance where this callback as been defined
+	 * @param value value of tick as date
+	 * @param label label of tick, passed by CHART.JS formatting the date by the selected {@link TimeUnit} and its display
+	 *            format.
+	 * @param index index of tick
+	 * @param values list of all tick values
+	 * @return the tick to apply or if the callback returns <code>null</code> the associated grid line will be hidden.
+	 */
+	public String onCallback(Axis axis, Date value, String label, int index, List<TimeTickItem> values){
+		return FORMAT.format(value);
 	}
          
 });
 ```
 
 The callback is providing a specific list of items ([TimeTickItem](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/items/TimeTickItem.html)) which maps CHART.JS object with the values (as date) and major booleans.
+
+### BuildTicks callback
+
+This callback can be used to change parameters in the scale during ticks building. To implement this callback, you must implement [this interface](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/callbacks/TimeAxisBuildTicksCallback.html). 
+
+```java
+public interface TimeAxisBuildTicksCallback {
+
+   /**
+    * Callback that runs before ticks are created.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param item axis item instance
+    */
+   void onBeforeBuildTicks(Axis axis, AxisItem item);
+
+   /**
+	 * Callback that runs after ticks are created. Useful for filtering ticks.
+	 * 
+	 * @param axis axis instance where this callback as been defined
+	 * @param item axis item instance
+	 * @param ticks list of created ticks
+	 */
+	void onAfterBuildTicks(Axis axis, AxisItem item, List<TimeTickItem> ticks);
+
+}
+```

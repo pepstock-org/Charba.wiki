@@ -53,3 +53,30 @@ axis.getTicks().setCallback(new TickCallback() {
          
 });
 ```
+
+### BuildTicks callback
+
+This callback can be used to change parameters in the scale during ticks building. To implement this callback, you must implement [this interface](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/callbacks/AxisBuildTicksCallback.html). 
+
+```java
+public interface AxisBuildTicksCallback {
+
+   /**
+    * Callback that runs before ticks are created.
+    * 
+    * @param axis axis instance where this callback as been defined
+    * @param item axis item instance
+    */
+   void onBeforeBuildTicks(Axis axis, AxisItem item);
+
+   /**
+	 * Callback that runs after ticks are created. Useful for filtering ticks.
+	 * 
+	 * @param axis axis instance where this callback as been defined
+	 * @param item axis item instance
+	 * @param ticks list of created ticks
+	 */
+	void onAfterBuildTicks(Axis axis, AxisItem item, List<Double> ticks);
+
+}
+```

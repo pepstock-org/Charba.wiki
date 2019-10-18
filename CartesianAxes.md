@@ -90,6 +90,7 @@ Table with options:
 | mirror | boolean | `false` | Flips tick labels around axis, displaying the labels inside the chart instead of outside. *Note: Only applicable to vertical scales.*
 | padding | int | 10 | Padding between the tick label and the axis. When set on a vertical axis, this applies in the horizontal (X) direction. When set on a horizontal axis, this applies in the vertical (Y) direction.
 | precision | int | 0 | If defined and stepSize is not specified, the step size will be rounded to this many decimal places.
+| sampleSize | int | Integer.MIN_VALUE | the number of ticks to examine when deciding how many labels will fit. Setting a smaller value will be faster, but may be less accurate when there is large variability in label length.
 
 ## ScaleLabel
 
