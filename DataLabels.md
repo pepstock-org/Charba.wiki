@@ -200,6 +200,8 @@ mainOptionForDataset.getLabels().setLabel("name", name);
 dataset.setOptions(DataLabelsPlugin.ID, mainOptionForDataset);
 ```
 
+[[images/dataLabelsMultiLabels.png|align=center]]
+
 **PAY ATTENTION** that options defined under each labels.<key> always override options defined at the chart and dataset level.
 
 ## Callbacks on options

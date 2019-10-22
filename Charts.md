@@ -135,6 +135,27 @@ config.setDuration(4000);
 chart.update(config);
 ```
 
+## updateOptions(config)
+
+To update the options, mutating the options property in place, other option properties would be preserved, including those calculated by Chart.js.
+
+```java
+// change the title directly on chart options
+chart.getOptions().getTitle().setText("new Title");
+chart.updateOptions();
+```
+
+A [configuration object](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/UpdateConfiguration.html) can be provided with additional configuration for the update process. This is useful when `updateOptions` is manually called inside an event handler and some different animation is desired.
+
+```java
+UpdateConfiguration config = new UpdateConfiguration();
+config.setDuration(0);
+...
+// change the title directly on chart options
+chart.getOptions().getTitle().setText("new Title");
+chart.updateOptions(config);
+```
+
 ## reset()
 
 Resets the chart to it's state before the initial animation. A new animation can then be triggered using `update`.
