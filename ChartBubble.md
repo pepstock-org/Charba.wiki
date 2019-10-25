@@ -28,6 +28,7 @@ The following are the attributes that you can set:
 | hoverBorderWidth | int[] | Yes | bubble border width when hovered (in pixels) 
 | hoverRadius | double[] | Yes | bubble additional radius when hovered (in pixels)
 | label | String | - | The label for the dataset which appears in the legend and tooltips.  
+| order | int | - | The drawing order of dataset. Also affects order for stacking, tooltip, and legend. Default is 0.
 | pointStyle | PointStyle[] | Yes | bubble shape style
 | radius | double[] | Yes | bubble radius (in pixels) 
 | rotation | double[] | Yes | the rotation of the point in degrees.

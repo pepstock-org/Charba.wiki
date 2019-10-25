@@ -25,6 +25,7 @@ The following are the attributes that you can set:
 | fill | String - int - boolean - [IsFill](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/IsFill.html) | Yes | How to fill the area under the line. See [Filling modes](Colors#filling-modes)
 | hidden | boolean | - | if the dataset will appear or not.
 | label | String | - | The label for the dataset which appears in the legend and tooltips. 
+| order | int | - | The drawing order of dataset. Also affects order for stacking, tooltip, and legend. Default is 0.
 | lineTension | double | - | Bezier curve tension of the line. Set to 0 to draw straightlines. This option is ignored if monotone cubic interpolation is used.
 | pointBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The fill color for points.
 | pointBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The border color for points.
