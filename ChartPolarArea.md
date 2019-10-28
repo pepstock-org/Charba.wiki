@@ -12,19 +12,19 @@ This type of chart is often useful when we want to show a comparison data simila
 
 ## Dataset
 
-The polar area chart allows a number of properties to be specified for each [polar area dataset](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/data/PolarAreaDataset.html). These are used to set display properties for a specific dataset. 
+The polar area chart allows a number of properties to be specified for each [polar area dataset](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/data/PolarAreaDataset.html). These are used to set display properties for a specific dataset. 
 
 The following are the attributes that you can set:
 
 | Name | Type | Callback | Description
 | ---- | ---- | -------- | -----------
-| backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The fill color/pattern of the arcs in the dataset.
-| borderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The border color of the arcs in the dataset. 
-| borderAlign | [BorderAlign](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/enums/BorderAlign.html) | Yes | The borders alignment of arcs.
+| backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The fill color/pattern of the arcs in the dataset.
+| borderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The border color of the arcs in the dataset. 
+| borderAlign | [BorderAlign](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/BorderAlign.html) | Yes | The borders alignment of arcs.
 | borderWidth | int[] | Yes | The border width of the arcs in the dataset.
 | hidden | boolean | - | if the dataset will appear or not.
-| hoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The fill color/pattern of the arcs when hovered. 
-| hoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The stroke color of the arcs when hovered.
+| hoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The fill color/pattern of the arcs when hovered. 
+| hoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The stroke color of the arcs when hovered.
 | hoverBorderWidth | int[] | Yes | The stroke width of the arcs when hovered.
 | label | String | - | The label for the dataset which appears in the legend and tooltips. 
 | order | int | - | The drawing order of dataset. Also affects order for stacking, tooltip, and legend. Default is 0.
@@ -43,7 +43,7 @@ chart.getData().setDatasets(dataset, datasetNew);
 
 ## Data structure
 
-The data of a dataset for a polar area chart is specified as a an array of numbers. Each point in the data array corresponds to the [label](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/data/Data.html#setLabels-java.lang.String...-) at the same index on the axis.
+The data of a dataset for a polar area chart is specified as a an array of numbers. Each point in the data array corresponds to the [label](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/data/Data.html#setLabels-java.lang.String...-) at the same index on the axis.
 
 ```java
 ...
@@ -67,7 +67,7 @@ chart.getData().setLabels("label1", "label2");
 
 ## Options
 
-The polar area chart defines specific [options implementation](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/configuration/PolarAreaOptions.html) to be configured. These options are merged with the global chart configuration options to form the options passed to the chart.
+The polar area chart defines specific [options implementation](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/configuration/PolarAreaOptions.html) to be configured. These options are merged with the global chart configuration options to form the options passed to the chart.
 
 ```java
 PolarAreaChart chart = new PolarAreaChart();
@@ -143,15 +143,15 @@ dataset.setHoverBorderWidth(new BorderWidthCallback() {
 });
 ```
 
-The [backgroundColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/callbacks/BackgroundColorCallback.html) callback can provide one of the following object types:
+The [backgroundColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/callbacks/BackgroundColorCallback.html) callback can provide one of the following object types:
 
- * [Pattern](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/Pattern.html)
- * [Gradient](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/Gradient.html)
+ * [Pattern](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/Pattern.html)
+ * [Gradient](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/Gradient.html)
  * [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html)
  * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
 
-The [borderColor](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/callbacks/BorderColorCallback.html) callback can provide one of the following object types:
- * [Gradient](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/colors/Gradient.html)
+The [borderColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/callbacks/BorderColorCallback.html) callback can provide one of the following object types:
+ * [Gradient](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/Gradient.html)
  * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
 
 

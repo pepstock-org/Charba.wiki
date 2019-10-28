@@ -4,7 +4,7 @@
 
 One of most frequent requests is how to add HTML code into canvas. This enables the user to add easily information into chart, leveraging on HTML code.
 
-[HTML annotation Builder](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/utils/AnnotationBuilder.html) provides methods to create images to add to canvas where the chart is drawing. It is leveraging on `SVG+XML` and `<foreignObject>` to create an image that you can add to the chart by a plugin, controller or with whatever else method.
+[HTML annotation Builder](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/utils/AnnotationBuilder.html) provides methods to create images to add to canvas where the chart is drawing. It is leveraging on `SVG+XML` and `<foreignObject>` to create an image that you can add to the chart by a plugin, controller or with whatever else method.
 
 Leveraging on `<foreignObject>`, check [here](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/foreignObject#Browser_compatibility) the compatibility matrix on browsers.
 
@@ -31,7 +31,7 @@ It's a global variable, representing the window in which the script is running, 
 
 Some methods are mapped in order to be executed inside your GWT project.
 
-See [here](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/utils/Window.html) the complete list of methods.
+See [here](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/utils/Window.html) the complete list of methods.
 
 ## Console
 
@@ -39,11 +39,11 @@ One of the method of Window object, returns the console.
 
 The console provides access to the browser's debugging console. The specifics of how it works varies from browser to browser, but there is a de facto set of features that are typically provided.
 
-See [here](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/utils/Console.html) the complete list of methods.
+See [here](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/utils/Console.html) the complete list of methods.
 
 ## JSON
 
 The JSON object contains methods for converting values to JSON.
 
-See [here](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/utils/JSON.html) the complete list of methods.
+See [here](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/utils/JSON.html) the complete list of methods.
 

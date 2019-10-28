@@ -8,8 +8,8 @@ Therefore, since version 2.3, **Charba** forces the user to define which kind of
 
 **Charba** provides 2 objects, where [Chart.JS](http://www.chartjs.org/) module are defined in different way:
 
- 1. **[EmbeddedResources](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/resources/EmbeddedResources.html)** where [Chart.JS](http://www.chartjs.org/) java script file is defined by [TextResource](http://www.gwtproject.org/javadoc/latest/index.html?com/google/gwt/resources/client/TextResource.html), therefore loaded synchronously with GWT application
- 1. **[DeferredResources](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/resources/DeferredResources.html)** where [Chart.JS](http://www.chartjs.org/) java script file is defined by [ExternalTextResource](http://www.gwtproject.org/javadoc/latest/index.html?com/google/gwt/resources/client/ExternalTextResource.html), therefore loaded asynchronously with GWT application
+ 1. **[EmbeddedResources](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/resources/EmbeddedResources.html)** where [Chart.JS](http://www.chartjs.org/) java script file is defined by [TextResource](http://www.gwtproject.org/javadoc/latest/index.html?com/google/gwt/resources/client/TextResource.html), therefore loaded synchronously with GWT application
+ 1. **[DeferredResources](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/resources/DeferredResources.html)** where [Chart.JS](http://www.chartjs.org/) java script file is defined by [ExternalTextResource](http://www.gwtproject.org/javadoc/latest/index.html?com/google/gwt/resources/client/ExternalTextResource.html), therefore loaded asynchronously with GWT application
 
 Then, before using **Charba**, you must set which kind of resources you want to use (and that's **mandatory**):
 
@@ -23,7 +23,7 @@ Setting the embedded one, nothing change comparing with previous versions of **C
 
 For users who wants to leverage on asynchronously loading of [Chart.JS](http://www.chartjs.org/) module or want to leverage on [GWT code splitting](http://www.gwtproject.org/doc/latest/DevGuideCodeSplitting.html), they should use the deferred resources and start using **Charba** inside the callback of successfully load of [Chart.JS](http://www.chartjs.org/).
 
-To help the users who want to use the deferred resources, **Charba** provides an utility, [EntryPointStarter](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/resources/EntryPointStarter.html) which waits the callback for you. The following is an example related to GWT code splitting:
+To help the users who want to use the deferred resources, **Charba** provides an utility, [EntryPointStarter](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/resources/EntryPointStarter.html) which waits the callback for you. The following is an example related to GWT code splitting:
 
 ```java
 GWT.runAsync(new RunAsyncCallback() {

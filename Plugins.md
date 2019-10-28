@@ -1,6 +1,6 @@
 Plugins are the most efficient way to customize or change the default behavior of a chart. Leveraging on [Chart.JS](http://www.chartjs.org/) implementation, **Charba** provides the features to set a plugin both at global and at chart level (inline plugin).
 
-A plugin must implement the [Plugin](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/Plugin.html) interface:
+A plugin must implement the [Plugin](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/Plugin.html) interface:
 
 ```java
 public interface Plugin {
@@ -237,7 +237,7 @@ public interface Plugin {
 }
 ```
 
-The easy way to implement a plugin is to extends the [AbstractPlugin](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/plugins/AbstractPlugin.html) class and implement `getId` method and then extends only the methods you want to implement.
+The easy way to implement a plugin is to extends the [AbstractPlugin](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/plugins/AbstractPlugin.html) class and implement `getId` method and then extends only the methods you want to implement.
 
 A plugin can be registered/unregistered at global level as following:
 
@@ -318,7 +318,7 @@ chart.getOptions().getPlugin().setOptions("pluginID", options);
 dataset.setOptions("pluginID", options);
 ```
 
-The `options` to store must extend and internal object of **Charba**, [NativeObjectContainer](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/commons/NativeObjectContainer.html) and leverage on available methods to store the plugin configuration.
+The `options` to store must extend and internal object of **Charba**, [NativeObjectContainer](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/commons/NativeObjectContainer.html) and leverage on available methods to store the plugin configuration.
 
 To read the stored configuration, here are some example: 
 
@@ -338,9 +338,9 @@ if (dataset.hasOptions("pluginID")){
 }
 ```
 
-The `factory` is an implementation of [NativeObjectContainerFactory](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/commons/NativeObjectContainerFactory.html) interface necessary to enable **Charba** to create your options, passing the java script object which maintain the configuration.
+The `factory` is an implementation of [NativeObjectContainerFactory](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/commons/NativeObjectContainerFactory.html) interface necessary to enable **Charba** to create your options, passing the java script object which maintain the configuration.
 
-See [here](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/impl/plugins/) the out of the box plugins available that you can use for your implementation.
+See [here](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/) the out of the box plugins available that you can use for your implementation.
 
 Here is how to create the instance and pass to chart options:
 

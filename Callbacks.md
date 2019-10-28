@@ -4,7 +4,7 @@
 
 **Charba** provides a common implementation for legend click event handler to enable the control about how many datasets are hidden, in order to have at least 1 dataset visible and avoid to have an empty chart.
 
-The class is named [AtLeastOneDatasetHandler](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/impl/callbacks/AtLeastOneDatasetHandler.html).
+The class is named [AtLeastOneDatasetHandler](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/callbacks/AtLeastOneDatasetHandler.html).
 
 To apply the event handler, you can set to the chart, as following:
 
@@ -16,7 +16,7 @@ chart.addHandler(new AtLeastOneDatasetHandler(), LegendClickEvent.TYPE);
 
 **Charba** provides a common implementation for tick callback to format the number of ticks in case of all datasets are hidden, to avoid the annoying standard format of doubles.
 
-The class is named [NoSelectedDatasetTicksCallback](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/impl/callbacks/NoSelectedDatasetTicksCallback.html).
+The class is named [NoSelectedDatasetTicksCallback](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/callbacks/NoSelectedDatasetTicksCallback.html).
 
 To apply the callback, you can set an instance to the axis options, as following:
 
@@ -34,7 +34,7 @@ axis.getTicks().setCallback(new NoSelectedDatasetTicksCallback("#.#"));
 
 **Charba** provides a common listener handler for [DATALABELS listener](DataLabels#listeners-element) to change the cursor type when the labels are clickable.
 
-The class is named [DataLabelsPointerHandler](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/impl/callbacks/DataLabelsPointerHandler.html).
+The class is named [DataLabelsPointerHandler](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/callbacks/DataLabelsPointerHandler.html).
 
 To apply the hanlder, you can set an instance to the DATALABEL options, as following:
 
@@ -57,9 +57,9 @@ DataLabelsPointerHandler handler = new DataLabelsPointerHandler(Cursor.CROSSHAIR
 
 ## DataLabelsSelectionHandler handler
 
-**Charba** provides a common listener handler for [DATALABELS listener](DataLabels#listeners-element) to invoke dataset selection handlers if there were defined. The handler accepts [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) instances in order to notify which dataset has been selected clicking on the label.
+**Charba** provides a common listener handler for [DATALABELS listener](DataLabels#listeners-element) to invoke dataset selection handlers if there were defined. The handler accepts [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) instances in order to notify which dataset has been selected clicking on the label.
 
-The class is named [DataLabelsSelectionHandler](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/impl/callbacks/DataLabelsSelectionHandler.html).
+The class is named [DataLabelsSelectionHandler](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/callbacks/DataLabelsSelectionHandler.html).
 
 To apply a callback, you can set an instance to the DATALABEL options, as following:
 
@@ -99,7 +99,7 @@ DataLabelsSelectionHandler handler = new DataLabelsSelectionHandler(Cursor.CROSS
 
 **Charba** provides a common callback for [DATALABELS formatter](DataLabels#formatting) in order to provide the percentage of the value for each data index per dataset.
 
-The class is named [PercentageCallback](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/impl/callbacks/PercentageCallback.html).
+The class is named [PercentageCallback](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/callbacks/PercentageCallback.html).
 
 To apply the callback, you can set an instance to the DATALABEL options, as following:
 

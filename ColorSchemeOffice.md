@@ -1,6 +1,6 @@
 # Office color scheme
 
-The OFFICE color schemes are stored in [OfficeScheme](http://www.pepstock.org/Charba/2.5/org/pepstock/charba/client/impl/plugins/enums/OfficeScheme.html) enumeration. 
+The OFFICE color schemes are stored in [OfficeScheme](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/enums/OfficeScheme.html) enumeration. 
 
 | Name | Scheme |
 | :--- | :--- |
