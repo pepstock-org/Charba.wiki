@@ -107,7 +107,7 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
 
 **Charba** is now leveraging on [JSINTEROP](http://www.gwtproject.org/doc/latest/DevGuideCodingBasicsJsInterop.html) method to integrate java script objects and then it needs of [jsinterop-annotations](https://github.com/gwtproject/gwt/tree/master/user/src/jsinterop/annotations), version 1.0.2 to be built.
 
-**Charba** has got embedded [Chart.JS](http://www.chartjs.org/), currently the bundle distribution (with moment.js for time series) and the [version 2.9.1](https://github.com/chartjs/Chart.js/releases/tag/v2.9.1).
+**Charba** has got embedded [Chart.JS](http://www.chartjs.org/), currently the bundle distribution (with moment.js for time series) and the [version 2.9.1](https://github.com/chartjs/Chart.js/releases/tag/v2.9.1). Due to a bug (IE and Edge didn't work) on official published version, the [Chart.JS](http://www.chartjs.org/) version is 2.9.1 at commit `09bd524dd3dc6c8ee7cc295f479d2fba7255dd02`.
 
 **Charba** has got embedded [DataLabels](https://github.com/chartjs/chartjs-plugin-datalabels), currently the [version 0.7.0](https://github.com/chartjs/chartjs-plugin-datalabels/releases/tag/v0.7.0).
 
@@ -145,7 +145,9 @@ This is the matrix about which version of components are released in all **Charb
 | 2.3    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190301      |
 | 2.4    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190325      |
 | 2.5    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190415      |
-| 2.6    | 2.8.2              | 1.0.2     | 2.9.1    | 0.7.0      | 1.1.0  | v20190929      |
+| 2.6    | 2.8.2              | 1.0.2     | 2.9.1(1) | 0.7.0      | 1.1.0  | v20190929      |
+
+(1): due to a bug (IE and Edge didn't work) on official published version, the [Chart.JS](http://www.chartjs.org/) version is 2.9.1 at commit `09bd524dd3dc6c8ee7cc295f479d2fba7255dd02`.
 
 # Building
 
