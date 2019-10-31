@@ -27,7 +27,6 @@ The following are the attributes that you can set:
 | hoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | The stroke color of the arcs when hovered.
 | hoverBorderWidth | int[] | Yes | The stroke width of the arcs when hovered.
 | label | String | - | The label for the dataset which appears in the legend and tooltips. 
-| order | int | - | The drawing order of dataset. Also affects order for stacking, tooltip, and legend. Default is 0.
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
