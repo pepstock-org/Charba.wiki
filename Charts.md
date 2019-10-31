@@ -73,9 +73,10 @@ The context object contains the following properties:
 
 | Name | Type |  Description
 | ---- | ---- | ----
-| active | boolean | Whether the associated element is hovered, default is `false` (only for DATALABELS plugin). 
 | datasetIndex | int | index of the associated dataset
 | index | int | index of the associated data
+| hover | boolean | Whether the associated element is hovered, default is `false` 
+| active | boolean | Whether the associated element is hovered, default is `false` (only for DATALABELS plugin)
 
 # Chart.JS methods 
 
