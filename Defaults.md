@@ -372,13 +372,8 @@ The following are the attributes that you can set:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| barPercentage | double | 0.9 | The percent (0-1) of the available width each bar should be within the category width. 1.0 will take the whole category width and put the bars right next to each other.
-| barThickness | int | 0 | The width of each bar in pixels.
-| categoryPercentage | double | 0.8 | The percent (0-1) of the available width each category should be within the sample width.
 | display | boolean | `true` | If `true`, shows the axis.
 | id | String | `null` | The ID is used to link datasets and scale axes together. 
-| maxBarThickness | int | 0 | The maximum bar thickness, to ensure that bars are not sized thicker than this.
-| minBarLength | int | 0 | Set this to ensure that bars have a minimum length in pixels.
 | offset | boolean | `false` | If `true`, extra space is added to the both edges and the axis is scaled to fit into the chart area. 
 | position | [Position](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/Position.html) | Position.TOP |  Position of the axis in the chart. 
 | stacked | boolean | `false` | if the axis are stacked.

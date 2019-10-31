@@ -29,6 +29,11 @@ The following are the attributes that you can set:
 | type | [Type](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/Type.html) | - | The type of dataset based on type of chart.
 | xAxisID | String | - | The ID of the x axis to plot this dataset on. If not specified, this defaults to the ID of the first found x axis. See [Scales](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/options/Scales.html#DEFAULT_X_AXIS_ID) object.
 | yAxisID | String | - | The ID of the y axis to plot this dataset on. If not specified, this defaults to the ID of the first found y axis. See [Scales](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/options/Scales.html#DEFAULT_Y_AXIS_ID) object.
+| barPercentage | double | 0.9 | The percent (0-1) of the available width each bar should be within the category width. 1.0 will take the whole category width and put the bars right next to each other.
+| barThickness | int | 0 | The width of each bar in pixels.
+| categoryPercentage | double | 0.8 | The percent (0-1) of the available width each category should be within the sample width.
+| maxBarThickness | int | 0 | The maximum bar thickness, to ensure that bars are not sized thicker than this.
+| minBarLength | int | 0 | Set this to ensure that bars have a minimum length in pixels.
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
