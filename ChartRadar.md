@@ -40,7 +40,7 @@ The following are the attributes that you can set:
 | pointStyle | [PointStyle](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/PointStyle.html)[] - [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html)[] - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)[] - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html)[] | Yes | Style of the point.  
 | pointRotation | double[] | Yes | the rotation of the point in degrees.
 | spanGaps | boolean | - | If `true`, lines will be drawn between points with no or null data. If `false`, points with `NaN` data will create a break in the line.
-| type | [Type](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/Type.html) | - | The type of dataset based on type of chart.
+| type | [Type](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/Type.html) | - | The type of dataset based on type of chart.
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
