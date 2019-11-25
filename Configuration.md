@@ -213,21 +213,26 @@ To apply a custom callback, you can set a [legend labels callback](http://www.pe
 chart.getOptions().getLegend().getLegendLabels().setLabelsCallback(new LegendLabelsCallback() {
 
    /**
-    * Generates legend items for each thing in the legend. 
+    * Generates legend items for each thing in the legend. Default implementation returns the text + styling for the color box.
     * 
     * @param chart chart instance
-    * @return an array of legend items. if null, uses the default implementation
+    * @param defaultLabels list of labels created by CHART.JS using the out of the box generate labels callback.
+    * @return a list of legend items. if <code>null</code>, uses the default implementation
     */
    @Override 
-   public LegendLabelItem[] generateLegendLabels(IsChart chart){
+   List<LegendLabelItem> generateLegendLabels(IsChart chart, List<LegendLabelItem> defaultLabels){
       // logic
-      return legeItemArrayInstance;
+      return legendItemListInstance;
    }
          
 });
 ```
 
-The callback returns an array of [label items](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/items/LegendLabelItem.html), which the properties to be applied.
+The callbacks gets as argument the list of legend items that [Chart.JS](http://www.chartjs.org/) will use if the callback was not implemented.
+
+This helps the implementation of the callbacks becasue you can change ONLY what you need to update.
+
+The callback returns a list of [label items](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/items/LegendLabelItem.html), which the properties to be applied.
 
 ### generateLegend callback
 
@@ -239,18 +244,95 @@ To configure how this legend is generated, you can implement the [legend callbac
 chart.getOptions().setLegendCallback(new LegendCallBack() {
 
    /**
-    * Creates HTML representation of legend.
-    * 
-    * @param chart chart instance
-    * @param builder uses SafeHTML builder to create HTML
-    */
-   @Override 
-   public void generateLegend(IsChart chart, SafeHtmlBuilder builder){
+     * Creates HTML representation of legend.
+     * 
+     * @param chart chart instance
+     * @return HTML legend representation as SafeHTML
+     */
+   @Override
+   SafeHtml generateLegend(IsChart chart){
       // logic
+      return mySafeHtml
    }
          
 });
 ```
+
+By default, [Chart.JS](http://www.chartjs.org/) provides the following HTML structure for legend:
+
+```html
+<ul class="0-legend">
+  <li>
+   <span style="background-color: rgb(51, 102, 204);"></span>January
+  </li>
+  <li>
+    <span style="background-color: rgb(220, 57, 18);"></span>February
+  </li>
+  <li>
+    <span style="background-color: rgb(255, 153, 0);"></span>March
+  </li>
+  <li>
+    <span style="background-color: rgb(16, 150, 24);"></span>April
+  </li>
+  <li>
+    <span style="background-color: rgb(153, 0, 153);"></span>May
+  </li>
+  <li>
+    <span style="background-color: rgb(59, 62, 172);"></span>June
+  </li>
+  <li>
+    <span style="background-color: rgb(0, 153, 198);"></span>July
+  </li>
+</ul>
+```
+
+To apply a specific CSS style, you can create a CSS resource in your project as following:
+
+```css
+[class$="-legend"] {
+  list-style: none;
+  cursor: pointer;
+  padding-left: 0;
+}
+
+[class$="-legend"] li {
+  display: inline-block;
+  padding: 0 5px;
+}
+
+[class$="-legend"] li.hidden {
+  text-decoration: line-through;
+}
+
+[class$="-legend"] li span {
+  border-radius: 5px;
+  display: inline-block;
+  height: 10px;
+  margin-right: 10px;
+  width: 10px;
+}
+```
+
+And then you can create your resource bundle (defined as text resource and NOT CSS resource) as following:
+
+```java
+public interface MyResources extends ClientBundle {
+	
+	public static final MyResources INSTANCE = GWT.create(MyResources.class);
+
+	@Source("css/Legend.css")
+	TextResource legend();
+
+}
+```
+
+Finally you can inject the CSS resource by the injector, provided by **Charba**, in your entry point as following:
+
+```java
+Injector.ensureCssInjected(MyResources.INSTANCE.legend());
+```
+
+But **Charba** provides a plugin to manage HTML legend out of the box which can help you to define your legend as HTML. See [HTML legend](PluginHTMLLegend) plugin for details.
 
 # Title
 
@@ -353,21 +435,21 @@ CustomTooltipPosition myPosition = new CustomTooltipPosition("myPosition");
 //
 Positioner.get().register(new TooltipPositioner() {
 
-		@Override
-		public CustomTooltipPosition getName() {
-			return newPosition;
-		}
+        @Override
+        public CustomTooltipPosition getName() {
+            return newPosition;
+        }
 
-		@Override
-		public Point computePosition(IsChart chart, List<DatasetItem> items, Point eventPoint) {
-			ChartAreaNode area = chart.getNode().getChartArea();
-			Point p = new Point();
-			p.setX(area.getLeft());
-			p.setY(area.getTop());
-			return p;
-		}
-	});
-}		
+        @Override
+        public Point computePosition(IsChart chart, List<DatasetItem> items, Point eventPoint) {
+            ChartAreaNode area = chart.getNode().getChartArea();
+            Point p = new Point();
+            p.setX(area.getLeft());
+            p.setY(area.getTop());
+            return p;
+        }
+    });
+} 
 ....
 // sets new tooltip position to chart options
 chart.getOptions().getTooltips().setPosition(myPosition);

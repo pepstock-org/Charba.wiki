@@ -16,7 +16,7 @@ Defaults.get().getPlugins().register(new ChartPointer());
 chart.getPlugins().add(new ChartPointer());
 ```
 
-The ID of plugin is `cursorpointer`.
+The ID of plugin is `charbacursorpointer`.
 
 It could be that you set this plugin as global one for all your charts but you want to change it for only one instance.
 

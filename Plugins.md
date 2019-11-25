@@ -32,12 +32,13 @@ public interface Plugin {
     */
    void onBeforeInit(IsChart chart);
 
-   /**
-    * Called after 'chart' has been initialized and before the first update.
-    * 
-    * @param chart The chart instance.
-    */
-   void onAfterInit(IsChart chart);
+	/**
+	 * Called after 'chart' has been initialized and before the first update.
+	 * 
+	 * @param chart the chart instance.
+	 * @param nativeChart CHART.JS chart instance
+	 */
+	void onAfterInit(IsChart chart, Chart nativeChart);
 
    /**
     * Called before updating 'chart'. If any plugin returns false, the update is cancelled (and thus subsequent

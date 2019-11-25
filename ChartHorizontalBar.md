@@ -6,7 +6,7 @@ A horizontal bar chart is a variation on a bar chart. It is sometimes used to sh
 
 ## Dataset
 
-The bar chart allows a number of properties to be specified for each [bar dataset](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/data/BarDataset.html). These are used to set display properties for a specific dataset.
+The bar chart allows a number of properties to be specified for each [horizontal bar dataset](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/data/HorizontalBarDataset.html). These are used to set display properties for a specific dataset.
 
 The following are the attributes that you can set:
 
@@ -30,10 +30,10 @@ Every chart has got a method to create a typed dataset accordingly with the char
 
 ```java
 HorizontalBarChart chart = new HorizontalBarChart();
-BarDataset dataset = chart.newDataset();
+HorizontalBarDataset dataset = chart.newDataset();
 ...
 ...
-BarDataset datasetNew = new BarDataset();
+HorizontalBarDataset datasetNew = new BarDataset();
 ...
 chart.getData().setDatasets(dataset, datasetNew);
 ```
@@ -92,7 +92,7 @@ Scriptable options at dataset level accept a callback which is called for each o
 
 ```java
 HorizontalBarChart chart = new HorizontalBarChart();
-BarDataset dataset = chart.newDataset();
+HorizontalBarDataset dataset = chart.newDataset();
 
 dataset.setBackgroundColor(new BackgroundColorCallback() {
 

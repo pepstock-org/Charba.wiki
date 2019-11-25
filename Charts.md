@@ -135,14 +135,14 @@ config.setDuration(4000);
 chart.update(config);
 ```
 
-## updateOptions(config)
+## reconfigure(config)
 
 To update the options, mutating the options property in place, other option properties would be preserved, including those calculated by Chart.js.
 
 ```java
 // change the title directly on chart options
 chart.getOptions().getTitle().setText("new Title");
-chart.updateOptions();
+chart.reconfigure();
 ```
 
 A [configuration object](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/UpdateConfiguration.html) can be provided with additional configuration for the update process. This is useful when `updateOptions` is manually called inside an event handler and some different animation is desired.
@@ -153,7 +153,7 @@ config.setDuration(0);
 ...
 // change the title directly on chart options
 chart.getOptions().getTitle().setText("new Title");
-chart.updateOptions(config);
+chart.reconfigure(config);
 ```
 
 ## reset()
@@ -290,9 +290,17 @@ Returns the unique ID assigned to the chart. This ID is leveraging on GWT capabi
 
 Provides the [canvas](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/client/Canvas.html) instance used by [Chart.JS](http://www.chartjs.org/) to draw the chart. This is helpful when a plugin or controller is created to work directly on the canvas.
 
+## getElement()
+
+Provides the the object's underlying DOM [element](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/UIObject.html#getElement--) used by **Charba** to wrap the chart.
+
 ## getNode()
 
 Provides an object which maps all [Chart.JS](http://www.chartjs.org/) internal objects used at runtime to draw and manage the chart. This is helpful when a plugin or controller is created to work directly on the canvas. The root object is mapped by [ChartNode](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/ChartNode.html) class.
+
+## getBaseType()
+
+Provides the type which has been extended when a chart is a controller implementation. In case the chart is not a controller implementation, it will return the original type, if the controller is not extending any existing type, it will return `null`. 
 
 # CHARBA chart lifecycle handlers
 

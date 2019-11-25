@@ -107,7 +107,7 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
 
 **Charba** is now leveraging on [JSINTEROP](http://www.gwtproject.org/doc/latest/DevGuideCodingBasicsJsInterop.html) method to integrate java script objects and then it needs of [jsinterop-annotations](https://github.com/gwtproject/gwt/tree/master/user/src/jsinterop/annotations), version 1.0.2 to be built.
 
-**Charba** has got embedded [Chart.JS](http://www.chartjs.org/), currently the bundle distribution (with moment.js for time series) and the [version 2.9.2](https://github.com/chartjs/Chart.js/releases/tag/v2.9.2).
+**Charba** has got embedded [Chart.JS](http://www.chartjs.org/), currently the bundle distribution (with moment.js for time series) and the [version 2.9.3](https://github.com/chartjs/Chart.js/releases/tag/v2.9.3).
 
 **Charba** has got embedded [DataLabels](https://github.com/chartjs/chartjs-plugin-datalabels), currently the [version 0.7.0](https://github.com/chartjs/chartjs-plugin-datalabels/releases/tag/v0.7.0).
 
@@ -119,11 +119,11 @@ See here the license and versions matrix.
 | --------- | ------- | -------
 | Google Web Toolkit | [2.8.2](https://github.com/gwtproject/gwt/releases/tag/2.8.2) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 | JSInterop Annotations | 1.0.2 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
-| Chart.JS | [2.9.2](https://github.com/chartjs/Chart.js/releases/tag/v2.9.2) | [MIT](https://raw.githubusercontent.com/chartjs/Chart.js/v2.9.2/LICENSE.md)
+| Chart.JS | [2.9.3](https://github.com/chartjs/Chart.js/releases/tag/v2.9.3) | [MIT](https://raw.githubusercontent.com/chartjs/Chart.js/v2.9.3/LICENSE.md)
 | DataLabels | [0.7.0](https://github.com/chartjs/chartjs-plugin-datalabels/releases/tag/v0.7.0) | [MIT](https://raw.githubusercontent.com/chartjs/chartjs-plugin-datalabels/v0.7.0/LICENSE.md)
 | Labels | [1.1.0](https://github.com/emn178/chartjs-plugin-labels/releases/tag/v1.1.0) | [MIT](https://raw.githubusercontent.com/emn178/chartjs-plugin-labels/v1.1.0/LICENSE.txt)
 
-To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20190929, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.6/build.xml).
+To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20191111, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.6/build.xml).
 
 # Components matrix 
 
@@ -146,6 +146,7 @@ This is the matrix about which version of components are released in all **Charb
 | 2.4    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190325      |
 | 2.5    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190415      |
 | 2.6    | 2.8.2              | 1.0.2     | 2.9.2    | 0.7.0      | 1.1.0  | v20190929      |
+| 2.7    | 2.8.2              | 1.0.2     | 2.9.3    | 0.7.0      | 1.1.0  | v20191111      |
 
 # Building
 

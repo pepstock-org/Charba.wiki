@@ -179,6 +179,12 @@ Pattern pattern = TilesFactory.createPattern(charShape, "#990099");
 ...
 ```
 
+It is also possible to use [PointStyle](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/PointStyle.html) as shape for a tile.
+
+```java
+Pattern pattern = TilesFactory.createPattern(PointStyle.CIRCLE, "#990099");
+```
+
 The tiles factory has got a default configuration which can be updated in order that new configuration can be used for all tiles.
 
 The complete configuration items are described by following table:

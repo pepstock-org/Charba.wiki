@@ -20,7 +20,7 @@ Defaults.get().getPlugins().register(new DatasetsItemsSelector());
 chart.getPlugins().add(new DatasetsItemsSelector());
 ```
 
-The ID of plugin is `datasetsitemsselector`.
+The ID of plugin is `charbadatasetsitemsselector` ([DatasetsItemsSelector.ID](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelector.html#ID)).
 
 It could be that you set this plugin as global one for all your charts but you want to change it for only one instance.
 

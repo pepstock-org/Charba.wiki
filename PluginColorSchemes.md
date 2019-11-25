@@ -78,3 +78,13 @@ ColorSchemesOptions option = ColorSchemesOptionsBuilder.create().setScheme(Brewe
 
 chart.getOptions().getPlugins().setOptions(ColorSchemes.ID, option);
 ```
+
+## Legend
+
+The plugin activates a [LegendLabelsCallback](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/callbacks/LegendLabelsCallback.html) instance which is managing the legend. This is because changing color scheme on a chart already initialized, the  out of the box legend does not reflect new color scheme.
+
+This callback implementation is wrapping whatever legend labels callback implementation already set by user.
+
+## Limitations
+
+The plugin is not activated for [Meter](ChartMeter) and [Gauge](ChartGauge) charts because they are managing the colors of dataset in different way.
