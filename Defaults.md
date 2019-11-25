@@ -638,3 +638,35 @@ With this method you can get all global configurations for a specific type of sc
 Defaults.get().getScale(AxisType.LINEAR).setDisaply(false);
 Defaults.get().getScale(AxisType.LINEAR).setBeginAtZero(true);
 ```
+
+# Defaults methods
+
+The default singleton provides a set of helpful methods to invoke default behavior of [Chart.JS](http://www.chartjs.org/), helpful methods when a callback is implemented and you want to perform a normal behavior.
+
+## generateLegend
+
+This method will provide the default HTML representation of a legend.
+
+## generateLabels
+
+This method will provide the default legend items of a chart.
+
+## invokeChartOnClick
+
+This method invokes the default `onClick` implementation on a chart, if there is.
+
+## invokeChartOnHover
+
+This method invokes the default `onHover` implementation on a chart, if there is.
+
+## invokeLegendOnClick
+
+This method invokes the default `onClick` implementation on a legend of a chart, if there is.
+
+## invokeLegendOnHover
+
+This method invokes the default `onHover` implementation on a legend of a chart, if there is.
+
+## invokeLegendOnLeave
+
+This method invokes the default `onLeave` implementation on a legend of a chart, if there is.
