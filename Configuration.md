@@ -571,30 +571,30 @@ public interface TooltipTitleCallback {
     * 
     * @param chart chart instance
     * @param items list of all tooltip items
-    * @return an array of labels to apply to the title. 
-    *         If returns null, it will be ignored.
+    * @return a list of labels to apply to the title. 
+    *         If returns null or empty, it will be ignored.
     */
-   String[] onBeforeTitle(IsChart chart, List<TooltipItem> items);
+   List<String> onBeforeTitle(IsChart chart, List<TooltipItem> items);
 
    /**
     * Returns text to render as the title of the tooltip.
     * 
     * @param chart chart instance
     * @param items list of all tooltip items
-    * @return an array of labels to apply to the title. 
-    *         If returns null, it will be ignored.
+    * @return a list of labels to apply to the title. 
+    *         If returns null or empty, it will be ignored.
     */
-   String[] onTitle(IsChart chart, List<TooltipItem> items);
+   List<String> onTitle(IsChart chart, List<TooltipItem> items);
 
    /**
     * Returns text to render after the title.
     * 
     * @param chart chart instance
     * @param items list of all tooltip items
-    * @return an array of labels to apply to the title. 
-    *         If returns null, it will be ignored.
+    * @return a list of labels to apply to the title. 
+    *         If returns null or empty, it will be ignored.
     */
-   String[] onAfterTitle(IsChart chart, List<TooltipItem> items);
+   List<String> onAfterTitle(IsChart chart, List<TooltipItem> items);
 
 }
 ```
@@ -630,19 +630,20 @@ public interface TooltipBodyCallback {
     * 
     * @param chart chart instance
     * @param items list of all tooltip items
-    * @return an array of labels to apply to the body. 
-    *         If returns null, it will be ignored.
+    * @return a list of labels to apply to the title. 
+    *         If returns null or empty, it will be ignored.
     */
-   String[] onBeforeBody(IsChart chart, List<TooltipItem> items);
+   List<String> onBeforeBody(IsChart chart, List<TooltipItem> items);
 
    /**
     * Returns text to render after the body section.
     * 
     * @param chart chart instance
     * @param items list of all tooltips items
-    * @return an array of labels to apply to the body. If returns null, it will be ignored.
+    * @return a list of labels to apply to the title. 
+    *         If returns null or empty, it will be ignored.
     */
-   String[] onAfterBody(IsChart chart, List<TooltipItem> items);
+   List<String> onAfterBody(IsChart chart, List<TooltipItem> items);
 
 }
 ```
@@ -679,30 +680,30 @@ public interface TooltipFooterCallback {
     * 
     * @param chart chart instance
     * @param items list of all tooltip items
-    * @return an array of labels to apply to the footer. 
-    *         If returns null, it will be ignored.
+    * @return a list of labels to apply to the title. 
+    *         If returns null or empty, it will be ignored.
     */
-   String[] onBeforeFooter(IsChart chart, List<TooltipItem> items);
+   List<String> onBeforeFooter(IsChart chart, List<TooltipItem> items);
 
    /**
     * Returns text to render as the footer of the tooltip.
     * 
     * @param chart chart instance
     * @param items list of all tooltip items
-    * @return an array of labels to apply to the footer. 
-    *         If returns null, it will be ignored.
+    * @return a list of labels to apply to the title. 
+    *         If returns null or empty, it will be ignored.
     */
-   String[] onFooter(IsChart chart, List<TooltipItem> items);
+   List<String> onFooter(IsChart chart, List<TooltipItem> items);
 
    /**
     * Text to render after the footer section.
     * 
     * @param chart chart instance
     * @param items list of all tooltip items
-    * @return an array of labels to apply to the footer. 
-    *         If returns null, it will be ignored.
+    * @return a list of labels to apply to the title. 
+    *         If returns null or empty, it will be ignored.
     */
-   String[] onAfterFooter(IsChart chart, List<TooltipItem> items);
+   List<String> onAfterFooter(IsChart chart, List<TooltipItem> items);
 
 }
 ```
