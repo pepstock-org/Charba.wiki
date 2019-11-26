@@ -97,7 +97,7 @@ inside a [DIV wrapper element](http://www.gwtproject.org/javadoc/latest/com/goog
 The plugin allows to the user 2 ways to apply own behavior on legend text creation in order to customize the legend text:
 
 	1. implements a [LegendLabelsCallback](Configuration#generatelabels-callback) at chart level. The interface can provide `setText(SafeHtml)` method to set or override the value of legend item as HTML.
-	1. implements a [LegendTextCallback](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/callbacks/LegendTextCallback.html), see below.
+	1. implements a [HtmlLegendTextCallback](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/callbacks/HtmlLegendTextCallback.html), see below.
 
 By default, if the legend text (provided by labels or dataset label) contains `\n`, the legend text will be split having a multi-line legend text.
 
@@ -108,7 +108,7 @@ The plugin provides a callback to change the value of legend text which can retu
 ```java
 // INLINE
 HtmlLegendOptions option = new HtmlLegendOptions();
-option.setLegendTextCallback(new LegendTextCallback(){
+option.setLegendTextCallback(new HtmlLegendTextCallback(){
 
     /**
      * Returns a text of legend for a specific item, as HTML
