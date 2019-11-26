@@ -189,5 +189,3 @@ The [backgroundColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/cli
 The [borderColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/callbacks/BorderColorCallback.html) callback can provide one of the following object types:
  * [Gradient](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/Gradient.html)
  * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
- 
-

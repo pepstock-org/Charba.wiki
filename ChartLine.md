@@ -335,6 +335,6 @@ The [fill](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/callbac
 
  * [IsFill](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/IsFill.html)
  * Boolean
- * [String] (Colors#filling-modes) as relative dataset index 
- * [Integer] (Colors#filling-modes) as absolute dataset index 
+ * [String](Colors#filling-modes) as relative dataset index 
+ * [Integer](Colors#filling-modes) as absolute dataset index 
   
