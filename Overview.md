@@ -51,7 +51,7 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
 
 **Charba** has implemented almost all [Chart.JS](http://www.chartjs.org/) features, as following:
 
- * Default global options, scale
+ * Default global options and scale, chart and scale options
  * All [charts types](http://www.chartjs.org/docs/latest/charts/)
     * Line
     * Bar
@@ -77,7 +77,7 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
  * All charts [API](http://www.chartjs.org/docs/latest/developers/api.html)
  * All [plugins](http://www.chartjs.org/docs/latest/developers/plugins.html) capabilities
  * [Controller](https://www.chartjs.org/docs/latest/developers/charts.html) capabilities to create own chart types.
- * Provided some CHART:JS plugins as components of **Charba**:
+ * Some [Chart.JS](http://www.chartjs.org/) plugins, provided as **Charba** extensions:
     * [DataLabels](https://github.com/chartjs/chartjs-plugin-datalabels) which is a highly customizable plugin that displays labels on data for any type of charts.
     * [Labels](https://github.com/emn178/chartjs-plugin-labels) which is a light weight plugin to display labels on pie, doughnut and polar area chart. Original PieceLabel.
  
@@ -91,9 +91,10 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
  * Tiles builder to create patterns   
  * Plugins
     * Chart background color
-    * Chart cursor pointer when a dataset selection event handler has been added
+    * Chart cursor pointer to change cursor hovering chart elements
     * Chart dataset items selector (for drill down and zooming)
     * Color schemes which enables to pick the color combination for charts from the predefined or custom schemes
+    * HTML legend to create own legend changing styles and multiple lines
  * Callbacks
     * Tick callback to format the axis number values when all datasets are hidden
     * Legend callback to avoid to hide all datasets

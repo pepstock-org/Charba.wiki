@@ -8,7 +8,7 @@ There 3 main sections:
   
 ## Usage
 
-A **Charba** chart extends always [AbstractChart](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/AbstractChart.html) which is a [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html) and implements [IsChart](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/IsChart.html) interface which is passed to callbacks, events handlers, plugins.
+A **Charba** chart extends always [AbstractChart](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/AbstractChart.html) which is a [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html) and implements [IsChart](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/IsChart.html) interface which is passed to callbacks, events handlers, plugins and all other customization items.
 
 The charts can be implemented leveraging on [UIBinder](http://www.gwtproject.org/doc/latest/DevGuideUiBinder.html) feature of GWT or also programmatically.  
 
@@ -200,7 +200,7 @@ chart.resize();
 
 Will clear the chart canvas. Used extensively internally between animation frames, but you might find it useful.
 
-**Pay attention** that this method override the `clear` method of [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html) without calling it.
+**PAY ATTENTION** that this method override the `clear` method of [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html) without calling it.
 
 ```java
 // Will clear the canvas that myLineChart is drawn on

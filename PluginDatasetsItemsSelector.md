@@ -8,16 +8,16 @@ The goal is to enable zooming or drill down/up of the data on chart instance.
 
 It works ONLY with chart [line](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/ChartType.html) and [bar](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/ChartType.html) types.
 
-This plugin can be set both at global and at chart level.
+This plugin, as singleton, can be set both at global and at chart level.
 
 The implementation is [DatasetsItemsSelector](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelector.html) and can be set as following:
 
 ```java
 // GLOBAL
-Defaults.get().getPlugins().register(new DatasetsItemsSelector());
+Defaults.get().getPlugins().register(DatasetsItemsSelector.get());
 
 // INLINE
-chart.getPlugins().add(new DatasetsItemsSelector());
+chart.getPlugins().add(DatasetsItemsSelector.get());
 ```
 
 The ID of plugin is `charbadatasetsitemsselector` ([DatasetsItemsSelector.ID](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelector.html#ID)).

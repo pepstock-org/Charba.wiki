@@ -21,6 +21,7 @@ The following animation options are available.
 | duration | int | 1000 | The number of milliseconds an animation takes.
 | easing | [Easing](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/Easing.html) | Easing.EASE_OUT_QUART | Easing function to use.
 
+To disable any kind of animation, set `duration` to 0.
 
 ## onProgress event
 
@@ -112,6 +113,8 @@ The following legend options are available.
 | position | [Position](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/Position.html) | Position.TOP | Position of the legend.
 | align | [LegendAlign](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/LegendAlign.html) | LegendAlign.CENTER | Alignment of the legend.
 | reverse | boolean | `false` | Legend will show datasets in reverse order.
+| rtl | boolean | `false` | `true` for rendering the legends from right to left.
+| textDirection | [TextDirection](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/TextDirection.html) | TextDirection.LEFT_TO_RIGHT | This will force the text direction on the canvas for rendering the legend, regardless of the CSS specified on the canvas.
 
 ## onClick event
 
@@ -135,6 +138,8 @@ chart.addHandler(new LegendClickEventHandler() {
 
 The event provides the [legend item](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/items/LegendItem.html) object with all information about the clicked item.
 
+When a [LegendClickEventHandler](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/events/LegendClickEventHandler.html) instance, the default behavior of the chart (enable and disable datasets) is not performed. To invoke it, you can use [invokeLegendOnClick](Defaults#invokeLegendOnClick) method of `Defaults` object. 
+
 ## onHover event
 
 The hover event is thrown when a `mousemove` event is registered on top of a label item. To catch the event and manage it, you can add a [LegendHoverEventHandler](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/events/LegendHoverEventHandler.html) instance to the chart options, as following:
@@ -157,6 +162,8 @@ chart.addHandler(new LegendHoverEventHandler() {
 
 The event provides the [legend item](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/items/LegendItem.html) object with all information about the hovered item.
 
+When a [LegendHoverEventHandler](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/events/LegendHoverEventHandler.html) instance, the default behavior of the chart is not performed. To invoke it, you can use [invokeLegendOnHover](Defaults#invokeLegendOnHover) method of `Defaults` object.
+
 ## onLeave event
 
 The leave event is thrown when a `mouseout` event is registered on top of a label item. To catch the event and manage it, you can add a [LegendLeaveEventHandler](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/events/LegendLeaveEventHandler.html) instance to the chart options, as following:
@@ -178,6 +185,8 @@ chart.addHandler(new LegendleaveEventHandler() {
 ```
 
 The event provides the [legend item](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/items/LegendItem.html) object with all information about the left item.
+
+When a [LegendLeaveEventHandler](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/events/LegendLeaveEventHandler.html) instance, the default behavior of the chart is not performed. To invoke it, you can use [invokeLegendOnLeave](Defaults#invokeLegendOnLeave) method of `Defaults` object.
 
 ## Legend Labels
 
@@ -202,6 +211,34 @@ The following are the attributes that you can set:
 | fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style of text.
 | padding | int | 10 | Padding between rows of colored boxes.
 | usePointStyle | boolean | `false` | Label style will match corresponding point style (size is based on fontSize, boxWidth is not used in this case). 
+
+## filter Callback
+
+Allows filtering of legend items.
+
+To apply a filter callback, you can set a [LegendFilterCallback](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/callbacks/LegendFilterCallback.html) instance to the chart options, as following:
+
+```java
+chart.getOptions().getLegend().getLabels().setFilterCallback(new LegendFilterCallback() {
+
+   /**
+    * Allows filtering of legend items.
+    * 
+    * @param chart chart instance
+    * @param item item to be filtered
+    * @return false to remove the item
+    *         from the container, otherwise true.
+    */
+   @Override 
+   public boolean onFilter(IsChart chart, LegendItem item){
+      // logic
+      return true;
+   }
+         
+});
+```
+
+The callback uses [LegendItem](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/items/LegendItem.html) to enable filtering.
 
 ### generateLabels callback
 
@@ -228,9 +265,9 @@ chart.getOptions().getLegend().getLegendLabels().setLabelsCallback(new LegendLab
 });
 ```
 
-The callbacks gets as argument the list of legend items that [Chart.JS](http://www.chartjs.org/) will use if the callback was not implemented.
+The callbacks gets as argument the list of legend items that [Chart.JS](http://www.chartjs.org/) have been calculated as default.
 
-This helps the implementation of the callbacks becasue you can change ONLY what you need to update.
+This helps the implementation of the callbacks because you can change ONLY what you need to update.
 
 The callback returns a list of [label items](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/items/LegendLabelItem.html), which the properties to be applied.
 
@@ -343,7 +380,7 @@ The title configuration is passed to a chart as following:
 ```java
 // example
 chart.getOptions().getTitle().setDisplay(true);
-chart.getOptions().getTitle().getFontColor(red);
+chart.getOptions().getTitle().getFontColor("red");
 chart.getOptions().getTitle().setText("My title of chart");
 ```
 
@@ -455,7 +492,7 @@ Positioner.get().register(new TooltipPositioner() {
 chart.getOptions().getTooltips().setPosition(myPosition);
 ```
 
-**Pay attention** that if you unregister a positioner and a chart still is configured with the custom tooltip position, **Charba** will throw an exception when the chart will be updated.
+**PAY ATTENTION** that if you unregister a positioner and a chart still is configured with the custom tooltip position, **Charba** will throw an exception when the chart will be updated.
 
 ## itemSort callback
 
@@ -860,7 +897,7 @@ The element arc configuration can be used by a chart instance as following:
 ```java
 // example
 chart.getOptions().getElements().getArc().setBorderWidth(5);
-chart.getOptions().getElements().getArc().setBackgroundColor("red");
+chart.getOptions().getElements().getArc().setBackgroundColor(HtmlColor.RED);
 ```
 
 The following are the attributes that you can set:
@@ -882,7 +919,7 @@ The element rectangle configuration can be used by a chart instance as following
 ```java
 // example
 chart.getOptions().getElements().getRectangle().setBorderWidth(5);
-chart.getOptions().getElements().getRectangle().setBackgroundColor("red");
+chart.getOptions().getElements().getRectangle().setBackgroundColor(HtmlColor.RED);
 ```
 
 The following are the attributes that you can set:

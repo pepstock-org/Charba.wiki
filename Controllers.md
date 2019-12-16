@@ -79,7 +79,7 @@ public interface Controller {
 }
 ```
 
-**Pay attention** that not all methods of [Chart.JS controller](https://www.chartjs.org/docs/latest/developers/charts.html) are implemented and furthermore the few documentation about what every method should do for enabling new chart, is suggesting to implement controllers ONLY extending existing chart types. 
+**PAY ATTENTION** that not all methods of [Chart.JS controller](https://www.chartjs.org/docs/latest/developers/charts.html) are implemented and furthermore the few documentation about what every method should do for enabling new chart, is suggesting to implement controllers ONLY extending existing chart types. 
 
 The easy way to implement a controller is to extends the [AbstractController](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/controllers/AbstractController.html) class and implement `getType` which returns the new chart type to register.
 

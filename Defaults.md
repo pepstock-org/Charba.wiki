@@ -8,28 +8,19 @@ In this way you can be as specific as you would like in your individual chart co
 
 There are 3 main defaults entities that you can manage to configure your charts, at global level:
   
-  1. [Options](#options): global options contains the configuration items which can be applied to all charts, whatever type of chart. Scale configuration is excluded.
-  1. [Scale](#scales): global options related to scale configuration items which can be applied to all charts (with scales), whatever type of chart.
-  1. [Chart option](#charts): global options related to a specific type of chart, which contains both options and scales configuration.
+  1. [Options](#options): global options, containing the configuration items which can be applied to all charts, whatever type of chart. Scale configuration is excluded.
+  1. [Scale](#scales): global options related to scale, containing the configuration items which can be applied to all charts (with scales), whatever type of chart.
+  1. [Chart option](#charts): global options related to a specific type of chart, containing both options and scales configuration.
   1. [Scale type](#scale-type): global options related to a specific [type](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/AxisType.html) of scale which can be applied to all charts which are using that type of scale.
 
 **Charba** is providing a singleton [Defaults](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/Defaults.html) which allows you to manage all defaults entities above mentioned.
 
-**Pay attention** that, at global level, there is a restriction that it's not possible to apply any callbacks or any events handlers at global level, but only on a chart instance.
+**PAY ATTENTION** that, at global level, there is a restriction that it's not possible to apply any callbacks or any events handlers at global level, but only on a chart instance.
 
 # Options
 
 To change the global options, **Charba** is providing the method `getGlobal` in the [Defaults](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/Defaults.html) class. These options will be applied to all charts, whatever type of chart.
 
-The options, set to the chart to configure the chart, are cloned by [Chart.JS](http://www.chartjs.org/) therefore if the options must be changed at runtime, by a plugin, callback or whatever else, you can access to the [options](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/AbstractChart.html#getNode--) by a chart instance, if the chart is initialized (check by `chart.isInitialized()`), as following:
-
-```java
-// --------------------------------------
-// Chart options, cloned and update at runtime
-// --------------------------------------
-chart.getNode().getOptions();
-```
- 
 With above method you can get all global configurations of [Chart.JS](http://www.chartjs.org/) and you have got all `set` and `get` methods to change or retrieve the global configuration items.
 
 ```java
@@ -66,6 +57,11 @@ The following are the attributes that you can set:
 
 The `options` element is the root node of several other elements you can set to configure the charts as you need.
 
+The options, set to the chart to configure the chart, are cloned by [Chart.JS](http://www.chartjs.org/) therefore if the options must be changed at runtime, you can
+
+	1. use the `reconfigure` method of the chart, after you changed the options of the chart
+	1. accessing to the [options](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/AbstractChart.html#getNode--) by a chart instance, changing them and invoking `update` method of the chart
+ 
 ## Hover
 
 The hover configuration is passed using the [Hover](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/options/Hover.html) object into defaults one:
@@ -109,6 +105,8 @@ The following are the attributes that you can set:
 | easing | [Easing](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/Easing.html) | Easing.EASE_OUT_QUART | Easing function to use.
 
 See [Robert Penner's easing equations](http://robertpenner.com/easing/).
+
+To disable any kind of animation, set `duration` to 0.
 
 ## Tooltips
 
@@ -206,7 +204,7 @@ The following are the attributes that you can set:
 | align | [LegendAlign](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/LegendAlign.html) | LegendAlign.CENTER | Alignment of the legend.
 | reverse | boolean | `false` | Legend will show datasets in reverse order.
 | rtl | boolean | `false` | `true` for rendering the legends from right to left.
-| textDirection | [TextDirection](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/TextDirection.html) | TextDirection.LEFT_TO_RIGHT | This will force the text direction on the canvas for rendering the legend, regardless of the CSS specified on the canvas
+| textDirection | [TextDirection](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/TextDirection.html) | TextDirection.LEFT_TO_RIGHT | This will force the text direction on the canvas for rendering the legend, regardless of the CSS specified on the canvas.
 
 
 ### Legend Labels
@@ -241,7 +239,7 @@ Defaults.get().getGlobal().getElements();
 
 ### Point
 
-Point element is used to represent the points, like in a line or bubble chart.
+Point element is used to represent the points, like in a line or bubble charts.
 
 The [point](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/options/Point.html) configuration is nested into the elements configuration as following: 
 
@@ -265,7 +263,7 @@ The following are the attributes that you can set:
 
 ### Line
 
-Line element is used to represent the line, like in a line chart.
+Line element is used to represent the line, like in a line or radar charts.
 
 The [line](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/options/Line.html) configuration is nested into the elements configuration as following: 
 
@@ -385,7 +383,7 @@ The following are the attributes that you can set:
 
 ## GridLines
 
-The grid line configuration defines options for the grid lines that run perpendicular to the axis.
+The grid line configuration defines options for the grid lines that are run perpendicular to the axis.
 
 The [grid lines](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/options/GridLines.html) configuration is nested into the scale configuration as following:
 
@@ -541,7 +539,7 @@ The following are the attributes that you can set:
    
 ## AngleLines
 
-The angle lines options are used to configure angled lines that radiate from the center of the chart to the point labels.
+The angle lines options are used to configure angled lines that are radiated from the center of the chart to the point labels.
 
 The [angle lines](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/options/AngleLines.html) configuration is nested into the scale configuration as following: 
 
@@ -581,7 +579,7 @@ The following are the attributes that you can set:
 
 ## Time
 
-The time options are used to configure the time axis.
+The time options are used to configure the time axis and used to represent time series charts.
 
 The [time](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/options/Time.html) configuration is nested into the scale configuration as following: 
 
@@ -641,7 +639,7 @@ Defaults.get().getScale(AxisType.LINEAR).setBeginAtZero(true);
 
 # Defaults methods
 
-The default singleton provides a set of helpful methods to invoke default behavior of [Chart.JS](http://www.chartjs.org/), helpful methods when a callback is implemented and you want to perform a normal behavior.
+The default singleton instance provides a set of helpful methods to invoke default behavior of [Chart.JS](http://www.chartjs.org/), helpful methods when a callback is implemented and you want to perform a normal behavior.
 
 ## generateLegend
 

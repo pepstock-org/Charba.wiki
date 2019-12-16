@@ -6,9 +6,10 @@ Usually the colors are managed as string, following the syntax defined for CSS, 
 
   * [IsColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/IsColor.html) interface to manage colors
   * [Color](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/Color.html) entity to create and manage colors
-  * 2 enumerations with
+  * 3 enumerations with
      * all [color names](HTMLColorsNames) defined for HTML, by enumeration [HtmlColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/HtmlColor.html)
      * all [color names](GWTMaterialColors) defined for GWT Material, by enumeration [GwtMaterialColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/GwtMaterialColor.html)
+     * all gradients defined by [UiGradients.com](https://uigradients.com), by enumeration [UiGradient](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/UiGradient.html)
 
 **Charba** is using [IsColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/IsColor.html) and colors as string in the methods where you must define a color.
 
@@ -23,6 +24,8 @@ The [IsColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colo
 Color myColor = new Color(255,0,0);
 // new color based on previous one, which is immutable.
 IsColor myColorWithAlpha = myColor.alpha(0.2D);
+// new Color darker from the previous one
+IsColor myDarkerColor = myColor.darker();
 ```
  
 Another interesting utility is the [ColorBuilder](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/ColorBuilder.html) which can create IsColor instances by a string.
@@ -63,8 +66,6 @@ If repetition is not specified creating a pattern, a value of ["repeat"](http://
 A pattern is an alternative option is to configure a dataset by [Pattern](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/Pattern.html) object, instead of using a color.
 
 [[images/pattern.png|align=center]]
-
-**Pay attention** that patterns are available ONLY at dataset level.
 
 For example, if you wanted to fill a dataset with a pattern from an image, you could do the following:
 
@@ -223,8 +224,6 @@ As with any interpolation involving colors, gradients are calculated in the alph
 **Charba** enables the usage of gradient providing some helpful configuration in order to enable you to do not use any dimensions or calculate them.
 
 The gradient is mapped into [Gradient](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/Gradient.html), which can configure both linear and radial gradients.
-
-**Pay attention** that gradients are available ONLY at dataset level.
 
 ## Gradient types
 

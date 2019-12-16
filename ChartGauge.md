@@ -36,7 +36,7 @@ chart.getData().setDatasets(dataset);
 
 ## Data structure
 
-The data of a dataset for a gauge chart is specified as single value. **Pay attention** that to set the value into the dataset you must use `setValue` method. Calling `setData` method, an exception will be throw. 
+The data of a dataset for a gauge chart is specified as single value. **PAY ATTENTION** that to set the value into the dataset you must use `setValue` method. Calling `setData` method, an exception will be throw. 
 
 ```java
 ...

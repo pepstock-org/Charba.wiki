@@ -12,7 +12,7 @@ A time series chart have got already defined the axes to use ([time cartesian ax
 
 ## Dataset
 
-The time series charts allow a number of properties to be specified for each time series [line](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/data/TimeSeriesLineDataset.html) or [bar]((http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/data/TimeSeriesBarDataset.html)) dataset which are implementing teh same properties of line and bar datasets. 
+The time series charts allow a number of properties to be specified for each time series [line](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/data/TimeSeriesLineDataset.html) or [bar]((http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/data/TimeSeriesBarDataset.html)) dataset which are implementing the same properties of line and bar datasets. 
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 

@@ -4,16 +4,16 @@
 
 The goal is to change the style of [cursor](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Style.Cursor.html) to highlight that the element could be clickable.
 
-This plugin can be set both at global and at chart level.
+This plugin, as singleton, can be set both at global and at chart level.
 
 The implementation is [ChartPointer](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/ChartPointer.html) and can be set as following:
 
 ```java
 // GLOBAL
-Defaults.get().getPlugins().register(new ChartPointer());
+Defaults.get().getPlugins().register(ChartPointer.get());
 
 // INLINE
-chart.getPlugins().add(new ChartPointer());
+chart.getPlugins().add(ChartPointer.get());
 ```
 
 The ID of plugin is `charbacursorpointer`.

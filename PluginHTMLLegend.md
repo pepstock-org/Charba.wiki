@@ -4,16 +4,18 @@
 
 The goal is to leverage on LegendCallback to create a HTML element with all flexibility that HTML elements can provide, like multi lines for legend text.
 
-This plugin can be set both at global and at chart level.
+This plugin, as singleton, can be set both at global and at chart level.
+
+[[images/htmlLegendStyle.png|align=center]]
 
 The implementation is [HtmlLegend](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/HtmlLegend.html) and can be set as following:
 
 ```java
 // GLOBAL
-Defaults.get().getPlugins().register(new HtmlLegend());
+Defaults.get().getPlugins().register(HtmlLegend.get());
 
 // INLINE
-chart.getPlugins().add(new HtmlLegend());
+chart.getPlugins().add(HtmlLegend.get());
 ```
 
 The ID of plugin is `charbahtmllegend`. ([HtmlLegend.ID](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/HtmlLegend.html#ID)).
@@ -104,6 +106,8 @@ By default, if the legend text (provided by labels or dataset label) contains `\
 ### Legend Text Callback
 
 The plugin provides a callback to change the value of legend text which can return a [SafeHtml](http://www.gwtproject.org/javadoc/latest/com/google/gwt/safehtml/shared/SafeHtml.html) to apply as legend text.
+
+[[images/htmlLegendSplit.png|align=center]]
 
 ```java
 // INLINE

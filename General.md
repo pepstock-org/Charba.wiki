@@ -1,5 +1,5 @@
 
-These sections describe general configuration options that can apply elsewhere in the documentation.
+These sections describe general configuration options that can apply elsewhere to the charts.
 
 * **Responsive** defines responsive chart options that apply to all charts.
 * **Pixel ratio** defines the physical display pixel ratio.
