@@ -57,10 +57,10 @@ The following are the attributes that you can set:
 
 The `options` element is the root node of several other elements you can set to configure the charts as you need.
 
-The options, set to the chart to configure the chart, are cloned by [Chart.JS](http://www.chartjs.org/) therefore if the options must be changed at runtime, you can
+The options, set to the chart to configure the chart, are cloned by [Chart.JS](http://www.chartjs.org/) therefore if the options must be changed at runtime, you can:
 
-	1. use the `reconfigure` method of the chart, after you changed the options of the chart
-	1. accessing to the [options](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/AbstractChart.html#getNode--) by a chart instance, changing them and invoking `update` method of the chart
+   1. use the `reconfigure` method of the chart, after you changed the options of the chart
+   1. accessing to the [options](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/AbstractChart.html#getNode--) by a chart instance, changing them and invoking `update` method of the chart
  
 ## Hover
 
