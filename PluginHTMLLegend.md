@@ -137,5 +137,4 @@ There are a couple of limitations on current implementation:
 
   1. [Position.LEFT](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/enums/Position.html#LEFT) and [Position.RIGHT](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/enums/Position.html#RIGHT) are ignored and Position.LEFT is managed as [Position.TOP](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/enums/Position.html#TOP) and Position.RIGHT is managed as [Position.BOTTOM](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/enums/Position.html#BOTTOM)
   1. [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)s provided by a dataset callback are ignored.
-  1. [Gradient](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/Gradient.html)s provided by a dataset callback are ignored.
    
