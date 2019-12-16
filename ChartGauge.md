@@ -1,6 +1,6 @@
 # Gauge chart
 
-A [gauge chart](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/charts/GaugeChart.html) is **Charba** extension of [Chart.JS](http://www.chartjs.org/) doughnut chart, by a [controller](Controllers) implementation.
+A [gauge chart](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/charts/GaugeChart.html) is **Charba** extension of [Chart.JS](http://www.chartjs.org/) doughnut chart, by a [controller](Controllers) implementation.
 
 The gauge charts are divided into segments, the arc of each segment shows the proportional value of data.
 
@@ -10,7 +10,7 @@ This chart doesn't allow any legend, hover, layout and tooltips components.
 
 ## Dataset
 
-The gauge chart allows a number of properties to be specified for the [gauge dataset](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/charts/GaugeDataset.html). 
+The gauge chart allows a number of properties to be specified for the [gauge dataset](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/charts/GaugeDataset.html). 
 
 A gauge chart can have ONLY 1 dataset.
 
@@ -18,9 +18,9 @@ The following are the attributes that you can set:
 
 | Name | Type | Description
 | ---- | ---- | -----------
-| backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/IsColor.html)[] | The fill color of the arcs in the dataset. 
+| backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/IsColor.html)[] | The fill color of the arcs in the dataset. 
 | percentageThreshold | boolean | if `true`, use the percentage as threshold instead of the value. 
-| thresholds | [Threshold](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/charts/Threshold.html)[] | the thresholds to apply to the gauge 
+| thresholds | [Threshold](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/charts/Threshold.html)[] | the thresholds to apply to the gauge 
 
 The dataset can be created instantiating the constructor, passing the maximum value of chart.
 
@@ -61,8 +61,8 @@ The following are the attributes that you can set:
 | ---- | ---- | ------- | -----------
 | animatedDisplay | boolean | `false` | if the display will be shown based on the animation of chart.
 | cutoutPercentage | double | 90 | **ALWAYS 90** 
-| display | [MeterDisplay]((http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/charts/MeterDisplay.html)) | MeterDisplay.VALUE | Determines which information must be displayed into meter chart.
-| displayFontColor | [IsColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/IsColor.html) | rgba(128, 128, 128) | Color of font color 
+| display | [MeterDisplay]((http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/charts/MeterDisplay.html)) | MeterDisplay.VALUE | Determines which information must be displayed into meter chart.
+| displayFontColor | [IsColor](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/IsColor.html) | rgba(128, 128, 128) | Color of font color 
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | font family of label 
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/FontStyle.html)  | FontStyle.NORMAL |  font style of label
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/enums/FontStyle.html)  | FontStyle.NORMAL |  font style of label
 | format | String | ##0 |  format to apply to the value.

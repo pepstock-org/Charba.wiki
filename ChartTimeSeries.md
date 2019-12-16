@@ -12,7 +12,7 @@ A time series chart have got already defined the axes to use ([time cartesian ax
 
 ## Dataset
 
-The time series charts allow a number of properties to be specified for each time series [line](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/data/TimeSeriesLineDataset.html) or [bar]((http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/data/TimeSeriesBarDataset.html)) dataset which are implementing the same properties of line and bar datasets. 
+The time series charts allow a number of properties to be specified for each time series [line](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/data/TimeSeriesLineDataset.html) or [bar]((http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/data/TimeSeriesBarDataset.html)) dataset which are implementing the same properties of line and bar datasets. 
 
 Every chart has got a method to create a typed dataset accordingly with the chart type. The dataset can be also created instantiating the constructor.
 
@@ -36,7 +36,7 @@ Even if the methods to load data by these methods are not hidden, you can NOT us
 
 #### Data as TimeSeriesItem
 
-A [time series item](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/data/TimeSeriesItem.html) is a wrapper to the data points in order to simplify how to set data into a time series chart.
+A [time series item](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/data/TimeSeriesItem.html) is a wrapper to the data points in order to simplify how to set data into a time series chart.
 
 The chart instance will sort automatically the time series items by date in ascending mode (as required).
 
@@ -75,7 +75,7 @@ chart.getData().setDatasets(dataset);
 
 ## Options
 
-The time series chart defines specific options implementation of [line](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/configuration/TimeSeriesLineOptions.html) or [bar](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/configuration/TimeSeriesBarOptions.html) to be configured. These options are merged with the global chart configuration options to form the options passed to the chart.
+The time series chart defines specific options implementation of [line](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/configuration/TimeSeriesLineOptions.html) or [bar](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/configuration/TimeSeriesBarOptions.html) to be configured. These options are merged with the global chart configuration options to form the options passed to the chart.
 
 ```java
 TimeSeriesLineChart chart = new TimeSeriesLineChart();

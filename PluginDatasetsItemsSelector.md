@@ -6,11 +6,11 @@ The goal is to enable zooming or drill down/up of the data on chart instance.
 
 [[images/datasetsItemsSelector.png|align=center]]
 
-It works ONLY with chart [line](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/ChartType.html) and [bar](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/ChartType.html) types.
+It works ONLY with chart [line](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/ChartType.html) and [bar](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/ChartType.html) types.
 
 This plugin, as singleton, can be set both at global and at chart level.
 
-The implementation is [DatasetsItemsSelector](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelector.html) and can be set as following:
+The implementation is [DatasetsItemsSelector](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelector.html) and can be set as following:
 
 ```java
 // GLOBAL
@@ -20,11 +20,11 @@ Defaults.get().getPlugins().register(DatasetsItemsSelector.get());
 chart.getPlugins().add(DatasetsItemsSelector.get());
 ```
 
-The ID of plugin is `charbadatasetsitemsselector` ([DatasetsItemsSelector.ID](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelector.html#ID)).
+The ID of plugin is `charbadatasetsitemsselector` ([DatasetsItemsSelector.ID](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelector.html#ID)).
 
 It could be that you set this plugin as global one for all your charts but you want to change it for only one instance.
 
-In this case you should instantiate a [DatasetsItemsSelectorOptions](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelectorOptions.html) and set it to your chart options as following, setting the color you want:
+In this case you should instantiate a [DatasetsItemsSelectorOptions](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelectorOptions.html) and set it to your chart options as following, setting the color you want:
 
 ```java
 // INLINE
@@ -42,7 +42,7 @@ option.setColor(HtmlColor.GREEN);
 Defaults.get().getOptions().getPlugins().setOptions(DatasetsItemsSelector.ID, option);
 ```
 
-If you need to read the plugin options, there is the specific factory, [DatasetsItemsSelectorOptionsFactory](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelectorOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelector.html) which can be used to retrieve the options from chart, as following:
+If you need to read the plugin options, there is the specific factory, [DatasetsItemsSelectorOptionsFactory](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelectorOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/DatasetsItemsSelector.html) which can be used to retrieve the options from chart, as following:
 
 ```java
 // INLINE
@@ -64,16 +64,16 @@ The following are the attributes that you can set to plugin options:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| color | String - [IsColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/IsColor.html) | GwtMaterialColor ORANGE_LIGHTEN_3.alpha(0.3D) | The color of selected area on chart. 
-| xAxisID | String | [Scales.DEFAULT_X_AXIS_ID](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/options/Scales.html#DEFAULT_X_AXIS_ID) | the ID of the x axis (cartesian category or time axis) to use to calculate the amount of selectable items
-| borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/IsColor.html) | GwtMaterialColor GREY_DARKEN_2 | the border color of the selected area.
+| color | String - [IsColor](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/IsColor.html) | GwtMaterialColor ORANGE_LIGHTEN_3.alpha(0.3D) | The color of selected area on chart. 
+| xAxisID | String | [Scales.DEFAULT_X_AXIS_ID](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/options/Scales.html#DEFAULT_X_AXIS_ID) | the ID of the x axis (cartesian category or time axis) to use to calculate the amount of selectable items
+| borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/IsColor.html) | GwtMaterialColor GREY_DARKEN_2 | the border color of the selected area.
 | borderDash | int[] | [] | the line dash pattern used when stroking lines, using an array of values which specify alternating lengths of lines and gaps which describe the pattern.
 | borderWidth | int | 0 | the border width of the selected area.
 | fireEventOnClearSelection | boolean | `false` | `true` for firing event after reset of selection.
 
 ## Clear selection element
 
-Every options has got a inner element to set clear selection options. The [clear selection](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/ClearSelection.html) element allows to reset the selection directly from the chart. 
+Every options has got a inner element to set clear selection options. The [clear selection](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/ClearSelection.html) element allows to reset the selection directly from the chart. 
 
 [[images/clearSelection.png|align=center]]
 
@@ -94,20 +94,20 @@ The complete options are described by following table:
 | ---- | ---- | ------- | -----------
 | display | boolean | `false` | if `true` the element will be showed to chart
 | label | String | "Clear selection" | the label to show into the element
-| fontSize | int | [defaultFontSize](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontSize--) | font size of label
-| fontFamily | String | [defaultFontFamily](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontFamily--) | font family of label
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/FontStyle.html) | [defaultFontStyle](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontStyle--) | font style of label
-| fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/colors/IsColor.html) | GwtMaterialColor GREY_DARKEN_2 | font color of label
-| align | [Align](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/enums/Align.html) | Align.RIGHT | Alignment of element
-| position | [Position](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/enums/Position.html) | Position.BOTTOM | Position of the element in the chart. `left` and `right` are ignored and use `bottom`
+| fontSize | int | [defaultFontSize](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontSize--) | font size of label
+| fontFamily | String | [defaultFontFamily](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontFamily--) | font family of label
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/enums/FontStyle.html) | [defaultFontStyle](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontStyle--) | font style of label
+| fontColor | String - [IsColor](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/IsColor.html) | GwtMaterialColor GREY_DARKEN_2 | font color of label
+| align | [Align](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/enums/Align.html) | Align.RIGHT | Alignment of element
+| position | [Position](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/enums/Position.html) | Position.BOTTOM | Position of the element in the chart. `left` and `right` are ignored and use `bottom`
 | image | [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html) - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html) - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html) | clearSelection18() | the image to show into the element
-| render | [Render](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/enums/Render.html) | Render.IMAGE_LABEL | defines if label or image or both will e showed into element
+| render | [Render](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/enums/Render.html) | Render.IMAGE_LABEL | defines if label or image or both will e showed into element
 | margin | int | 2 | distance with the canvas borders
 | padding | int | 4 | padding around the render element
 | spacing | int | 3 | distance between image and label into element
 | useSelectionStyle | boolean | `false` | if `true` the element will use the style used for selection area
 
-The [clear selection](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/ClearSelection.html) adds on top of padding configuration of the chart the space needed to be added. Therefore if padding were set, it maintains the original padding adding what is necessary.
+The [clear selection](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/ClearSelection.html) adds on top of padding configuration of the chart the space needed to be added. Therefore if padding were set, it maintains the original padding adding what is necessary.
 
 It could be necessary to know how much space has been added (maybe during a plugin or controller implementation). The added space is provided by the plugin instance, as following:
 
@@ -121,7 +121,7 @@ double paddingUsedByPlugin = plugin.getPadding(chartInstance);
 
 When the selection of area on chart has been finished, an event will fire passing the range of the selected datasets items.
 
-To catch the event and manage it, you can add a [DatasetRangeSelectionEventHandler](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEventHandler.html) instance to the chart options, as following:
+To catch the event and manage it, you can add a [DatasetRangeSelectionEventHandler](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEventHandler.html) instance to the chart options, as following:
 
 ```java
 chart.addHandler(new DatasetRangeSelectionEventHandler() {
@@ -139,19 +139,19 @@ chart.addHandler(new DatasetRangeSelectionEventHandler() {
 }, DatasetRangeSelectionEvent.TYPE);
 ```
 
-The [event](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEvent.html) provides 2 methods to get the range of the selected datasets:
+The [event](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEvent.html) provides 2 methods to get the range of the selected datasets:
 
   * `getFrom()` provides the starting index on datasets
   * `getTo()` provides the ending index on datasets
 
 ## Selection reset
 
-To reset a selection programmatically, without using [clear selection](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/ClearSelection.html) element, the plugin provides 2 methods:
+To reset a selection programmatically, without using [clear selection](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/ClearSelection.html) element, the plugin provides 2 methods:
 
   * `clearSelection(IsChart chart)` which resets the selected area on passed chart instance using the `fireEventOnClearSelection` property of the plugin options to enable firing event on reset if set to `true` otherwise without any firing.
   * `clearSelection(IsChart chart, boolean fireEvent)` which resets the selected area on passed chart instance, setting if the event must be fired
 
-In case of the event will be fired, the [event](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEvent.html) will report from both methods (`getFrom()` and `getTo()`) a DatasetRangeSelectionEvent.RESET_SELECTION value.
+In case of the event will be fired, the [event](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/DatasetRangeSelectionEvent.html) will report from both methods (`getFrom()` and `getTo()`) a DatasetRangeSelectionEvent.RESET_SELECTION value.
 
 ```java
 chart.addHandler(new DatasetRangeSelectionEventHandler() {
@@ -201,5 +201,5 @@ The tooltips are disabled.
 
 Only events `Event.CLICK` and `Event.TOUCHSTART` are activated.
 
-It adds [AtLeastOneDatasetHandler](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/impl/callbacks/AtLeastOneDatasetHandler.html) legend click handler by default to avoid to remove all datasets from chart by legend.
+It adds [AtLeastOneDatasetHandler](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/callbacks/AtLeastOneDatasetHandler.html) legend click handler by default to avoid to remove all datasets from chart by legend.
 

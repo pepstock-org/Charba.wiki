@@ -1,10 +1,10 @@
 # Cartesian Category Axes
 
-The [category axis](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/configuration/CartesianCategoryAxis.html) will draw the labels from one of the label arrays included in the chart data.
+The [category axis](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/configuration/CartesianCategoryAxis.html) will draw the labels from one of the label arrays included in the chart data.
 
 ## Tick Configuration
 
-The category axis provides the following options for configuring [tick marks](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/configuration/CartesianCategoryTick.html). These options extend the [common tick configuration](CartesianAxes#tick-configuration).
+The category axis provides the following options for configuring [tick marks](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/configuration/CartesianCategoryTick.html). These options extend the [common tick configuration](CartesianAxes#tick-configuration).
 
 Table with options:
 
@@ -22,7 +22,7 @@ The further customization of ticks, a callback is provided.
 
 It is also common to want to change the tick marks to include information about the data type. 
 
-To apply a custom callback, you can set a [CategoryTickCallback](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/callbacks/CategoryTickCallback.html) instance to the axis options, as following:
+To apply a custom callback, you can set a [CategoryTickCallback](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/callbacks/CategoryTickCallback.html) instance to the axis options, as following:
 
 ```java
 axis.getTicks().setCallback(new CategoryTickCallback() {
@@ -46,7 +46,7 @@ axis.getTicks().setCallback(new CategoryTickCallback() {
 
 ### BuildTicks callback
 
-This callback can be used to change parameters in the scale during ticks building. To implement this callback, you must implement [this interface](http://www.pepstock.org/Charba/2.6/org/pepstock/charba/client/callbacks/CategoryAxisBuildTicksCallback.html). 
+This callback can be used to change parameters in the scale during ticks building. To implement this callback, you must implement [this interface](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/callbacks/CategoryAxisBuildTicksCallback.html). 
 
 ```java
 public interface CategoryAxisBuildTicksCallback {
