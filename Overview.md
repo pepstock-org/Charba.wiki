@@ -47,6 +47,8 @@ Because it's simple, clean and user-friendly. Perfect words to describe the [Cha
 
 The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript library for creating animated, interactive and customizable charts and graphs. With [Chart.JS](http://www.chartjs.org/), you can easily get to visualize your mixed chart types without hassle, creating responsive web pages by default.
 
+[[images/charba_jar_trend.png|align=center]]
+
 # Features
 
 **Charba** has implemented almost all [Chart.JS](http://www.chartjs.org/) features, as following:
