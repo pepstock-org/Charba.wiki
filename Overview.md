@@ -153,7 +153,7 @@ This is the matrix about which version of components are released in all **Charb
 
 # Building
 
-To build **Charba**, you can check out the project and to run [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.6/build.xml).
+To build **Charba**, you can check out the project and to run [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.7/build.xml).
 
 To build the project, execute `build-bin` target.
 
