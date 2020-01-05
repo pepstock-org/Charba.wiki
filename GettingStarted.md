@@ -47,10 +47,12 @@ GWT.runAsync(new RunAsyncCallback() {
 
 ## Polyfilling your GWT project
 
-Starting from **Charba** version 2.x, leveraging on [JSINTEROP](http://www.gwtproject.org/doc/latest/DevGuideCodingBasicsJsInterop.html), it does not work on `Internet Explorer 11` and other aged browser because of Javascript lanaguage implementation can not provide all methods needed for **Charba** and JSINTEROP.
+Starting from **Charba** version 2.x, leveraging on [JSINTEROP](http://www.gwtproject.org/doc/latest/DevGuideCodingBasicsJsInterop.html), it does not work on `Internet Explorer 11` and other aged browsers because of Javascript lanaguage implementation can not provide all methods needed to JSINTEROP.
 
 The common solution is to apply a polyfill, which is adding the “missing pieces” without which nothing would work as expected.
-Polyfills are in fact a very bad thing, as long as they are a very big thing. Don't add them unless you need them. 
+Polyfills are in fact a very bad thing, as long as they are a very big thing. 
+
+**Don't add them unless you need them.** 
 
 The following sections will be described a couple of ways to apply a polyfill in your GWT application in order top use **Charba**. 
 
