@@ -161,9 +161,8 @@ public class LineMyChart extends LineChart {
    
    public static final ControllerType TYPE = new ControllerType("myline", ChartType.LINE);
 
-   @Override
-   public Type getType() {
-      return TYPE;
+   public LineMyChart() {
+      super(TYPE);
    }
 
 }
