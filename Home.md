@@ -66,7 +66,8 @@
      * [Gradients](Colors#gradients)
      * [Filling modes](Colors#filling-modes)
      * [HTML color names table](HTMLColorsNames)
-     * [GWT Material color table](GWTMaterialColors) 
+     * [GWT Material color table](GWTMaterialColors)
+     * [Google Chart color table](GoogleChartColors) 
   * Implementation
      * Charts
        * [TimeSeries](ChartTimeSeries)
@@ -87,6 +88,7 @@
   * [Extensions](Extensions)
      * [DataLabels plugin](DataLabels)
      * [Labels plugin](Labels)
+     * [Zoom plugin](Zoom)
   * Utilities
       * [HTML Annotation Builder](Utilities#html-annotation-builder)    
       * [Window](Utilities#window)
