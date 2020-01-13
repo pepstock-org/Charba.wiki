@@ -9,7 +9,7 @@ The plugin is providing 2 main actions to apply on a chart:
   
 [Hammer.JS](https://github.com/hammerjs/hammer.js) javaScript library is used for gesture recognition.
 
-[[images/labels.png|align=center]]
+[[images/zoom.gif|align=center]]
 
 ## Activation
 
