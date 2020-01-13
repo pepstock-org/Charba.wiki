@@ -20,11 +20,18 @@ The following are the attributes that you can set:
 | borderDash | int[] | Yes | Length and spacing of dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash)
 | borderDashOffset | int | Yes | Offset for line dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)
 | borderJoinStyle | [JoinStyle](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/enums/JoinStyle.html) | Yes | Line joint style. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin) 
-| borderWidth | int | - | The width of the line in pixels.
+| borderWidth | int | Yes | The width of the line in pixels.
 | cubicInterpolationMode | [CubicInterpolationMode](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/enums/CubicInterpolationMode.html) | Yes | Algorithm used to interpolate a smooth curve from the discrete data points.
 | clip | double - [Clip](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/data/Clip.html) | - | How to clip relative to chartArea. Positive value allows overflow, negative value clips that many pixels inside chartArea.
 | fill | String - int - boolean - [IsFill](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/enums/IsFill.html) | Yes | How to fill the area under the line. See [Filling modes](Colors#filling-modes)
 | hidden | boolean | - | if the dataset will appear or not.
+| hoverBackgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/IsColor.html) - [Pattern](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/Pattern.html) - [Gradient](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/Gradient.html) | Yes |
+| hoverBorderCapStyle | String - [IsColor](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/IsColor.html) - [Pattern](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/Pattern.html) - [Gradient](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/Gradient.html) | Yes | The fill color/pattern under the line, when hovered.
+| hoverBorderColor | String - [IsColor](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/IsColor.html) - [Gradient](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/Gradient.html) | Yes | The color of the line, when hovered.
+| hoverBorderDash | int[] | Yes | Length and spacing of dashes, when hovered. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/setLineDash)
+| hoverBorderDashOffset | int | Yes | Offset for line dashes, when hovered. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)
+| hoverBorderJoinStyle | [JoinStyle](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/enums/JoinStyle.html) | Yes | Line joint style, when hovered. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineJoin) 
+| hoverBorderWidth | int | Yes | The width of the line in pixels, when hovered.
 | label | String | - | The label for the dataset which appears in the legend and tooltips. 
 | order | int | - | The drawing order of dataset. Also affects order for stacking, tooltip, and legend. Default is 0.
 | lineTension | double | - | Bezier curve tension of the line. Set to 0 to draw straightlines. This option is ignored if monotone cubic interpolation is used.

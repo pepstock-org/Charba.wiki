@@ -82,6 +82,8 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
  * Some [Chart.JS](http://www.chartjs.org/) plugins, provided as **Charba** extensions:
     * [DataLabels](https://github.com/chartjs/chartjs-plugin-datalabels) which is a highly customizable plugin that displays labels on data for any type of charts.
     * [Labels](https://github.com/emn178/chartjs-plugin-labels) which is a light weight plugin to display labels on pie, doughnut and polar area chart. Original PieceLabel.
+    * [Zoom](https://github.com/chartjs/chartjs-plugin-zoom) which enables zooming and panning on chart.
+    * [Annotation](https://github.com/chartjs/chartjs-plugin-annotation) which draws lines and boxes on the chart area.
  
 # Out-of-the-box 
 
@@ -108,23 +110,31 @@ The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript lib
 
 **Charba** is built on JDK 8 and [Google Web toolkit](http://www.gwtproject.org/) version 2.8.2.
 
-**Charba** is now leveraging on [JSINTEROP](http://www.gwtproject.org/doc/latest/DevGuideCodingBasicsJsInterop.html) method to integrate java script objects and then it needs of [jsinterop-annotations](https://github.com/gwtproject/gwt/tree/master/user/src/jsinterop/annotations), version 1.0.2 to be built.
+**Charba** is now leveraging on [JSINTEROP](http://www.gwtproject.org/doc/latest/DevGuideCodingBasicsJsInterop.html) method to integrate java script objects and then it needs of [jsinterop-annotations](https://github.com/gwtproject/gwt/tree/master/user/src/jsinterop/annotations), version 2.0.0 to be built.
 
 **Charba** has got embedded [Chart.JS](http://www.chartjs.org/), currently the bundle distribution (with moment.js for time series) and the [version 2.9.3](https://github.com/chartjs/Chart.js/releases/tag/v2.9.3).
 
-**Charba** has got embedded [DataLabels](https://github.com/chartjs/chartjs-plugin-datalabels), currently the [version 0.7.0](https://github.com/chartjs/chartjs-plugin-datalabels/releases/tag/v0.7.0).
+Furthermore **Charba** has got embedded a set of [Chart.JS](http://www.chartjs.org/) in order to enrich own features:
 
-**Charba** has got embedded [Labels](https://github.com/emn178/chartjs-plugin-labels), currently the [version 1.1.0](https://github.com/emn178/chartjs-plugin-labels/releases/tag/v1.1.0).
+  * [DataLabels](https://github.com/chartjs/chartjs-plugin-datalabels) plugin, currently the [version 0.7.0](https://github.com/chartjs/chartjs-plugin-datalabels/releases/tag/v0.7.0).
+  * [Labels](https://github.com/emn178/chartjs-plugin-labels) plugin (former PieceLabels), currently the [version 1.1.0](https://github.com/emn178/chartjs-plugin-labels/releases/tag/v1.1.0).
+  * [Zoom](https://github.com/chartjs/chartjs-plugin-zoom) plugin, currently the [version 0.7.5](https://github.com/chartjs/chartjs-plugin-zoom/releases/tag/v0.7.5).
+     * [Hammer.JS](https://github.com/hammerjs/hammer.js) javaScript library for detecting touch gestures, currently the [version 2.0.8](https://github.com/hammerjs/hammer.js/releases/tag/v2.0.8), as dependency of [Zoom](https://github.com/chartjs/chartjs-plugin-zoom) plugin.
+  * [Annotation](https://github.com/chartjs/chartjs-plugin-annotation) plugin, currently at `master` commit id [7037eea71314613a8af83d2298241841cbc34c4f](https://github.com/chartjs/chartjs-plugin-annotation).
+      * This is plugin is not released at any versions anymore and for this reason it has embedded at last `master` commit id.   
 
 See here the license and versions matrix.
 
 | Component | Version | License
 | --------- | ------- | -------
 | Google Web Toolkit | [2.8.2](https://github.com/gwtproject/gwt/releases/tag/2.8.2) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
-| JSInterop Annotations | 1.0.2 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+| JSInterop Annotations | 2.0.0 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 | Chart.JS | [2.9.3](https://github.com/chartjs/Chart.js/releases/tag/v2.9.3) | [MIT](https://raw.githubusercontent.com/chartjs/Chart.js/v2.9.3/LICENSE.md)
 | DataLabels | [0.7.0](https://github.com/chartjs/chartjs-plugin-datalabels/releases/tag/v0.7.0) | [MIT](https://raw.githubusercontent.com/chartjs/chartjs-plugin-datalabels/v0.7.0/LICENSE.md)
 | Labels | [1.1.0](https://github.com/emn178/chartjs-plugin-labels/releases/tag/v1.1.0) | [MIT](https://raw.githubusercontent.com/emn178/chartjs-plugin-labels/v1.1.0/LICENSE.txt)
+| Zoom | [0.7.5](https://github.com/chartjs/chartjs-plugin-zoom/releases/tag/v0.7.5) | [MIT](https://github.com/chartjs/chartjs-plugin-zoom/blob/master/LICENSE.md)
+| HammerJS | [version 2.0.8](https://github.com/hammerjs/hammer.js/releases/tag/v2.0.8) | [MIT](https://github.com/hammerjs/hammer.js/blob/master/LICENSE.md)
+| Annotation | [7037eea71314613a8af83d2298241841cbc34c4f](https://github.com/chartjs/chartjs-plugin-annotation) | [MIT](https://github.com/chartjs/chartjs-plugin-annotation/blob/master/LICENSE.md)
 
 To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20191111, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.7/build.xml).
 
@@ -132,24 +142,25 @@ To enable the minifying of javascript objects, not provided out-of-the-box, **Ch
 
 This is the matrix about which version of components are released in all **Charba** versions: 
 
-| Charba | Google Web toolkit | JsInterop | Chart.JS | Datalabels | Labels | Google Closure |
-| ------ | -------------------| --------- | -------- | ---------- | ------ | ---------------|
-| 1.0    | 2.8.2              | -         | 2.7.1    | -          | -      | -              |
-| 1.1    | 2.8.2              | -         | 2.7.1    | -          | -      | -              |
-| 1.2    | 2.8.2              | -         | 2.7.1    | -          | -      | -              |
-| 1.3    | 2.8.2              | -         | 2.7.1    | -          | -      | -              |
-| 1.4    | 2.8.2              | -         | 2.7.1    | -          | -      | -              |
-| 1.5    | 2.8.2              | -         | 2.7.2    | -          | -      | -              |
-| 1.6    | 2.8.2              | -         | 2.7.2    | -          | -      | -              |
-| 1.7    | 2.8.2              | -         | 2.7.3    | -          | -      | -              |
-| 2.0    | 2.8.2              | 1.0.2     | 2.7.3    | -          | -      | -              |
-| 2.1    | 2.8.2              | 1.0.2     | 2.7.3    | 0.5.0      | 1.1.0  | -              |
-| 2.2    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190301      |
-| 2.3    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190301      |
-| 2.4    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190325      |
-| 2.5    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | v20190415      |
-| 2.6    | 2.8.2              | 1.0.2     | 2.9.2    | 0.7.0      | 1.1.0  | v20190929      |
-| 2.7    | 2.8.2              | 1.0.2     | 2.9.3    | 0.7.0      | 1.1.0  | v20191111      |
+| Charba | Google Web toolkit | JsInterop | Chart.JS | Datalabels | Labels | Zoom  | HammerJS | Annotation | Google Closure |
+| ------ | -------------------| --------- | -------- | ---------- | ------ | ----- | -------- | ---------- | -------------- |
+| 1.0    | 2.8.2              | -         | 2.7.1    | -          | -      | -     | -        | -          | -              |
+| 1.1    | 2.8.2              | -         | 2.7.1    | -          | -      | -     | -        | -          | -              |
+| 1.2    | 2.8.2              | -         | 2.7.1    | -          | -      | -     | -        | -          | -              |
+| 1.3    | 2.8.2              | -         | 2.7.1    | -          | -      | -     | -        | -          | -              |
+| 1.4    | 2.8.2              | -         | 2.7.1    | -          | -      | -     | -        | -          | -              |
+| 1.5    | 2.8.2              | -         | 2.7.2    | -          | -      | -     | -        | -          | -              |
+| 1.6    | 2.8.2              | -         | 2.7.2    | -          | -      | -     | -        | -          | -              |
+| 1.7    | 2.8.2              | -         | 2.7.3    | -          | -      | -     | -        | -          | -              |
+| 2.0    | 2.8.2              | 1.0.2     | 2.7.3    | -          | -      | -     | -        | -          | -              |
+| 2.1    | 2.8.2              | 1.0.2     | 2.7.3    | 0.5.0      | 1.1.0  | -     | -        | -          | -              |
+| 2.2    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | -     | -        | -          | v20190301      |
+| 2.3    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | -     | -        | -          | v20190301      |
+| 2.4    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | -     | -        | -          | v20190325      |
+| 2.5    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | -     | -        | -          | v20190415      |
+| 2.6    | 2.8.2              | 1.0.2     | 2.9.2    | 0.7.0      | 1.1.0  | -     | -        | -          | v20190929      |
+| 2.7    | 2.8.2              | 1.0.2     | 2.9.3    | 0.7.0      | 1.1.0  | -     | -        | -          | v20191111      |
+| 2.8    | 2.8.2              | 2.0.0     | 2.9.3    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 7037eea    | v20191111      |
 
 # Building
 
@@ -171,20 +182,20 @@ If you are using [Apache Maven](https://maven.apache.org/):
 <dependency>
     <groupId>org.pepstock</groupId>
     <artifactId>charba</artifactId>
-    <version>2.7</version>
+    <version>2.8</version>
 </dependency>
 ```
 
 If you are using [Apache Ivy](http://ant.apache.org/ivy/):
 
 ```xml
-<dependency org="org.pepstock" name="charba" rev="2.7"/>
+<dependency org="org.pepstock" name="charba" rev="2.8"/>
 ```
 
 If you are using [Gradle](https://gradle.org/):
 
 ```json
-compile group: 'org.pepstock', name: 'charba', version: '2.7'
+compile group: 'org.pepstock', name: 'charba', version: '2.8'
 ```
 
 To install in your GWT project, you must the following configuration into your GWT project module configuration:

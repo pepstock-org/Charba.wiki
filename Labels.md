@@ -36,20 +36,35 @@ To activate the plugin in a specific chart, it's enough to provide the configura
 chart.getOptions().getPlugins().setOptions(LabelsPlugin.ID, options);
 
 // --------------------------------------
+// Another way to store the plugin options
+// enabling the plugin to a chart instance 
+// --------------------------------------
+chart.getOptions().getPlugins().setOptions(options);
+
+// --------------------------------------
 // enabling the plugin to a chart instance 
 // by a boolean using default
 // --------------------------------------
 chart.getOptions().getPlugins().setEnabled(LabelsPlugin.ID, true);
 ```
 
-If you need to read the plugin options, there is the specific factory, [LabelsOptionsFactory](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/labels/LabelsOptionsFactory.html) as static reference inside the [Labels](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/labels/Labels.html) entry point which can be used to retrieve the options from chart as following:
+If you need to read the plugin options, there is the specific factory, [LabelsOptionsFactory](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/labels/LabelsOptionsFactory.html) as static reference inside the [LabelsPlugin](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/labels/LabelsPlugin.html) entry point which can be used to retrieve the options from chart as following:
 
 ```java
+// --------------------------------------
 // reads the options from chart
+// --------------------------------------
 LabelsOptions options;
 
 if (chart.getOptions().getPlugins().hasOptions(LabelsPlugin.ID)){
+   // --------------------------------------
+   // retrieve the plugin options by plugin ID
+   // --------------------------------------
    options = chart.getOptions().getPlugins().getOptions(LabelsPlugin.ID, LabelsPlugin.FACTORY);
+   // --------------------------------------
+   // or retrieve the plugin options without plugin ID
+   // --------------------------------------
+   options = chart.getOptions().getPlugins().getOptions(LabelsPlugin.FACTORY);
 }
 ```
 
@@ -159,4 +174,6 @@ The callback is receiving the chart instance and item instance with all informat
 LabelsOptions options = LabelsOptionsBuilder.create().setRender(Render.PERCENTAGE).setFontColor(HtmlColor.WHITE).setPrecision(2).build();
 chart.getOptions().getPlugins().setOptions(LabelsPlugin.ID, options);
 ```
+
+Creating a build by `LabelsOptionsBuilder.create()` it will use the global options as default, instead by `LabelsOptionsBuilder.create(chart)` it will use the global chart options as default.
  

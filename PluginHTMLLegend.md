@@ -30,14 +30,28 @@ In this case you should instantiate a [HtmlLegendOptions](http://www.pepstock.or
 HtmlLegendOptions option = new HtmlLegendOptions();
 option.setMaximumLegendColumns(5);
 
+// --------------------------------------
+// store the plugin options by plugin ID
+// --------------------------------------
 chart.getOptions().getPlugins().setOptions(HtmlLegend.ID, option);
+// --------------------------------------
+// or store the plugin options without plugin ID
+// --------------------------------------
+chart.getOptions().getPlugins().setOptions(option);
 
 // GLOBAL
 // Set "maximum legend columns" overriding the default one
 HtmlLegendOptions option = new HtmlLegendOptions();
 option.setMaximumLegendColumns(5);
 
-Defaults.get().getOptions().getPlugins().setOptions(HtmlLegend.ID, option);
+// --------------------------------------
+// store the plugin options by plugin ID
+// --------------------------------------
+Defaults.get().getGlobal().getPlugins().setOptions(HtmlLegend.ID, option);
+// --------------------------------------
+// or store the plugin options without plugin ID
+// --------------------------------------
+Defaults.get().getGlobal().getPlugins().setOptions(option);
 ```
 
 If you need to read the plugin options, there is the specific factory, [HtmlLegendOptionsFactory](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/HtmlLegendOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/HtmlLegend.html) which can be used to retrieve the options from chart, as following:
@@ -47,12 +61,26 @@ If you need to read the plugin options, there is the specific factory, [HtmlLege
 // reads the options from chart
 HtmlLegendOptions option;
 if (chart.getOptions().getPlugins().hasOptions(HtmlLegend.ID)){
+   // --------------------------------------
+   // retrieve the plugin options by plugin ID
+   // --------------------------------------
    options = chart.getOptions().getPlugins().getOptions(HtmlLegend.ID, HtmlLegend.FACTORY);
+   // --------------------------------------
+   // or retrieve the plugin options without plugin ID
+   // --------------------------------------
+   options = chart.getOptions().getPlugins().getOptions(HtmlLegend.FACTORY);
 }
 
 // GLOBAL
-if (Defaults.get().getOptions().getPlugins().hasOptions(HtmlLegend.ID)){
-   options = Defaults.get().getOptions().getPlugins().getOptions(HtmlLegend.ID, HtmlLegend.FACTORY);
+if (Defaults.get().getGlobal().getPlugins().hasOptions(HtmlLegend.ID)){
+   // --------------------------------------
+   // retrieve the plugin options by plugin ID
+   // --------------------------------------
+   options = Defaults.get().getGlobal().getPlugins().getOptions(HtmlLegend.ID, HtmlLegend.FACTORY);
+   // --------------------------------------
+   // or retrieve the plugin options without plugin ID
+   // --------------------------------------
+   options = Defaults.get().getGlobal().getPlugins().getOptions(HtmlLegend.FACTORY);
 }
 ```
 

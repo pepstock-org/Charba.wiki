@@ -38,6 +38,12 @@ To activate the plugin in a specific chart, it's enough to provide the configura
 chart.getOptions().getPlugins().setOptions(DataLabelsPlugin.ID, options);
 
 // --------------------------------------
+// Another way to store the plugin options
+// enabling the plugin to a chart instance 
+// --------------------------------------
+chart.getOptions().getPlugins().setOptions(options);
+
+// --------------------------------------
 // enabling the plugin to a chart instance 
 // by a boolean using default
 // --------------------------------------
@@ -47,11 +53,20 @@ chart.getOptions().getPlugins().setEnabled(DataLabelsPlugin.ID, true);
 If you need to read the plugin options, there is the specific factory, [DataLabelsOptionsFactory](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/datalabels/DataLabelsOptionsFactory.html) as static reference inside the [DataLabels](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/datalabels/DataLabels.html) entry point which can be used to retrieve the options from chart as following:
 
 ```java
+// --------------------------------------
 // reads the options from chart
+// --------------------------------------
 DataLabelsOptions options;
 
 if (chart.getOptions().getPlugins().hasOptions(DataLabelsPlugin.ID)){
+   // --------------------------------------
+   // retrieve the plugin options by plugin ID
+   // --------------------------------------
    options = chart.getOptions().getPlugins().getOptions(DataLabelsPlugin.ID, DataLabelsPlugin.FACTORY);
+   // --------------------------------------
+   // or retrieve the plugin options without plugin ID
+   // --------------------------------------
+   options = chart.getOptions().getPlugins().getOptions(DataLabelsPlugin.FACTORY);
 }
 ```
 
@@ -61,6 +76,7 @@ The plugin options can be changed at 3 different levels and are evaluated with t
 
   * per dataset, by `dataset.setOptions` method
   * per chart by `chart.getOptions().getPlugins().setOptions` method
+  * per chart type by `Defaults.get().getOptions([chartType]).getPlugins().setOptions` method
   * or globally by `Defaults.get().getGlobal().getPlugins().setOptions` method
   
 The configuration class [DataLabelsOptions](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/datalabels/DataLabelsOptions.html) contains all properties needed to configure the plugin.
@@ -456,3 +472,5 @@ DataLabelsOptions options = DataLabelsOptionsBuilder.create().setAlign(Align.cen
 
 chart.getOptions().getPlugins().setOptions(DataLabelsPlugin.ID, options);
 ```
+
+Creating a build by `DataLabelsOptionsBuilder.create()` it will use the global options as default, instead by `DataLabelsOptionsBuilder.create(chart)` it will use the global chart options as default.

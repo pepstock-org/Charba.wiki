@@ -1,0 +1,35 @@
+## Google Chart color table
+
+| Name | Hex  | RGB  | Color |
+| :--- | :--- | :--- | :---- |
+| COLOR_00 | #3366cc | rgb(51,102,204) | ![#3366cc](https://placehold.it/150x24/3366cc/000000?text=+) | 
+| COLOR_01 | #dc3912 | rgb(220,57,18) | ![#dc3912](https://placehold.it/150x24/dc3912/000000?text=+) | 
+| COLOR_02 | #ff9900 | rgb(255,153,0) | ![#ff9900](https://placehold.it/150x24/ff9900/000000?text=+) | 
+| COLOR_03 | #109618 | rgb(16,150,24) | ![#109618](https://placehold.it/150x24/109618/000000?text=+) | 
+| COLOR_04 | #990099 | rgb(153,0,153) | ![#990099](https://placehold.it/150x24/990099/000000?text=+) | 
+| COLOR_05 | #0099c6 | rgb(0,153,198) | ![#0099c6](https://placehold.it/150x24/0099c6/000000?text=+) | 
+| COLOR_06 | #dd4477 | rgb(221,68,119) | ![#dd4477](https://placehold.it/150x24/dd4477/000000?text=+) | 
+| COLOR_07 | #66aa00 | rgb(102,170,0) | ![#66aa00](https://placehold.it/150x24/66aa00/000000?text=+) | 
+| COLOR_08 | #b82e2e | rgb(184,46,46) | ![#b82e2e](https://placehold.it/150x24/b82e2e/000000?text=+) | 
+| COLOR_09 | #316395 | rgb(49,99,149) | ![#316395](https://placehold.it/150x24/316395/000000?text=+) | 
+| COLOR_10 | #994499 | rgb(153,68,153) | ![#994499](https://placehold.it/150x24/994499/000000?text=+) | 
+| COLOR_11 | #22aa99 | rgb(34,170,153) | ![#22aa99](https://placehold.it/150x24/22aa99/000000?text=+) | 
+| COLOR_12 | #aaaa11 | rgb(170,170,17) | ![#aaaa11](https://placehold.it/150x24/aaaa11/000000?text=+) | 
+| COLOR_13 | #6633cc | rgb(102,51,204) | ![#6633cc](https://placehold.it/150x24/6633cc/000000?text=+) | 
+| COLOR_14 | #e67300 | rgb(230,115,0) | ![#e67300](https://placehold.it/150x24/e67300/000000?text=+) | 
+| COLOR_15 | #8b0707 | rgb(139,7,7) | ![#8b0707](https://placehold.it/150x24/8b0707/000000?text=+) | 
+| COLOR_16 | #651067 | rgb(101,16,103) | ![#651067](https://placehold.it/150x24/651067/000000?text=+) | 
+| COLOR_17 | #329262 | rgb(50,146,98) | ![#329262](https://placehold.it/150x24/329262/000000?text=+) | 
+| COLOR_18 | #5574a6 | rgb(85,116,166) | ![#5574a6](https://placehold.it/150x24/5574a6/000000?text=+) | 
+| COLOR_19 | #3b3eac | rgb(59,62,172) | ![#3b3eac](https://placehold.it/150x24/3b3eac/000000?text=+) | 
+| COLOR_20 | #b77322 | rgb(183,115,34) | ![#b77322](https://placehold.it/150x24/b77322/000000?text=+) | 
+| COLOR_21 | #16d620 | rgb(22,214,32) | ![#16d620](https://placehold.it/150x24/16d620/000000?text=+) | 
+| COLOR_22 | #b91383 | rgb(185,19,131) | ![#b91383](https://placehold.it/150x24/b91383/000000?text=+) | 
+| COLOR_23 | #f4359e | rgb(244,53,158) | ![#f4359e](https://placehold.it/150x24/f4359e/000000?text=+) | 
+| COLOR_24 | #9c5935 | rgb(156,89,53) | ![#9c5935](https://placehold.it/150x24/9c5935/000000?text=+) | 
+| COLOR_25 | #a9c413 | rgb(169,196,19) | ![#a9c413](https://placehold.it/150x24/a9c413/000000?text=+) | 
+| COLOR_26 | #2a778d | rgb(42,119,141) | ![#2a778d](https://placehold.it/150x24/2a778d/000000?text=+) | 
+| COLOR_27 | #668d1c | rgb(102,141,28) | ![#668d1c](https://placehold.it/150x24/668d1c/000000?text=+) | 
+| COLOR_28 | #bea413 | rgb(190,164,19) | ![#bea413](https://placehold.it/150x24/bea413/000000?text=+) | 
+| COLOR_29 | #0c5922 | rgb(12,89,34) | ![#0c5922](https://placehold.it/150x24/0c5922/000000?text=+) | 
+| COLOR_30 | #743411 | rgb(116,52,17) | ![#743411](https://placehold.it/150x24/743411/000000?text=+) | 

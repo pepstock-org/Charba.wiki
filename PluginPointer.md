@@ -28,14 +28,28 @@ In this case you should instantiate a [ChartPointerOptions](http://www.pepstock.
 ChartPointerOptions option = new ChartPointerOptions();
 option.setCursorPointer(Cursor.CROSSHAIR);
 
+// --------------------------------------
+// store the plugin options by plugin ID
+// --------------------------------------
 chart.getOptions().getPlugins().setOptions(ChartPointer.ID, option);
+// --------------------------------------
+// or store the plugin options without plugin ID
+// --------------------------------------
+chart.getOptions().getPlugins().setOptions(option);
 
 // GLOBAL
 // Set "crosshair" overriding the default cursor
 ChartPointerOptions option = new ChartPointerOptions();
 option.setCursorPointer(Cursor.CROSSHAIR);
 
-Defaults.get().getOptions().getPlugins().setOptions(ChartPointer.ID, option);
+// --------------------------------------
+// store the plugin options by plugin ID
+// --------------------------------------
+Defaults.get().getGlobal().getPlugins().setOptions(ChartPointer.ID, option);
+// --------------------------------------
+// or store the plugin options without plugin ID
+// --------------------------------------
+Defaults.get().getGlobal().getPlugins().setOptions(option);
 ```
 
 If you need to read the plugin options, there is the specific factory, [ChartPointerOptionsFactory](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/ChartPointerOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/ChartPointer.html) which can be used to retrieve the options from chart, as following:
@@ -45,12 +59,26 @@ If you need to read the plugin options, there is the specific factory, [ChartPoi
 // reads the options from chart
 ChartPointerOptions option;
 if (chart.getOptions().getPlugins().hasOptions(ChartPointer.ID)){
+   // --------------------------------------
+   // retrieve the plugin options by plugin ID
+   // --------------------------------------
    options = chart.getOptions().getPlugins().getOptions(ChartPointer.ID, ChartPointer.FACTORY);
+   // --------------------------------------
+   // or retrieve the plugin options without plugin ID
+   // --------------------------------------
+   options = chart.getOptions().getPlugins().getOptions(ChartPointer.FACTORY);
 }
 
 // GLOBAL
-if (Defaults.get().getOptions().getPlugins().hasOptions(ChartPointer.ID)){
-   options = Defaults.get().getOptions().getPlugins().getOptions(ChartPointer.ID, ChartPointer.FACTORY);
+if (Defaults.get().getGlobal().getPlugins().hasOptions(ChartPointer.ID)){
+   // --------------------------------------
+   // retrieve the plugin options by plugin ID
+   // --------------------------------------
+   options = Defaults.get().getGlobal().getPlugins().getOptions(ChartPointer.ID, ChartPointer.FACTORY);
+   // --------------------------------------
+   // or retrieve the plugin options without plugin ID
+   // --------------------------------------
+   options = Defaults.get().getGlobal().getPlugins().getOptions(ChartPointer.FACTORY);
 }
 ```
 

@@ -55,17 +55,33 @@ option.setBackgroundColor(gradient);
 Pattern pattern = new Pattern(Images.INSTANCE.pattern());
 option.setBackgroundColor(pattern);
 
+// --------------------------------------
+// store the plugin options by plugin ID
+// --------------------------------------
 chart.getOptions().getPlugins().setOptions(ChartBackgroundColor.ID, option);
+// --------------------------------------
+// or store the plugin options without plugin ID
+// --------------------------------------
+chart.getOptions().getPlugins().setOptions(option);
 ```
 
 If you need to read the plugin options, there is the specific factory, [ChartBackgroundColorOptionsFactory](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/ChartBackgroundColorOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/ChartBackgroundColor.html) which can be used to retrieve the options from thechart as following:
 
 ```java
+// --------------------------------------
 // reads the options from chart
+// --------------------------------------
 ChartBackgroundColorOptions option;
 
 if (chart.getOptions().getPlugins().hasOptions(ChartBackgroundColor.ID)){
+   // --------------------------------------
+   // retrieve the plugin options by plugin ID
+   // --------------------------------------
    options = chart.getOptions().getPlugins().getOptions(ChartBackgroundColor.ID, ChartBackgroundColor.FACTORY);
+   // --------------------------------------
+   // or retrieve the plugin options without plugin ID
+   // --------------------------------------
+   options = chart.getOptions().getPlugins().getOptions(ChartBackgroundColor.FACTORY);
 }
 ```
 

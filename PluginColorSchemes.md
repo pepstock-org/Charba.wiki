@@ -29,24 +29,47 @@ ColorSchemesOptions option = new ColorSchemesOptions();
 options.setScheme(BrewerScheme.PAIRED12);
 options.setBackgroundColorAlpha(0.5D);
 
+// --------------------------------------
+// store the plugin options by plugin ID
+// --------------------------------------
 Default.get().getGlobal().getPlugins().setOptions(ColorSchemes.ID, option);
+// --------------------------------------
+// or store the plugin options without plugin ID
+// --------------------------------------
+Default.get().getGlobal().getPlugins().setOptions(option);
 
 // at chart level
 ColorSchemesOptions option = new ColorSchemesOptions();
 options.setScheme(BrewerScheme.PAIRED12);
 options.setBackgroundColorAlpha(0.5D);
 
+// --------------------------------------
+// store the plugin options by plugin ID
+// --------------------------------------
 chart.getOptions().getPlugins().setOptions(ColorSchemes.ID, option);
+// --------------------------------------
+// or store the plugin options without plugin ID
+// --------------------------------------
+chart.getOptions().getPlugins().setOptions(option);
 ```
 
 If you need to read the plugin options, there is the specific factory, [ColorSchemesOptionsFactory](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/ColorSchemesOptionsFactory.html) as static reference inside the [plugin](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/ColorSchemes.html) which can be used to retrieve the options from chart as following:
 
 ```java
+// --------------------------------------
 // reads the options from chart
+// --------------------------------------
 ColorSchemesOptions option;
 
 if (chart.getOptions().getPlugins().hasOptions(ColorSchemes.ID)){
+   // --------------------------------------
+   // retrieve the plugin options by plugin ID
+   // --------------------------------------
    options = chart.getOptions().getPlugins().getOptions(ColorSchemes.ID, ColorSchemes.FACTORY);
+   // --------------------------------------
+   // or retrieve the plugin options without plugin ID
+   // --------------------------------------
+   options = chart.getOptions().getPlugins().getOptions(ColorSchemes.FACTORY);
 }
 ```
 
@@ -67,6 +90,7 @@ The following are the attributes that you can set to plugin options:
  * **Office**, with a set of color schemes of MS Office suite. Here the complete [list](ColorSchemeOffice).
  * **Tableau**, with a set of color schemes of Tableau suite. Here the complete [list](ColorSchemeTableau).
  * **GWT material**, with a set of color schemes taken from [GWT Material color table](GWTMaterialColors). Here the complete [list](ColorSchemeGwtMaterial).
+ * **Google Chart**, with a set of color schemes taken from [Google Chart table color](GoogleChartColors).
 
 You can also create your own color schemes, implementing the [ColorScheme](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/ColorScheme.html) interface.
 
@@ -79,6 +103,8 @@ ColorSchemesOptions option = ColorSchemesOptionsBuilder.create().setScheme(Brewe
 
 chart.getOptions().getPlugins().setOptions(ColorSchemes.ID, option);
 ```
+
+Creating a build by `ColorSchemesOptionsBuilder.create()` it will use the global options as default, instead by `ColorSchemesOptionsBuilder.create(chart)` it will use the global chart options as default.
 
 ## Legend
 

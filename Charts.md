@@ -90,7 +90,7 @@ Use this to draw the chart instance that is created.
 chart.draw();
 ```
 
-This method works with another method, **setDrawOnAttach** can be used setting `true` to draw the chart when the chart has been attached to the parent GWT element.
+This method works with **drawOnAttach** options which can be used setting `true` to draw the chart when the chart has been attached to the parent GWT element.
 
 ## destroy()
 
@@ -101,7 +101,7 @@ Use this to destroy any chart instances that are created. This will clean up any
 chart.destroy();
 ```
 
-This method works with another method, **setDestroyOnDetach** can be used setting `true` to destroy the chart when the chart has been detached from the parent GWT element.
+This method works with **destroyOnDetach** options which can be used setting `true` to destroy the chart when the chart has been detached from the parent GWT element.
 
 ## update(config)
 
@@ -306,7 +306,7 @@ Provides the type which has been extended when a chart is a controller implement
 
 It could be helpful to listen when the lifecycle of charts instances is changing, without activating a plugin to all charts, avoiding that someone can activate or deactivate the plugins, programmatically.
 
-For this reason, a lifecyle listener interface has been implemented in order to be able to catch when a chart has been created and/or destroy.
+For this reason, a lifecyle listener interface has been implemented in order to be able to catch when a chart has been created and/or destroy, and when is configured.
 
 The interface [ChartsLifecycleListener](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/ChartsLifecycleListener.html) is the following:
 
@@ -324,6 +324,20 @@ void onBeforeInit(IsChart chart);
  * @param chart the chart instance.
  */
 void onAfterInit(IsChart chart);
+
+/**
+ * Called before configuring 'chart'.
+ * 
+ * @param chart the chart instance.
+ */
+void onBeforeConfigure(IsChart chart);
+
+/**
+ * Called after 'chart' has been configured.
+ * 
+ * @param chart the chart instance.
+ */
+void onAfterConfigure(IsChart chart);
 
 /**
  * Called before the chart as been destroyed.

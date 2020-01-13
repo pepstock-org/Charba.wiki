@@ -302,7 +302,8 @@ A plugin could need to be configured. Apart the public methods that every plugin
 
 A plugin can consume configuration by options from:
 
-  * Default global options
+  * Global options
+  * Global chart options
   * Chart options
   * Chart dataset 
 
@@ -310,36 +311,101 @@ Here is same example how to set options:
 
 ```java
 // GLOBAL options
-Defaults.get().getOptions().getPlugin().setOptions("pluginID", options);
+// --------------------------------------
+// store the plugin options by plugin ID
+// --------------------------------------
+Defaults.get().getGlobal().getPlugin().setOptions("pluginID", options);
+// --------------------------------------
+// or store the plugin options without plugin ID
+// --------------------------------------
+Defaults.get().getGlobal().getPlugin().setOptions(options);
 
-// CHART 
+// GLOBAL CHART options
+// --------------------------------------
+// store the plugin options by plugin ID
+// --------------------------------------
+Defaults.get().getOptions(ChartType.BAR).getPlugin().setOptions("pluginID", options);
+// --------------------------------------
+// or store the plugin options without plugin ID
+// --------------------------------------
+Defaults.get().getOptions(ChartType.BAR).getPlugin().setOptions(options);
+
+// CHART instance 
+// --------------------------------------
+// store the plugin options by plugin ID
+// --------------------------------------
 chart.getOptions().getPlugin().setOptions("pluginID", options);
+// --------------------------------------
+// or store the plugin options without plugin ID
+// --------------------------------------
+chart.getOptions().getPlugin().setOptions(options);
 
 // Dataset 
+// --------------------------------------
+// store the plugin options by plugin ID
+// --------------------------------------
 dataset.setOptions("pluginID", options);
+// --------------------------------------
+// or store the plugin options without plugin ID
+// --------------------------------------
+dataset.setOptions(options);
 ```
 
-The `options` to store must extend and internal object of **Charba**, [NativeObjectContainer](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/commons/NativeObjectContainer.html) and leverage on available methods to store the plugin configuration.
+The `options` to store must extend and internal object of **Charba**, [AbstractPluginOptions](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/plugins/AbstractPluginOptions.html) and leverage on available methods to store the plugin configuration.
 
 To read the stored configuration, here are some example: 
 
 ```java
 // GLOBAL options
-if (Defaults.get().getOptions().getPlugin().hasOptions("pluginID")){
-   Defaults.get().getOptions().getPlugin().getOptions("pluginID", factory);
+if (Defaults.get().getGlobal().getPlugin().hasOptions("pluginID")){
+   // --------------------------------------
+   // retrieve the plugin options by plugin ID
+   // --------------------------------------
+   Defaults.get().getGlobal().getPlugin().getOptions("pluginID", factory);
+   // --------------------------------------
+   // or retrieve the plugin options without plugin ID
+   // --------------------------------------
+   Defaults.get().getGlobal().getPlugin().getOptions(factory);
 }
+
+// GLOBAL CHART options
+if (Defaults.get().getOptions(ChartType.BAR).getPlugin().hasOptions("pluginID")){
+   // --------------------------------------
+   // retrieve the plugin options by plugin ID
+   // --------------------------------------
+   Defaults.get().getOptions(ChartType.BAR).getPlugin().getOptions("pluginID", factory);
+   // --------------------------------------
+   // or retrieve the plugin options without plugin ID
+   // --------------------------------------
+   Defaults.get().getOptions(ChartType.BAR).getPlugin().getOptions(factory);
+}
+
 // CHART 
 if (chart.getOptions().getPlugin().hasOptions("pluginID")){
+   // --------------------------------------
+   // retrieve the plugin options by plugin ID
+   // --------------------------------------
    chart.getOptions().getPlugin().getOptions("pluginID", factory);
+   // --------------------------------------
+   // or retrieve the plugin options without plugin ID
+   // --------------------------------------
+   chart.getOptions().getPlugin().getOptions(factory);
 }
 
 // Dataset 
 if (dataset.hasOptions("pluginID")){
+   // --------------------------------------
+   // retrieve the plugin options by plugin ID
+   // --------------------------------------
    dataset.getOptions("pluginID", factory);
+   // --------------------------------------
+   // or retrieve the plugin options without plugin ID
+   // --------------------------------------
+   dataset.getOptions(factory);
 }
 ```
 
-The `factory` is an implementation of [NativeObjectContainerFactory](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/commons/NativeObjectContainerFactory.html) interface necessary to enable **Charba** to create your options, passing the java script object which maintain the configuration.
+The `factory` is an implementation of [AbstractPluginOptionsFactory](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/plugins/AbstractPluginOptionsFactory.html)) interface necessary to enable **Charba** to create your options, passing the java script object which maintain the configuration.
 
 See [here](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/) the out of the box plugins available that you can use for your implementation.
 
@@ -349,12 +415,43 @@ Here is how to create the instance and pass to chart options:
 ChartBackgroundColorOptions option = new ChartBackgroundColorOptions();
 option.setBackgroundColor("green");
 
+// --------------------------------------
+// store the plugin options by plugin ID
+// --------------------------------------
 chart.getOptions().getPlugins().setOptions(ChartBackgroundColor.ID, option);
+// --------------------------------------
+// or store the plugin options without plugin ID
+// --------------------------------------
+chart.getOptions().getPlugin().setOptions(options);
+```
+
+The [AbstractPluginOptions](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/plugins/AbstractPluginOptions.html) provides some `store` in order to store the options into the different targets, as followoing:
+
+```java
+ChartBackgroundColorOptions option = new ChartBackgroundColorOptions();
+option.setBackgroundColor("green");
+
+// --------------------------------------
+// store to the GLOBAL options
+// --------------------------------------
+options.store();
+// --------------------------------------
+// store to the GLOBAL chart options
+// --------------------------------------
+options.store(ChartType.BAR);
+// --------------------------------------
+// store to the chart options
+// --------------------------------------
+options.store(chart);
+// --------------------------------------
+// store to the dataset
+// --------------------------------------
+options.store(dataset);
 ```
 
 ## Importing existing Chart.JS plugins 
 
-Some plugins, written in java script, are already developed and available for [Chart.JS](http://www.chartjs.org/docs/latest/notes/extensions.html#plugins).
+Some plugins, written in java script, are already developed and available for [Chart.JS](http://www.chartjs.org/).
 
 **Charba** provides you the way to import and leverage on these plugins, only at global level.
 
@@ -362,7 +459,34 @@ These are the steps:
 
  1. take the java script plugin and store in your GWT project into resource folder 
  1. create a GWT [ClientBundle](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html) to get the java script plugin as GWT [TextResource](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html#TextResource)
- 1. use **Charba Injector** to inject the plugin. It's **IMPORTANT** to inject [Chart.JS](http://www.chartjs.org/) before the plugin because usually the plugin registers itself and therefore [Chart.JS](http://www.chartjs.org/) must be available. Here the example
+ 1. use **Charba** [Injector](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/Injector.html) to inject the plugin. It's **IMPORTANT** to inject [Chart.JS](http://www.chartjs.org/) before the plugin because usually the plugin registers itself and therefore [Chart.JS](http://www.chartjs.org/) must be available.
+ 1. Create a GWT java script object, with some properties to configure the plugin (see [above](#options))
+ 1. Create the view with a chart with the statement to activate the plugin.
+
+Here is an example, how to include [Stacked100](https://github.com/y-takey/chartjs-plugin-stacked100) plugin:
+
+ * Get `stacked100` plugin from [GitHub](https://github.com/y-takey/chartjs-plugin-stacked100/blob/master/src/index.js) and store the javascript into your project, in this example we are using the **Charba** showcase paths:
+    * /src/org/pepstock/charba/showcase/client/resources/js/chartjs-plugin-stacked100.js
+ * Create a client bundle (called in this example `org.pepstock.charba.showcase.client.resources.MyResources.java`) with the plugin reference:
+
+```java
+package org.pepstock.charba.showcase.client.resources;
+
+import com.google.gwt.core.client.GWT;
+import com.google.gwt.resources.client.ClientBundle;
+import com.google.gwt.resources.client.TextResource;
+
+public interface MyResources extends ClientBundle {
+	
+	public static final MyResources INSTANCE = GWT.create(MyResources.class);
+
+	@Source("js/chartjs-plugin-stacked100.js")
+	TextResource chartJsStacked100Source();
+
+}    
+```
+
+ * Inject the javascript resource into you main page or before using the plugin:
 
 ```java
 // Inject CHART.JS and Charba helper before injecting the plugin
@@ -370,22 +494,42 @@ These are the steps:
 Injector.ensureInjected(ResourcesType.getClientBundle().chartJs());
 Injector.ensureInjected(ResourcesType.getClientBundle().charbaHelper());
 // Inject plugin
-Injector.ensureInjected(Resources.INSTANCE.pieceLabelJsSource());
+Injector.ensureInjected(MyResources.INSTANCE.chartJsStacked100Source());
+```
+ 
+ * Create a plugin options object to store plugin configuration (in this case an inner class):
+ 
+```java
+private static class Stacked100Options extends AbstractPluginOptions {
+
+	private Key enableKey = Key.create("enable");
+
+	Stacked100Options() {
+		super("stacked100");
+	}
+
+	void setEnable(boolean enable) {
+		setValue(enableKey, enable);
+	}
+} 
 ```
 
- 1. Create a GWT java script object, with some properties to configure the plugin (see [above](#options))
- 1. Create the view with a chart with the following statement to activate the plugin:
+ * Add a plugin options object to your chart instance:
 
 ```java
-PieceLabelOptions option = new PieceLabelOptions();
-option.setRender("percentage");
-option.setPrecision(2);
-option.setFontColor("white");
-option.setFontSize(16);
-
-chart.getOptions().getPlugins().setOptions(PieceLabelOptions.ID, option);
+Stacked100Options options = new Stacked100Options();
+options.setEnable(true);
+options.store(chart);
 ```
 
-The configurable options have got a method to add additional configuration.
+And now your chart instance is leveraging on `stacked100` plugin.
+
+**PAY ATTENTION** that usually all [Chart.JS](http://www.chartjs.org/) are registering themselves automatically, at global level. If the plugin does not register itself, you must register on the chart instances and the above procedure will be more complex.
+
+### Special plugin options case
+
+Unfortuntaley some [Chart.JS](http://www.chartjs.org/docs/latest/notes/extensions.html#plugins) plugin implementation are not respecting the described standard way to store the plugin options.
+
+Therefore **Charba** provides into the configurable options a method to add additional configuration.
 
 The `merge` method has been created on configuration options (all elements) to add a java script object in another one. This enables to add the plugin configuration in any other configuration object of **Charba**. 
