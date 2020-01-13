@@ -68,6 +68,7 @@ The following are the attributes that you can set to plugin options:
 | xAxisID | String | [Scales.DEFAULT_X_AXIS_ID](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/options/Scales.html#DEFAULT_X_AXIS_ID) | the ID of the x axis (cartesian category or time axis) to use to calculate the amount of selectable items
 | borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/IsColor.html) | GwtMaterialColor GREY_DARKEN_2 | the border color of the selected area.
 | borderDash | int[] | [] | the line dash pattern used when stroking lines, using an array of values which specify alternating lengths of lines and gaps which describe the pattern.
+| borderDashOffset | int | 0 | Offset for line dashes. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/CanvasRenderingContext2D/lineDashOffset)
 | borderWidth | int | 0 | the border width of the selected area.
 | fireEventOnClearSelection | boolean | `false` | `true` for firing event after reset of selection.
 

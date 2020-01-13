@@ -302,6 +302,18 @@ Provides an object which maps all [Chart.JS](http://www.chartjs.org/) internal o
 
 Provides the type which has been extended when a chart is a controller implementation. In case the chart is not a controller implementation, it will return the original type, if the controller is not extending any existing type, it will return `null`. 
 
+## getDefaultChartOptions()
+
+Provides the default options created based on chart type of the chart instance.
+
+## getDefaultChartOptions()
+
+Provides the default options created based on chart type of the chart instance.
+
+## getWholeOptions()
+
+Provides the default options by a chart instance, merging global, chart type global and chart options.
+
 # CHARBA chart lifecycle handlers
 
 It could be helpful to listen when the lifecycle of charts instances is changing, without activating a plugin to all charts, avoiding that someone can activate or deactivate the plugins, programmatically.
