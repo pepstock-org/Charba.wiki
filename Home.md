@@ -89,6 +89,7 @@
      * [DataLabels plugin](DataLabels)
      * [Labels plugin](Labels)
      * [Zoom plugin](Zoom)
+     * [Annotation plugin](Annotation)
   * Utilities
       * [HTML Annotation Builder](Utilities#html-annotation-builder)    
       * [Window](Utilities#window)

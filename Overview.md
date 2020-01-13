@@ -136,7 +136,7 @@ See here the license and versions matrix.
 | HammerJS | [version 2.0.8](https://github.com/hammerjs/hammer.js/releases/tag/v2.0.8) | [MIT](https://github.com/hammerjs/hammer.js/blob/master/LICENSE.md)
 | Annotation | [7037eea71314613a8af83d2298241841cbc34c4f](https://github.com/chartjs/chartjs-plugin-annotation) | [MIT](https://github.com/chartjs/chartjs-plugin-annotation/blob/master/LICENSE.md)
 
-To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20191111, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.7/build.xml).
+To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20200101, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.7/build.xml).
 
 # Components matrix 
 
@@ -160,7 +160,7 @@ This is the matrix about which version of components are released in all **Charb
 | 2.5    | 2.8.2              | 1.0.2     | 2.8.0    | 0.6.0      | 1.1.0  | -     | -        | -          | v20190415      |
 | 2.6    | 2.8.2              | 1.0.2     | 2.9.2    | 0.7.0      | 1.1.0  | -     | -        | -          | v20190929      |
 | 2.7    | 2.8.2              | 1.0.2     | 2.9.3    | 0.7.0      | 1.1.0  | -     | -        | -          | v20191111      |
-| 2.8    | 2.8.2              | 2.0.0     | 2.9.3    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 7037eea    | v20191111      |
+| 2.8    | 2.8.2              | 2.0.0     | 2.9.3    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 7037eea    | v20200101      |
 
 # Building
 
