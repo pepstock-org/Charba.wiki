@@ -1,6 +1,6 @@
 # GTW Material color scheme
 
-The GWT Material color schemes are stored in [GwtMaterialScheme](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/impl/plugins/enums/GwtMaterialScheme.html) enumeration. 
+The GWT Material color schemes are stored in [GwtMaterialScheme](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/impl/plugins/enums/GwtMaterialScheme.html) enumeration. 
 
 | Name | Scheme |
 | :--- | :--- |
