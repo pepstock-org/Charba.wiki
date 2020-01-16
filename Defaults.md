@@ -44,6 +44,7 @@ The following are the attributes that you can set:
 | defaultFontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | Default font family for all text.
 | defaultFontSize | int | 12 | Default font size (in px) for text. Does not apply to radialLinear scale point labels.
 | defaultFontStyle | [FontStyle](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Default font style. Does not apply to tooltip title or footer. Does not apply to chart title.
+| defaultLineHeight | double | 1.2 | Height of an individual line of text 
 | devicePixelRatio | double | [Window.getDevicePixelRatio()](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/utils/Window.html#getDevicePixelRatio--) | Default device pixel ratio. By default the chart's canvas will use a 1:1 pixel ratio, unless the physical display has a higher pixel ratio.
 | drawOnAttach | boolean | `true` | `true` if the chart is configured to be draw on the attach of element
 | destroyOnDetach | boolean | `true` | `true` if the chart is configured to be destroyed on the detach from element.

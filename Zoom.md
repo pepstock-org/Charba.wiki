@@ -109,14 +109,29 @@ options.getPan().setMode(InteractionAxis.XY);
 
 The complete options are described by following table:
 
-| Name | Type |  Default
-| ---- | ---- | ----
-| enabled | boolean | `false`
-| mode | [InteractionAxis](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/enums/InteractionAxis.html) | InteractionAxis.XY
-| rangeMin | [Range](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/zoom/Range.html) | `null`
-| rangeMax | [Range](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/zoom/Range.html) | `null`
-| speed | double | 20
-| threshold | double | 10
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| enabled | boolean | `false` | if `true` the panning is enabled. 
+| mode | [InteractionAxis](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/enums/InteractionAxis.html) | InteractionAxis.XY | Panning directions. Remove the appropriate direction to disable. For instance, InteractionAxis.Y would only allow panning in the y direction.
+| rangeMin | [Range](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/zoom/Range.html) | `null` | Format of minimum pan range depends on scale type.
+| rangeMax | [Range](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/zoom/Range.html) | `null` | Format of maximum pan range depends on scale type.
+| speed | double | 20 | The threshold factor before applying pan, on category scale.
+| threshold | double | 10 | The minimal pan distance required before actually applying pan.
+
+### Mode Pan callback
+
+The panning directions can be configured by a [callback](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/zoom/callbacks/ModeCallback.html) at runtime, as following:
+
+```java
+ZoomOptions options = new ZoomOptions();
+options.getPan().setMode(new ModeCallback() {
+			
+	@Override
+	public InteractionAxis mode(IsChart chart) {
+		return InteractionAxis.Y;
+	}
+});
+```
 
 ### onProgress Pan callback
 
@@ -165,15 +180,15 @@ options.getZoom().setMode(InteractionAxis.XY);
 
 The complete options are described by following table:
 
-| Name | Type |  Default
-| ---- | ---- | ----
-| enabled | boolean | `false`
-| drag | boolean - [Drag](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/zoom/Drag.html) | `false`
-| mode | [InteractionAxis](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/enums/InteractionAxis.html) | InteractionAxis.XY
-| rangeMin | [Range](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/zoom/Range.html) | `null`
-| rangeMax | [Range](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/zoom/Range.html) | `null`
-| speed | double | 0.1
-| sensitivity | double | 3
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| enabled | boolean | `false` | if `true` the zooming is enabled. 
+| drag | boolean - [Drag](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/zoom/Drag.html) | `false` | Drag-to-zoom effect can be customized.
+| mode | [InteractionAxis](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/enums/InteractionAxis.html) | InteractionAxis.XY | Zooming directions. Remove the appropriate direction to disable. For instance, InteractionAxis.Y would only allow zooming in the y direction.
+| rangeMin | [Range](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/zoom/Range.html) | `null` | Format of minimum pan range depends on scale type.
+| rangeMax | [Range](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/zoom/Range.html) | `null` | Format of maximum pan range depends on scale type.
+| speed | double | 0.1 | The speed of element via mouse wheel (percentage of element on a wheel event). Must be a value between 0 and 1.
+| sensitivity | double | 3 | The minimal zoom level before actually applying zoom, on category scale.
 
 ### Dragging
 
@@ -199,12 +214,27 @@ drag.setAnimationDuration(1000);
 
 The complete options are described by following table:
 
-| Name | Type |  Default
-| ---- | ---- | ----
-| backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/IsColor.html) | `rgba(225,225,225,0.3)` 
-| borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/IsColor.html) | `rgb(225,225,225)`
-| borderWidth | int | 0
-| animation | int | 0
+| Name | Type | Default | Description
+| ---- | ---- | ------- | -----------
+| backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/IsColor.html) | `rgba(225,225,225,0.3)` | The fill color of drag area.
+| borderColor | String - [IsColor](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/colors/IsColor.html) | `rgb(225,225,225)` | The stroke color of drag area.
+| borderWidth | int | 0 | The stroke width of drag area.
+| animationDuration | int | 0 | The number of milliseconds an animation takes.
+
+### Mode Zoom callback
+
+The zooming directions can be configured by a [callback](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/zoom/callbacks/ModeCallback.html) at runtime, as following:
+
+```java
+ZoomOptions options = new ZoomOptions();
+options.getZoom().setMode(new ModeCallback() {
+			
+	@Override
+	public InteractionAxis mode(IsChart chart) {
+		return InteractionAxis.Y;
+	}
+});
+```
 
 ### onProgress Zoom callback
 

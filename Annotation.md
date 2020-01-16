@@ -104,6 +104,8 @@ Box annotations are supported and if one of the axes is not specified, the box w
 
 The 4 coordinates, xMin, xMax, yMin, yMax are optional. If not specified, the box is expanded out to the edges.
 
+[[images/annotationBox.png|align=center]]
+
 Every plugin options can have an unlimited number of boxes annotations. 
 
 ```java
@@ -132,7 +134,7 @@ The complete options are described by following table:
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | drawTime | [DrawTime](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/annotation/enums/DrawTime.html) | DrawTime.AFTER_DATASETS_DRAW | Defines when the annotations are drawn. This allows positioning of the annotation relative to the other elements of the graph.
-| annotationId | String | `null` | The unique ID to assign to annotation.
+| name | String | `null` | The name (better is unique) to assign to annotation.
 | xScaleID | String | [Scales.DEFAULT_X_AXIS_ID](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/options/Scales.html#DEFAULT_X_AXIS_ID) | The ID of the X scale to bind onto.
 | yScaleID | String | [Scales.DEFAULT_Y_AXIS_ID](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/options/Scales.html#DEFAULT_Y_AXIS_ID) | The ID of the Y scale to bind onto.
 | xMin | String - double - Date | `null` | Left edge of the box. in units along the x axis.
@@ -148,6 +150,8 @@ The complete options are described by following table:
 A line annotation draws a line (vertical or horizontal lines are supported) on chart area. Furthermore you can add a label on the line.
 
 A line annotation is mapped by [LineAnnotation](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/annotation/LineAnnotation.html).
+
+[[images/annotationLine.png|align=center]]
 
 Every plugin options can have an unlimited number of lines annotations. 
 
@@ -176,7 +180,7 @@ The complete options are described by following table:
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | drawTime | [DrawTime](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/annotation/enums/DrawTime.html) | DrawTime.AFTER_DATASETS_DRAW | Defines when the annotations are drawn. This allows positioning of the annotation relative to the other elements of the graph.
-| annotationId | String | `null` | The unique ID to assign to annotation.
+| name | String | `null` | The name (better is unique) to assign to annotation.
 | scaleID | String | [Scales.DEFAULT_Y_AXIS_ID](http://www.pepstock.org/Charba/2.7/org/pepstock/charba/client/options/Scales.html#DEFAULT_Y_AXIS_ID) | The ID of the scale to bind onto.
 | value | String - double - Date | `null` | The data value to draw the line at.
 | endValue | String - double - Date | `null` | The value at which the line draw should end.
