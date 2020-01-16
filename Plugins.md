@@ -407,8 +407,6 @@ if (dataset.hasOptions("pluginID")){
 
 The `factory` is an implementation of [AbstractPluginOptionsFactory](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/plugins/AbstractPluginOptionsFactory.html)) interface necessary to enable **Charba** to create your options, passing the java script object which maintain the configuration.
 
-See [here](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/impl/plugins/) the out of the box plugins available that you can use for your implementation.
-
 Here is how to create the instance and pass to chart options:
 
 ```java
@@ -453,14 +451,14 @@ options.store(dataset);
 
 Some plugins, written in java script, are already developed and available for [Chart.JS](http://www.chartjs.org/).
 
-**Charba** provides you the way to import and leverage on these plugins, only at global level.
+**Charba** provides you the way to import and leverage on these plugins.
 
 These are the steps:
 
- 1. take the java script plugin and store in your GWT project into resource folder 
- 1. create a GWT [ClientBundle](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html) to get the java script plugin as GWT [TextResource](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html#TextResource)
+ 1. take the java script plugin and store in your GWT project into a resource folder.
+ 1. create a GWT [ClientBundle](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html) to get the java script plugin as GWT [TextResource](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html#TextResource).
  1. use **Charba** [Injector](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/Injector.html) to inject the plugin. It's **IMPORTANT** to inject [Chart.JS](http://www.chartjs.org/) before the plugin because usually the plugin registers itself and therefore [Chart.JS](http://www.chartjs.org/) must be available.
- 1. Create a GWT java script object, with some properties to configure the plugin (see [above](#options))
+ 1. Create a GWT java script object, with some properties to configure the plugin (see [above](#options)).
  1. Create the view with a chart with the statement to activate the plugin.
 
 Here is an example, how to include [Stacked100](https://github.com/y-takey/chartjs-plugin-stacked100) plugin:
@@ -530,6 +528,6 @@ And now your chart instance is leveraging on `stacked100` plugin.
 
 Unfortuntaley some [Chart.JS](http://www.chartjs.org/docs/latest/notes/extensions.html#plugins) plugin implementation are not respecting the described standard way to store the plugin options.
 
-Therefore **Charba** provides into the configurable options a method to add additional configuration.
+Therefore **Charba** provides into the configurable options a method to add an additional configuration.
 
 The `merge` method has been created on configuration options (all elements) to add a java script object in another one. This enables to add the plugin configuration in any other configuration object of **Charba**. 
