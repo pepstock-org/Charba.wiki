@@ -112,7 +112,7 @@ Every plugin options can have an unlimited number of boxes annotations.
 AnnotationOptions options = new AnnotationOptions();
 
 BoxAnnotation box1 = new BoxAnnotation();
-box1.setAnnotationId("BoxAnnotation");
+box1.setName("BoxAnnotation");
 box1.setDrawTime(DrawTime.BEFORE_DATASETS_DRAW);
 box1.setXScaleID(Scales.DEFAULT_X_AXIS_ID);
 box1.setYScaleID(Scales.DEFAULT_Y_AXIS_ID);
@@ -159,7 +159,7 @@ Every plugin options can have an unlimited number of lines annotations.
 AnnotationOptions options = new AnnotationOptions();
 
 LineAnnotation line1 = new LineAnnotation();
-line1.setAnnotationId("LineAnnotation");
+line1.setName("LineAnnotation");
 line1.setDrawTime(DrawTime.AFTER_DATASETS_DRAW);
 line1.setMode(LineMode.HORIZONTAL);
 line1.setScaleID(Scales.DEFAULT_Y_AXIS_ID);
@@ -243,16 +243,16 @@ These are the table of callbacks to implement:
 | Callback | Event
 | -------- | -----
 | [ClickCallback](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/ClickCallback.html) | [Event.CLICK](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#CLICK) |
-| [ContextMenu](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/ContextMenuCallback.html) | [Event.CONTEXT_MENU](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#CONTEXT_MENU) |
-| [DoubleClick](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/DoubleClickCallback.html) | [Event.DOUBLE_CLICK](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#DOUBLE_CLICK) |
-| [MouseDown](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/MouseDownCallback.html) | [Event.MOUSE_DOWN](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#MOUSE_DOWN) |
-| [MouseEnter](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/MouseEnterCallback.html) | [Event.MOUSE_ENTER](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#MOUSE_ENTER) |
-| [MouseLeave](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/MouseLeaveCallback.html) | [Event.MOUSE_LEAVE](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#MOUSE_LEAVE) |
-| [MouseMove](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/MouseMoveCallback.html) | [Event.MOUSE_MOVE](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#MOUSE_MOVE) |
-| [MouseOut](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/MouseOutCallback.html) | [Event.MOUSE_OUT](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#MOUSE_OUT) |
-| [MouseOver](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/MouseOverCallback.html) | [Event.MOUSE_OVER](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#MOUSE_OVER) |
-| [MouseUp](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/MouseUpCallback.html) | [Event.MOUSE_UP](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#MOUSE_UP) |
-| [Wheel](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/WheelCallback.html) | [Event.WHEEL](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#WHEEL) |
+| [ContextMenuCallback](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/ContextMenuCallback.html) | [Event.CONTEXT_MENU](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#CONTEXT_MENU) |
+| [DoubleClickCallback](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/DoubleClickCallback.html) | [Event.DOUBLE_CLICK](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#DOUBLE_CLICK) |
+| [MouseDownCallback](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/MouseDownCallback.html) | [Event.MOUSE_DOWN](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#MOUSE_DOWN) |
+| [MouseEnterCallback](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/MouseEnterCallback.html) | [Event.MOUSE_ENTER](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#MOUSE_ENTER) |
+| [MouseLeaveCallback](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/MouseLeaveCallback.html) | [Event.MOUSE_LEAVE](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#MOUSE_LEAVE) |
+| [MouseMoveCallback](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/MouseMoveCallback.html) | [Event.MOUSE_MOVE](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#MOUSE_MOVE) |
+| [MouseOutCallback](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/MouseOutCallback.html) | [Event.MOUSE_OUT](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#MOUSE_OUT) |
+| [MouseOverCallback](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/MouseOverCallback.html) | [Event.MOUSE_OVER](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#MOUSE_OVER) |
+| [MouseUpCallback](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/MouseUpCallback.html) | [Event.MOUSE_UP](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#MOUSE_UP) |
+| [WheelCallback](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/callbacks/WheelCallback.html) | [Event.WHEEL](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/annotation/enums/Event.html#WHEEL) |
 
 ```java
 final MyEventsCallback callback = new MyEventsCallback();
