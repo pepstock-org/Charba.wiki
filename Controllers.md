@@ -141,7 +141,7 @@ Defaults.get().getControllers().extend(new AbstractController() {
       List<DatasetItem> items = metaItem.getDatasets();
       for (DatasetItem item : items) {
          DatasetViewItem view = item.getView();
-         Context2d ctx = chart.getCanvas().getContext2d();
+         Context2dItem ctx = chart.getCanvas().getContext2d();
          ctx.save();
          ctx.setStrokeStyle(view.getBorderColorAsString());
          ctx.setLineWidth(1D);
@@ -168,4 +168,4 @@ public class LineMyChart extends LineChart {
 }
 ```
 
-Now you have a chart with type `myline` that you can use into your GWT project. 
+Now you have a chart with type `myline` that you can use into your project. 

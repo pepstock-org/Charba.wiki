@@ -2,7 +2,7 @@
 
 (quoted from [Line chart](https://en.wikipedia.org/wiki/Line_chart) definition in Wikipedia)
 
-A line chart is a type of chart which displays information as a series of data or data points connected by straight line segments. It is a basic type of chart common in many fields. The measurement points are ordered (typically by their x-axis value) and joined with straight line segments. A line chart is often used to visualize a trend in data over intervals of time – a time series – thus the line is often drawn chronologically.
+A line chart is a type of chart which displays information as a series of data or data points connected by straight line segments. It is a basic type of chart common in many fields. The measurement points are ordered (typically by their x-axis value) and joined with straight line segments. A line chart is often used to visualize a trend in data over intervals of time ï¿½ a time series ï¿½ thus the line is often drawn chronologically.
 
 [[images/line.png|align=center]]
 
@@ -44,7 +44,7 @@ The following are the attributes that you can set:
 | pointHoverBorderWidth | int[] | Yes | Border width of point when hovered. 
 | pointHoverRadius | double[] | Yes | The radius of the point when hovered.
 | pointRadius | double[] | Yes | The radius of the point shape. If set to 0, the point is not rendered.
-| pointStyle | [PointStyle](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/enums/PointStyle.html)[] - [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html)[] - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)[] - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html)[] | Yes | Style of the point.   
+| pointStyle | [PointStyle](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/enums/PointStyle.html)[] - [Img](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/Img.html)[] | Yes | Style of the point.   
 | pointRotation | double[] | Yes | the rotation of the point in degrees.
 | showLine | boolean | - | If `false`, the line is not drawn for this dataset. 
 | spanGaps | boolean | - | If `true`, lines will be drawn between points with no or null data. If `false`, points with `NaN` data will create a break in the line
@@ -57,6 +57,8 @@ Every chart has got a method to create a typed dataset accordingly with the char
 
 ```java
 LineChart chart = new LineChart();
+// for GWT
+// LineChartWidget chart = new LineChartWidget();
 LineDataset dataset = chart.newDataset();
 ...
 ...
@@ -123,6 +125,8 @@ The line chart defines specific [options implementation](http://www.pepstock.org
 
 ```java
 LineChart chart = new LineChart();
+// for GWT
+// LineChartWidget chart = new LineChartWidget();
 LineOptions options = chart.getOptions();
 ```
 
@@ -143,6 +147,8 @@ Scriptable options at dataset level accept a callback which is called for each o
 
 ```java
 LineChart chart = new LineChart();
+// for GWT
+// LineChartWidget chart = new LineChartWidget();
 LineDataset dataset = chart.newDataset();
 
 dataset.setBackgroundColor(new BackgroundColorCallback() {
@@ -325,19 +331,17 @@ The [backgroundColor](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/cli
 
  * [Pattern](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/Pattern.html)
  * [Gradient](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/Gradient.html)
- * [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html)
- * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
+ * [CanvasPatternItem](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/CanvasPatternItem.html)
+ * [CanvasGradientItem](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/CanvasGradientItem.html)
 
 The [borderColor](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/callbacks/BorderColorCallback.html) callback can provide one of the following object types:
  * [Gradient](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/Gradient.html)
- * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
+ * [CanvasGradientItem](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/CanvasGradientItem.html)
 
 The [pointStyle](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/callbacks/PointStyleCallback.html) callback can provide one of the following object types:
 
  * [PointStyle](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/enums/PointStyle.html)
- * [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html)
- * [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)
- * [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html)
+ * [Img](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/Img.html)
 
 The [fill](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/callbacks/FillCallback.html) callback can provide one of the following object types:
 

@@ -8,7 +8,7 @@ One of most frequent requests is how to add HTML code into canvas. This enables 
 
 Leveraging on `<foreignObject>`, check [here](https://developer.mozilla.org/en-US/docs/Web/SVG/Element/foreignObject#Browser_compatibility) the compatibility matrix on browsers.
 
-You can pass the HTML as string or by an [element](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Element.html). If you use a string, the string must be XML well-formed, following the [xHTML specification](http://www.w3.org/1999/xhtml) otherwise an exception will occurs.
+You can pass the HTML as string or by an [element](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/BaseHtmlElement.html). If you use a string, the string must be XML well-formed, following the [xHTML specification](http://www.w3.org/1999/xhtml) otherwise an exception will occurs.
 
 [[images/htmlAnnotation.png|align=center]]
 
@@ -16,9 +16,9 @@ Here is a sample how to use it:
 
 ```java
 // creates an image with the test in bold
-ImageElement image = AnnotationBuilder.build("<b>This is an annotation</b>", chart.getCanvas().getOffsetWidth(), 100);
+Img image = AnnotationBuilder.build("<b>This is an annotation</b>", chart.getCanvas().getOffsetWidth(), 100);
 // uses the context 2d of canvas to draw the image at point 0,0					
-ctx.drawImage(image, 0, 0);
+ctx.drawImage(img, 0, 0);
 ```
 
 **PAY ATTENTION** that this capability DOES NOT work on IE11 and on MS Edge.

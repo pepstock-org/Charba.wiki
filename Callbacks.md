@@ -14,7 +14,7 @@ chart.addHandler(new AtLeastOneDatasetHandler(), LegendClickEvent.TYPE);
 
 ## NoSelectedDatasetTicksCallback callback
 
-**Charba** provides a common implementation for tick callback to format the number of ticks in case of all datasets are hidden, to avoid the annoying standard format of doubles.
+**Charba** provides a common implementation for tick callback to set the decimal digits of ticks in case of all datasets are hidden, to avoid the annoying standard format of doubles.
 
 The class is named [NoSelectedDatasetTicksCallback](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/impl/callbacks/NoSelectedDatasetTicksCallback.html).
 
@@ -24,10 +24,11 @@ To apply the callback, you can set an instance to the axis options, as following
 axis.getTicks().setCallback(new NoSelectedDatasetTicksCallback());
 ```
 
-The default [number format](http://www.gwtproject.org/javadoc/latest/com/google/gwt/i18n/client/NumberFormat.html) is `0.0`. A custom format can be set by the constructor of callback, as following:
+The default decimal precision is `2`. A custom precision can be set by the constructor of callback, as following:
 
 ```java
-axis.getTicks().setCallback(new NoSelectedDatasetTicksCallback("#.#"));
+// 3 decimal digits 
+axis.getTicks().setCallback(new NoSelectedDatasetTicksCallback(3));
 ```
 
 ## DataLabelsPointerHandler handler
@@ -45,14 +46,14 @@ DataLabelsOptions options = new DataLabelsOptions();
 options.setListenersHandler(handler);
 ```
 
-The handler can be customized at constructor level, setting which [cursor](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Style.Cursor.html) must be used hovering the labels, as following:
+The handler can be customized at constructor level, setting which [cursor](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/enums/CursorType.html) must be used hovering the labels, as following:
 
 ```java
-// uses the Cursor.POINTER
+// uses the CursorType.POINTER
 DataLabelsPointerHandler handler = new DataLabelsPointerHandler();
 
-// uses the Cursor.CROSSHAIR
-DataLabelsPointerHandler handler = new DataLabelsPointerHandler(Cursor.CROSSHAIR);
+// uses the CursorType.CROSSHAIR
+DataLabelsPointerHandler handler = new DataLabelsPointerHandler(CursorType.CROSSHAIR);
 ```
 
 ## DataLabelsSelectionHandler handler
@@ -85,14 +86,14 @@ options.setListenersHandler(handler);
 
 Against to the [dataset selection event handler](General#onselect-event-for-dataset-selection), at chart level, this invocation is synchronous.
 
-The handler can be customized at constructor level, setting which [cursor](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Style.Cursor.html) must be used hovering the labels, as following:
+The handler can be customized at constructor level, setting which [cursor](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/enums/CursorType.html) must be used hovering the labels, as following:
 
 ```java
-// uses the Cursor.POINTER
+// uses the CursorType.POINTER
 DataLabelsSelectionHandler handler = new DataLabelsSelectionHandler();
 
-// uses the Cursor.CROSSHAIR
-DataLabelsSelectionHandler handler = new DataLabelsSelectionHandler(Cursor.CROSSHAIR);
+// uses the CursorType.CROSSHAIR
+DataLabelsSelectionHandler handler = new DataLabelsSelectionHandler(CursorType.CROSSHAIR);
 ```
 
 ## PercentageCallback formatter 
@@ -112,5 +113,5 @@ options.setFormatter(callback);
 
 The handler can be customized at constructor level, setting:
 
-   * [number format](http://www.gwtproject.org/javadoc/latest/com/google/gwt/i18n/client/NumberFormat.html), as string argument, in order to have a good format of percentage to show. Default is `##0.##%`;
+   * decimal precision, in order to have a good number of decimal digits of percentage to show. Default is **2**;
    * stacked, as boolean argument, in order to calculate the percentage on the total of the dataset (`false`) or using the same data index of stacked datasets (`true`). Default is `false`. 

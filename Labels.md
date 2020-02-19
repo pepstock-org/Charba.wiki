@@ -128,7 +128,7 @@ The complete options are described by following table:
 | position | [Position](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/labels/enums/Position.html) | | Position.DEFAULT | Position to draw label. Bar chart ignores this
 | overlap | boolean | | `true` | Draw label even it's overlap. Bar chart ignores this
 | showActualPercentages | boolean | | `false` | Show the real calculated percentages from the values and don't apply the additional logic to fit the percentages to 100 in total
-| images | [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html)[] - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)[] - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html)[] | | `null` | Set images when `render` is `image`
+| images | [Img](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/Img.html)[] | | `null` | Set images when `render` is `image`
 | outsidePadding | int | | 2 | Add padding when `position` is `outside`
 | textMargin | int | | 2 | add margin of text when `position` is `outside` or `border`
 

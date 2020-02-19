@@ -1,6 +1,6 @@
 # Meter chart
 
-A [meter chart](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/impl/charts/MeterChart.html) is **Charba** extension of [Chart.JS](http://www.chartjs.org/) doughnut chart, by a [controller](Controllers) implementation.
+A [meter chart](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/impl/charts/MeterChart.html)(also for [meter chart widget](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/gwt/widgets/MeterChartWidget.html) for GWT) is **Charba** extension of [Chart.JS](http://www.chartjs.org/) doughnut chart, by a [controller](Controllers) implementation.
 
 The meter charts are divided into 2 segments, the arc of each segment shows the proportional value of data.
 
@@ -27,6 +27,8 @@ The default value of maximum value is **100**.
 ```java
 int maxValue = 200;
 MeterChart chart = new MeterChart();
+// for GWT
+// MeterChartWidget chart = new MeterChartWidget();
 MeterDataset dataset = chart.newDataset(maxValue);
 ...
 chart.getData().setDatasets(dataset);
@@ -50,6 +52,8 @@ To set the options at chart level, you can get a typed object accordingly with t
 
 ```java
 MeterChart chart = new MeterChart();
+// for GWT
+// MeterChartWidget chart = new MeterChartWidget();
 MeterOptions options = chart.getOptions();
 ```
 
@@ -63,4 +67,30 @@ The following are the attributes that you can set:
 | displayFontColor | [IsColor](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/IsColor.html) | rgba(128, 128, 128) | Color of font color 
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | font family of label 
 | fontStyle | [FontStyle](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/enums/FontStyle.html)  | FontStyle.NORMAL |  font style of label
-| format | String | ##0 |  format to apply to the value.
+| precision | int | 2 | amount to fdecimals digits to apply to the value
+
+## Callback
+
+In order to customize the value to show into the chart, you can implement a [ValueCallback](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/callbacks/ValueCallback.html).
+
+```java
+MeterChart chart = new MeterChart();
+// for GWT
+// MeterChartWidget chart = new MeterChartWidget();
+chart.getOptions().setValueCallback(new ValueCallback() {
+
+	/**
+	 * Changes the value to show.
+	 * 
+	 * @param chart chart instance where this callback as been defined
+	 * @param value value of meter or gauge chart
+	 * @param easing easing of drawing (between 0 and 1) for animation
+	 * @return the string representation of value to apply or if the callback returns <code>null</code> to use default.
+	 */			
+	@Override
+	public String onFormat(IsChart chart, double value, double easing) {
+		// logic
+		return value;
+	}
+});
+```

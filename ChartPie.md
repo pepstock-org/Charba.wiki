@@ -33,6 +33,8 @@ Every chart has got a method to create a typed dataset accordingly with the char
 
 ```java
 PieChart chart = new PieChart();
+// for GWT
+// PieChartWidget chart = new PieChartWidget();
 PieDataset dataset = chart.newDataset();
 ...
 ...
@@ -72,6 +74,8 @@ The pie chart defines specific [options implementation](http://www.pepstock.org/
 
 ```java
 PieChart chart = new PieChart();
+// for GWT
+// PieChartWidget chart = new PieChartWidget();
 PieOptions options = chart.getOptions();
 ```
 
@@ -89,6 +93,8 @@ Scriptable options at dataset level accept a callback which is called for each o
 
 ```java
 PieChart chart = new PieChart();
+// for GWT
+// PieChartWidget chart = new PieChartWidget();
 PieDataset dataset = chart.newDataset();
 
 dataset.setBackgroundColor(new BackgroundColorCallback() {
@@ -156,9 +162,9 @@ The [backgroundColor](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/cli
 
  * [Pattern](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/Pattern.html)
  * [Gradient](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/Gradient.html)
- * [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html)
- * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
+ * [CanvasPatternItem](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/CanvasPatternItem.html)
+ * [CanvasGradientItem](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/CanvasGradientItem.html)
 
 The [borderColor](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/callbacks/BorderColorCallback.html) callback can provide one of the following object types:
  * [Gradient](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/Gradient.html)
- * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
+ * [CanvasGradientItem](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/CanvasGradientItem.html)

@@ -262,22 +262,22 @@ final MyEventsCallback callback = new MyEventsCallback();
 class MyEventsCallback implements ClickCallback, MouseOverCallback, MouseOutCallback, DoubleClickCallback {
 
 	@Override
-	public void onMouseOut(IsChart chart, NativeEvent event, AbstractAnnotation annotation) {
+	public void onMouseOut(IsChart chart, BaseNativeEvent event, AbstractAnnotation annotation) {
 		// my logic
 	}
 
 	@Override
-	public void onMouseOver(IsChart chart, NativeEvent event, AbstractAnnotation annotation) {
+	public void onMouseOver(IsChart chart, BaseNativeEvent event, AbstractAnnotation annotation) {
 		// my logic
 	}
 
 	@Override
-	public void onClick(IsChart chart, NativeEvent event, AbstractAnnotation annotation) {
+	public void onClick(IsChart chart, BaseNativeEvent event, AbstractAnnotation annotation) {
 		// my logic
 	}
 
 	@Override
-	public void onDoubleClick(IsChart chart, NativeEvent event, AbstractAnnotation annotation) {
+	public void onDoubleClick(IsChart chart, BaseNativeEvent event, AbstractAnnotation annotation) {
 		// my logic
 	}
 		

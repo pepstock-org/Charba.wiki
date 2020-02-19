@@ -1,29 +1,45 @@
-# Getting Started
+**Charba** is injecting java script resources, in order to have a self-consistent package without any dependencies with other configuration (for instance into HTML page of application).
 
-**Charba** is injecting java script resources, by [ClientBundle](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html#TextResource) in order to have a self-consistent package without any dependencies with other configuration (for instance into HTML page of GWT application).
+Injecting java script resources, the application could be pretty big, mainly due to [Chart.JS](http://www.chartjs.org/) minified file that is more than 200 KB of size.
 
-Injecting java script resources, the GWT application could be pretty big, mainly due to [Chart.JS](http://www.chartjs.org/) minified file that is more than 200 KB of size.
+Therefore, since version 2.3, **Charba** forces the user to define which kind of resources must be applied to own project, before starting using **Charba**. That means before calling whatever **Charba** API, the resource to use to inject [Chart.JS](http://www.chartjs.org/) must be set, otherwise an exception will occur.
 
-Therefore, since version 2.3, **Charba** forces the user to define which kind of resources must be applied to GWT project, before starting using **Charba**. That means before calling whatever **Charba** API, the resource to use to inject [Chart.JS](http://www.chartjs.org/) must be set, otherwise an exception will occur.
+Furthermore, since version 3.0, **Charba** enables the [Chart.JS](http://www.chartjs.org/) feature to decide which date time java script library to use to support timeseries charts. The [Chart.JS](http://www.chartjs.org/) bundle is not longer used in order to inject separately the date time library and its CHART.JS adapter.
 
-**Charba** provides 2 objects, where [Chart.JS](http://www.chartjs.org/) module are defined in different way:
+# Embedded resources
 
- 1. **[EmbeddedResources](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/EmbeddedResources.html)** where [Chart.JS](http://www.chartjs.org/) java script file is defined by [TextResource](http://www.gwtproject.org/javadoc/latest/index.html?com/google/gwt/resources/client/TextResource.html), therefore loaded synchronously with GWT application
- 1. **[DeferredResources](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/DeferredResources.html)** where [Chart.JS](http://www.chartjs.org/) java script file is defined by [ExternalTextResource](http://www.gwtproject.org/javadoc/latest/index.html?com/google/gwt/resources/client/ExternalTextResource.html), therefore loaded asynchronously with GWT application
+An embedded resource contains the java script code to inject inside a specific class and, when invoked, it will inject the code into DOM tree.
+
+There are 3 different `embedded resources` depending on date time library to inject:
+
+ 1. **[EmbeddedResources](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/EmbeddedResources.html)** which injects [Chart.JS](http://www.chartjs.org/) java script file, [MOMENT.js](https://momentjs.com/) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-moment).
+ 1. **[LuxonEmbeddedResources](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/LuxonEmbeddedResources.html)** which injects [Chart.JS](http://www.chartjs.org/) java script file, [Luxon](https://moment.github.io/luxon/) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-luxon).
+ 1. **[DatefnsEmbeddedResources](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/DatefnsEmbeddedResources.html)** which injects [Chart.JS](http://www.chartjs.org/) java script file, [Date-fns](https://date-fns.org/) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-date-fns).
 
 Then, before using **Charba**, you must set which kind of resources you want to use (and that's **mandatory**):
 
 ```java
+// Moment
 ResourcesType.setClientBundle(EmbeddedResources.INSTANCE);
-// or
-ResourcesType.setClientBundle(DeferredResources.INSTANCE);
+// or Luxon
+ResourcesType.setClientBundle(LuxonEmbeddedResources.INSTANCE);
+// or Datefns 
+ResourcesType.setClientBundle(DatefnsEmbeddedResources.INSTANCE);
 ```
 
-Setting the embedded one, nothing change comparing with previous versions of **Charba**.
+# Deferred resources (only GWT artifact)
 
-For users who wants to leverage on asynchronously loading of [Chart.JS](http://www.chartjs.org/) module or want to leverage on [GWT code splitting](http://www.gwtproject.org/doc/latest/DevGuideCodeSplitting.html), they should use the deferred resources and start using **Charba** inside the callback of successfully load of [Chart.JS](http://www.chartjs.org/).
+A deferred resource contains the java script code to inject by GWT [ClientBundle](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html#TextResource) and it will be injected into DOM tree by [EntryPointStarter](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/EntryPointStarter.html).
 
-To help the users who want to use the deferred resources, **Charba** provides an utility, [EntryPointStarter](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/EntryPointStarter.html) which waits the callback for you. The following is an example related to GWT code splitting:
+For users who wants to leverage on asynchronously loading of [Chart.JS](http://www.chartjs.org/) module, date time library and adapter or want to leverage on [GWT code splitting](http://www.gwtproject.org/doc/latest/DevGuideCodeSplitting.html), they should use the deferred resources and start using **Charba** inside the callback of successfully load of needed resources.
+
+There are 3 different `deferred resources` depending on date time library to inject:
+
+ 1. **[DeferredResources](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/DeferredResources.html)** where [Chart.JS](http://www.chartjs.org/) java script file is defined by [ExternalTextResource](http://www.gwtproject.org/javadoc/latest/index.html?com/google/gwt/resources/client/ExternalTextResource.html), therefore loaded asynchronously with GWT application
+ 1. **[LuxonDeferredResources](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/LuxonDeferredResources.html)** which injects [Chart.JS](http://www.chartjs.org/) java script file, [Luxon](https://moment.github.io/luxon/) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-luxon).
+ 1. **[DatefnsDeferredResources](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/DatefnsDeferredResources.html)** which injects [Chart.JS](http://www.chartjs.org/) java script file, [Date-fns](https://date-fns.org/) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-date-fns).
+
+Then, before using **Charba**, you must set which kind of resources you want to use (and that's **mandatory**) by the [EntryPointStarter](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/EntryPointStarter.html), as following:
 
 ```java
 GWT.runAsync(new RunAsyncCallback() {
@@ -34,7 +50,12 @@ GWT.runAsync(new RunAsyncCallback() {
 
 	@Override
 	public void onSuccess() {
-		EntryPointStarter.run(new Runnable() {
+		// MOMENT
+		EntryPointStarter.run(DeferredResources.INSTANCE, new Runnable() {
+		// LUXON
+		// EntryPointStarter.run(LuxonDeferredResources.INSTANCE, new Runnable() {
+		// Datefns
+		// EntryPointStarter.run(DatefnsDeferredResources.INSTANCE, new Runnable() {
 			
 			@Override
 			public void run() {
@@ -45,11 +66,11 @@ GWT.runAsync(new RunAsyncCallback() {
 });
 ```
 
-## Polyfilling your GWT project
+## Polyfilling your project
 
 Starting from **Charba** version 2.x, leveraging on [JSINTEROP](http://www.gwtproject.org/doc/latest/DevGuideCodingBasicsJsInterop.html), it does not work on `Internet Explorer 11` and other aged browsers because of Javascript lanaguage implementation can not provide all methods needed to JSINTEROP.
 
-The common solution is to apply a polyfill, which is adding the “missing pieces” without which nothing would work as expected.
+The common solution is to apply a polyfill, which is adding the `missing pieces` without which nothing would work as expected.
 Polyfills are in fact a very bad thing, as long as they are a very big thing. 
 
 **Don't add them unless you need them.** 
@@ -71,11 +92,11 @@ What is `core-js`?
 
 It's the most universal and the most popular way to polyfill JavaScript standard library.
 
-The following steps describe how to polyfill you GWT application by CoreJs.
+The following steps describe how to polyfill your application by CoreJs.
 
  1. **Get CoreJs**. Seeing the [CoreJs installation section](https://github.com/zloirock/core-js#installation), there is [this official link](https://unpkg.com/core-js-bundle@3.6.1/minified.js), for last version 3.6.1, where you can download CoreJs. 
- 1. **Add to your project**. You can save the minified CoreJs file in your project, for instance in your WAR folder, the same folder of GWT html page.
- 1. **Change your html page**. You can add the following HTML script tag in you web page, in the `head` section, before loading your GWT application:
+ 1. **Add to your project**. You can save the minified CoreJs file in your project, for instance in your WAR folder, the same folder of html page.
+ 1. **Change your html page**. You can add the following HTML script tag in you web page, in the `head` section, before loading your application:
 
 ```html
  <head>
@@ -96,7 +117,7 @@ What is `polyfill.io`?
 
 - It's a service which accepts a request for a set of browser features and returns only the polyfills that are needed by the requesting browser. 
 
-To activate the polyfill by `polyfill.io`, you just need to add the following HTML script tag in you web page, in the `head` section, before loading your GWT application:
+To activate the polyfill by `polyfill.io`, you just need to add the following HTML script tag in you web page, in the `head` section, before loading your application:
 
 ```html
  <head>

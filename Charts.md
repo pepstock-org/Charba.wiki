@@ -6,22 +6,40 @@ There 3 main sections:
   2. **Data** which represents the data which must be showed by the chart. This part contains the [datasets](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/data/Dataset.html) with data and configuration how data should be showed and the labels for each dataset and data. See [Data](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/data/) element.
   3. **Options** which represents a set of options to configure the chart. See [Options](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/configuration/).
   
-## Usage
+## Usage 
 
-A **Charba** chart extends always [AbstractChart](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/AbstractChart.html) which is a [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html) and implements [IsChart](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/IsChart.html) interface which is passed to callbacks, events handlers, plugins and all other customization items.
+A **Charba** chart extends always [AbstractChart](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/AbstractChart.html) which wraps a DOM [DIV element](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/Div.html) and implements [IsChart](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/IsChart.html) interface which is passed to callbacks, events handlers, plugins and all other customization items.
+
+In the java constructor of chart, you can set all options and datasets definitions needed for your project.
+
+Programmatically, you could implement a chart as following (be sure to have into ypur classpath the `charba-[version.release].jar` file):
+
+```java
+   ...
+   LineChart chart = new LineChart();
+   component.add(chart);
+   ...
+   // example with Elemental2
+   Element elel = chart.getChartElement().as();
+   DomGlobal.document.body.appendChild(elel);
+```
+
+## Usage by widget (only GWT artifact)
+
+A **Charba** chart widget for GWT extends always [AbstractChartWidget](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/gwt/widgets/AbstractChartWidget.html) which is a [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html) and implements [IsChart](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/IsChart.html) interface which is passed to callbacks, events handlers, plugins and all other customization items.
 
 The charts can be implemented leveraging on [UIBinder](http://www.gwtproject.org/doc/latest/DevGuideUiBinder.html) feature of GWT or also programmatically.  
 
-Using as example a Line chart, here is an example how to include it into a UIBinder file:
+Using as example a Line chart, here is an example how to include it into a UIBinder file (be sure to have into ypur classpath the `charba-[version.release]-gwt.jar` file):
 
 ```xml
 <ui:UiBinder xmlns:ui="urn:ui:com.google.gwt.uibinder"
    xmlns:g="urn:import:com.google.gwt.user.client.ui"
-   xmlns:c="urn:import:org.pepstock.charba.client">
+   xmlns:c="urn:import:org.pepstock.charba.client.gwt.widgets">
 
    <g:HTMLPanel  width="100%">
       ....
-      <c:LineChart ui:field="chart"/>
+      <c:LineChartWidget ui:field="chart"/>
       ...
    </g:HTMLPanel>
 </ui:UiBinder> 
@@ -32,7 +50,7 @@ Into GWT component related to UIbinder definition, we could reference it as foll
 ```java
    ...
    @UiField
-   LineChart chart;
+   LineChartWidget chart;
    ...
 ```
 
@@ -42,7 +60,7 @@ Programmatically, you could implement a chart as following:
 
 ```java
    ...
-   LineChart chart = new LineChart();
+   LineChartWidget chart = new LineChartWidget();
    component.add(chart);
    ...
 ```
@@ -200,8 +218,6 @@ chart.resize();
 
 Will clear the chart canvas. Used extensively internally between animation frames, but you might find it useful.
 
-**PAY ATTENTION** that this method override the `clear` method of [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html) without calling it.
-
 ```java
 // Will clear the canvas that myLineChart is drawn on
 chart.clear();
@@ -276,7 +292,7 @@ if (amount > 0){
 
 # CHARBA chart methods 
 
-For each chart, there are a set of methods which are extending [GWT SimplePanel](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/SimplePanel.html). These are available on all charts created with **Charba**.
+For each chart, there are a set of methods which are available on all charts created with **Charba**.
 
 ## isInitialized()
 
@@ -284,15 +300,15 @@ Provides `true` if [Chart.JS](http://www.chartjs.org/) chart instance has been i
 
 ## getId()
 
-Returns the unique ID assigned to the chart. This ID is leveraging on GWT capability to provide a unique string ID inside a document, by `Document.get().createUniqueId()`. This is NOT the same id property, used by [Chart.JS](http://www.chartjs.org/).
+Returns the unique ID assigned to the chart which is set to DOM [DIV element](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/Div.html). This is NOT the same id property, used by [Chart.JS](http://www.chartjs.org/).
 
 ## getCanvas()
 
-Provides the [canvas](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/client/Canvas.html) instance used by [Chart.JS](http://www.chartjs.org/) to draw the chart. This is helpful when a plugin or controller is created to work directly on the canvas.
+Provides the DOM [CANVAS element](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/Canvas.html) instance used by [Chart.JS](http://www.chartjs.org/) to draw the chart. This is helpful when a plugin or controller is created to work directly on the canvas.
 
-## getElement()
+## getChartElement()
 
-Provides the the object's underlying DOM [element](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/UIObject.html#getElement--) used by **Charba** to wrap the chart.
+Provides the the object's underlying DOM [DIV element](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/Div.html) used by **Charba** to wrap the chart.
 
 ## getNode()
 

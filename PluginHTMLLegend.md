@@ -89,7 +89,7 @@ The following are the attributes that you can set to plugin options:
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
 | display | boolean | `true` | if `true`, the HTML legend is showed.
-| cursorPointer | [Cursor](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Style.Cursor.html) | Cursor.POINTER | Cursor style when it's over of legend. 
+| cursorPointer | [CursorType](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/enums/CursorType.html) | CursorType.POINTER | Cursor style when it's over of legend. 
 | maxLegendColumns | int | Integer.MAX_VALUE | Amount of legend items to show in the same row before creating new row.
 
 ## Configuration
@@ -120,7 +120,7 @@ The HTML structure is:
 </TABLE>
 ```
 
-inside a [DIV wrapper element](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/DivElement.html). All styles are applied directly to the elements therefore no CSS style file by class or id are managed. 
+inside a DOM DIV element. All styles are applied directly to the elements therefore no CSS style file by class or id are managed. 
 
 ## Setting HTML Legend Text
 
@@ -133,7 +133,7 @@ By default, if the legend text (provided by labels or dataset label) contains `\
 
 ### Legend Text Callback
 
-The plugin provides a callback to change the value of legend text which can return a [SafeHtml](http://www.gwtproject.org/javadoc/latest/com/google/gwt/safehtml/shared/SafeHtml.html) to apply as legend text.
+The plugin provides a callback to change the value of legend text which can return a [SafeHtml](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/safehtml/SafeHtml.html) to apply as legend text.
 
 [[images/htmlLegendSplit.png|align=center]]
 
@@ -164,5 +164,5 @@ option.setLegendTextCallback(new HtmlLegendTextCallback(){
 There are a couple of limitations on current implementation:
 
   1. [Position.LEFT](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/enums/Position.html#LEFT) and [Position.RIGHT](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/enums/Position.html#RIGHT) are ignored and Position.LEFT is managed as [Position.TOP](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/enums/Position.html#TOP) and Position.RIGHT is managed as [Position.BOTTOM](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/enums/Position.html#BOTTOM)
-  1. [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)s provided by a dataset callback are ignored.
+  1. [CanvasGradientItem](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/CanvasGradientItem.html)s provided by a dataset callback are ignored.
    

@@ -55,6 +55,7 @@
         * [Linear axes](CartesianLinearAxes)
         * [Logarithmic axes](CartesianLogarithmicAxes)
         * [Time axes](CartesianTimeAxes)
+          * [Date adapters](DateAdapters)
       * Radial axes
         * [Linear axes](RadialAxes)
   * [Plugins](Plugins)

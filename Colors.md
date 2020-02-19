@@ -57,12 +57,12 @@ A pattern represents an opaque object, based on an image, that it can be used to
 
 Apart of the image, to create a pattern you could decide how to repeat the pattern's image. Possible values are:
 
-  * ["repeat"](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.Repetition.html#REPEAT) (both directions)
-  * ["repeat-x"](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.Repetition.html#REPEAT_X) (horizontal only)
-  * ["repeat-y"](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.Repetition.html#REPEAT_Y) (vertical only)
-  * ["no-repeat"](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.Repetition.html#NO_REPEAT) (neither direction)
+  * ["repeat"](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/enums/Repetition.html#REPEAT) (both directions)
+  * ["repeat-x"](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/enums/Repetition.html#REPEAT_X) (horizontal only)
+  * ["repeat-y"](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/enums/Repetition.html#REPEAT_Y) (vertical only)
+  * ["no-repeat"](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/enums/Repetition.html#NO_REPEAT) (neither direction)
 
-If repetition is not specified creating a pattern, a value of ["repeat"](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.Repetition.html#REPEAT) will be used.
+If repetition is not specified creating a pattern, a value of ["repeat"](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/enums/Repetition.html#REPEAT) will be used.
 
 A pattern is an alternative option is to configure a dataset by [Pattern](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/Pattern.html) object, instead of using a color.
 
@@ -72,8 +72,9 @@ For example, if you wanted to fill a dataset with a pattern from an image, you c
 
 ```java
 LineDataset dataset = new LineDataset();
-      
-Pattern pattern = new Pattern(Images.INSTANCE.pattern());
+// convert a ImageResource into Img
+Img img = ImagesHelper.toImg(Images.INSTANCE.pattern());      
+Pattern pattern = new Pattern(img);
       
 dataset.setBackgroundColor(pattern);
 dataset.setBorderColor(HtmlColor.BLACK);
@@ -81,7 +82,7 @@ dataset.setBorderColor(HtmlColor.BLACK);
 dataset.setFill(Fill.origin);
 ```
 
-where `Images.INSTANCE.pattern()` is a method of a [ClientBundle](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ClientBundle.html), where the image is inside the project, as following:
+where `Images.INSTANCE.pattern()` is a method of a [ClientBundle](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ClientBundle.html), where the image is inside the project and using the [ImagesHelper](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/gwt/ImagesHelper.html) can be cast of a [Img](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/Img.html), as following:
 
 
 ```java
@@ -127,7 +128,7 @@ dataset.setBackgroundColor(p1, p2, p3, p4);
 The tiles factory can also create canvas patterns to use wherever you want in your application:
 
 ```java
-CanvasPattern canvasPattern = TilesFactory.createTile(Shape.square, "#0000FF");
+CanvasPatternItem canvasPattern = TilesFactory.createTile(Shape.square, "#0000FF");
 ```
 
 This is the [list](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/tiles/Shape.html) of shapes out-of-the-box:
@@ -166,7 +167,7 @@ There are other 2 additional shapes, available out of the box.
 [ImageShape](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/tiles/ImageShape.html) enables to use an image and apply (scaling it) into tile. The vantage is that we can decide the background of the image if it has got a transparent background.
 
 ```java
-ImageShape imageShape = new ImageShape(Images.INSTANCE.myImage());
+ImageShape imageShape = new ImageShape(ImagesHelper.toImg(Images.INSTANCE.myImage()));
 ...		
 Pattern pattern = TilesFactory.createPattern(imageShape, "#990099");
 ...
@@ -197,16 +198,16 @@ The complete configuration items are described by following table:
 | backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/IsColor.html) | rgba(100, 100, 100, 0.7) | the background color of tile
 | shapeColor | String - [IsColor](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/IsColor.html) | rgba(255, 255, 255, 0.8) | the shape color on tile
 | size | int | 20 | the size of the tile (always a square). The minimum size for a tile is **10**.
-| lineCap | [LineCap](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.LineCap.html) | LineCap.ROUND | determines the shape used to draw the end points of lines
-| lineJoin | [LineJoin](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/Context2d.LineJoin.html) | LineJoin.ROUND | determines the shape used to join two line segments where they meet
+| lineCap | [CapStyle](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/enums/CapStyle.html) | CapStyle.ROUND | determines the shape used to draw the end points of lines
+| lineJoin | [JoinStyle](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/enums/JoinStyle.html) | JoinStyle.ROUND | determines the shape used to join two line segments where they meet
 
-**Charba** provides a [TilesBuilder](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/tiles/TilesBuilder.html) to create tiles using the **set** methods in sequence and get a [pattern](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/Pattern.html) or [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html) at the end of configuration.
+**Charba** provides a [TilesBuilder](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/tiles/TilesBuilder.html) to create tiles using the **set** methods in sequence and get a [pattern](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/Pattern.html) or [CanvasPatternItem](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/CanvasPatternItem.html) at the end of configuration.
 
 ```java
 // creates a CHARBA pattern
 Pattern pattern = TilesBuilder.create().setShape(Shape.EMPTY_STAR).setBackgroundColor("#990099").asPattern();
 // creates a canvas pattern
-CanvasPattern canvasPattern = TilesBuilder.create().setShape(Shape.EMPTY_STAR).setBackgroundColor("#990099").asTile();
+CanvasPatternItem canvasPattern = TilesBuilder.create().setShape(Shape.EMPTY_STAR).setBackgroundColor("#990099").asTile();
 ```
 
 # Gradients

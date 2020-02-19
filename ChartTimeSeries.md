@@ -18,6 +18,8 @@ Every chart has got a method to create a typed dataset accordingly with the char
 
 ```java
 TimeSeriesLineChart chart = new TimeSeriesLineChart();
+// for GWT
+// TimeSeriesLineChartWidget chart = new TimeSeriesLineChartWidget();
 TimeSeriesLineDataset dataset = chart.newDataset();
 ...
 ...
@@ -79,6 +81,8 @@ The time series chart defines specific options implementation of [line](http://w
 
 ```java
 TimeSeriesLineChart chart = new TimeSeriesLineChart();
+// for GWT
+// TimeSeriesLineChartWidget chart = new TimeSeriesLineChartWidget();
 TimeSeriesLineOptions options = chart.getOptions();
 ```
 

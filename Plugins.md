@@ -210,7 +210,7 @@ public interface Plugin {
     * @param event The event object.
     * @return false to discard the event.
     */
-   boolean onBeforeEvent(IsChart chart, ChartNativeEvent event);
+   boolean onBeforeEvent(IsChart chart, BaseNativeEvent event);
 
    /**
     * Called after the 'event' has been consumed. Note that this hook will not be called if the 'event' has been previously
@@ -219,7 +219,7 @@ public interface Plugin {
     * @param chart The chart instance.
     * @param event The event object.
     */
-   void onAfterEvent(IsChart chart, ChartNativeEvent event);
+   void onAfterEvent(IsChart chart, BaseNativeEvent event);
 
    /**
     * Called after the chart as been resized.
@@ -453,13 +453,15 @@ Some plugins, written in java script, are already developed and available for [C
 
 **Charba** provides you the way to import and leverage on these plugins.
 
+The following list of steps is related to GWT projects. For J2CL applications, you must implement an [AbstractInjectableResource](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/AbstractInjectableResource.html) in order to provide the javascript content as strings.
+
 These are the steps:
 
- 1. take the java script plugin and store in your GWT project into a resource folder.
- 1. create a GWT [ClientBundle](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html) to get the java script plugin as GWT [TextResource](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html#TextResource).
- 1. use **Charba** [Injector](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/Injector.html) to inject the plugin. It's **IMPORTANT** to inject [Chart.JS](http://www.chartjs.org/) before the plugin because usually the plugin registers itself and therefore [Chart.JS](http://www.chartjs.org/) must be available.
- 1. Create a GWT java script object, with some properties to configure the plugin (see [above](#options)).
- 1. Create the view with a chart with the statement to activate the plugin.
+ 1. take the java script plugin and store in your project into a resource folder 
+ 1. create a GWT [ClientBundle](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html) to get the java script plugin as GWT [TextResource](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html#TextResource)
+ 1. use **Charba** [Injector](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/Injector.html) to inject the plugin. It's **IMPORTANT** to inject [Chart.JS](http://www.chartjs.org/) before the plugin because usually the plugin registers itself and therefore [Chart.JS](http://www.chartjs.org/) must be available
+ 1. Create a java script object, with some properties to configure the plugin (see [above](#options))
+ 1. Create the view with a chart with the statement to activate the plugin
 
 Here is an example, how to include [Stacked100](https://github.com/y-takey/chartjs-plugin-stacked100) plugin:
 
@@ -487,11 +489,9 @@ public interface MyResources extends ClientBundle {
  * Inject the javascript resource into you main page or before using the plugin:
 
 ```java
-// Inject CHART.JS and Charba helper before injecting the plugin
-// MUST BE perform before the plugin if before you don't invoke any other Charba API 
-Injector.ensureInjected(ResourcesType.getClientBundle().chartJs());
-Injector.ensureInjected(ResourcesType.getClientBundle().charbaHelper());
-// Inject plugin
+// create an injectable resource by text resource of plugin
+InjectableTextResource plugin = new InjectableTextResource(MyResources.INSTANCE.chartJsStacked100Source());
+// inject plugin
 Injector.ensureInjected(MyResources.INSTANCE.chartJsStacked100Source());
 ```
  

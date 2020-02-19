@@ -44,7 +44,7 @@ The following are the attributes that you can set:
 | pointHoverBorderWidth | int[] | Yes | Border width of point when hovered. 
 | pointHoverRadius | double[] | Yes | The radius of the point when hovered.
 | pointRadius | double[] | Yes | The radius of the point shape. If set to 0, the point is not rendered.
-| pointStyle | [PointStyle](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/enums/PointStyle.html)[] - [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html)[] - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)[] - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html)[] | Yes | Style of the point.  
+| pointStyle | [PointStyle](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/enums/PointStyle.html)[] - [Img](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/Img.html)[] | Yes | Style of the point.  
 | pointRotation | double[] | Yes | the rotation of the point in degrees.
 | spanGaps | boolean | - | If `true`, lines will be drawn between points with no or null data. If `false`, points with `NaN` data will create a break in the line.
 | type | [Type](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/Type.html) | - | The type of dataset based on type of chart.
@@ -53,6 +53,8 @@ Every chart has got a method to create a typed dataset accordingly with the char
 
 ```java
 RadarChart chart = new RadarChart();
+// for GWT
+// RadarChartWidget chart = new RadarChartWidget();
 RadarDataset dataset = chart.newDataset();
 ...
 ...
@@ -91,6 +93,8 @@ The radar chart defines specific [options implementation](http://www.pepstock.or
 
 ```java
 RadarChart chart = new RadarChart();
+// for GWT
+// RadarChartWidget chart = new RadarChartWidget();
 RadarOptions options = chart.getOptions();
 ```
 
@@ -100,6 +104,8 @@ Scriptable options at dataset level accept a callback which is called for each o
 
 ```java
 RadarChart chart = new RadarChart();
+// for GWT
+// RadarChartWidget chart = new RadarChartWidget();
 RadarDataset dataset = chart.newDataset();
 
 dataset.setBackgroundColor(new BackgroundColorCallback() {
@@ -277,19 +283,17 @@ The [backgroundColor](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/cli
 
  * [Pattern](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/Pattern.html)
  * [Gradient](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/Gradient.html)
- * [CanvasPattern](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasPattern.html)
- * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
+ * [CanvasPatternItem](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/CanvasPatternItem.html)
+ * [CanvasGradientItem](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/CanvasGradientItem.html)
 
 The [borderColor](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/callbacks/BorderColorCallback.html) callback can provide one of the following object types:
  * [Gradient](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/colors/Gradient.html)
- * [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html)
+ * [CanvasGradientItem](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/CanvasGradientItem.html)
 
 The [pointStyle](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/callbacks/PointStyleCallback.html) callback can provide one of the following object types:
 
  * [PointStyle](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/enums/PointStyle.html)
- * [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html)
- * [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html)
- * [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html)
+ * [Img](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/Img.html)
 
 The [fill](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/callbacks/FillCallback.html) callback can provide one of the following object types:
 

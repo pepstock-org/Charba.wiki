@@ -350,7 +350,7 @@ To apply a specific CSS style, you can create a CSS resource in your project as 
 }
 ```
 
-And then you can create your resource bundle (defined as text resource and NOT CSS resource) as following:
+And then you can create your resource bundle (defined as text resource and NOT CSS resource, if you are using GWT artifact) or implementing an [AbstractInjectableResource](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/AbstractInjectableResource.html), as following:
 
 ```java
 public interface MyResources extends ClientBundle {
@@ -366,7 +366,10 @@ public interface MyResources extends ClientBundle {
 Finally you can inject the CSS resource by the injector, provided by **Charba**, in your entry point as following:
 
 ```java
-Injector.ensureCssInjected(MyResources.INSTANCE.legend());
+// create an injectable resource by text resource
+InjectableTextResource css = new InjectableTextResource(MyResources.INSTANCE.legend());
+// inject CSS 
+Injector.ensureCssInjected(css);
 ```
 
 But **Charba** provides a plugin to manage HTML legend out of the box which can help you to define your legend as HTML. See [HTML legend](PluginHTMLLegend) plugin for details.
@@ -854,7 +857,7 @@ The following are the attributes that you can set:
 | hitRadius | int | 1 | Extra radius added to point radius for hit detection. 
 | hoverBorderWidth | int | 1 | Stroke width when hovered. 
 | hoverRadius | int | 4 | Point radius when hovered. 
-| pointStyle | [PointStyle](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/enums/PointStyle.html) - [ImageElement](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/ImageElement.html) - [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html) - [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html) | PointStyle.CIRCLE | Point style.
+| pointStyle | [PointStyle](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/enums/PointStyle.html) - [Img](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/elements/Img.html) | PointStyle.CIRCLE | Point style.
 | radius | int | 3 | Point radius.
 | rotation | double | 0 | the point rotation (in degrees).
 

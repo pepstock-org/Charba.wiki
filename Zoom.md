@@ -30,8 +30,17 @@ ZoomPlugin.enable();
 // enabling the plugin with `true` parameter
 // the plugin is registered to all charts
 // --------------------------------------
-ZoomPlugin.enable(true)
+ZoomPlugin.enable(true);
+
+// --------------------------------------
+// enabling the plugin with `true` parameter
+// the plugin is registered to all charts and
+// another `true` parameter to inject the HammerJS
+// --------------------------------------
+ZoomPlugin.enable(true, true);
 ```
+
+With last sample, you can decide if you want to inject [Hammer.JS](https://github.com/hammerjs/hammer.js) (default), passing `false`. This could be helpful when you have another library which is using and injecting Hammer.JS.
 
 To activate the plugin in a specific chart, it's enough to provide the configuration options (see [below](Zoom#configuration)) or enabling it by:
 

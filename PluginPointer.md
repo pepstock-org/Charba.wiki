@@ -2,7 +2,7 @@
 
 **Charba** provides a plugin implementation to set the cursor of the chart when a chart and clickable element is hovered.
 
-The goal is to change the style of [cursor](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Style.Cursor.html) to highlight that the element could be clickable.
+The goal is to change the style of [cursor](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/enums/CursorType.html) to highlight that the element could be clickable.
 
 This plugin, as singleton, can be set both at global and at chart level.
 
@@ -26,7 +26,7 @@ In this case you should instantiate a [ChartPointerOptions](http://www.pepstock.
 // INLINE
 // Set "crosshair" overriding the default cursor
 ChartPointerOptions option = new ChartPointerOptions();
-option.setCursorPointer(Cursor.CROSSHAIR);
+option.setCursorPointer(CursorType.CROSSHAIR);
 
 // --------------------------------------
 // store the plugin options by plugin ID
@@ -40,7 +40,7 @@ chart.getOptions().getPlugins().setOptions(option);
 // GLOBAL
 // Set "crosshair" overriding the default cursor
 ChartPointerOptions option = new ChartPointerOptions();
-option.setCursorPointer(Cursor.CROSSHAIR);
+option.setCursorPointer(CursorType.CROSSHAIR);
 
 // --------------------------------------
 // store the plugin options by plugin ID
@@ -86,7 +86,7 @@ The following are the attributes that you can set to plugin options:
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| cursorPointer | [Cursor](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/Style.Cursor.html) | Cursor.POINTER | Cursor style when it's over of selectable dataset on chart. 
+| cursorPointer | [CursorType](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/dom/enums/CursorType.html) | CursorType.POINTER | Cursor style when it's over of selectable dataset on chart. 
 | elements | [PointerElement](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/impl/plugins/enums/PointerElement.html) | PointerElement.DATASET, PointerElement.TITLE, PointerElement.AXES, PointerElement.LEGEND | Chart elements where, when it's over of element on chart, the cursor pointer will be applied. 
 
 By `elements` array property, you can decide on which chart elements the cursor pointer will be applied.
