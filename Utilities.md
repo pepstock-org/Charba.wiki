@@ -47,3 +47,8 @@ The JSON object contains methods for converting values to JSON.
 
 See [here](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/utils/JSON.html) the complete list of methods.
 
+## RegExp
+
+The RegExp object is used for matching text with a pattern.
+
+See [here](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/utils/RegExp.html) the complete list of methods.
