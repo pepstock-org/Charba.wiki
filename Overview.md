@@ -278,7 +278,6 @@ If you are using [Gradle](https://gradle.org/):
 
 ```json
 compile group: 'org.pepstock', name: 'charba', version: '3.0'
-## for GWT
 compile group: 'org.pepstock', name: 'charba', version: '3.0-gwt'
 ```
 
@@ -294,4 +293,17 @@ To install in your GWT project, both for GWT and for J2CL artifacts, you must th
 
 As the name suggests, JsInterop is a way of interoperating Java with JavaScript. It offers a better way of communication between the two using annotations instead of having to write java script in your classes (using JSNI).
 
-**PAY ATTENTION** that GWT compiler (you are using for your project) requires `-generateJsInteropExports` to be passed.    
+**PAY ATTENTION** that GWT compiler (you are using for your project) requires `-generateJsInteropExports` to be passed. 
+
+If you are using [Apache Maven](https://maven.apache.org/):
+
+```xml
+<plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>gwt-maven-plugin</artifactId>
+  ...
+  <configuration>
+    <generateJsInteropExports>true</generateJsInteropExports>
+  </configuration>
+</plugin>
+```
