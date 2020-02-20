@@ -18,7 +18,7 @@ Since version **3**, **Charba** is mainly a [J2CL - JavaToClosure](https://githu
 The following list of items provides the mainly changes must be applied to an existing GWT project which is using **Charba** with a version 1.x or 2.x:
 
   * add new **Charba** artifact (`charba-[version.release]-gwt.jar`) to GWT project, removing the previous **Charba** jar file.
-  * replace all import package for chart classes from **org.pepstock.charba.client.[chartType]Chart** to **org.pepstock.charba.client.gwt.widgets.[chartType]ChartWidget**, both on java classes and UIBinder XML files.
+  * replace all import package statement for chart classes from **org.pepstock.charba.client.[chartType]Chart** to **org.pepstock.charba.client.gwt.widgets.[chartType]ChartWidget**, both on java classes and UIBinder XML files.
   * replace all chart class names from **[chartType]Chart** to **[chartType]ChartWidget**, both on java classes and UIBinder XML files.
   * `LegendCallback` and `HtmlLegendTextCallback` are now using a **Charba** [SafeHtml](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/dom/safehtml/SafeHtml.html) and not GWT one anymore.
 
