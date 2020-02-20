@@ -123,7 +123,7 @@ Since version **3**, **Charba** has got an own DOM tree manager which allows to 
 
 **Charba** enables the possibility to embed a specific date time library, needed to [Chart.JS](http://www.chartjs.org/) to use timeseries, providing the embedding items based on the 3 date time libraries currently available their CHART.JS adapters:
      * [MOMENT.js](https://momentjs.com/), version [2.24.0](https://github.com/moment/moment/releases/tag/2.24.0) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-moment/releases/tag/v0.1.1), at version 0.1.1.
-     * [Luxon](https://moment.github.io/luxon/), version [1.21.3](https://github.com/moment/luxon/releases/tag/1.21.3) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-luxon/releases/tag/v0.2.0), at version 0.2.0.
+     * [Luxon](https://moment.github.io/luxon/), version [1.22.0](https://github.com/moment/luxon/releases/tag/1.22.0) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-luxon/releases/tag/v0.2.0), at version 0.2.0.
      * [Date-fns](https://date-fns.org/) version [2.9.0](https://github.com/date-fns/date-fns/releases/tag/v2.9.0) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-date-fns/releases/tag/v1.0.0), at version 1.0.0. Datefns is not separately embedded (like Luxon or Moment) because is already included into CHART.JS adapter.
 
 Furthermore **Charba** has got embedded a set of [Chart.JS](http://www.chartjs.org/) in order to enrich own features:
@@ -147,15 +147,15 @@ See here the license and versions matrix.
 | Chart.JS Luxon adapter | [0.2.0](https://github.com/chartjs/chartjs-adapter-luxon/releases/tag/v0.2.0) | [MIT](https://raw.githubusercontent.com/chartjs/chartjs-adapter-luxon/master/LICENSE.md)
 | Chart.JS Datefns adapter | [1.0.0](https://github.com/chartjs/chartjs-adapter-date-fns/releases/tag/v1.0.0) | [MIT](https://raw.githubusercontent.com/chartjs/chartjs-adapter-date-fns/master/LICENSE.md)
 | Moment | [2.24.0](https://github.com/moment/moment/releases/tag/2.24.0) | [MIT](https://github.com/moment/moment/blob/develop/LICENSE)
-| Luxon | [1.21.3](https://github.com/moment/luxon/releases/tag/1.21.3) | [MIT](https://raw.githubusercontent.com/moment/luxon/master/license.md)
+| Luxon | [1.22.0](https://github.com/moment/luxon/releases/tag/1.22.0) | [MIT](https://raw.githubusercontent.com/moment/luxon/master/license.md)
 | Datefns | [2.9.0](https://github.com/date-fns/date-fns/releases/tag/v2.9.0) | [MIT](https://kossnocorp.mit-license.org/)
 | DataLabels | [0.7.0](https://github.com/chartjs/chartjs-plugin-datalabels/releases/tag/v0.7.0) | [MIT](https://raw.githubusercontent.com/chartjs/chartjs-plugin-datalabels/v0.7.0/LICENSE.md)
 | Labels | [1.1.0](https://github.com/emn178/chartjs-plugin-labels/releases/tag/v1.1.0) | [MIT](https://raw.githubusercontent.com/emn178/chartjs-plugin-labels/v1.1.0/LICENSE.txt)
 | Zoom | [0.7.5](https://github.com/chartjs/chartjs-plugin-zoom/releases/tag/v0.7.5) | [MIT](https://github.com/chartjs/chartjs-plugin-zoom/blob/master/LICENSE.md)
-| HammerJS | [version 2.0.8](https://github.com/hammerjs/hammer.js/releases/tag/v2.0.8) | [MIT](https://github.com/hammerjs/hammer.js/blob/master/LICENSE.md)
+| HammerJS | [2.0.8](https://github.com/hammerjs/hammer.js/releases/tag/v2.0.8) | [MIT](https://github.com/hammerjs/hammer.js/blob/master/LICENSE.md)
 | Annotation | [7037eea71314613a8af83d2298241841cbc34c4f](https://github.com/chartjs/chartjs-plugin-annotation) | [MIT](https://github.com/chartjs/chartjs-plugin-annotation/blob/master/LICENSE.md)
 
-To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20200101, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.8/build.xml).
+To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20200204, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.8/build.xml).
 
 # Components matrix 
 
@@ -182,7 +182,7 @@ The following matrixes are showing the dependencies with version of components w
 | 2.6    | -              | 1.0.2                 | 2.8.2              | v20190929      |
 | 2.7    | -              | 1.0.2                 | 2.8.2              | v20191111      |
 | 2.8    | -              | 2.0.0                 | 2.8.2              | v20200101      |
-| 3.0    | 1.0.0          | 2.0.0                 | 2.8.2              | v20200101      |
+| 3.0    | 1.0.0          | 2.0.0                 | 2.8.2              | v20200204      |
 
 ## CHART.JS core components
 
@@ -205,7 +205,7 @@ The following matrixes are showing the dependencies with version of components w
 | 2.6    | 2.9.2    | -                       | -      | -                      | -      | -                        | -       |
 | 2.7    | 2.9.3    | -                       | -      | -                      | -      | -                        | -       |
 | 2.8    | 2.9.3    | -                       | -      | -                      | -      | -                        | -       |
-| 3.0    | 2.9.3    | 0.1.1                   | 2.24.0 | 0.2.0                  | 1.21.3 | 1.0.0                    | 2.9.0   |
+| 3.0    | 2.9.3    | 0.1.1                   | 2.24.0 | 0.2.0                  | 1.22.0 | 1.0.0                    | 2.9.0   |
 
 ## CHART.JS plugin components
 

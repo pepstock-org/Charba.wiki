@@ -110,6 +110,26 @@ axis.getTime().getDisplayFormats().setDisplayFormat(TimeUnit.DAY, "MMM D h:mm a"
 
 This method can override the defaults. To see the defaults, see the [date adapter](DateAdapters) implementation because every adapter can have own syntax and defaults.
 
+## Adapters
+
+The adapters options are used to configure the adapter for external date library if that adapter needs or supports options.
+
+The [adapters options](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/configuration/Adapters.html) configuration is nested into the scale configuration as following: 
+
+```java
+CartesianTimeAxis axis = new CartesianTimeAxis(chart);
+
+// LUXON options
+LuxonOptions options = new LuxonOptions();
+options.setLocale("us");
+
+axis.getAdapters().setDate(options);
+```
+
+**PAY ATTENTION** that only [Luxon]((DateAdapters#Luxon) date adapters can be configured with additional options.
+
+For more details, have a look how to configure a [Luxon](DateAdapters#Luxon) date adapters.
+
 ## Ticks configuration
 
 The time axis provides the following options for configuring tick marks. These options extend the [common tick configuration](CartesianAxes#tick-configuration).

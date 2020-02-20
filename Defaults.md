@@ -606,6 +606,20 @@ The following are the attributes that you can set:
 
 For more details, have a look how to configure a [cartesian time axis](CartesianTimeAxes).
 
+## Adapters
+
+The adapters options are used to configure the adapter for external date library if that adapter needs or supports options.
+
+The [adapters options](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/options/Adapters.html) configuration is nested into the scale configuration as following: 
+
+```java
+Defaults.get().getScale().getAdapters();
+```
+
+**PAY ATTENTION** that only [Luxon]((DateAdapters#Luxon) date adapters can be configured with additional options.
+
+For more details, have a look how to configure a [Luxon](DateAdapters#Luxon) date adapters.
+
 # Charts
 
 To change the global options for a specific chart type, **Charba** is providing the method `getOptions` in the [Defaults](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/Defaults.html) class.

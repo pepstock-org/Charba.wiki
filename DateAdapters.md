@@ -14,17 +14,17 @@ The [Chart.JS](http://www.chartjs.org/) time scale requires both a date library 
 
 These are the defaults that the library implements that you can change into cartesian time axis.
 
-| Name | Default 
-| ---- | ------- 
-| millisecond | 'h:mm:ss.SSS a'
-| second | 'h:mm:ss a' 
-| minute | 'h:mm a' 
-| hour | 'hA'
-| day | 'MMM D' 
-| week | 'll' 
-| month | 'MMM YYYY' 
-| quarter | '[Q]Q - YYYY' 
-| year | 'YYYY' 
+| Name | Default | Example
+| ---- | ------- | -------
+| millisecond | h:mm:ss.SSS a | 7:25:34.639 pm
+| second | h:mm:ss a | 7:25:34 pm
+| minute | h:mm a | 7:25 pm
+| hour | hA | 7PM
+| day | MMM D | Feb 19
+| week | w YYYY | 8 2020
+| month | MMM YYYY | Feb 2020
+| quarter | [Q]Q - YYYY | Q1 - 2020
+| year | YYYY | 2020
 
 To see all available formats, have a look [here](https://moment.github.io/luxon/docs/manual/formatting.html) into Moment.js documentation.
 
@@ -34,19 +34,31 @@ To see all available formats, have a look [here](https://moment.github.io/luxon/
 
 These are the defaults that the library implements that you can change into cartesian time axis.
 
-| Name | Default 
-| ---- | ------- 
-| millisecond | 'h:mm:ss.SSS a' 
-| second | 'h:mm:ss a' 
-| minute | 'h:mm a' 
-| hour | 'h' 
-| day | 'MMM d' 
-| week | 'DD' 
-| month | 'MMM yyyy' 
-| quarter | ''Q'q - yyyy' 
-| year | 'yyyy'
+| Name | Default | Example
+| ---- | ------- | -------
+| millisecond | h:mm:ss.SSS a | 7:26:39.413 PM
+| second | h:mm:ss a | 7:26:39 PM
+| minute | h:mm a | 7:26 PM
+| hour | ha | 7PM
+| day | MMM d | Feb 19
+| week | W yyyy | 8 2020
+| month | MMM yyyy | Feb 2020
+| quarter | 'Q'q - yyyy | Q1 - 2020
+| year | yyyy | 2020
 
 To see all available formats, have a look [here](https://moment.github.io/luxon/docs/manual/formatting.html) into Luxon documentation.
+
+[Luxon](https://moment.github.io/luxon/) is the only adapter which can be configured in order to update some behavior during parsing, formatting and date management.
+
+The [Luxon options](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/adapters/LuxonOptions.html) has got the following table options:
+
+| Name | Type | Default | Description
+| -----| ---- | --------| -----------
+| zone | String | `null` | If defined, adapter will use that time zone. See [here](https://moment.github.io/luxon/docs/manual/zones.html) for more details
+| locale | String | `null` | If defined, adapter will use that locale. See [here](https://moment.github.io/luxon/docs/manual/intl.html) for more details
+| setZone | boolean | `false` | If `true`, adapter will apply the zone as fixed-offset one
+| outputCalendar | String | `null` | If defined, adapter will use that calendaring systems. See [here](https://moment.github.io/luxon/docs/manual/calendars.html) for more details
+| numberingSystem | String | `null` | If defined, adapter will use that numbering systems. See [here](https://moment.github.io/luxon/docs/manual/intl.html) for more details
  
 # Datefns
 
@@ -54,17 +66,17 @@ To see all available formats, have a look [here](https://moment.github.io/luxon/
 
 These are the defaults that the library implements that you can change into cartesian time axis.
 
-| Name | Default 
-| ---- | ------- 
-| millisecond | 'h:mm:ss.SSS aaaa'
-| second | 'h:mm:ss aaaa'
-| minute | 'h:mm aaaa'
-| hour | 'ha'
-| day | 'MMM d'
-| week | 'pp'
-| month | 'MMM yyyy'
-| quarter | 'qqq - yyyy'
-| year | 'yyyy'
+| Name | Default | Example
+| ---- | ------- | -------
+| millisecond | h:mm:ss.SSS aaaa | 7:27:20.682 p.m.
+| second | h:mm:ss aaaa | 7:27:20 p.m.
+| minute | h:mm aaaa | 7:27 p.m.
+| hour | ha | 7PM
+| day | MMM d | Feb 19
+| week | I yyyy | 8 2020
+| month | MMM yyyy | Feb 2020
+| quarter | qqq - yyyy | Q1 - 2020
+| year | yyyy | 2020
 
 To see all available formats, have a look [here](https://date-fns.org/v2.9.0/docs/format) into Datefns documentation.
 
@@ -72,8 +84,17 @@ To see all available formats, have a look [here](https://date-fns.org/v2.9.0/doc
 
 **Charba** enables the possibility to get a [date adapter](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/adapters/DateAdapter.html) instance from [Chart.JS](http://www.chartjs.org/) which can provides some capabilities, like formatting, parsing and date operations.
 
-```java
-// creates it
-DateAdapter adapter = ResourcesType.getClientBundle().getModule().createDateAdapter();
-```
+Here is an example how to use a [date adapter](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/adapters/DateAdapter.html) to format ticks by callback:
 
+```java
+CartesianTimeAxis axis = new CartesianTimeAxis(chart);
+axis.getTicks().setCallback(new TimeTickCallback() {
+
+	private DateAdapter adapter = new DateAdapter();
+
+	@Override
+	public String onCallback(Axis axis, Date value, String label, int index, List<TimeTickItem> values) {
+		return adapter.format(value, "yyyy");
+	}
+});
+```
