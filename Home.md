@@ -63,7 +63,6 @@
         * [Linear axes](RadialAxes)
   * [Plugins](Plugins)
   * [Controllers](Controllers)
-  * [Date time adapters](DateAdapters)
   * Coloring
      * [Colors](Colors)
      * [Patterns](Colors#patterns)
