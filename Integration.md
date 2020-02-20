@@ -1,6 +1,6 @@
 Even if **Charba** was born to be a GWT chart library, since version **3** it is now more a [J2CL - JavaToClosure](https://github.com/google/j2cl) chart library and GWT is only one of possible framework where **Charba** works. 
 
-**Charba** has got an own DOM tree manager in order to be do not have any strog dependency with DOM framework used for an application but nevertheless it is necessary that the DOM elements of **Charba** can be used by the other frameworks.
+**Charba** has got an own DOM tree manager in order to be do not have any strong dependency with DOM framework used for an application but nevertheless it is necessary that the DOM elements of **Charba** can be used by the other frameworks.
 
 For this reason, **Charba** provides a set of utilities (casting some own elements to the framework's ones) in order to enable adding a chart into a DOM framework.
 
