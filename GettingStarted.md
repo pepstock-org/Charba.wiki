@@ -12,9 +12,9 @@ An embedded resource contains the java script code to inject inside a specific c
 
 There are 3 different `embedded resources` depending on date time library to inject:
 
- 1. **[EmbeddedResources](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/EmbeddedResources.html)** which injects [Chart.JS](http://www.chartjs.org/) java script file, [MOMENT.js](https://momentjs.com/) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-moment).
- 1. **[LuxonEmbeddedResources](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/LuxonEmbeddedResources.html)** which injects [Chart.JS](http://www.chartjs.org/) java script file, [Luxon](https://moment.github.io/luxon/) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-luxon).
- 1. **[DatefnsEmbeddedResources](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/DatefnsEmbeddedResources.html)** which injects [Chart.JS](http://www.chartjs.org/) java script file, [Date-fns](https://date-fns.org/) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-date-fns).
+ 1. **[EmbeddedResources](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/resources/EmbeddedResources.html)** which injects [Chart.JS](http://www.chartjs.org/) java script file, [MOMENT.js](https://momentjs.com/) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-moment).
+ 1. **[LuxonEmbeddedResources](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/resources/LuxonEmbeddedResources.html)** which injects [Chart.JS](http://www.chartjs.org/) java script file, [Luxon](https://moment.github.io/luxon/) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-luxon).
+ 1. **[DatefnsEmbeddedResources](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/resources/DatefnsEmbeddedResources.html)** which injects [Chart.JS](http://www.chartjs.org/) java script file, [Date-fns](https://date-fns.org/) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-date-fns).
 
 Then, before using **Charba**, you must set which kind of resources you want to use (and that's **mandatory**):
 
@@ -29,17 +29,17 @@ ResourcesType.setClientBundle(DatefnsEmbeddedResources.INSTANCE);
 
 # Deferred resources (only GWT artifact)
 
-A deferred resource contains the java script code to inject by GWT [ClientBundle](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html#TextResource) and it will be injected into DOM tree by [EntryPointStarter](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/EntryPointStarter.html).
+A deferred resource contains the java script code to inject by GWT [ClientBundle](http://www.gwtproject.org/doc/latest/DevGuideClientBundle.html#TextResource) and it will be injected into DOM tree by [EntryPointStarter](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/resources/EntryPointStarter.html).
 
 For users who wants to leverage on asynchronously loading of [Chart.JS](http://www.chartjs.org/) module, date time library and adapter or want to leverage on [GWT code splitting](http://www.gwtproject.org/doc/latest/DevGuideCodeSplitting.html), they should use the deferred resources and start using **Charba** inside the callback of successfully load of needed resources.
 
 There are 3 different `deferred resources` depending on date time library to inject:
 
- 1. **[DeferredResources](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/DeferredResources.html)** where [Chart.JS](http://www.chartjs.org/) java script file is defined by [ExternalTextResource](http://www.gwtproject.org/javadoc/latest/index.html?com/google/gwt/resources/client/ExternalTextResource.html), therefore loaded asynchronously with GWT application
- 1. **[LuxonDeferredResources](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/LuxonDeferredResources.html)** which injects [Chart.JS](http://www.chartjs.org/) java script file, [Luxon](https://moment.github.io/luxon/) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-luxon).
- 1. **[DatefnsDeferredResources](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/DatefnsDeferredResources.html)** which injects [Chart.JS](http://www.chartjs.org/) java script file, [Date-fns](https://date-fns.org/) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-date-fns).
+ 1. **[DeferredResources](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/resources/DeferredResources.html)** where [Chart.JS](http://www.chartjs.org/) java script file is defined by [ExternalTextResource](http://www.gwtproject.org/javadoc/latest/index.html?com/google/gwt/resources/client/ExternalTextResource.html), therefore loaded asynchronously with GWT application
+ 1. **[LuxonDeferredResources](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/resources/LuxonDeferredResources.html)** which injects [Chart.JS](http://www.chartjs.org/) java script file, [Luxon](https://moment.github.io/luxon/) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-luxon).
+ 1. **[DatefnsDeferredResources](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/resources/DatefnsDeferredResources.html)** which injects [Chart.JS](http://www.chartjs.org/) java script file, [Date-fns](https://date-fns.org/) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-date-fns).
 
-Then, before using **Charba**, you must set which kind of resources you want to use (and that's **mandatory**) by the [EntryPointStarter](http://www.pepstock.org/Charba/2.8/org/pepstock/charba/client/resources/EntryPointStarter.html), as following:
+Then, before using **Charba**, you must set which kind of resources you want to use (and that's **mandatory**) by the [EntryPointStarter](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/resources/EntryPointStarter.html), as following:
 
 ```java
 GWT.runAsync(new RunAsyncCallback() {
