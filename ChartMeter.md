@@ -67,7 +67,7 @@ The following are the attributes that you can set:
 | displayFontColor | [IsColor](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/IsColor.html) | rgba(128, 128, 128) | Color of font color 
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | font family of label 
 | fontStyle | [FontStyle](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/enums/FontStyle.html)  | FontStyle.NORMAL |  font style of label
-| precision | int | 2 | amount to fdecimals digits to apply to the value
+| precision | int | 2 | amount to decimals digits to apply to the value
 
 ## Callback
 
