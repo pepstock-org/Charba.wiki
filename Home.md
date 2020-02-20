@@ -8,7 +8,7 @@
     * [Requirements](Overview#requirements)
     * [Installation](Overview#installation)
   * [Getting started](GettingStarted)
-  * [Integration and migration](Integration)
+  * [Migration and integration](Integration)
   * [Defaults](Defaults)
      * [Options](Defaults#options)
        * [Hover](Defaults#hover)

@@ -11,6 +11,18 @@ The main provided hooks by **Charba** are:
 
 The following sections will explain how to integrate **Charba** with [Google Elemental2](https://github.com/google/elemental2) and what must be changed into an existing GWT project, which is already using **Charba**.
 
+# Migrating existing GWT project to Charba 3
+
+Since version **3**, **Charba** is mainly a [J2CL - JavaToClosure](https://github.com/google/j2cl) chart library and [Google Web toolkit](http://www.gwtproject.org/) is considered as one of possible frameworks where can be used.
+
+The following list of items provides the mainly changes must be applied to an existing GWT project which is using **Charba** with a version 1.x or 2.x:
+
+  * add new **Charba** artifact (`charba-[version.release]-gwt.jar`) to GWT project, removing the previous **Charba** jar file.
+  * replace all import package for chart classes from **org.pepstock.charba.client.[chartType]Chart** to **org.pepstock.charba.client.gwt.widgets.[chartType]ChartWidget**, both on java classes and UIBinder XML files.
+  * replace all chart class names from **[chartType]Chart** to **[chartType]ChartWidget**, both on java classes and UIBinder XML files.
+  * `LegendCallback` and `HtmlLegendTextCallback` are now using a **Charba** [SafeHtml](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/dom/safehtml/SafeHtml.html) and not GWT one anymore.
+
+
 # Elemental2
 
 [Google Elemental2](https://github.com/google/elemental2) provides type checked access to all browser APIs for Java code. This is done by using closure extern files and generating JsTypes, which are part of the new JsInterop specification that is both implemented in GWT and J2CL.
@@ -73,14 +85,3 @@ GWT is also providing other classes related to images and for those **Charba** i
 | ------------ | --------- | ------------- | 
 | [Img](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/dom/elements/Img.html)| [ImageResource](http://www.gwtproject.org/javadoc/latest/com/google/gwt/resources/client/ImageResource.html) | `Img element = ImagesHelper.toImg(ImageResource)`|
 | [Img](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/dom/elements/Img.html)| [Image](http://www.gwtproject.org/javadoc/latest/com/google/gwt/user/client/ui/Image.html) | `Img element = ImagesHelper.toImg(Image)`|
-
-# Migrating existing GWT project to Charba 3
-
-Since version **3**, **Charba** is mainly a [J2CL - JavaToClosure](https://github.com/google/j2cl) chart library and [Google Web toolkit](http://www.gwtproject.org/) is considered as one of possible frameworks where can be used.
-
-The following list of items provides the mainly changes must be applied to an existing GWT project which is using **Charba** with a version 1.x or 2.x:
-
-  * add new **Charba** artifact (`charba-[version.release]-gwt.jar`) to GWT project, removing the previous **Charba** jar file.
-  * replace all import package for chart classes from `org.pepstock.charba.client.[chartType]Chart` to `org.pepstock.charba.client.gwt.widgets.[chartType]ChartWidget`, both on java classes and UIBinder XML files.
-  * replace all chart class names from `[chartType]Chart` to `[chartType]ChartWidget`, both on java classes and UIBinder XML files.
-  * `LegendCallback` and `HtmlLegendTextCallback` are now using a **Charba** [SafeHtml](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/dom/safehtml/SafeHtml.html) and not GWT one anymore.

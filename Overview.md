@@ -51,7 +51,7 @@ Even if **Charba** was born only as GWT library, since version **3**, **Charba**
 
 Since version **3**, **Charba** has got an own DOM tree manager which allows to it to be independent from any other DOM tree managers (i.e. GWT, Elemental2 or Elemento) but it is providing a set of hooks in order to use it also over those frameworks.
  
-[[images/charba_jar_trend.png|align=center]]
+[[images/charbaDiagram.png|align=center]]
 
 # Features
 
