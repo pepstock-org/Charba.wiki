@@ -122,6 +122,7 @@ Since version **3**, **Charba** has got an own DOM tree manager which allows to 
 **Charba** has got embedded [Chart.JS](http://www.chartjs.org/), currently the minified distribution, the [version 2.9.3](https://github.com/chartjs/Chart.js/releases/tag/v2.9.3).
 
 **Charba** enables the possibility to embed a specific date time library, needed to [Chart.JS](http://www.chartjs.org/) to use timeseries, providing the embedding items based on the 3 date time libraries currently available their CHART.JS adapters:
+
      * [MOMENT.js](https://momentjs.com/), version [2.24.0](https://github.com/moment/moment/releases/tag/2.24.0) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-moment/releases/tag/v0.1.1), at version 0.1.1.
      * [Luxon](https://moment.github.io/luxon/), version [1.22.0](https://github.com/moment/luxon/releases/tag/1.22.0) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-luxon/releases/tag/v0.2.0), at version 0.2.0.
      * [Date-fns](https://date-fns.org/) version [2.9.0](https://github.com/date-fns/date-fns/releases/tag/v2.9.0) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-date-fns/releases/tag/v1.0.0), at version 1.0.0. Datefns is not separately embedded (like Luxon or Moment) because is already included into CHART.JS adapter.
