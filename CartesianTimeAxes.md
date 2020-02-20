@@ -126,7 +126,7 @@ options.setLocale("us");
 axis.getAdapters().setDate(options);
 ```
 
-**PAY ATTENTION** that only [Luxon]((DateAdapters#Luxon) date adapters can be configured with additional options.
+**PAY ATTENTION** that only [Luxon](DateAdapters#Luxon) date adapters can be configured with additional options.
 
 For more details, have a look how to configure a [Luxon](DateAdapters#Luxon) date adapters.
 

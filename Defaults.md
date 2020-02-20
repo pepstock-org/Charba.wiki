@@ -616,7 +616,7 @@ The [adapters options](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/cl
 Defaults.get().getScale().getAdapters();
 ```
 
-**PAY ATTENTION** that only [Luxon]((DateAdapters#Luxon) date adapters can be configured with additional options.
+**PAY ATTENTION** that only [Luxon](DateAdapters#Luxon) date adapters can be configured with additional options.
 
 For more details, have a look how to configure a [Luxon](DateAdapters#Luxon) date adapters.
 

@@ -24,6 +24,8 @@
        * [ScaleLabel](Defaults#scalelabel)
        * [AngleLines](Defaults#anglelines)
        * [PointLabels](Defaults#pointlabels)
+       * [Time](Defaults#time)
+       * [Adapters](Defaults#adapters)
      * [Charts](Defaults#charts)
   * [Common options](General)
      * [Responsive](General#responsive)
@@ -61,6 +63,7 @@
         * [Linear axes](RadialAxes)
   * [Plugins](Plugins)
   * [Controllers](Controllers)
+  * [Date time adapters](DateAdapters)
   * Coloring
      * [Colors](Colors)
      * [Patterns](Colors#patterns)

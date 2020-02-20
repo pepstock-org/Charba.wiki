@@ -65,7 +65,7 @@ The following are the attributes that you can set:
 | ---- | ---- | ------- | -----------
 | animatedDisplay | boolean | `false` | if the display will be shown based on the animation of chart.
 | cutoutPercentage | double | 90 | **ALWAYS 90** 
-| display | [MeterDisplay]((http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/impl/charts/MeterDisplay.html)) | MeterDisplay.VALUE | Determines which information must be displayed into meter chart.
+| display | [MeterDisplay](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/impl/charts/MeterDisplay.html) | MeterDisplay.VALUE | Determines which information must be displayed into meter chart.
 | displayFontColor | [IsColor](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/IsColor.html) | rgba(128, 128, 128) | Color of font color 
 | fontFamily | String | "'Helvetica Neue', 'Helvetica', 'Arial', sans-serif" | font family of label 
 | fontStyle | [FontStyle](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/enums/FontStyle.html)  | FontStyle.NORMAL |  font style of label
