@@ -51,8 +51,6 @@ Even if **Charba** was born only as GWT library, since version **3**, **Charba**
 
 Since version **3**, **Charba** has got an own DOM tree manager which allows to it to be independent from any other DOM tree managers (i.e. GWT, Elemental2 or Elemento) but it is providing a set of hooks in order to use it also over those frameworks.
  
-[[images/charbaDiagram.png|align=center]]
-
 # Features
 
 **Charba** has implemented almost all [Chart.JS](http://www.chartjs.org/) features, as following:
@@ -161,6 +159,8 @@ To enable the minifying of javascript objects, not provided out-of-the-box, **Ch
 # Components matrix 
 
 The following matrixes are showing the dependencies with version of components which are released in all **Charba** versions.
+
+[[images/charba_jar_trend.png|align=center]]
 
 ## JAVA components
 

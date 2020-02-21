@@ -11,6 +11,8 @@ The main provided hooks by **Charba** are:
 
 The following sections will explain how to integrate **Charba** with [Google Elemental2](https://github.com/google/elemental2) and what must be changed into an existing GWT project, which is already using **Charba**.
 
+[[images/charbaDiagram.png|align=center]]
+
 # Migrating existing GWT project to Charba 3
 
 Since version **3**, **Charba** is mainly a [J2CL - JavaToClosure](https://github.com/google/j2cl) chart library and [Google Web toolkit](http://www.gwtproject.org/) is considered as one of possible frameworks where can be used.
