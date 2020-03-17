@@ -1,6 +1,6 @@
 # Why Charba
 
-[Google Web toolkit](http://www.gwtproject.org/) doesn't have charting library available out of the box.
+[GWT Web toolkit](http://www.gwtproject.org/) doesn't have charting library available out of the box.
 
 There are some open source charting libraries for GWT available to be used but with some constraints or unclear items:
 
@@ -30,7 +30,7 @@ However, if you don't need the interactivity of Google Charts, you can screensho
 the charts and use them as you wish.
 ```
 
-Other open-source libraries which provide charts for [Google Web toolkit](http://www.gwtproject.org/) have got sentences like the following one (even if they are available under open-source license):
+Other open-source libraries which provide charts for [GWT Web toolkit](http://www.gwtproject.org/) have got sentences like the following one (even if they are available under open-source license):
 
 ```
  If you like this software and intend to use it we'd appreciate you letting us 
@@ -115,7 +115,7 @@ Since version **3**, **Charba** has got an own DOM tree manager which allows to 
 
 **Charba** is leveraging on [JSINTEROP](http://www.gwtproject.org/doc/latest/DevGuideCodingBasicsJsInterop.html) method to integrate java script objects and then it needs of [jsinterop-annotations](https://github.com/gwtproject/gwt/tree/master/user/src/jsinterop/annotations), version 2.0.0, and [jsinterop-base](https://github.com/google/jsinterop-base), version 1.0.0, to be built.
 
-**Charba** has got also a dependency with [Google Web toolkit](http://www.gwtproject.org/) version 2.8.2, when the GWT distribution (which is containing chart widgets and code splitting capabilities) is used.
+**Charba** has got also a dependency with [GWT Web toolkit](http://www.gwtproject.org/) version 2.8.2, when the GWT distribution (which is containing chart widgets and code splitting capabilities) is used.
 
 **Charba** has got embedded [Chart.JS](http://www.chartjs.org/), currently the minified distribution, the [version 2.9.3](https://github.com/chartjs/Chart.js/releases/tag/v2.9.3).
 
@@ -140,7 +140,7 @@ See here the license and versions matrix.
 | --------- | ------- | -------
 | JSInterop Base | 1.0.0 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 | JSInterop Annotations | 2.0.0 | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
-| Google Web Toolkit | [2.8.2](https://github.com/gwtproject/gwt/releases/tag/2.8.2) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+| GWT Web Toolkit | [2.8.2](https://github.com/gwtproject/gwt/releases/tag/2.8.2) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 | Chart.JS | [2.9.3](https://github.com/chartjs/Chart.js/releases/tag/v2.9.3) | [MIT](https://raw.githubusercontent.com/chartjs/Chart.js/v2.9.3/LICENSE.md)
 | Chart.JS Moment adapter | [0.1.1](https://github.com/chartjs/chartjs-adapter-moment/releases/tag/v0.1.1) | [MIT](https://raw.githubusercontent.com/chartjs/chartjs-adapter-moment/master/LICENSE.md)
 | Chart.JS Luxon adapter | [0.2.0](https://github.com/chartjs/chartjs-adapter-luxon/releases/tag/v0.2.0) | [MIT](https://raw.githubusercontent.com/chartjs/chartjs-adapter-luxon/master/LICENSE.md)
@@ -164,26 +164,26 @@ The following matrixes are showing the dependencies with version of components w
 
 ## JAVA components
 
-| Charba | JsInterop Base | JsInterop Annotations | Google Web toolkit | Google Closure |
-| ------ | -------------- | --------------------- | -------------------| -------------- |
-| 1.0    | -              | -                     | 2.8.2              | -              |
-| 1.1    | -              | -                     | 2.8.2              | -              |
-| 1.2    | -              | -                     | 2.8.2              | -              |
-| 1.3    | -              | -                     | 2.8.2              | -              |
-| 1.4    | -              | -                     | 2.8.2              | -              |
-| 1.5    | -              | -                     | 2.8.2              | -              |
-| 1.6    | -              | -                     | 2.8.2              | -              |
-| 1.7    | -              | -                     | 2.8.2              | -              |
-| 2.0    | -              | 1.0.2                 | 2.8.2              | -              |
-| 2.1    | -              | 1.0.2                 | 2.8.2              | -              |
-| 2.2    | -              | 1.0.2                 | 2.8.2              | v20190301      |
-| 2.3    | -              | 1.0.2                 | 2.8.2              | v20190301      |
-| 2.4    | -              | 1.0.2                 | 2.8.2              | v20190325      |
-| 2.5    | -              | 1.0.2                 | 2.8.2              | v20190415      |
-| 2.6    | -              | 1.0.2                 | 2.8.2              | v20190929      |
-| 2.7    | -              | 1.0.2                 | 2.8.2              | v20191111      |
-| 2.8    | -              | 2.0.0                 | 2.8.2              | v20200101      |
-| 3.0    | 1.0.0          | 2.0.0                 | 2.8.2              | v20200204      |
+| Charba | JsInterop Base | JsInterop Annotations | GWT Web toolkit | Google Closure |
+| ------ | -------------- | --------------------- | ----------------| -------------- |
+| 1.0    | -              | -                     | 2.8.2           | -              |
+| 1.1    | -              | -                     | 2.8.2           | -              |
+| 1.2    | -              | -                     | 2.8.2           | -              |
+| 1.3    | -              | -                     | 2.8.2           | -              |
+| 1.4    | -              | -                     | 2.8.2           | -              |
+| 1.5    | -              | -                     | 2.8.2           | -              |
+| 1.6    | -              | -                     | 2.8.2           | -              |
+| 1.7    | -              | -                     | 2.8.2           | -              |
+| 2.0    | -              | 1.0.2                 | 2.8.2           | -              |
+| 2.1    | -              | 1.0.2                 | 2.8.2           | -              |
+| 2.2    | -              | 1.0.2                 | 2.8.2           | v20190301      |
+| 2.3    | -              | 1.0.2                 | 2.8.2           | v20190301      |
+| 2.4    | -              | 1.0.2                 | 2.8.2           | v20190325      |
+| 2.5    | -              | 1.0.2                 | 2.8.2           | v20190415      |
+| 2.6    | -              | 1.0.2                 | 2.8.2           | v20190929      |
+| 2.7    | -              | 1.0.2                 | 2.8.2           | v20191111      |
+| 2.8    | -              | 2.0.0                 | 2.8.2           | v20200101      |
+| 3.0    | 1.0.0          | 2.0.0                 | 2.8.2           | v20200204      |
 
 ## CHART.JS core components
 

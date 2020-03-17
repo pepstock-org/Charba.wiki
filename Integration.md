@@ -15,7 +15,7 @@ The following sections will explain how to integrate **Charba** with [Google Ele
 
 # Migrating existing GWT project to Charba 3
 
-Since version **3**, **Charba** is mainly a [J2CL - JavaToClosure](https://github.com/google/j2cl) chart library and [Google Web toolkit](http://www.gwtproject.org/) is considered as one of possible frameworks where can be used.
+Since version **3**, **Charba** is mainly a [J2CL - JavaToClosure](https://github.com/google/j2cl) chart library and [GWT Web toolkit](http://www.gwtproject.org/) is considered as one of possible frameworks where can be used.
 
 The following list of items provides the mainly changes must be applied to an existing GWT project which is using **Charba** with a version 1.x or 2.x:
 
@@ -70,9 +70,9 @@ Element element = chart.getChartElement().as();
 DomGlobal.document.body.appendChild(element);
 ```
 
-# GWT
+# GWT Web Toolkit
 
-The following table shows how you can leverage on [Google Web toolkit](http://www.gwtproject.org/) and **Charba** together, since **Charba 3**:
+The following table shows how you can leverage on [GWT Web toolkit](http://www.gwtproject.org/) and **Charba** together, since **Charba 3**:
 
 | Charba class | GWT class | Charba to GWT | GWT to Charba |
 | ------------ | --------- | ------------- | ------------- | 
@@ -83,7 +83,7 @@ The following table shows how you can leverage on [Google Web toolkit](http://ww
 | [CanvasGradientItem](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/dom/elements/CanvasGradientItem.html) | [CanvasGradient](http://www.gwtproject.org/javadoc/latest/com/google/gwt/canvas/dom/client/CanvasGradient.html) | `CanvasGradient item = CanvasGradientItem.as()` | `CanvasGradientItem item = Casthelper.toGradient(CanvasGradient)`|
 | [BaseNativeEvent](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/dom/BaseNativeEvent.html)| [NativeEvent](http://www.gwtproject.org/javadoc/latest/com/google/gwt/dom/client/NativeEvent.html) | `NativeEvent event = BaseNativeEvent.as()` | - |
 
-GWT is also providing other classes related to images and for those **Charba** is providing a dedicated utility, [ImagesHelper](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/gwt/ImagesHelper.html), to transform those GWT classes into a [Img](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/dom/elements/Img.html).
+GWT Web Toolkit is also providing other classes related to images and for those **Charba** is providing a dedicated utility, [ImagesHelper](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/gwt/ImagesHelper.html), to transform those GWT classes into a [Img](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/dom/elements/Img.html).
 
 | Charba class | GWT class | GWT to Charba |
 | ------------ | --------- | ------------- | 
