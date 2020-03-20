@@ -10,7 +10,7 @@
 
 The data labels plugin is injected directly into document.
 
-The plugin ID is a constant everywhere available, `DataLabelsPlugin.ID`, in [DataLabelsPlugin](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/DataLabelsPlugin.html) entry point.
+The plugin ID is a constant everywhere available, `DataLabelsPlugin.ID`, in [DataLabelsPlugin](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/DataLabelsPlugin.html) entry point.
 
 This plugin registers itself globally, meaning that once injected, all charts will display labels. In case you want it enabled only for a few charts, you can enable it as following:
 
@@ -50,7 +50,7 @@ chart.getOptions().getPlugins().setOptions(options);
 chart.getOptions().getPlugins().setEnabled(DataLabelsPlugin.ID, true);
 ```
 
-If you need to read the plugin options, there is the specific factory, [DataLabelsOptionsFactory](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/DataLabelsOptionsFactory.html) as static reference inside the [DataLabels](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/DataLabels.html) entry point which can be used to retrieve the options from chart as following:
+If you need to read the plugin options, there is the specific factory, [DataLabelsOptionsFactory](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/DataLabelsOptionsFactory.html) as static reference inside the [DataLabels](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/DataLabels.html) entry point which can be used to retrieve the options from chart as following:
 
 ```java
 // --------------------------------------
@@ -79,7 +79,7 @@ The plugin options can be changed at 3 different levels and are evaluated with t
   * per chart type by `Defaults.get().getOptions([chartType]).getPlugins().setOptions` method
   * or globally by `Defaults.get().getGlobal().getPlugins().setOptions` method
   
-The configuration class [DataLabelsOptions](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/DataLabelsOptions.html) contains all properties needed to configure the plugin.
+The configuration class [DataLabelsOptions](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/DataLabelsOptions.html) contains all properties needed to configure the plugin.
 
 ```java
 // --------------------------------------
@@ -101,24 +101,24 @@ The complete options are described by following table:
 
 | Name | Type | Callback | Default
 | ---- | ---- | -------- | ----
-| [align](DataLabels#alignment-and-offset) | [Align](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/enums/Align.html) | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/AlignCallback.html) | Align.CENTER
-| [anchor](DataLabels#anchoring) | [Anchor](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/enums/Anchor.html) | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/AnchorCallback.html) | Anchor.CENTER
-| backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/BackgroundColorCallback.html) | `null`
-| borderColor | String - [IsColor](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/BorderColorCallback.html) | `null`
-| borderRadius | double | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/BorderRadiusCallback.html) | 0
-| borderWidth | int | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/BorderWidthCallback.html) | 0
-| [clamp](DataLabels#clamping) | boolean | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/ClampCallback.html) | false
-| [clip](DataLabels#clipping) | boolean | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/ClipCallback.html) | false
-| color | String - [IsColor](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/ColorCallback.html) |[defaultFontColor](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontColorAsString--) 
-| [display](DataLabels#visibility) | [Display](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/enums/Display.html) | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/DisplayCallback.html) | Display.TRUE
-| [offset](DataLabels#alignment-and-offset) | doubel | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/OffsetCallback.html) | 4
-| opacity | double | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/OpacityCallback.html) | 1
-| [rotation](DataLabels#rotation) | double | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/RotationCallback.html) | 0
-| [textAlign](DataLabels#text-alignment) | [TextAlign](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/enums/TextAlign.html) | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/TextAlignCallback.html) | TextAlign.START
-| textStrokeColor | String - [IsColor](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/TextStrokeColorCallback.html) | the `color` property
-| textStrokeWidth | int | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/TextStrokeWidthCallback.html) | 0
-| textShadowBlur | double | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/TextShadowBlurCallback.html) | 0
-| textShadowColor | String - [IsColor](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/TextShadowColorCallback.html) | the `color` property
+| [align](DataLabels#alignment-and-offset) | [Align](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/enums/Align.html) | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/AlignCallback.html) | Align.CENTER
+| [anchor](DataLabels#anchoring) | [Anchor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/enums/Anchor.html) | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/AnchorCallback.html) | Anchor.CENTER
+| backgroundColor | String - [IsColor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/BackgroundColorCallback.html) | `null`
+| borderColor | String - [IsColor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/BorderColorCallback.html) | `null`
+| borderRadius | double | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/BorderRadiusCallback.html) | 0
+| borderWidth | int | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/BorderWidthCallback.html) | 0
+| [clamp](DataLabels#clamping) | boolean | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/ClampCallback.html) | false
+| [clip](DataLabels#clipping) | boolean | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/ClipCallback.html) | false
+| color | String - [IsColor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/ColorCallback.html) |[defaultFontColor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontColorAsString--) 
+| [display](DataLabels#visibility) | [Display](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/enums/Display.html) | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/DisplayCallback.html) | Display.TRUE
+| [offset](DataLabels#alignment-and-offset) | doubel | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/OffsetCallback.html) | 4
+| opacity | double | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/OpacityCallback.html) | 1
+| [rotation](DataLabels#rotation) | double | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/RotationCallback.html) | 0
+| [textAlign](DataLabels#text-alignment) | [TextAlign](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/enums/TextAlign.html) | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/TextAlignCallback.html) | TextAlign.START
+| textStrokeColor | String - [IsColor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/TextStrokeColorCallback.html) | the `color` property
+| textStrokeWidth | int | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/TextStrokeWidthCallback.html) | 0
+| textShadowBlur | double | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/TextShadowBlurCallback.html) | 0
+| textShadowColor | String - [IsColor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/IsColor.html) | [Yes](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/TextShadowColorCallback.html) | the `color` property
 
 ## Font element
 
@@ -133,13 +133,13 @@ The complete options are described by following table:
 
 | Name | Type |  Default
 | ---- | ---- | ----
-| fontFamily | String | [defaultFontFamily](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontFamily--)
-| fontSize | int | [defaultFontSize](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontSize--)
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/enums/FontStyle.html) | [defaultFontStyle](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontStyle--)
-| weight | [Weight](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/enums/Weight.html) | Weight.NORMAL
+| fontFamily | String | [defaultFontFamily](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontFamily--)
+| fontSize | int | [defaultFontSize](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontSize--)
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/enums/FontStyle.html) | [defaultFontStyle](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/defaults/globals/DefaultOptions.html#getDefaultFontStyle--)
+| weight | [Weight](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/enums/Weight.html) | Weight.NORMAL
 | [lineHeight](DataLabels#multiline-labels) | double - String | 1.2
 
-The font element can be set by [callback](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/FontCallback.html), as following:
+The font element can be set by [callback](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/FontCallback.html), as following:
 
 ```java
 DataLabelsOptions options = new DataLabelsOptions();
@@ -171,7 +171,7 @@ The complete options are described by following table:
 | bottom | int | 4
 | left | int | 4
 
-The padding element can be set by [callback](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/callbacks/PaddingCallback.html), as following:
+The padding element can be set by [callback](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/callbacks/PaddingCallback.html), as following:
 
 ```java
 DataLabelsOptions options = new DataLabelsOptions();
@@ -222,7 +222,7 @@ dataset.setOptions(DataLabelsPlugin.ID, mainOptionForDataset);
 
 ## Callbacks on options
 
-All options also accept a callback which is called for each data and that takes the 2 argument2, [ScriptableContext](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/callbacks/ScriptableContext.html) representing contextual information (see [option context](DataLabels#option-context)) and chart instance.
+All options also accept a callback which is called for each data and that takes the 2 argument2, [ScriptableContext](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/callbacks/ScriptableContext.html) representing contextual information (see [option context](DataLabels#option-context)) and chart instance.
 
 All callbacks will be invoked passing the context and the chart instance.
 
@@ -240,7 +240,7 @@ options.setBackgroundColor(new BackgroundColorCallback() {
 });
 ```
 
-The colored properties (backgroundColor, borderColor, color, textStrokeColor and textShadowColor) can be set (by callbacks) also to a [pattern](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/Pattern.html), [gradient](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/Gradient.html), [CanvasPatternItem](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/dom/elements/CanvasPatternItem.html) or [CanvasGradientItem](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/dom/elements/CanvasGradientItem.html), as following:
+The colored properties (backgroundColor, borderColor, color, textStrokeColor and textShadowColor) can be set (by callbacks) also to a [pattern](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/Pattern.html), [gradient](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/Gradient.html), [CanvasPatternItem](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/dom/elements/CanvasPatternItem.html) or [CanvasGradientItem](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/dom/elements/CanvasGradientItem.html), as following:
 
 ```java
 DataLabelsOptions options = new DataLabelsOptions();
@@ -254,7 +254,7 @@ options.setBackgroundColor(new BackgroundColorCallback() {
 });
 ```
 
-**PAY ATTENTION** that with the current release of DATALABELS plugin, the GRADIENT coordinates are relative the the label coordinates (local), not relative to the canvas coordinates (global), as reported in [this thread](https://github.com/chartjs/chartjs-plugin-datalabels/issues/114), therefore DO NOT USE [gradient](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/Gradient.html) **Charba** object but directly the [CanvasGradientItem](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/dom/elements/CanvasGradientItem.html) if you need to use gradients, waiting for DATALABELS enhancement.
+**PAY ATTENTION** that with the current release of DATALABELS plugin, the GRADIENT coordinates are relative the the label coordinates (local), not relative to the canvas coordinates (global), as reported in [this thread](https://github.com/chartjs/chartjs-plugin-datalabels/issues/114), therefore DO NOT USE [gradient](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/Gradient.html) **Charba** object but directly the [CanvasGradientItem](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/dom/elements/CanvasGradientItem.html) if you need to use gradients, waiting for DATALABELS enhancement.
 
 See the example here how to use gradients in the meantime:
 
@@ -294,9 +294,9 @@ option.setBackgroundColor(new BackgroundColorCallback() {
 
 ## Anchoring
 
-An anchor point is defined by an orientation vector and a position on the data element. The orientation depends on the scale type (vertical, horizontal or radial). The position is calculated based on the [Anchor](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/enums/Anchor.html) option and the orientation vector.
+An anchor point is defined by an orientation vector and a position on the data element. The orientation depends on the scale type (vertical, horizontal or radial). The position is calculated based on the [Anchor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/enums/Anchor.html) option and the orientation vector.
 
-Supported values for [Anchor](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/enums/Anchor.html):
+Supported values for [Anchor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/enums/Anchor.html):
 - `center` (default): element center
 - `start`: lowest element boundary
 - `end`: highest element boundary
@@ -313,7 +313,7 @@ If the element is fully hidden (i.e. entirely outside the chart area), anchor po
 
 ## Alignment and Offset
 
-The [Align](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/enums/Align.html) option defines the position of the label relative to the anchor point position and orientation. Its value can be expressed either by a number representing the clockwise angle (in degree) or by one of the following string presets:
+The [Align](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/enums/Align.html) option defines the position of the label relative to the anchor point position and orientation. Its value can be expressed either by a number representing the clockwise angle (in degree) or by one of the following string presets:
 
 - `center` (default): the label is centered on the anchor point
 - `start`: the label is positioned before the anchor point, following the same direction
@@ -323,7 +323,7 @@ The [Align](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datala
 - `left`: the label is positioned to the left of the anchor point (180)
 - `top`: the label is positioned to the top of the anchor point (270)
 
-The `offset` represents the distance (in pixels) to pull the label *away* from the anchor point. This option is **not applicable** when [Align](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/enums/Align.html) is `'center'`. Also note that if [Align](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/enums/Align.html) is `'start'`, the label is moved in the opposite direction. The default value is `4`.
+The `offset` represents the distance (in pixels) to pull the label *away* from the anchor point. This option is **not applicable** when [Align](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/enums/Align.html) is `'center'`. Also note that if [Align](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/enums/Align.html) is `'start'`, the label is moved in the opposite direction. The default value is `4`.
 
 [[images/align.png|align=center]]
 
@@ -333,7 +333,7 @@ This option controls the clockwise rotation angle (in degrees) of the label, the
 
 ## Visibility
 
-The [Display](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/enums/Display.html) option controls the visibility of labels and accepts the following values:
+The [Display](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/enums/Display.html) option controls the visibility of labels and accepts the following values:
 
 - `true` (default): the label is drawn
 - `false`: the label is hidden
@@ -341,7 +341,7 @@ The [Display](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/enum
 
 ## Overlap
 
-The [Display](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/enums/Display.html) is `auto` option can be used to prevent overlapping labels, based on the following rules when two labels overlap:
+The [Display](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/enums/Display.html) is `auto` option can be used to prevent overlapping labels, based on the following rules when two labels overlap:
 
 - if both labels are `true`, they will be drawn overlapping
 - if both labels are `auto`, the one with the highest data index will be hidden. If labels are at the same data index, the one with the lowest dataset index will be hidden
@@ -392,9 +392,9 @@ The space between each line can be adjusted using the font `lineHeight` option.
 
 ## Text Alignment
 
-The [TextAlign](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/enums/TextAlign.html) option only applies to multiline labels and specifies the text alignment being used when drawing the label text. Note that  right-to-left text detection based on the current locale is not currently implemented.
+The [TextAlign](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/enums/TextAlign.html) option only applies to multiline labels and specifies the text alignment being used when drawing the label text. Note that  right-to-left text detection based on the current locale is not currently implemented.
 
-Supported values for [TextAlign](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/enums/TextAlign.html):
+Supported values for [TextAlign](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/enums/TextAlign.html):
 
 - `start` (default): the text is left-aligned
 - `center`: the text is centered
@@ -439,13 +439,13 @@ This plugin currently supports the following label events and interface to be im
 
 | **Name** | **Charba events** | **Description**
 | ---- | ---- | ----
-| enter | `mousemove` | the mouse is moved over a label. See [EnterEventHandler](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/events/EnterEventHandler.html)
-| leave | `mousemove` | the mouse is moved out of a label. See  [LeaveEventHandler](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/events/LeaveEventHandler.html)
-| click | `click` | the mouse's primary button is pressed and released on a label. See [ClickEventHandler](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/events/ClickEventHandler.html)
+| enter | `mousemove` | the mouse is moved over a label. See [EnterEventHandler](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/events/EnterEventHandler.html)
+| leave | `mousemove` | the mouse is moved out of a label. See  [LeaveEventHandler](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/events/LeaveEventHandler.html)
+| click | `click` | the mouse's primary button is pressed and released on a label. See [ClickEventHandler](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/events/ClickEventHandler.html)
 
 **Charba** event that need to be enabled in order to get the associated label event working.
 
-**Charba** provides an abstract handler implementation with all interfaces ([AbstractEventHandler](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/datalabels/events/AbstractEventHandler.html)) which can be extended, only with needed methods, and add easily as following:
+**Charba** provides an abstract handler implementation with all interfaces ([AbstractEventHandler](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/datalabels/events/AbstractEventHandler.html)) which can be extended, only with needed methods, and add easily as following:
 
 ```java
 DataLabelsOptions options = new DataLabelsOptions();

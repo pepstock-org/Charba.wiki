@@ -106,7 +106,7 @@ Since version **3**, **Charba** has got an own DOM tree manager which allows to 
     * Tick callback to define the amount of decimals digits of the axis number values when all datasets are hidden
     * Legend callback to avoid to hide all datasets
     * Datalabels listeners callback to change cursor hovering the labels
-    * Datalabels listeners callback to select the labels, leveraging on [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) 
+    * Datalabels listeners callback to select the labels, leveraging on [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) 
     * Datalabels formatter callback to return the percentage as value to show in the chart
     
 # Requirements
@@ -236,9 +236,9 @@ The following matrixes are showing the dependencies with version of components w
 
 # Building
 
-To build **Charba**, you can check out the project and to run [Ant build.xml](https://github.com/pepstock-org/Charba/blob/3.0/build.xml).
+To build **Charba**, you can check out the project and to run [Ant build.xml](https://github.com/pepstock-org/Charba/blob/3.1/build.xml).
 
-The [Ant build.xml](https://github.com/pepstock-org/Charba/blob/3.0/build.xml) is able to build the 2 artifacts, related to the 2 distributions available.
+The [Ant build.xml](https://github.com/pepstock-org/Charba/blob/3.1/build.xml) is able to build the 2 artifacts, related to the 2 distributions available.
 
 The first distribution is a **Charba** file without any GWT dependency (but working on GWT anyway), consumable also in other [J2CL - JavaToClosure](https://github.com/google/j2cl) frameworks, like [Google Elemental2](https://github.com/google/elemental2) and [Elemento](https://github.com/hal/elemento).
 

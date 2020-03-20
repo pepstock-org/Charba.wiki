@@ -12,19 +12,19 @@ A bubble chart is used to display three dimensions of data at the same time. The
 
 ## Dataset
 
-The bubble chart allows a number of properties to be specified for each [bubble dataset](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/data/BubbleDataset.html). These are used to set display properties for a specific dataset. For example, the color of the bubbles is generally set this way.
+The bubble chart allows a number of properties to be specified for each [bubble dataset](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/data/BubbleDataset.html). These are used to set display properties for a specific dataset. For example, the color of the bubbles is generally set this way.
 
 The following are the attributes that you can set:
 
 | Name | Type | Callback | Description
 | ---- | ---- | -------- | -----------
-| backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | bubble background color 
-| borderColor | String[] - [IsColor](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | bubble border color 
+| backgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | bubble background color 
+| borderColor | String[] - [IsColor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | bubble border color 
 | borderWidth | int[] | Yes | bubble border width (in pixels)
 | hidden | boolean | - | if the dataset will appear or not.
 | hitRadius | double[] | Yes | bubble additional radius for hit detection (in pixels)
-| hoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | bubble background color when hovered
-| hoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | bubble border color hovered
+| hoverBackgroundColor | String[] - [IsColor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Pattern](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/Pattern.html)[] - [Gradient](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | bubble background color when hovered
+| hoverBorderColor | String[] - [IsColor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/IsColor.html)[] - [Gradient](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/Gradient.html)[] | Yes | bubble border color hovered
 | hoverBorderWidth | int[] | Yes | bubble border width when hovered (in pixels) 
 | hoverRadius | double[] | Yes | bubble additional radius when hovered (in pixels)
 | label | String | - | The label for the dataset which appears in the legend and tooltips.  
@@ -67,7 +67,7 @@ dataset.setDataPoint(dp1);
 
 ## Options
 
-The bubble chart specific [options implementation](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/configuration/BubbleOptions.html) to be configured These options are merged with the global chart configuration options to form the options passed to the chart.
+The bubble chart specific [options implementation](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/configuration/BubbleOptions.html) to be configured These options are merged with the global chart configuration options to form the options passed to the chart.
 
 ```java
 BubbleChart chart = new BubbleChart();
@@ -185,13 +185,13 @@ dataset.setPointStyle(new PointStyleCallback() {
 });
 ```
 
-The [backgroundColor](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/callbacks/BackgroundColorCallback.html) callback can provide one of the following object types:
+The [backgroundColor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/callbacks/BackgroundColorCallback.html) callback can provide one of the following object types:
 
- * [Pattern](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/Pattern.html)
- * [Gradient](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/Gradient.html)
- * [CanvasPatternItem](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/dom/elements/CanvasPatternItem.html)
- * [CanvasGradientItem](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/dom/elements/CanvasGradientItem.html)
+ * [Pattern](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/Pattern.html)
+ * [Gradient](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/Gradient.html)
+ * [CanvasPatternItem](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/dom/elements/CanvasPatternItem.html)
+ * [CanvasGradientItem](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/dom/elements/CanvasGradientItem.html)
 
-The [borderColor](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/callbacks/BorderColorCallback.html) callback can provide one of the following object types:
- * [Gradient](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/colors/Gradient.html)
- * [CanvasGradientItem](http://www.pepstock.org/Charba/3.0/org/pepstock/charba/client/dom/elements/CanvasGradientItem.html)
+The [borderColor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/callbacks/BorderColorCallback.html) callback can provide one of the following object types:
+ * [Gradient](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/Gradient.html)
+ * [CanvasGradientItem](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/dom/elements/CanvasGradientItem.html)
