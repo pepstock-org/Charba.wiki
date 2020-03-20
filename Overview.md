@@ -302,8 +302,6 @@ As the name suggests, JsInterop is a way of interoperating Java with JavaScript.
 
 **PAY ATTENTION** that if you are using a **Charba** version between **2.0** and **3.0** (included), GWT compiler (you are using for your project) requires `-generateJsInteropExports` to be passed. 
 
-From **Charba** version **3.1**, this is NOT needed anymore. 
-
 If you are using [Apache Maven](https://maven.apache.org/):
 
 ```xml
@@ -316,3 +314,5 @@ If you are using [Apache Maven](https://maven.apache.org/):
   </configuration>
 </plugin>
 ```
+
+From **Charba** version **3.1**, this is NOT needed anymore. 
