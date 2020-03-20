@@ -154,7 +154,7 @@ See here the license and versions matrix.
 | HammerJS | [2.0.8](https://github.com/hammerjs/hammer.js/releases/tag/v2.0.8) | [MIT](https://github.com/hammerjs/hammer.js/blob/master/LICENSE.md)
 | Annotation | [7037eea71314613a8af83d2298241841cbc34c4f](https://github.com/chartjs/chartjs-plugin-annotation) | [MIT](https://github.com/chartjs/chartjs-plugin-annotation/blob/master/LICENSE.md)
 
-To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20200204, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.8/build.xml).
+To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20200224, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.8/build.xml).
 
 # Components matrix 
 
@@ -184,6 +184,7 @@ The following matrixes are showing the dependencies with version of components w
 | 2.7    | -              | 1.0.2                 | 2.8.2           | v20191111      |
 | 2.8    | -              | 2.0.0                 | 2.8.2           | v20200101      |
 | 3.0    | 1.0.0          | 2.0.0                 | 2.8.2           | v20200204      |
+| 3.1    | 1.0.0          | 2.0.0                 | 2.8.2           | v20200224      |
 
 ## CHART.JS core components
 
@@ -207,6 +208,7 @@ The following matrixes are showing the dependencies with version of components w
 | 2.7    | 2.9.3    | -                       | -      | -                      | -      | -                        | -       |
 | 2.8    | 2.9.3    | -                       | -      | -                      | -      | -                        | -       |
 | 3.0    | 2.9.3    | 0.1.1                   | 2.24.0 | 0.2.0                  | 1.22.0 | 1.0.0                    | 2.9.0   |
+| 3.1    | 2.9.3    | 0.1.1                   | 2.24.0 | 0.2.0                  | 1.22.0 | 1.0.0                    | 2.9.0   |
 
 ## CHART.JS plugin components
 
@@ -230,6 +232,7 @@ The following matrixes are showing the dependencies with version of components w
 | 2.7    | 0.7.0      | 1.1.0  | -     | -        | -          |
 | 2.8    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 7037eea    |
 | 3.0    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 7037eea    |
+| 3.1    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 7037eea    |
 
 # Building
 
@@ -261,34 +264,26 @@ If you are using [Apache Maven](https://maven.apache.org/):
 <dependency>
     <groupId>org.pepstock</groupId>
     <artifactId>charba</artifactId>
-    <version>3.0</version>
+    <version>3.1</version>
     <!-- for GWT -->
-    <version>3.0-gwt</version>
-</dependency>
-<dependency>
-    <groupId>com.google.jsinterop</groupId>
-    <artifactId>base</artifactId>
-    <version>1.0.0</version>
+    <version>3.1-gwt</version>
 </dependency>
 ```
 
 If you are using [Apache Ivy](http://ant.apache.org/ivy/):
 
 ```xml
-<dependency org="org.pepstock" name="charba" rev="3.0"/>
-<dependency org="com.google.jsinterop" name="base" rev="1.0.0" conf="*->master" />
+<dependency org="org.pepstock" name="charba" rev="3.1"/>
 <!-- for GWT -->
-<dependency org="org.pepstock" name="charba" rev="3.0-gwt"/>
-<dependency org="com.google.jsinterop" name="base" rev="1.0.0" conf="*->master" />
+<dependency org="org.pepstock" name="charba" rev="3.1-gwt"/>
 ```
 
 If you are using [Gradle](https://gradle.org/):
 
 ```json
-compile group: 'org.pepstock', name: 'charba', version: '3.0'
-compile group: 'org.pepstock', name: 'charba', version: '3.0-gwt'
+compile group: 'org.pepstock', name: 'charba', version: '3.1'
 
-compile group: 'com.google.jsinterop', name: 'base', version: '1.0.0'
+compile group: 'org.pepstock', name: 'charba', version: '3.1-gwt'
 ```
 
 To install in your GWT project, both for GWT and for J2CL artifacts, you must the following configuration into your GWT project module configuration:
@@ -303,7 +298,11 @@ To install in your GWT project, both for GWT and for J2CL artifacts, you must th
 
 As the name suggests, JsInterop is a way of interoperating Java with JavaScript. It offers a better way of communication between the two using annotations instead of having to write java script in your classes (using JSNI).
 
-**PAY ATTENTION** that GWT compiler (you are using for your project) requires `-generateJsInteropExports` to be passed. 
+## GWT compiler param 
+
+**PAY ATTENTION** that if you are using a **Charba** version between **2.0** and **3.0** (included), GWT compiler (you are using for your project) requires `-generateJsInteropExports` to be passed. 
+
+From **Charba** version **3.1**, this is NOT needed anymore. 
 
 If you are using [Apache Maven](https://maven.apache.org/):
 
