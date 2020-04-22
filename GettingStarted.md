@@ -94,7 +94,7 @@ It's the most universal and the most popular way to polyfill JavaScript standard
 
 The following steps describe how to polyfill your application by CoreJs.
 
- 1. **Get CoreJs**. Seeing the [CoreJs installation section](https://github.com/zloirock/core-js#installation), there is [this official link](https://unpkg.com/core-js-bundle@3.6.1/minified.js), for last version 3.6.1, where you can download CoreJs. 
+ 1. **Get CoreJs**. Seeing the [CoreJs installation section](https://github.com/zloirock/core-js#installation), there is official link where you can download the last version of CoreJs. 
  1. **Add to your project**. You can save the minified CoreJs file in your project, for instance in your WAR folder, the same folder of html page.
  1. **Change your html page**. You can add the following HTML script tag in you web page, in the `head` section, before loading your application:
 
