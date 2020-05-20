@@ -231,6 +231,7 @@ The complete options are described by following table:
 | cornerRadius | double | 6 | Radius of label rectangle where the label should be displayed.
 | xAdjust | int | 0 | Adjustment along x-axis (left-right) of label relative to above number (can be negative). For horizontal lines positioned left or right, negative values move the label toward the edge, and positive values toward the center.
 | yAdjust | int | 0 | Adjustment along y-axis (top-bottom) of label relative to above number (can be negative). For vertical lines positioned top or bottom, negative values move the label toward the edge, and positive values toward the center.
+| rotation | double | 0 | Rotation of label, in degrees.
 
 ## Events on annotations
 
