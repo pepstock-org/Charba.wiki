@@ -71,17 +71,17 @@ dataset.setData(list);
 
 #### Data as DataPoint
 
-You can also specify the dataset when using the time series charts. Each data point is specified using an object containing `y` and `t` (as time type) properties for time series.
+You can also specify the dataset when using the time series charts. Each data point is specified using an object containing `y` and `x` (as time type) properties for time series.
 
 ```java
 ...
 DataPoint dp1 = new DataPoint();
 dp1.setY(10);
-dp1.setT(new Date());
+dp1.setX(new Date());
 
 DataPoint dp2 = new DataPoint();
 dp2.setY(30);
-dp2.setT(new Date());
+dp2.setX(new Date());
 
 dataset.setDataPoint(dp1, dp2);
 ...

@@ -57,17 +57,17 @@ chart.getData().setDatasets(dataset);
 
 #### Data as DataPoint
 
-Each data point is specified using an object containing `y` and `t` (as time type) properties for time series.
+Each data point is specified using an object containing `y` and `x` (as time type) properties for time series.
 
 ```java
 ...
 DataPoint dp1 = new DataPoint();
 dp1.setY(number_value1);
-dp1.setT(new Date(time1));
+dp1.setX(new Date(time1));
 
 DataPoint dp2 = new DataPoint();
 dp2.setY(number_value1);
-dp2.setT(new Date(time2));
+dp2.setX(new Date(time2));
 ...
 dataset.setDataPoints(dp1, dp2);
 ...

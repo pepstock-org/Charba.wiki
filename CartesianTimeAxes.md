@@ -8,7 +8,7 @@ The [time axis](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/co
 
 To use time series, you must use [DataPoint](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/data/DataPoint.html) in order to set the date object into axis. 
 
-The x-axis data points may additionally be specified via the **setT** method when using the time axis.
+The x-axis data points may additionally be specified via the **setX** method when using the time axis.
 
 Here is the example:
 
@@ -20,11 +20,11 @@ dataset.setLabel("dataset 1");
       
 DataPoint dp1 = new DataPoint();
 dp1.setY(number_value1);
-dp1.setT(new Date(time1));
+dp1.setX(new Date(time1));
 
 DataPoint dp2 = new DataPoint();
 dp2.setY(number_value1);
-dp2.setT(new Date(time2));
+dp2.setX(new Date(time2));
 
 dataset.setDataPoints(dp1, dp2);
 
