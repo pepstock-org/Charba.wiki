@@ -87,6 +87,24 @@ dataset.setDataPoint(dp1, dp2);
 ...
 ```
 
+#### Floating bars
+
+You can also specify the dataset for a bar chart as list of floating bar data or by an array of arrays of doubles. This will force rendering of bars with the start and the end point of a bar respectively.
+
+[[images/floatingBar.png|align=center]]
+
+```java
+...
+// set into constructor
+FloatingData fd1 = new FloatingData(10, 30);
+// set by method to update values
+FloatingData fd2 = new FloatingData();
+fd2.setValues(-10, 60)
+
+dataset.setFloatingData(fd1, fd2);
+...
+```
+
 ## Options
 
 The bar chart defines specific [options implementation](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/configuration/BarOptions.html) to be configured. These options are merged with the global chart configuration options to form the options passed to the chart.

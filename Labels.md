@@ -142,12 +142,18 @@ option.setFontColor(new FontColorCallback() {
 			
 	@Override
 	public IsColor invoke(IsChart chart, FontColorItem item) {
-		return item.getValue() > 25 ? HtmlColor.Red : HtmlColor.Black;
+		return item.getDataItem().getValue() > 25 ? HtmlColor.Red : HtmlColor.Black;
 	}
 });
 ```
 
 The callback is receiving the chart instance and item instance with all information in order to assign the color.
+
+The [FontColorItem](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/labels/FontColorItem.html) argument exposes the value to render by a [DataItem](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/items/DataItem.html) which is a wrapper to the possible values that a dataset can contain:
+
+  * doubles
+  * strings, available only for line dataset instances
+  * [FloatingData](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/data/FloatingData.html), available only for bar dataset instances
 
 ## Render callback
 
@@ -159,12 +165,18 @@ option.setRender(new RenderCallback() {
 			
 	@Override
 	public String invoke(IsChart chart, RenderItem item) {
-		return "$$ "+ (int)(item.getValue() * item.getPercentage() / 100);
+		return "$$ "+ (int)(item.getDataItem().getValue() * item.getPercentage() / 100);
 	}
 });
 ```
 
 The callback is receiving the chart instance and item instance with all information in order to assign the render.
+
+The [RenderItem](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/labels/RenderItem.html) argument exposes the value to render by a [DataItem](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/items/DataItem.html) which is a wrapper to the possible values that a dataset can contain:
+
+  * doubles
+  * strings, available only for line dataset instances
+  * [FloatingData](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/data/FloatingData.html), available only for bar dataset instances
 
 ## Options builder
 

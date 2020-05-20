@@ -64,7 +64,6 @@ dataset.setData(list);
 
 You can also specify the dataset when using the time series charts. Each data point is specified using an object containing `y` and `x` (as time type) properties for time series.
 
-
 ```java
 ...
 DataPoint dp1 = new DataPoint();
@@ -76,6 +75,24 @@ dp2.setY(30);
 dp2.setX(new Date());
    
 dataset.setDataPoint(dp1, dp2);
+...
+```
+
+#### Floating bars
+
+You can also specify the dataset for a bar chart as list of floating bar data or by an array of arrays of doubles. This will force rendering of bars with the start and the end point of a bar respectively.
+
+[[images/floatingHorizontalBar.png|align=center]]
+
+```java
+...
+// set into constructor
+FloatingData fd1 = new FloatingData(10, 30);
+// set by method to update values
+FloatingData fd2 = new FloatingData();
+fd2.setValues(-10, 60)
+
+dataset.setFloatingData(fd1, fd2);
 ...
 ```
 

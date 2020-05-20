@@ -30,7 +30,7 @@ Every chart has got a method to create a typed dataset accordingly with the char
 StackedBarChart chart = new StackedBarChart();
 // for GWT
 // StackedBarChartWidget chart = new StackedBarChartWidget();
-BarDataset dataset = chart.newDataset();
+StackedBarDataset dataset = chart.newDataset();
 ...
 ...
 StackedBarDataset datasetNew = new StackedBarDataset();
@@ -53,6 +53,24 @@ list.add(2);
 list.add(3);
 ....
 dataset.setData(list);
+```
+
+### Floating bars
+
+You can also specify the dataset for a bar chart as list of floating bar data or by an array of arrays of doubles. This will force rendering of bars with the start and the end point of a bar respectively.
+
+[[images/floatingStackedBar.png|align=center]]
+
+```java
+...
+// set into constructor
+FloatingData fd1 = new FloatingData(10, 30);
+// set by method to update values
+FloatingData fd2 = new FloatingData();
+fd2.setValues(-10, 60)
+
+dataset.setFloatingData(fd1, fd2);
+...
 ```
 
 ## Options

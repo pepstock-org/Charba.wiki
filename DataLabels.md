@@ -361,7 +361,7 @@ Every options has got a inner element to set formatter callback.
 option.setFormatter(new FormatterCallback() {
          
    @Override
-   public String invoke(IsChart chart, double value, ScriptableContext context) {
+   public String invoke(IsChart chart, DataItem dataItem, ScriptableContext context) {
       // your logic
       return formettedValue;
    }
@@ -369,6 +369,12 @@ option.setFormatter(new FormatterCallback() {
 ```
 
 The default behavior can be overridden thanks to the `formatter` option.
+
+The [DataItem](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/items/DataItem.html) argument is a wrapper to the possible values that a dataset can contain:
+
+  * doubles
+  * strings, available only for line dataset instances
+  * [FloatingData](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/data/FloatingData.html), available only for bar dataset instances
 
 ## Multiline Labels
 
@@ -380,9 +386,9 @@ Example:
 option.setFormatter(new FormatterCallback() {
          
    @Override
-   public String invoke(IsChart chart, double value, ScriptableContext context) {
+   public String invoke(IsChart chart, DataItem dataItem, ScriptableContext context) {
       StringBuffer sb = new StringBuffer();
-      sb.append("line1").append('\n').append("line2").append('\n').append(value);
+      sb.append("line1").append('\n').append("line2").append('\n').append(dataItem.getValue());
       return sb.toString();
    }
 });
