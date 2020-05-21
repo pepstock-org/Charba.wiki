@@ -10,9 +10,9 @@ The following properties are common to all axes provided by [Chart.JS](http://ww
 
 | Name | Type | Default | Description
 | ---- | ---- | ------- | -----------
-| display | [Display](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/enums/Display.html) | Display.TRUE | If set to `false` the axis is hidden from view. Overrides *gridLines.display*, *scaleLabel.display*, and *ticks.display*.
+| display | [Display](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/enums/Display.html) | Display.TRUE | If set to `false` the axis is hidden from view. Overrides *gridLines.display*, *scaleLabel.display*, and *ticks.display*.
 | weight | int | 0 | The weight used to sort the axis. Higher weights are further away from the chart area.
-| type | [AxisType](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/enums/AxisType.html) | AxisType.LINEAR | Type of scale being employed. 
+| type | [AxisType](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/enums/AxisType.html) | AxisType.LINEAR | Type of scale being employed. 
 
 ## Callbacks
 
@@ -20,8 +20,8 @@ There are a number of configuration callbacks that can be used to change paramet
 
 All callbacks interfaces have got 2 arguments:
 
-  * [Axis](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/configuration/Axis.html) instance
-  * [Axis item](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/items/AxisItem.html) object with all details about axis.
+  * [Axis](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/configuration/Axis.html) instance
+  * [Axis item](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/items/AxisItem.html) object with all details about axis.
 
 To add a callback, see the following example:
 
@@ -46,7 +46,7 @@ This callback can be used to change parameters in the scale during ticks buildin
 
 ### Calculate tick rotation callback
 
-This callback can be used to change parameters in the scale during tick rotation. To implement this callback, you must implement [this interface](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/callbacks/AxisCalculateTickRotationCallback.html). 
+This callback can be used to change parameters in the scale during tick rotation. To implement this callback, you must implement [this interface](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/callbacks/AxisCalculateTickRotationCallback.html). 
 
 ```java
 public interface AxisCalculateTickRotationCallback {
@@ -72,7 +72,7 @@ public interface AxisCalculateTickRotationCallback {
 
 ### Data limit callback
 
-This callback can be used to change parameters in the scale during data limits determination. To implement this callback, you must implement [this interface](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/callbacks/AxisDataLimitsCallback.html). 
+This callback can be used to change parameters in the scale during data limits determination. To implement this callback, you must implement [this interface](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/callbacks/AxisDataLimitsCallback.html). 
 
 ```java
 public interface AxisDataLimitsCallback {
@@ -97,7 +97,7 @@ public interface AxisDataLimitsCallback {
 
 ### Dimensions callback
 
-This callback can be used to change parameters in the scale during setting dimensions. To implement this callback, you must implement [this interface](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/callbacks/AxisDimensionsCallback.html). 
+This callback can be used to change parameters in the scale during setting dimensions. To implement this callback, you must implement [this interface](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/callbacks/AxisDimensionsCallback.html). 
 
 ```java
 public interface AxisDimensionsCallback {
@@ -123,7 +123,7 @@ public interface AxisDimensionsCallback {
 
 ### Fit callback
 
-This callback can be used to change parameters in the scale during fitting phase. To implement this callback, you must implement [this interface](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/callbacks/AxisFitCallback.html). 
+This callback can be used to change parameters in the scale during fitting phase. To implement this callback, you must implement [this interface](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/callbacks/AxisFitCallback.html). 
 
 ```java
 public interface AxisFitCallback {
@@ -149,7 +149,7 @@ public interface AxisFitCallback {
 
 ### Tick to label conversion callback
 
-This callback can be used to change parameters in the scale during ticks label conversion. To implement this callback, you must implement [this interface](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/callbacks/AxisTickToLabelConversionCallback.html). 
+This callback can be used to change parameters in the scale during ticks label conversion. To implement this callback, you must implement [this interface](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/callbacks/AxisTickToLabelConversionCallback.html). 
 
 ```java
 public interface AxisTickToLabelConversionCallback {
@@ -175,7 +175,7 @@ public interface AxisTickToLabelConversionCallback {
 
 ### Update callback
 
-This callback can be used to change parameters in the scale during updating. To implement this callback, you must implement [this interface](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/callbacks/AxisUpdateCallback.html). 
+This callback can be used to change parameters in the scale during updating. To implement this callback, you must implement [this interface](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/callbacks/AxisUpdateCallback.html). 
 
 ```java
 public interface AxisUpdateCallback {
@@ -214,7 +214,7 @@ Table with options:
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | display | boolean | `true` | If `false`, do not display grid lines for this axis.
-| color | String[] - [IsColor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/IsColor.html)[] | rgba(0,0,0,0.1) | The color of the grid lines. If specified as an array, the first color applies to the first grid line, the second to the second grid line and so on.
+| color | String[] - [IsColor](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/colors/IsColor.html)[] | rgba(0,0,0,0.1) | The color of the grid lines. If specified as an array, the first color applies to the first grid line, the second to the second grid line and so on.
 | borderDash | int[] | [] | Length and spacing of dashes on grid lines.
 | borderDashOffset | int | 0 | Offset for line dashes.
 | lineWidth | int[] | 1 | Stroke width of grid lines.
@@ -223,7 +223,7 @@ Table with options:
 | drawTicks | boolean | `true` | If `true`, draw lines beside the ticks in the axis area beside the chart.
 | tickMarkLength | int | 10 | Length in pixels that the grid lines will draw into the axis area.
 | zeroLineWidth | int | 1 | Stroke width of the grid line for the first index (index 0).
-| zeroLineColor | String - [IsColor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/IsColor.html) | rgba(0,0,0,0.25) | Stroke color of the grid line for the first index (index 0).
+| zeroLineColor | String - [IsColor](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/colors/IsColor.html) | rgba(0,0,0,0.25) | Stroke color of the grid line for the first index (index 0).
 | zeroLineBorderDash | int[] | [] | Length and spacing of dashes of the grid line for the first index (index 0).
 | zeroLineBorderDashOffset | int | 0 | Offset for line dashes of the grid line for the first index (index 0).
 | offsetGridLines | boolean | `false` | If `true`, grid lines will be shifted to be between labels. This is set to `true` in the bar chart by default.
@@ -245,10 +245,10 @@ Table with options:
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
 | display | boolean | `true` | If `true`, show tick marks
-| fontColor | String - [IsColor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/IsColor.html) | #666 | Font color for tick labels.
+| fontColor | String - [IsColor](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/colors/IsColor.html) | #666 | Font color for tick labels.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 | reverse | boolean | `false` | Reverses order of tick labels.
 | z | int | 0 | z-index of tick layer. Useful when ticks are drawn on chart area. Values less than or equals to 0 are drawn under datasets, greater than 0 on top.
 
@@ -268,10 +268,10 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| fontColor | String - [IsColor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/IsColor.html) | #666 | Font color for tick labels.
+| fontColor | String - [IsColor](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/colors/IsColor.html) | #666 | Font color for tick labels.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
 
 ### Major tick
 
@@ -287,7 +287,7 @@ Table with options:
 
 | Name | Type | Default | Description
 | -----| ---- | --------| -----------
-| fontColor | String - [IsColor](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/colors/IsColor.html) | #666 | Font color for tick labels.
+| fontColor | String - [IsColor](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/colors/IsColor.html) | #666 | Font color for tick labels.
 | fontFamily | String | 'Helvetica Neue', 'Helvetica', 'Arial', sans-serif | Font family for the tick labels, follows CSS font-family options.
 | fontSize | int | 12 | Font size for the tick labels.
-| fontStyle | [FontStyle](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).
+| fontStyle | [FontStyle](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/enums/FontStyle.html) | FontStyle.NORMAL | Font style for the tick labels, follows CSS font-style options (i.e. normal, italic, oblique, initial, inherit).

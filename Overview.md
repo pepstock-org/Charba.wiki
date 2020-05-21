@@ -106,7 +106,7 @@ Since version **3**, **Charba** has got an own DOM tree manager which allows to 
     * Tick callback to define the amount of decimals digits of the axis number values when all datasets are hidden
     * Legend callback to avoid to hide all datasets
     * Datalabels listeners callback to change cursor hovering the labels
-    * Datalabels listeners callback to select the labels, leveraging on [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/3.1/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) 
+    * Datalabels listeners callback to select the labels, leveraging on [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) 
     * Datalabels formatter callback to return the percentage as value to show in the chart
     
 # Requirements
@@ -115,14 +115,14 @@ Since version **3**, **Charba** has got an own DOM tree manager which allows to 
 
 **Charba** is leveraging on [JSINTEROP](http://www.gwtproject.org/doc/latest/DevGuideCodingBasicsJsInterop.html) method to integrate java script objects and then it needs of [jsinterop-annotations](https://github.com/gwtproject/gwt/tree/master/user/src/jsinterop/annotations), version 2.0.0, and [jsinterop-base](https://github.com/google/jsinterop-base), version 1.0.0, to be built.
 
-**Charba** has got also a dependency with [GWT Web toolkit](http://www.gwtproject.org/) version 2.8.2, when the GWT distribution (which is containing chart widgets and code splitting capabilities) is used. Since versions 3.1, **Charba** can work (and it has also been tested) on [GWT 2.9.0](http://www.gwtproject.org/release-notes.html#Release_Notes_2_9_0).
+**Charba** has got also a dependency with [GWT Web toolkit](http://www.gwtproject.org/) version 2.8.2, when the GWT distribution (which is containing chart widgets and code splitting capabilities) is used. Since versions 3.1, **Charba** can work (and it has also been successfully tested) on [GWT 2.9.0](http://www.gwtproject.org/release-notes.html#Release_Notes_2_9_0).
 
 **Charba** has got embedded [Chart.JS](http://www.chartjs.org/), currently the minified distribution, the [version 2.9.3](https://github.com/chartjs/Chart.js/releases/tag/v2.9.3).
 
 **Charba** enables the possibility to embed a specific date time library, needed to [Chart.JS](http://www.chartjs.org/) to use timeseries, providing the embedding items based on the 3 date time libraries currently available their CHART.JS adapters:
 
-  * [MOMENT.js](https://momentjs.com/), version [2.24.0](https://github.com/moment/moment/releases/tag/2.24.0) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-moment/releases/tag/v0.1.1), at version 0.1.1.
-  * [Luxon](https://moment.github.io/luxon/), version [1.22.0](https://github.com/moment/luxon/releases/tag/1.22.0) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-luxon/releases/tag/v0.2.0), at version 0.2.0.
+  * [MOMENT.js](https://momentjs.com/), version [2.25.3](https://github.com/moment/moment/releases/tag/2.25.3) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-moment/releases/tag/v0.1.1), at version 0.1.1.
+  * [Luxon](https://moment.github.io/luxon/), version [1.24.1](https://github.com/moment/luxon/releases/tag/1.24.1) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-luxon/releases/tag/v0.2.1), at version 0.2.1.
   * [Date-fns](https://date-fns.org/) version [2.9.0](https://github.com/date-fns/date-fns/releases/tag/v2.9.0) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-date-fns/releases/tag/v1.0.0), at version 1.0.0. Datefns is not separately embedded (like Luxon or Moment) because is already included into CHART.JS adapter.
 
 Furthermore **Charba** has embedded a set of [Chart.JS](http://www.chartjs.org/) plugins in order to enrich own features:
@@ -131,7 +131,7 @@ Furthermore **Charba** has embedded a set of [Chart.JS](http://www.chartjs.org/)
   * [Labels](https://github.com/emn178/chartjs-plugin-labels) plugin (former PieceLabels), currently the [version 1.1.0](https://github.com/emn178/chartjs-plugin-labels/releases/tag/v1.1.0).
   * [Zoom](https://github.com/chartjs/chartjs-plugin-zoom) plugin, currently the [version 0.7.5](https://github.com/chartjs/chartjs-plugin-zoom/releases/tag/v0.7.5).
      * [Hammer.JS](https://github.com/hammerjs/hammer.js) javaScript library for detecting touch gestures, currently the [version 2.0.8](https://github.com/hammerjs/hammer.js/releases/tag/v2.0.8), as dependency of [Zoom](https://github.com/chartjs/chartjs-plugin-zoom) plugin.
-  * [Annotation](https://github.com/chartjs/chartjs-plugin-annotation) plugin, currently at `master` commit id [7037eea71314613a8af83d2298241841cbc34c4f](https://github.com/chartjs/chartjs-plugin-annotation).
+  * [Annotation](https://github.com/chartjs/chartjs-plugin-annotation) plugin, currently at `master` commit id [53630421b5d2e5d6790de3d32c1fb7d3cdc590e2](https://github.com/chartjs/chartjs-plugin-annotation).
       * This is plugin is not released at any versions anymore and for this reason it has embedded at last `master` commit id.   
 
 See here the license and versions matrix.
@@ -143,18 +143,18 @@ See here the license and versions matrix.
 | GWT Web Toolkit | [2.8.2](https://github.com/gwtproject/gwt/releases/tag/2.8.2) | [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 | Chart.JS | [2.9.3](https://github.com/chartjs/Chart.js/releases/tag/v2.9.3) | [MIT](https://raw.githubusercontent.com/chartjs/Chart.js/v2.9.3/LICENSE.md)
 | Chart.JS Moment adapter | [0.1.1](https://github.com/chartjs/chartjs-adapter-moment/releases/tag/v0.1.1) | [MIT](https://raw.githubusercontent.com/chartjs/chartjs-adapter-moment/master/LICENSE.md)
-| Chart.JS Luxon adapter | [0.2.0](https://github.com/chartjs/chartjs-adapter-luxon/releases/tag/v0.2.0) | [MIT](https://raw.githubusercontent.com/chartjs/chartjs-adapter-luxon/master/LICENSE.md)
+| Chart.JS Luxon adapter | [0.2.1](https://github.com/chartjs/chartjs-adapter-luxon/releases/tag/v0.2.1) | [MIT](https://raw.githubusercontent.com/chartjs/chartjs-adapter-luxon/master/LICENSE.md)
 | Chart.JS Datefns adapter | [1.0.0](https://github.com/chartjs/chartjs-adapter-date-fns/releases/tag/v1.0.0) | [MIT](https://raw.githubusercontent.com/chartjs/chartjs-adapter-date-fns/master/LICENSE.md)
-| Moment | [2.24.0](https://github.com/moment/moment/releases/tag/2.24.0) | [MIT](https://github.com/moment/moment/blob/develop/LICENSE)
-| Luxon | [1.22.0](https://github.com/moment/luxon/releases/tag/1.22.0) | [MIT](https://raw.githubusercontent.com/moment/luxon/master/license.md)
+| Moment | [2.25.3](https://github.com/moment/moment/releases/tag/2.25.3) | [MIT](https://github.com/moment/moment/blob/develop/LICENSE)
+| Luxon | [1.24.1](https://github.com/moment/luxon/releases/tag/1.24.1) | [MIT](https://raw.githubusercontent.com/moment/luxon/master/license.md)
 | Datefns | [2.9.0](https://github.com/date-fns/date-fns/releases/tag/v2.9.0) | [MIT](https://kossnocorp.mit-license.org/)
 | DataLabels | [0.7.0](https://github.com/chartjs/chartjs-plugin-datalabels/releases/tag/v0.7.0) | [MIT](https://raw.githubusercontent.com/chartjs/chartjs-plugin-datalabels/v0.7.0/LICENSE.md)
 | Labels | [1.1.0](https://github.com/emn178/chartjs-plugin-labels/releases/tag/v1.1.0) | [MIT](https://raw.githubusercontent.com/emn178/chartjs-plugin-labels/v1.1.0/LICENSE.txt)
 | Zoom | [0.7.5](https://github.com/chartjs/chartjs-plugin-zoom/releases/tag/v0.7.5) | [MIT](https://github.com/chartjs/chartjs-plugin-zoom/blob/master/LICENSE.md)
 | HammerJS | [2.0.8](https://github.com/hammerjs/hammer.js/releases/tag/v2.0.8) | [MIT](https://github.com/hammerjs/hammer.js/blob/master/LICENSE.md)
-| Annotation | [7037eea71314613a8af83d2298241841cbc34c4f](https://github.com/chartjs/chartjs-plugin-annotation) | [MIT](https://github.com/chartjs/chartjs-plugin-annotation/blob/master/LICENSE.md)
+| Annotation | [53630421b5d2e5d6790de3d32c1fb7d3cdc590e2](https://github.com/chartjs/chartjs-plugin-annotation) | [MIT](https://github.com/chartjs/chartjs-plugin-annotation/blob/master/LICENSE.md)
 
-To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20200224, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/2.8/build.xml).
+To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20200504, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/3.2/build.xml).
 
 # Components matrix 
 
@@ -185,6 +185,9 @@ The following matrixes are showing the dependencies with version of components w
 | 2.8    | -              | 2.0.0                 | 2.8.2           | v20200101      |
 | 3.0    | 1.0.0          | 2.0.0                 | 2.8.2           | v20200204      |
 | 3.1    | 1.0.0          | 2.0.0                 | 2.8.2           | v20200224      |
+| 3.2    | 1.0.0          | 2.0.0                 | 2.8.2 <sup>1</sup> | v20200504      |
+
+<sup>1</sup>: even if **Charba* mantains the dependency with [GWT Web toolkit](http://www.gwtproject.org/) version 2.8.2, it has been successfully tested and works with [GWT version 2.9.0](http://www.gwtproject.org/release-notes.html#Release_Notes_2_9_0).
 
 ## CHART.JS core components
 
@@ -209,6 +212,7 @@ The following matrixes are showing the dependencies with version of components w
 | 2.8    | 2.9.3    | -                       | -      | -                      | -      | -                        | -       |
 | 3.0    | 2.9.3    | 0.1.1                   | 2.24.0 | 0.2.0                  | 1.22.0 | 1.0.0                    | 2.9.0   |
 | 3.1    | 2.9.3    | 0.1.1                   | 2.24.0 | 0.2.0                  | 1.22.0 | 1.0.0                    | 2.9.0   |
+| 3.2    | 2.9.3    | 0.1.1                   | 2.25.3 | 0.2.1                  | 1.24.1 | 1.0.0                    | 2.9.0   |
 
 ## CHART.JS plugin components
 
@@ -233,12 +237,13 @@ The following matrixes are showing the dependencies with version of components w
 | 2.8    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 7037eea    |
 | 3.0    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 7037eea    |
 | 3.1    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 7037eea    |
+| 3.1    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 5363042    |
 
 # Building
 
-To build **Charba**, you can check out the project and to run [Ant build.xml](https://github.com/pepstock-org/Charba/blob/3.1/build.xml).
+To build **Charba**, you can check out the project and to run [Ant build.xml](https://github.com/pepstock-org/Charba/blob/3.2/build.xml).
 
-The [Ant build.xml](https://github.com/pepstock-org/Charba/blob/3.1/build.xml) is able to build the 2 artifacts, related to the 2 distributions available.
+The [Ant build.xml](https://github.com/pepstock-org/Charba/blob/3.2/build.xml) is able to build the 2 artifacts, related to the 2 distributions available.
 
 The first distribution is a **Charba** file without any GWT dependency (but working on GWT anyway), consumable also in other [J2CL - JavaToClosure](https://github.com/google/j2cl) frameworks, like [Google Elemental2](https://github.com/google/elemental2) and [Elemento](https://github.com/hal/elemento).
 
@@ -264,26 +269,26 @@ If you are using [Apache Maven](https://maven.apache.org/):
 <dependency>
     <groupId>org.pepstock</groupId>
     <artifactId>charba</artifactId>
-    <version>3.1</version>
+    <version>3.2</version>
     <!-- for GWT -->
-    <version>3.1-gwt</version>
+    <version>3.2-gwt</version>
 </dependency>
 ```
 
 If you are using [Apache Ivy](http://ant.apache.org/ivy/):
 
 ```xml
-<dependency org="org.pepstock" name="charba" rev="3.1"/>
+<dependency org="org.pepstock" name="charba" rev="3.2"/>
 <!-- for GWT -->
-<dependency org="org.pepstock" name="charba" rev="3.1-gwt"/>
+<dependency org="org.pepstock" name="charba" rev="3.2-gwt"/>
 ```
 
 If you are using [Gradle](https://gradle.org/):
 
 ```json
-compile group: 'org.pepstock', name: 'charba', version: '3.1'
+compile group: 'org.pepstock', name: 'charba', version: '3.2'
 
-compile group: 'org.pepstock', name: 'charba', version: '3.1-gwt'
+compile group: 'org.pepstock', name: 'charba', version: '3.2-gwt'
 ```
 
 To install in your GWT project, both for GWT and for J2CL artifacts, you must the following configuration into your GWT project module configuration:
