@@ -187,7 +187,7 @@ The following matrixes are showing the dependencies with version of components w
 | 3.1    | 1.0.0          | 2.0.0                 | 2.8.2           | v20200224      |
 | 3.2    | 1.0.0          | 2.0.0                 | 2.8.2 <sup>1</sup> | v20200504      |
 
-<sup>1</sup>: even if **Charba* mantains the dependency with [GWT Web toolkit](http://www.gwtproject.org/) version 2.8.2, it has been successfully tested and works with [GWT version 2.9.0](http://www.gwtproject.org/release-notes.html#Release_Notes_2_9_0).
+<sup>1</sup>: even if **Charba** mantains the dependency with [GWT Web toolkit](http://www.gwtproject.org/) version 2.8.2, it has been successfully tested and works with [GWT version 2.9.0](http://www.gwtproject.org/release-notes.html#Release_Notes_2_9_0).
 
 ## CHART.JS core components
 
