@@ -5,8 +5,11 @@ It's easy to get started with **Charba**.
 In this example, we create a bar chart for a single dataset.
 
 ```java
+// sets resource type
+ResourcesType.setClientBundle(EmbeddedResources.INSTANCE);
+
 BarChart chart = new BarChart();
-// for GWT
+// for GWT widget
 // BarChartWidget chart = new BarChartWidget();
 
 chart.getOptions().setResponsive(true);
@@ -22,9 +25,10 @@ dataset.setData(20, 5, 40, 35, 50, 70, 80);
 
 chart.getData().setLabels("January", "February", "March", "April", "May", "June", "July");
 chart.getData().setDatasets(dataset);
+
 // add to DOM by Elemental 2
-DomGlobal.document.body.appendChild(chart.getChartElement());
-// add to DOM for GWT
+DomGlobal.document.body.appendChild(chart.getChartElement().as());
+// add to DOM for GWT widget
 // RootPanel.get().add(chart);
 ```
 
