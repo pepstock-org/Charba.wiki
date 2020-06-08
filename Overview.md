@@ -237,7 +237,7 @@ The following matrixes are showing the dependencies with version of components w
 | 2.8    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 7037eea    |
 | 3.0    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 7037eea    |
 | 3.1    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 7037eea    |
-| 3.1    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 5363042    |
+| 3.2    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 5363042    |
 
 # Building
 
