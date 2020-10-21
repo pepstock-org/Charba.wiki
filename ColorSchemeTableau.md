@@ -1,6 +1,6 @@
 # Tableau color scheme
 
-The TABLEAU color schemes are stored in [TableauScheme](http://www.pepstock.org/Charba/3.2/org/pepstock/charba/client/impl/plugins/enums/TableauScheme.html) enumeration. 
+The TABLEAU color schemes are stored in [TableauScheme](http://www.pepstock.org/Charba/3.3/org/pepstock/charba/client/impl/plugins/enums/TableauScheme.html) enumeration. 
 
 | Name | Scheme |
 | :--- | :--- |
