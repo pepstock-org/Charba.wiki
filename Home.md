@@ -100,3 +100,5 @@
       * [Console](Utilities#console)
       * [JSON](Utilities#json)
       * [RegExp](Utilities#regexp)
+  * Doc of previous versions
+       *[2.0](2.0/Home)    
