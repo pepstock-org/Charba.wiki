@@ -100,5 +100,5 @@
       * [Console](Utilities#console)
       * [JSON](Utilities#json)
       * [RegExp](Utilities#regexp)
-      * [test](version20/Home_v2.0)
+      * [test](version20/Test)
   
