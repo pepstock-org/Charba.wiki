@@ -99,6 +99,5 @@
       * [Window](Utilities#window)
       * [Console](Utilities#console)
       * [JSON](Utilities#json)
-      * [RegExp](Utilities#regexp)
-  * [Test](Home_20)    
+      * [RegExp](Utilities#regexp)  
   
