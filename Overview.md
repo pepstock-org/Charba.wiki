@@ -1,8 +1,8 @@
 # Why Charba
 
-[GWT Web toolkit](http://www.gwtproject.org/) doesn't have charting library available out of the box.
+[GWT Web toolkit](http://www.gwtproject.org/) doesn't have any out of the box charting library.
 
-There are some open source charting libraries for GWT available to be used but with some constraints or unclear items:
+There are some open-source charting libraries for GWT to be used but with some constraints or unclear items:
 
  * internet connection needed
  * open source license not completely clear, sometimes with some obligations like to add specific labels
@@ -37,7 +37,7 @@ Other open-source libraries which provide charts for [GWT Web toolkit](http://ww
  know, and possibly adding a link or reference back to our site. 
 ```
 
-For all these reasons, **Charba** has been developed.
+For all above reasons, **Charba** has been developed.
 
 We spent time to evaluate some open-source charts java script libraries and finally we landed on [Chart.JS](http://www.chartjs.org/).
 
@@ -47,9 +47,11 @@ Because it's simple, clean and user-friendly. Perfect words to describe the [Cha
 
 The [Chart.JS](http://www.chartjs.org/) library is an HTML5 based JavaScript library for creating animated, interactive and customizable charts and graphs. With [Chart.JS](http://www.chartjs.org/), you can easily get to visualize your mixed chart types without hassle, creating responsive web pages by default.
 
-Even if **Charba** was born only as GWT library, since version **3**, **Charba** has been changed in order to be used not only in GWT but also with other DOM frameworks, base on [J2CL - JavaToClosure](https://github.com/google/j2cl), like [Google Elemental2](https://github.com/google/elemental2) or [Elemento](https://github.com/hal/elemento).
+Even if **Charba** was born as library only for GWT, since version **3.0**, **Charba** has been changed in order to be used not only in GWT but also with other DOM frameworks, base on [J2CL - JavaToClosure](https://github.com/google/j2cl), like [Google Elemental2](https://github.com/google/elemental2) or [Elemento](https://github.com/hal/elemento).
 
 Since version **3**, **Charba** has got an own DOM tree manager which allows to it to be independent from any other DOM tree managers (i.e. GWT, Elemental2 or Elemento) but it is providing a set of hooks in order to use it also over those frameworks.
+
+[[images/charbaDiagram.png|align=center]]
  
 # Features
 
@@ -76,12 +78,12 @@ Since version **3**, **Charba** has got an own DOM tree manager which allows to 
     * Element
     * Events  
  * All [axes](http://www.chartjs.org/docs/latest/axes/) elements (with all configuration items for labelling and styling)
-    * Cartesian (linear, logarithmic, category, time)
+    * Cartesian (linear, logarithmic, category, time, timeseries)
     * Radial (linear)
  * All charts [API](http://www.chartjs.org/docs/latest/developers/api.html)
  * All [plugins](http://www.chartjs.org/docs/latest/developers/plugins.html) capabilities
  * Date adapters capabilities
- * [Controller](https://www.chartjs.org/docs/latest/developers/charts.html) capabilities to create own chart types.
+ * [Controller](https://www.chartjs.org/docs/latest/developers/charts.html) capabilities to extend existing chart by own chart types.
  * Some [Chart.JS](http://www.chartjs.org/) plugins, provided as **Charba** extensions:
     * [DataLabels](https://github.com/chartjs/chartjs-plugin-datalabels) which is a highly customizable plugin that displays labels on data for any type of charts.
     * [Labels](https://github.com/emn178/chartjs-plugin-labels) which is a light weight plugin to display labels on pie, doughnut and polar area chart. Original PieceLabel.
@@ -106,7 +108,7 @@ Since version **3**, **Charba** has got an own DOM tree manager which allows to 
     * Tick callback to define the amount of decimals digits of the axis number values when all datasets are hidden
     * Legend callback to avoid to hide all datasets
     * Datalabels listeners callback to change cursor hovering the labels
-    * Datalabels listeners callback to select the labels, leveraging on [DatasetSelectionEventHandler](http://www.pepstock.org/Charba/3.3/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) 
+    * Datalabels listeners callback to select the labels, leveraging on [DatasetSelectionEventHandler](https://www.pepstock.org/Charba/3.3/org/pepstock/charba/client/events/DatasetSelectionEventHandler.html) 
     * Datalabels formatter callback to return the percentage as value to show in the chart
     
 # Requirements
@@ -119,11 +121,9 @@ Since version **3**, **Charba** has got an own DOM tree manager which allows to 
 
 **Charba** has got embedded [Chart.JS](http://www.chartjs.org/), currently the minified distribution, the [version 2.9.4](https://github.com/chartjs/Chart.js/releases/tag/v2.9.4).
 
-**Charba** enables the possibility to embed a specific date time library, needed to [Chart.JS](http://www.chartjs.org/) to use timeseries, providing the embedding items based on the 3 date time libraries currently available their CHART.JS adapters:
+Even if [Chart.JS](http://www.chartjs.org/) leaves the users to select a date adapter, **Charba** embeds only [Luxon](https://moment.github.io/luxon/) as specific date time library, needed to use time or timeseries axes, because **Charba** (and [Chart.JS](http://www.chartjs.org/)) introduces the internationalization and only [Luxon](https://moment.github.io/luxon/) is leveraging on standard [INTL](FIMXE).
 
-  * [MOMENT.js](https://momentjs.com/), version [2.28.0](https://github.com/moment/moment/releases/tag/2.28.0) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-moment/releases/tag/v0.1.2), at version 0.1.2.
-  * [Luxon](https://moment.github.io/luxon/), version [1.25.0](https://github.com/moment/luxon/releases/tag/1.25.0) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-luxon/releases/tag/v0.2.2), at version 0.2.2.
-  * [Date-fns](https://date-fns.org/) version [2.9.0](https://github.com/date-fns/date-fns/releases/tag/v2.9.0) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-date-fns/releases/tag/v1.0.0), at version 1.0.0. Datefns is not separately embedded (like Luxon or Moment) because is already included into CHART.JS adapter.
+**Charba** has got embedded [Luxon](https://moment.github.io/luxon/), version [1.25.0](https://github.com/moment/luxon/releases/tag/1.25.0) and the specific [adapter](https://github.com/chartjs/chartjs-adapter-luxon/releases/tag/v0.2.2), at version 0.2.2.
 
 Furthermore **Charba** has embedded a set of [Chart.JS](http://www.chartjs.org/) plugins in order to enrich own features:
 
@@ -131,8 +131,8 @@ Furthermore **Charba** has embedded a set of [Chart.JS](http://www.chartjs.org/)
   * [Labels](https://github.com/emn178/chartjs-plugin-labels) plugin (former PieceLabels), currently the [version 1.1.0](https://github.com/emn178/chartjs-plugin-labels/releases/tag/v1.1.0).
   * [Zoom](https://github.com/chartjs/chartjs-plugin-zoom) plugin, currently the [version 0.7.5](https://github.com/chartjs/chartjs-plugin-zoom/releases/tag/v0.7.5).
      * [Hammer.JS](https://github.com/hammerjs/hammer.js) javaScript library for detecting touch gestures, currently the [version 2.0.8](https://github.com/hammerjs/hammer.js/releases/tag/v2.0.8), as dependency of [Zoom](https://github.com/chartjs/chartjs-plugin-zoom) plugin.
-  * [Annotation](https://github.com/chartjs/chartjs-plugin-annotation) plugin, currently at `master` commit id [53630421b5d2e5d6790de3d32c1fb7d3cdc590e2](https://github.com/chartjs/chartjs-plugin-annotation).
-      * This is plugin is not released at any versions anymore and for this reason it has embedded at last `master` commit id.   
+  * [Annotation](https://github.com/chartjs/chartjs-plugin-annotation) plugin, currently at `master` commit id [53630421b5d2e5d6790de3d32c1fb7d3cdc590e2](https://github.com/chartjs/chartjs-plugin-annotation). FIXME
+      * This is plugin is not released at any versions anymore and for this reason it has embedded at last `master` commit id.   FIXME
 
 See here the license and versions matrix.
 
@@ -155,92 +155,6 @@ See here the license and versions matrix.
 | Annotation | [53630421b5d2e5d6790de3d32c1fb7d3cdc590e2](https://github.com/chartjs/chartjs-plugin-annotation) | [MIT](https://github.com/chartjs/chartjs-plugin-annotation/blob/master/LICENSE.md)
 
 To enable the minifying of javascript objects, not provided out-of-the-box, **Charba** needs also [Google Closure Compiler](https://developers.google.com/closure/compiler/), version v20201006, only in [Ant build.xml](https://github.com/pepstock-org/Charba/blob/3.3/build.xml).
-
-# Components matrix 
-
-The following matrixes are showing the dependencies with version of components which are released in all **Charba** versions.
-
-[[images/charba_jar_trend.png|align=center]]
-
-## JAVA components
-
-| Charba | JsInterop Base | JsInterop Annotations | GWT Web toolkit | Google Closure |
-| ------ | -------------- | --------------------- | ----------------| -------------- |
-| 1.0    | -              | -                     | 2.8.2           | -              |
-| 1.1    | -              | -                     | 2.8.2           | -              |
-| 1.2    | -              | -                     | 2.8.2           | -              |
-| 1.3    | -              | -                     | 2.8.2           | -              |
-| 1.4    | -              | -                     | 2.8.2           | -              |
-| 1.5    | -              | -                     | 2.8.2           | -              |
-| 1.6    | -              | -                     | 2.8.2           | -              |
-| 1.7    | -              | -                     | 2.8.2           | -              |
-| 2.0    | -              | 1.0.2                 | 2.8.2           | -              |
-| 2.1    | -              | 1.0.2                 | 2.8.2           | -              |
-| 2.2    | -              | 1.0.2                 | 2.8.2           | v20190301      |
-| 2.3    | -              | 1.0.2                 | 2.8.2           | v20190301      |
-| 2.4    | -              | 1.0.2                 | 2.8.2           | v20190325      |
-| 2.5    | -              | 1.0.2                 | 2.8.2           | v20190415      |
-| 2.6    | -              | 1.0.2                 | 2.8.2           | v20190929      |
-| 2.7    | -              | 1.0.2                 | 2.8.2           | v20191111      |
-| 2.8    | -              | 2.0.0                 | 2.8.2           | v20200101      |
-| 3.0    | 1.0.0          | 2.0.0                 | 2.8.2           | v20200204      |
-| 3.1    | 1.0.0          | 2.0.0                 | 2.8.2           | v20200224      |
-| 3.2    | 1.0.0          | 2.0.0                 | 2.8.2 <sup>1</sup> | v20200504      |
-| 3.3    | 1.0.0          | 2.0.0                 | 2.8.2 <sup>1</sup> | v20201006      |
-
-**<sup>1</sup>** even if **Charba** mantains the dependency with [GWT Web toolkit](http://www.gwtproject.org/) version 2.8.2, it has been successfully tested and works with [GWT version 2.9.0](http://www.gwtproject.org/release-notes.html#Release_Notes_2_9_0).
-
-## CHART.JS core components
-
-| Charba | Chart.JS | Chart.JS Moment adapter | Moment | Chart.JS Luxon adapter | Luxon  | Chart.JS Datefns adapter | Datefns |
-| ------ | -------- | ----------------------- | ------ | ---------------------- | ------ | ------------------------ | ------- |
-| 1.0    | 2.7.1    | -                       | -      | -                      | -      | -                        | -       |
-| 1.1    | 2.7.1    | -                       | -      | -                      | -      | -                        | -       |
-| 1.2    | 2.7.1    | -                       | -      | -                      | -      | -                        | -       |
-| 1.3    | 2.7.1    | -                       | -      | -                      | -      | -                        | -       |
-| 1.4    | 2.7.1    | -                       | -      | -                      | -      | -                        | -       |
-| 1.5    | 2.7.2    | -                       | -      | -                      | -      | -                        | -       |
-| 1.6    | 2.7.2    | -                       | -      | -                      | -      | -                        | -       |
-| 1.7    | 2.7.3    | -                       | -      | -                      | -      | -                        | -       |
-| 2.0    | 2.7.3    | -                       | -      | -                      | -      | -                        | -       |
-| 2.1    | 2.7.3    | -                       | -      | -                      | -      | -                        | -       |
-| 2.2    | 2.8.0    | -                       | -      | -                      | -      | -                        | -       |
-| 2.3    | 2.8.0    | -                       | -      | -                      | -      | -                        | -       |
-| 2.4    | 2.8.0    | -                       | -      | -                      | -      | -                        | -       |
-| 2.5    | 2.8.0    | -                       | -      | -                      | -      | -                        | -       |
-| 2.6    | 2.9.2    | -                       | -      | -                      | -      | -                        | -       |
-| 2.7    | 2.9.3    | -                       | -      | -                      | -      | -                        | -       |
-| 2.8    | 2.9.3    | -                       | -      | -                      | -      | -                        | -       |
-| 3.0    | 2.9.3    | 0.1.1                   | 2.24.0 | 0.2.0                  | 1.22.0 | 1.0.0                    | 2.9.0   |
-| 3.1    | 2.9.3    | 0.1.1                   | 2.24.0 | 0.2.0                  | 1.22.0 | 1.0.0                    | 2.9.0   |
-| 3.2    | 2.9.3    | 0.1.1                   | 2.25.3 | 0.2.1                  | 1.24.1 | 1.0.0                    | 2.9.0   |
-| 3.3    | 2.9.4    | 0.1.2                   | 2.28.0 | 0.2.2                  | 1.25.0 | 1.0.0                    | 2.9.0   |
-
-## CHART.JS plugin components
-
-| Charba | Datalabels | Labels | Zoom  | HammerJS | Annotation |
-| ------ | ---------- | ------ | ----- | -------- | ---------- |
-| 1.0    | -          | -      | -     | -        | -          |
-| 1.1    | -          | -      | -     | -        | -          |
-| 1.2    | -          | -      | -     | -        | -          |
-| 1.3    | -          | -      | -     | -        | -          |
-| 1.4    | -          | -      | -     | -        | -          |
-| 1.5    | -          | -      | -     | -        | -          |
-| 1.6    | -          | -      | -     | -        | -          |
-| 1.7    | -          | -      | -     | -        | -          |
-| 2.0    | -          | -      | -     | -        | -          |
-| 2.1    | 0.5.0      | 1.1.0  | -     | -        | -          |
-| 2.2    | 0.6.0      | 1.1.0  | -     | -        | -          |
-| 2.3    | 0.6.0      | 1.1.0  | -     | -        | -          |
-| 2.4    | 0.6.0      | 1.1.0  | -     | -        | -          |
-| 2.5    | 0.6.0      | 1.1.0  | -     | -        | -          |
-| 2.6    | 0.7.0      | 1.1.0  | -     | -        | -          |
-| 2.7    | 0.7.0      | 1.1.0  | -     | -        | -          |
-| 2.8    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 7037eea    |
-| 3.0    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 7037eea    |
-| 3.1    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 7037eea    |
-| 3.2    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 5363042    |
-| 3.3    | 0.7.0      | 1.1.0  | 0.7.5 | 2.0.8    | 5363042    |
 
 # Building
 
@@ -306,7 +220,7 @@ To install in your GWT project, both for GWT and for J2CL artifacts, you must th
 
 As the name suggests, JsInterop is a way of interoperating Java with JavaScript. It offers a better way of communication between the two using annotations instead of having to write java script in your classes (using JSNI).
 
-## GWT compiler param 
+## GWT compiler parameter 
 
 **PAY ATTENTION** that if you are using a **Charba** version between **2.0** and **3.0** (included), GWT compiler (you are using for your project) requires `-generateJsInteropExports` to be passed. 
 
